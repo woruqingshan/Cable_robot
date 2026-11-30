@@ -90,7 +90,7 @@ def create_app(policy=None, limits: RuntimeLimits | None = None, config=None) ->
                 "session_generation": runner.generation, "inference_timeout_s": inference_timeout,
                 "protocol_extensions": ["native_actions_v1", "source_profiles_v1", "session_state_v1"],
                 "supported_native_action_spaces": policy.native_action_spaces,
-                "supported_robot_profiles": [ROBOT_PROFILE], "limits": limits.model_dump()}
+                "supported_robot_profiles": [] if policy.model_type == "pi05" else [ROBOT_PROFILE], "limits": limits.model_dump()}
 
     async def read_body(request):
         content_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
@@ -172,7 +172,7 @@ def create_app(policy=None, limits: RuntimeLimits | None = None, config=None) ->
             if diagnostics:
                 diagnostics.error(request_id=request_id, code=exc.code)
             token.cancelled.set()
-            if exc.code in ("CAMERA_MAPPING_MISSING", "CAMERA_MAPPING_UNKNOWN", "IMAGE_FEATURE_SHAPE_MISMATCH", "INVALID_TASK", "OBSERVATION_SOURCE_UNSUPPORTED", "INVALID_IMAGE"):
+            if exc.code in ("CAMERA_MAPPING_MISSING", "CAMERA_MAPPING_UNKNOWN", "IMAGE_FEATURE_SHAPE_MISMATCH", "INVALID_TASK", "OBSERVATION_SOURCE_UNSUPPORTED", "INVALID_IMAGE", "DIAGNOSTIC_ONLY"):
                 exc.request_id = request_id
                 return JSONResponse(exc.report(), status_code=422)
             if exc.code == "POLICY_NOT_READY":

@@ -1,0 +1,30 @@
+# π₀.₅ Base research inspection only. No JetRover state normalization or action mapping.
+schema_version: 1
+host: 127.0.0.1
+port: 8005
+source_revision: null
+research_inspection_enabled: true
+policy:
+  type: pi05
+  openpi_checkout: /root/autodl-tmp/idc-vla/third_party/openpi-RLT
+  openpi_revision: c1e40ac360185778c98cf20da2820e22d2d415e7
+  openpi_data_home: /root/autodl-tmp/idc-vla/cache/openpi
+  checkpoint_path: /root/autodl-tmp/idc-vla/models/pi05_base
+  device: cuda
+  offline: true
+  native_spec:
+    space_id: pi05_base_diagnostic_native_v1
+    channels: [native_0, native_1, native_2, native_3, native_4, native_5, native_6, native_7, native_8, native_9, native_10, native_11, native_12, native_13, native_14, native_15, native_16, native_17, native_18, native_19, native_20, native_21, native_22, native_23, native_24, native_25, native_26, native_27, native_28, native_29, native_30, native_31]
+    units: [model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native, model_native]
+    semantics: unknown
+    step_s: 0.02
+    processor_id: official_openpi_pi05_model_transforms_v1
+    normalization_id: diagnostic_zero_state_no_stats_v1
+    semantics_source: Diagnostic 20 ms offsets only; no physical time base or robot execution semantics.
+limits:
+  max_horizon: 64
+  request_timeout_s: 120.0
+timing:
+  inference_timeout_s: 120.0
+  startup_timeout_s: 180.0
+  warmup_timeout_s: 60.0

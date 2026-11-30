@@ -26,7 +26,7 @@ class NativeActionSpec(StrictModel):
 
 
 class PolicyConfig(StrictModel):
-    type: Literal["mock", "fake", "smolvla"] = "mock"
+    type: Literal["mock", "fake", "smolvla", "pi05"] = "mock"
     feature_spec: ModelFeatureSpec | None = None
     native_spec: NativeActionSpec | None = None
     fake_horizon: int = Field(default=50, ge=1, le=256)
@@ -36,6 +36,9 @@ class PolicyConfig(StrictModel):
     fake_normalization_id: Identifier = "fake_native_stats_v1"
     lerobot_checkout: str | None = None
     lerobot_revision: str | None = Field(default=None, pattern=r"^[0-9a-f]{40}$")
+    openpi_checkout: str | None = None
+    openpi_revision: str | None = Field(default=None, pattern=r"^[0-9a-f]{40}$")
+    openpi_data_home: str | None = None
     checkpoint_path: str | None = None
     checkpoint_receipt_path: str | None = None
     hf_home: str | None = None
@@ -52,6 +55,12 @@ class PolicyConfig(StrictModel):
         missing = [name for name in fields if getattr(self, name) is None]
         if missing:
             raise VLAError("DEPLOYMENT_UNRESOLVED", "resolve and verify model settings: " + ", ".join(missing))
+
+    def require_pi05_pins(self):
+        fields = ("openpi_checkout", "openpi_revision", "openpi_data_home", "checkpoint_path", "native_spec")
+        missing = [name for name in fields if getattr(self, name) is None]
+        if missing:
+            raise VLAError("DEPLOYMENT_UNRESOLVED", "resolve and verify π₀.₅ settings: " + ", ".join(missing))
 
 
 class ServiceTiming(StrictModel):
@@ -109,7 +118,7 @@ def load_config(path):
     except Exception as exc:
         raise VLAError("INVALID_CONFIG", str(exc)) from exc
     data = config.model_dump()
-    for name in ("lerobot_checkout", "checkpoint_path", "checkpoint_receipt_path", "hf_home"):
+    for name in ("lerobot_checkout", "openpi_checkout", "openpi_data_home", "checkpoint_path", "checkpoint_receipt_path", "hf_home"):
         value = data["policy"][name]
         if value:
             data["policy"][name] = str((path.parent / Path(value).expanduser()).resolve())

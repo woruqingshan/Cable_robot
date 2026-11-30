@@ -1,11 +1,17 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
-> 更新：2026-11-26｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
-> 已核对远端 HEAD：`e77fa3d1cc18f3ead5a6b94438054e8048271436`（2026-11-24）。此为记录的基线，不表示未来 HEAD 不变。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+> 更新：2026-11-30｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
+> 本轮起点 HEAD：`7a2208fea3a173298577bfab5d49978ef85cb8ac`。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+
+## 2026-11-30 增量：π₀.₅ Base 云端诊断推理
+
+新 AutoDL 实例上，openpi-RLT `c1e40ac360185778c98cf20da2820e22d2d415e7`、Base 权重与 Tokenizer 已核验；独立 `venvs/pi05` 按 `uv.lock` 安装。RTX 4090 D 上官方 Orbax 恢复、JAX CUDA 与真实 GPU 推理通过。保存的 D405 RGB/语言输入经官方 Resize/Tokenizer/Mask/Padding，完整原生 `50×32` 动作有限值。新增配置可选 `pi05` Backend，服务器本地和 SSH 隧道 `/health`、`/v1/inspect` 均通过；规范 `/v1/infer` 对该后端明确拒绝。`vla_server/tests` 和 `deployment/cloud/tests`：49 passed。版本、延迟、显存及复现命令见 [π₀.₅ 云端部署](../deployment/cloud/PI05.md)。
+
+该成果是模型接口与在线推理兼容性证明。状态使用未归一化的诊断零值，D405 只占一条被标记有效的基础相机槽；没有真实 JetRover state/action 映射、后训练、RL Token 训练、机器人执行或闭环验证。原 SmolVLA 环境与驱动未改动。下文 Stage 1 与 SmolVLA 结论继续保留其原证据边界。
 
 ## 1. 当前结论
 
-**Stage 2：M1 已实测，M2/M3 已形成有边界的决策，M4 进入自身数据后训练准备。Stage 1：PASS_WITH_LIMITATIONS。** 已经通过真实观测→云端 GPU 推理→动作返回并记录的端到端实验，尚未通过 VLA 实际执行和反馈控制闭环。当前模型研究进入 SmolVLA–JetRover 状态与动作空间对齐。
+**SmolVLA Stage 2：M1 已实测，M2/M3 已形成有边界的决策，M4 进入自身数据后训练准备。Stage 1：PASS_WITH_LIMITATIONS。** 已经通过真实观测→云端 GPU 推理→动作返回并记录的端到端实验，尚未通过 VLA 实际执行和反馈控制闭环。π₀.₅ Base 诊断部署已另行完成，两个模型都未建立可执行的 JetRover 本体映射。
 
 ```text
 D405 真实 RGB + 六路舵机位置反馈 + Language
@@ -75,7 +81,7 @@ Stage 1 实验客户端与服务端运行源码 `95621edcb758e653d42473958374802
 
 两份文件基于实际用户上传的 URDF/Xacro、厂商 servo_controller.yaml、云端 checkpoint 配置/统计输出与源码审计。本轮必须阅读，原始证据按需核对。
 
-## 4. 后续开发候选工作（等待正式 Instruction）
+## 4. 2026-11-26 历史候选工作（当时等待正式 Instruction）
 
 条件：AutoDL 无卡模式、约2 GB内存；JetRover 不在线；沿用 `feat/real-operation-pipeline`。最终具体执行范围由用户新 Instruction 决定。
 
