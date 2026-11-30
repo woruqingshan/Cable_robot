@@ -1,4 +1,36 @@
-# D405 bringup
-Uses the installed RealSense ROS 4.55.1 / librealsense 2.55.1 without reinstalling either.
-Build from the repository with `colcon build --base-paths camera/ros2/d405_bringup` in an isolated workspace. Source its install/setup.bash, then run `ros2 launch d405_bringup d405.launch.py`.
-Before launch confirm no existing D405 driver process. The wrapper starts only the camera, never robot bringup. RGB/depth 848x480x30, alignment and pointcloud disabled. Topics under `/d405/wrist`; depth units must be verified from the current driver settings, not inferred from 16UC1 alone.
+# JetRover camera and hand-eye calibration
+
+The existing `ros2/d405_bringup` package wraps the installed RealSense ROS 4.55.1 / librealsense 2.55.1 driver. It starts only the D405. It does not start robot bringup or open the RRC serial port. On the audited JetRover the color and depth topics are 848×480, configured at 30 FPS; the color image is `rgb8` in `wrist_color_optical_frame`, depth is `16UC1` in `wrist_depth_optical_frame`. The depth scale is not independently verified. Color `image_rect_raw` has nonzero `CameraInfo.d`; the collector deliberately uses projection matrix `P` with zero distortion for this rectified stream.
+
+`ros2/handeye_calibration` is a read-only ROS2 sample collector. `calibration/solve.py` is the ROS-free offline solver. [Detailed procedure and frame contract](calibration/README.md).
+
+## Build the independent project overlay
+
+Run on JetRover from `/home/ubuntu/zsy_projects/Cable_robot`:
+
+```bash
+source /opt/ros/humble/setup.bash
+source /home/ubuntu/ros2_ws/install/setup.bash
+colcon --log-base /home/ubuntu/zsy_projects/runtime/ros2_overlay/log build \
+  --base-paths "$PWD/cable_robot_control" "$PWD/cable_robot_vla" "$PWD/camera/ros2/d405_bringup" "$PWD/camera/ros2/handeye_calibration" \
+  --build-base /home/ubuntu/zsy_projects/runtime/ros2_overlay/build \
+  --install-base /home/ubuntu/zsy_projects/runtime/ros2_overlay/install --symlink-install
+source /home/ubuntu/zsy_projects/runtime/ros2_overlay/install/setup.bash
+ros2 pkg prefix handeye_calibration
+ros2 pkg executables handeye_calibration
+```
+
+For the collector's nominal FK, expose the separately installed exact `urdf-parser-py==0.0.4` and the repository's `workspace_analysis` package:
+
+```bash
+export PYTHONPATH="/home/ubuntu/zsy_projects/runtime/python:$PWD/workspace_analysis/src:$PYTHONPATH"
+```
+
+Check that no D405 node is already running before starting another one:
+
+```bash
+ros2 node list
+ros2 launch d405_bringup d405.launch.py
+```
+
+Camera launch should run in its own terminal. It does not grant arm motion or feedback ownership. See the [procedure](calibration/README.md) before attempting capture.

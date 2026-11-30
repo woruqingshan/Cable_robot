@@ -1,6 +1,6 @@
 # DEVELOPMENT_ENVIRONMENT — 开发与部署环境入口
 
-> 更新：2026-11-26｜历史可复现配置来自 Stage 1（2026-11-24）使用说明与实验记录。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
+> 更新：2026-11-30｜第9节为新 JetRover 实测环境；前文保留 Stage 1 历史可复现配置。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
 ## 1. Git 仓库和工作方式
@@ -142,13 +142,13 @@ cd /home/ubuntu/zsy_projects/Cable_robot
 | 反馈 | 底层约20 Hz，状态发布约10 Hz；物理采样时刻未验证 |
 | 原始实验目录 | `/home/ubuntu/zsy_projects/real_operation_evidence/stage1_20261124T1834` |
 
-本轮小车不在线。以下命令是未来实际启动参考，而不是要求现在执行：
+以下是2026-11-26的历史启动参考。新 overlay 和目录以第9节为准：
 
 ```bash
 source /opt/ros/humble/setup.bash
 source /home/ubuntu/ros2_ws/install/setup.bash
-# D405 已构建 overlay（如目录仍有效）
-source /home/ubuntu/zsy_projects/stage1_camera_install/setup.bash
+# 旧 stage1_camera_install 已于2026-11-30确认无依赖并删除；使用第9节的新 overlay
+source /home/ubuntu/zsy_projects/runtime/ros2_overlay/install/setup.bash
 ros2 launch d405_bringup d405.launch.py
 ```
 
@@ -199,3 +199,26 @@ curl --noproxy '*' http://127.0.0.1:18000/health
 - Python 3.12.3；通过 importlib.metadata（未导入模型）确认 torch 2.8.0+cu128、lerobot 0.7.1、transformers 5.22.2。
 - 独立 LeRobot checkout HEAD 确认为 ff0acf5ee6434369eeeb9d26e76d1e2ddc20c0d2。
 - 项目同步基线 e77fa3d；本轮为文档提交，不改变 Stage 1 实际运行源码版本。
+
+## 9. 2026-11-30 新 JetRover 环境与独立 overlay
+
+本轮通过 `ssh ubuntu@jetrover` 核验新小车；仓库 `/home/ubuntu/zsy_projects/Cable_robot` 同步至 `67ef5d19d1bd78d3577238f06d9271b174e45bb5` 作为开发起点，原工作区干净。系统 Ubuntu 22.04.4 aarch64、Python 3.10.12、ROS2 Humble；D405 USB `8086:0b5b`、序列号 `262622274500`、固件 `5.15.1.55`。`/dev/rrc→/dev/ttyACM0` 是 `1a86:55d4`、序列号 `5A25000846`。`start_app_node.service` 运行厂商 bringup；厂商 `ros_robot_controller` 是唯一串口打开者，研究反馈进程未运行。进程 PID 会变化，不照搬本轮数值。
+
+Python 运行依赖：NumPy 1.26.4、OpenCV 4.10.0-dev、`cv_bridge` 可用；单独安装 `python3-pykdl 1.5.1-2build1`，将 `urdf-parser-py==0.0.4` 固定安装到 `/home/ubuntu/zsy_projects/runtime/python`。ROS apt 索引当时有签名过期/缺键问题，未绕过签名或批量升级。后续重装需核对包来源。实际展开 URDF SHA256 `47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851`；`base_link→link4` FK 使用 joint1–4，零位名义 z≈0.370129 m。D405 实际固定于 `link4`，由用户确认。
+
+新目录：`runtime/ros2_overlay/{build,install,log}` 存放独立编译，`runtime/python` 存放独立 Python 包，`data/calibration` 存放仓库外的采集 session。四包 `cable_robot_control`、`cable_robot_vla`、`d405_bringup`、`handeye_calibration` 在独立 overlay 编译通过。详细构建、相机及采集命令见 [camera/README.md](../camera/README.md) 与[手眼标定流程](../camera/calibration/README.md)。
+
+只读 D405 实测：RGB `/d405/wrist/color/image_rect_raw`，`rgb8`，848×480、`wrist_color_optical_frame`；Depth `/d405/wrist/depth/image_rect_raw`，`16UC1`，848×480、`wrist_depth_optical_frame`。两路 CameraInfo 均有时间戳。RGB 为 rectified，CameraInfo 的 D 仍非零，采集必须使用 P+零畸变；不再次去畸变。旧 `stage1_camera_build/install` 在新相机 overlay 实际启动核验后删除，释放约392 KiB。实验数据、部署、备份、厂商工作空间均保留。
+
+启动标定 collector 时：
+
+```bash
+cd /home/ubuntu/zsy_projects/Cable_robot
+source /opt/ros/humble/setup.bash
+source /home/ubuntu/ros2_ws/install/setup.bash
+source /home/ubuntu/zsy_projects/runtime/ros2_overlay/install/setup.bash
+export PYTHONPATH="/home/ubuntu/zsy_projects/runtime/python:$PWD/workspace_analysis/src:$PYTHONPATH"
+ros2 run handeye_calibration handeye_collect
+```
+
+该命令只订阅、检查并保存数据，不切换串口拥有者或授权运动。当前厂商驱动运行，缺少研究反馈，采样会拒绝。现场运动/驱动切换需另按审核方案执行。

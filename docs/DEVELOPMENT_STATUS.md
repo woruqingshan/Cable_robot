@@ -1,7 +1,23 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
 > 更新：2026-11-30｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
-> 本轮起点 HEAD：`7a2208fea3a173298577bfab5d49978ef85cb8ac`。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+> 本轮 JetRover 起点 HEAD：`67ef5d19d1bd78d3577238f06d9271b174e45bb5`。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+
+## 2026-11-30 增量：新 JetRover 环境与手眼标定软件
+
+本节为最新小车端状态。沿用 `feat/real-operation-pipeline`，不修改 π₀.₅ 云端模型。各结果不得解释为真实物理手眼标定完成。
+
+| T0–T6 项目 | 状态与证据 |
+|---|---|
+| T0 目录审计 | PASS_WITH_LIMITATIONS：`Cable_robot` 24M、`ascam_ros2_ws` 26M、`real_operation_backups` 580K、`real_operation_deployments` 1.7M、`real_operation_evidence` 123M、`real_operation_references` 41M、两份录像脚本各约8K。`stage1_camera_build` 104K、`stage1_camera_install` 288K 在新 overlay 启动成功、检查无服务/进程/环境引用后删除，约392KiB。其余均保留，尤其运行按键适配依赖 deployments，证据/备份具有科研价值。新建 `runtime/`、`data/calibration/`；无其他迁移。清理前后顶层结构仅移除上述两项并新增两项。 |
+| T1 新机环境 | PASS：Ubuntu 22.04.4 aarch64 / Python 3.10.12 / ROS2 Humble；`/dev/rrc→ttyACM0`，厂商 `ros_robot_controller` 独占；D405 实机 RGB/Depth/CameraInfo 已只读核验。四包在独立 overlay 编译通过，`ros2 pkg prefix` 和新 `handeye_collect` 入口通过。PyKDL及独立 `urdf-parser-py==0.0.4` 可用；ROS apt 索引签名异常未绕过。 |
+| T2 历史交互控制与反馈 | AUDITED / MOTION NOT_RUN：历史 Teach CLI 有 Jog/STEP/DUR/IK，但依赖厂商缓存状态和厂商驱动。当前 `unified_feedback_node` 提供原始六路诊断，`MotionPolicy` 只准哈希绑定的 A/B 轨迹，不支持人工任意 Jog。未扩展运动授权、未切换串口拥有者、未启动手臂运动。审核方案见[标定流程](../camera/calibration/README.md)。 |
+| T3 D405及棋盘 | PASS_WITH_LIMITATIONS：D405 安装 `link4` 由用户确认。`rgb8`/`16UC1` 848×480、有 CameraInfo 与时间戳。RGB rectified 使用 P+零D。普通9×6内角点、名义10mm；CLI询问实测参数，PnP与重投影/编号相位检查已实现。实物棋盘检测 NOT_RUN。 |
+| T4 只读采集 | IMPLEMENTED / REAL_CAPTURE NOT_RUN：终端 C/Q、反馈有效性/稳定性/序列/新鲜度及图像检查、RGB/可选Depth、原始Pulse、名义rad、`T_base_link4`、`T_camera_target`、manifest/URDF/配置固化与 SSH 预览均已编码。当前厂商驱动在运行，没有研究反馈；无图像/反馈试运行正确拒绝，无有效实机样本。设备曝光与舵机采样时间不可证。 |
+| T5 离线求解 | PASS（合成软件）/ PHYSICAL NOT_RUN：Mac 无ROS/GPU环境中已知变换、独立验证集、退化姿态拒绝、合成棋盘和完整session输出等6项测试通过。Tsai/Park/Horaud、样本检查、异常报告、YAML/JSON 输出已实现。真实数据求解与物理误差验证尚未运行。 |
+| T6 文档与部署 | 此节、环境入口、[相机入口](../camera/README.md)和[标定说明](../camera/calibration/README.md)已更新；小车反馈门控4项纯软件测试通过。后续提交/推送结果以 Git 实际输出为准。 |
+
+**下一步关键门槛：** 现场审核单一 RRC 拥有者切换与人工 Jog 授权扩展，再做精确限幅/故障软件测试及受监督采集。当前软件没有可用的真实反馈与人工运动组合，不能宣称25–30组标定数据已获得。收集后需复核名义FK误差和真正的物理基准。阶段性精度不等同于反馈物理标定。完整命令和数据格式见[手眼标定流程](../camera/calibration/README.md)。
 
 ## 2026-11-30 增量：π₀.₅ Base 云端诊断推理
 
@@ -33,7 +49,7 @@ D405 真实 RGB + 六路舵机位置反馈 + Language
 | 模型状态/动作适配 | IN_PROGRESS（研究） | 名义本体契约已整理；训练物理语义及归一化待确认 |
 | Action Adapter | IMPLEMENTED（合成路径） | 仅支持 synthetic_identity_v1；真实 native action 仍拒绝 |
 | 工作空间研究 | RESEARCH BASELINE | 已有 URDF/FK、参数化场景、离散碰撞和规划；未认证实机安全 |
-| 物理关节/夹爪、手眼、TCP 标定 | DEFERRED | 无物理精度证明 |
+| 物理关节/夹爪、手眼、TCP 标定 | 手眼软件 IMPLEMENTED；物理标定 DEFERRED | 无真实采集样本或物理精度证明；其余物理标定未完成 |
 | VLA 真机执行、约束规划集成、RJ45 任务实验 | NOT_RUN | 后续目标，不将真实推理称为物理闭环 |
 
 ## 2. 关键实验记录
