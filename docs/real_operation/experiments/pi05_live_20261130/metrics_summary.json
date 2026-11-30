@@ -1,0 +1,116 @@
+{
+  "runs": [
+    {
+      "run": "run_20261130T063826Z_f1341bb6c290466db379d44cdff6ca5a",
+      "duration_s": 3.345366050000848,
+      "observation_count": 2,
+      "request_count": 2,
+      "success_count": 2,
+      "success_rate": 1.0,
+      "rejections": {},
+      "rtt_s": {
+        "mean": 0.5134580170001755,
+        "p50": 0.35585356800038426,
+        "p95": 0.6710624659999667,
+        "max": 0.6710624659999667
+      },
+      "pi05_adapter_inference_s": {
+        "mean": 0.13344848901033401,
+        "p50": 0.12301967665553093,
+        "p95": 0.1438773013651371,
+        "max": 0.1438773013651371
+      },
+      "throughput_hz": 0.5978419013367738,
+      "camera_rgb_receive_hz": 25.39246158362582,
+      "camera_depth_receive_hz": 19.350050953425715,
+      "feedback_status_hz": 10.407853811735686,
+      "feedback_polling_hz": 20.022367012886587,
+      "final_feedback_valid": true,
+      "final_motion_permission": false,
+      "native_action_shape": [
+        50,
+        32
+      ],
+      "all_native_values_finite": true,
+      "request_response_ids_verified": true,
+      "execution_enabled": false,
+      "physical_calibrated": false
+    },
+    {
+      "run": "run_20261130T063925Z_f91b8a43ebbe4ae4bc64bec2d67a69d9",
+      "duration_s": 45.223785033999775,
+      "observation_count": 63,
+      "request_count": 63,
+      "success_count": 63,
+      "success_rate": 1.0,
+      "rejections": {
+        "observation_error": 20
+      },
+      "rtt_s": {
+        "mean": 0.2904178051746226,
+        "p50": 0.26748079099979805,
+        "p95": 0.4175071700001354,
+        "max": 1.0042766610004037
+      },
+      "pi05_adapter_inference_s": {
+        "mean": 0.13061143038055253,
+        "p50": 0.12901850789785385,
+        "p95": 0.15051355212926865,
+        "max": 0.1518842913210392
+      },
+      "throughput_hz": 1.393072250645006,
+      "camera_rgb_receive_hz": 26.782697046009268,
+      "camera_depth_receive_hz": 21.010935024522716,
+      "feedback_status_hz": 9.729185599629966,
+      "feedback_polling_hz": 19.99977435651968,
+      "final_feedback_valid": true,
+      "final_motion_permission": false,
+      "native_action_shape": [
+        50,
+        32
+      ],
+      "all_native_values_finite": true,
+      "request_response_ids_verified": true,
+      "execution_enabled": false,
+      "physical_calibrated": false
+    },
+    {
+      "run": "run_20261130T064303Z_3f7b335a9f124716bfc2725efa194a5d",
+      "duration_s": 30.31697565200011,
+      "observation_count": 32,
+      "request_count": 32,
+      "success_count": 32,
+      "success_rate": 1.0,
+      "rejections": {
+        "observation_error": 10
+      },
+      "rtt_s": {
+        "mean": 0.510278035312524,
+        "p50": 0.2627505190002921,
+        "p95": 0.6461419369998112,
+        "max": 6.975106939999932
+      },
+      "pi05_adapter_inference_s": {
+        "mean": 0.13267198181711137,
+        "p50": 0.1309530921280384,
+        "p95": 0.15254654362797737,
+        "max": 0.1564079411327839
+      },
+      "throughput_hz": 1.055514256016789,
+      "camera_rgb_receive_hz": 26.89595023223321,
+      "camera_depth_receive_hz": 21.269142202674246,
+      "feedback_status_hz": 9.723800147143335,
+      "feedback_polling_hz": 20.000651239158252,
+      "final_feedback_valid": true,
+      "final_motion_permission": false,
+      "native_action_shape": [
+        50,
+        32
+      ],
+      "all_native_values_finite": true,
+      "request_response_ids_verified": true,
+      "execution_enabled": false,
+      "physical_calibrated": false
+    }
+  ]
+}

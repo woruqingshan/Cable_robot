@@ -1,0 +1,45 @@
+{
+  "root": "/home/ubuntu/zsy_projects/real_operation_evidence/pi05_live_20261130",
+  "files": [
+    {
+      "path": "single/run_20261130T063826Z_f1341bb6c290466db379d44cdff6ca5a/metrics.json",
+      "bytes": 10347,
+      "sha256": "8697ce712f635514c7f16dc38bcf91cde5531f362a3c9190eadd09c06b2eba7b"
+    },
+    {
+      "path": "single/run_20261130T063826Z_f1341bb6c290466db379d44cdff6ca5a/inference_responses.jsonl",
+      "bytes": 77295,
+      "sha256": "74da8557ee90d6de9284728e94c153c2245817ae679a4f81a672b1860797bfa5"
+    },
+    {
+      "path": "continuous/run_20261130T063925Z_f91b8a43ebbe4ae4bc64bec2d67a69d9/metrics.json",
+      "bytes": 38518,
+      "sha256": "f4e97de591fe63c62ab319caf37c0ef4e7385d6231f9c75b5010b55f63e3fcd5"
+    },
+    {
+      "path": "continuous/run_20261130T063925Z_f91b8a43ebbe4ae4bc64bec2d67a69d9/inference_responses.jsonl",
+      "bytes": 2451100,
+      "sha256": "4cba104ffaf9e62fd1dc3468f21136da419e6bec8cb0da7c4fc9fbc3b332cfd6"
+    },
+    {
+      "path": "continuous_diagnostic/run_20261130T064303Z_3f7b335a9f124716bfc2725efa194a5d/metrics.json",
+      "bytes": 21824,
+      "sha256": "cfbf6d77d84751a8111023c69573787c9fa7c63c69b7bebc945d4a5c985974d6"
+    },
+    {
+      "path": "continuous_diagnostic/run_20261130T064303Z_3f7b335a9f124716bfc2725efa194a5d/inference_responses.jsonl",
+      "bytes": 1243700,
+      "sha256": "194024bb480165b27cdd333f37b05c89575e5b471b520e71d941ca0c2a786777"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 3533,
+      "sha256": "5998abf19007871cb6e11101b7f604f69eaa9d44ddbf6e0a823f582abc4ce78e"
+    },
+    {
+      "path": "cloud_health_after_continuous.json",
+      "bytes": 1585,
+      "sha256": "92c2cd4a20ea13b8588092bfb8bed204dc1941b737edd343be6dd42745a01bcb"
+    }
+  ]
+}

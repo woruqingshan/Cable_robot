@@ -3,6 +3,14 @@
 > 更新：2026-11-30｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > 本轮 JetRover 起点 HEAD：`67ef5d19d1bd78d3577238f06d9271b174e45bb5`。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## 2026-11-30 增量：JetRover × π₀.₅ 实时端云联调
+
+**PASS_WITH_LIMITATIONS：**在现场用户确认后，复用已部署的 R1-F1 反馈冻结包完成唯一串口拥有者切换；没有重新开发底层驱动。短时只读验收 150/150 组六路完整反馈、状态 73/73 有效，原始轮询约 20.21 Hz、状态发布约 9.90 Hz，运动权限 false。JetRover 新采集 D405 RGB + 六路真实反馈诊断 + Language → `ResearchObservation` → SSH/HTTP → AutoDL π₀.₅ GPU → 完整 `50×32` 原生动作 → JetRover 校验记录，**97/97 个已上传请求成功**，没有执行器连接。当前厂商 `ros_robot_controller` 已按授权退出，研究反馈进程为 `/dev/rrc` 唯一拥有者；临时 `Restart=no` 位于 `/run`，重启后必须重新核对，不能直接启动第二驱动。
+
+45 秒主实验 63/63 成功，RTT mean/P50/P95/max 为 0.290/0.267/0.418/1.004 秒；π₀.₅ Adapter 推理 mean 0.131 秒，实际吞吐 1.393 Hz；RGB/Depth 订阅约 26.78/21.01 Hz，反馈轮询约 20.00 Hz。另一次 30 秒补充实验 32/32 成功，10 次观测构建拒绝均为 RGB 接收年龄超过 0.5 秒；其中一次 RTT 6.975 秒、模型 Adapter 推理 0.123 秒，差额原因未定位。首次 JAX 编译时间来自先前单独探针，不属于本次已预热实时数据。完整指标、限制、命令和原始数据哈希见[专项实验报告](real_operation/experiments/pi05_live_20261130/experiment_report.md)。
+
+客户端仅增加显式模型 ID、120 秒可配置请求期限、原生动作身份/维度检查和更明确的新鲜度拒绝原因；协议、正式 `/v1/infer` 拒绝与运动门控均保持。实际 `/v1/infer` 再测为 HTTP 422 `DIAGNOSTIC_ONLY`；云端固定资产清单重新核验 **30/30 SHA256 OK**。云端 Backend 继续把模型状态固定为**六维诊断零值**；真实反馈已采集和传输，尚未成为经训练契约验证的模型状态。未进行物理手眼标定、示教采集、动作映射、机械臂运动或闭环执行。下一阶段为 JetRover 本地手眼标定、视觉辅助拔出专家程序及示教数据采集；暂不扩展云端模型。
+
 ## 2026-11-30 增量：新 JetRover 环境与手眼标定软件
 
 本节为最新小车端状态。沿用 `feat/real-operation-pipeline`，不修改 π₀.₅ 云端模型。各结果不得解释为真实物理手眼标定完成。

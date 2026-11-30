@@ -222,3 +222,13 @@ ros2 run handeye_calibration handeye_collect
 ```
 
 该命令只订阅、检查并保存数据，不切换串口拥有者或授权运动。当前厂商驱动运行，缺少研究反馈，采样会拒绝。现场运动/驱动切换需另按审核方案执行。
+
+## 10. 2026-11-30 π₀.₅ 实时联调后的实际运行状态
+
+第5、8、9节中的“当前厂商驱动运行／云端无卡”描述是各自日期的历史快照。本轮新状态：JetRover 的厂商反馈驱动源码并未缺失，Stage 1 已验证的研究反馈冻结包 `real_operation_deployments/r1_f1_73aafa9ecac071206f17afb095eb938e5a56a670/` 仍在，35/35 个文件哈希匹配。原厂 `ros_robot_controller` 最初独占 `/dev/rrc`，研究反馈未运行；现场用户授权后，先在 `/run/systemd/system/start_app_node.service.d/91-idc-pi05-no-restart.conf` 设置本次开机 `Restart=no` 并确认生效，再仅对当时核验的厂商驱动子进程 SIGTERM，串口释放后启动 `idc-stage1-feedback.service`（`Restart=no`）。研究进程单独持有 RRC，六路反馈有效、约20 Hz，`motion_permission=false`。上述 PID 均不可复用；下次切换必须现场重新授权并核验。厂商驱动未自动恢复；重启后 `/run` 覆盖会消失，必须重新检查所有者和系统服务。
+
+D405 由新独立 overlay 的 `ros2 launch d405_bringup d405.launch.py` 启动。JetRover 端通向 AutoDL 的独立 SSH 隧道使用 `127.0.0.1:18005 → connect.bjb1.seetacloud.com:29876 → 127.0.0.1:8005`。首次连接前，JetRover 扫描到的 Ed25519 指纹与本地已确认记录一致；随后启用 `StrictHostKeyChecking=yes`。本轮未使用旧 46118/18000/8000 链路。实验完整复现见[π₀.₅ 实时报告](real_operation/experiments/pi05_live_20261130/experiment_report.md)。
+
+AutoDL 是 Ubuntu 22.04.5、RTX 4090 D；已运行的 π₀.₅ 服务在 `127.0.0.1:8005`，GPU 占用快照约8581 MiB。实例仓库已快进到 `b176345`，但**服务进程实际加载时源码为 `67ef5d1`**，`/health.source_revision` 仍如实报告旧 SHA，本轮不重复加载模型。完整权重在 `/root/autodl-fs/idc-vla/models/pi05_base`，工作目录 `models/pi05_base` 是软链；Tokenizer、OpenPI checkout、`venvs/pi05`、启动配置 `/root/autodl-tmp/idc-vla/runs/pi05_server.yaml` 位于实例数据盘。固定 `uv.lock` 和 SHA256 清单另在长期文件存储。云端后端仍只使用诊断零 State，真实 JetRover State 只进入研究协议与日志。
+
+AutoDL 官方[实例数据说明](https://www.autodl.com/docs/instance_data/)指出普通关机保留实例环境与数据，但连续关机15天会释放实例并清空数据；本地系统/数据盘没有冗余承诺。关机前应确认长期存储资产和数据盘环境均在、配置可复现，并注意平台的实例释放/下架预警。**关机由用户自行操作**，本轮不释放实例。服务进程和 SSH 隧道在关机后不会保持运行；下次开机按 [PI05.md](../deployment/cloud/PI05.md) 检查资产、环境、服务和 GPU 后重建隧道。
