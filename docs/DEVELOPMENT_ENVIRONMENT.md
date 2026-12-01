@@ -246,3 +246,5 @@ AutoDL 官方[实例数据说明](https://www.autodl.com/docs/instance_data/)指
 通用 Motion API 使用驱动用户独占目录中的 Unix socket，不对网络开放；`general_motion_socket_path` 与 `general_motion_limits_path` 两项配置必须同时存在才启用，原冻结反馈包缺少两项，仍默认禁止通用运动。反馈 API 是独立 ROS Topic，包括原始报告、状态与新增 `pulse_state`。准备包、启动、权限和交互命令见 [MOTION_FEEDBACK_API.md](real_operation/MOTION_FEEDBACK_API.md)。策略 JSON 与事件记录应在仓库外保存；示例数值不是物理标定或碰撞安全证明。
 
 Stage 1 T1/T2 现场只读复核：当前厂商驱动继续占用 `/dev/rrc`，研究服务未启动，`runtime/motion_api/` 与 `driver.sock` 均不存在；三个旧 `feedback.json` 未启用通用模式。以示例限位生成的 `/tmp/idc_general_motion_packaging_diagnostic_20261201/` 仅验证打包（40个文件，尚未运行），不作为实机部署包。`runtime/ros2_overlay` 与 `runtime/ros2_general_motion_overlay` 均安装同名 `cable_robot_control`，已有 shell 环境可能使旧包优先；实际操作前以干净 shell 按顺序 source，并断言 `ros2 pkg prefix cable_robot_control` 是新 overlay，`handeye_calibration` 来自既有 overlay。
+
+最终源码 `e4a2c14` 的打包诊断目录为 `/tmp/idc_general_motion_packaging_diagnostic_e4a2c14/`，40/40文件哈希匹配。新控制包在 JetRover 增量编译通过，CLI 缺服务时退出码2；`handeye_collect` 入口仍来自既有 overlay。该 `/tmp` 包仍使用未审核示例限位，不可启动；正式策略、冻结包和 Socket 目录尚待现场限位审查。
