@@ -1,7 +1,15 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
-> 更新：2026-11-30｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
+> 更新：2026-12-01｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > 本轮 JetRover 起点 HEAD：`67ef5d19d1bd78d3577238f06d9271b174e45bb5`。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+
+## 2026-12-01 增量：Teach CLI 与真实反馈并行能力核验
+
+**BLOCKED / MOTION NOT_RUN：**JetRover 当前在重启后的厂商模式，`start_app_node.service` 为 `Restart=always`，厂商 `ros_robot_controller` 单独持有 `/dev/rrc`；研究反馈服务 inactive，`/idc_vla/real/raw_feedback` 不存在。项目分支与远端同为 `2589d5d`，工作区干净。独立 ROS2 overlay 中的 `handeye_calibration` 已安装，但本轮未启动 D405 或采集。没有切换驱动、调用运动/扭矩接口或采集标定样本。
+
+厂商模式的控制路径仍在：Teach `SET`/Jog → `/servo_controller` → `controller_manager`/`ServoManager` → `/ros_robot_controller/bus_servo/set_position` → 厂商节点 → 唯一 RRC 串口。`/controller_manager/servo_states` 来自 `ServoManager` 目标位置缓存，不是实际舵机反馈。已部署研究反馈包与厂商源码不同，需替代厂商串口进程才能读取六路原始 Pulse；其 `readback_maintenance=true` 关闭传统 `bus_servo/set_position` 订阅，`UnifiedFeedbackNode` 只接受 `/idc_vla/real/feedback/reviewed_servo_command`，现有 `MotionPolicy` 仅授权哈希绑定的 A→B→A，拒绝自由 `SET`/Jog。Teach 默认 `readonly=true`；即使设为 false，上游 `controller_manager` 的 `/servo_controller` 订阅也可能使 CLI 误判“已发送”，不能当作舵机实际运动成功。`handeye_collect` 只订阅研究 raw/status，不读取目标缓存，因此当前两种模式都不能直接满足“Teach 移动、C 保存真实反馈”。
+
+最小兼容方案：保留 Teach 的交互命令和独立只读采集，增加**专用标定运动入口**，由唯一研究驱动在已有串口事务队列内执行；将逐条目标限制为新鲜六路反馈起点、明确的关节/夹爪范围、步长、速度与时长，并要求限时现场授权及故障即停。不能把七个现有发布者共用的 `/servo_controller` 直接接到串口，或放宽现有 A/B 审核门控。先完成命令来源隔离、错误/边界软件测试和增量编译，再请用户现场审核驱动切换与小幅运动；详细操作边界见[手眼标定说明](../camera/calibration/README.md)。本轮只完成核验和文档记录，未开发新运动控制算法或修改驱动。
 
 ## 2026-11-30 增量：JetRover × π₀.₅ 实时端云联调
 

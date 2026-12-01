@@ -1,6 +1,6 @@
 # DEVELOPMENT_ENVIRONMENT — 开发与部署环境入口
 
-> 更新：2026-11-30｜第9节为新 JetRover 实测环境；前文保留 Stage 1 历史可复现配置。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
+> 更新：2026-12-01｜第11节为最新 JetRover 运行快照；前文保留 Stage 1 历史可复现配置。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
 ## 1. Git 仓库和工作方式
@@ -232,3 +232,9 @@ D405 由新独立 overlay 的 `ros2 launch d405_bringup d405.launch.py` 启动�
 AutoDL 是 Ubuntu 22.04.5、RTX 4090 D；已运行的 π₀.₅ 服务在 `127.0.0.1:8005`，GPU 占用快照约8581 MiB。实例仓库在实验结束后快进到 `b02f427`，但**服务进程实际加载时源码为 `67ef5d1`**，`/health.source_revision` 仍如实报告旧 SHA，本轮不重复加载模型。完整权重在 `/root/autodl-fs/idc-vla/models/pi05_base`，工作目录 `models/pi05_base` 是软链；Tokenizer、OpenPI checkout、`venvs/pi05`、启动配置 `/root/autodl-tmp/idc-vla/runs/pi05_server.yaml` 位于实例数据盘。固定 `uv.lock` 和 SHA256 清单另在长期文件存储。启动配置已更新为下次使用的 `b02f427` 源码标记，原始运行配置与新配置分别另存于长期存储 `runs/pi05_server_live_67ef5d1.yaml`、`runs/pi05_server_resume_b02f427.yaml`；配置变更没有影响当前进程。云端后端仍只使用诊断零 State，真实 JetRover State 只进入研究协议与日志。
 
 AutoDL 官方[实例数据说明](https://www.autodl.com/docs/instance_data/)指出普通关机保留实例环境与数据，但连续关机15天会释放实例并清空数据；本地系统/数据盘没有冗余承诺。关机前应确认长期存储资产和数据盘环境均在、配置可复现，并注意平台的实例释放/下架预警。**关机由用户自行操作**，本轮不释放实例。服务进程和 SSH 隧道在关机后不会保持运行；下次开机按 [PI05.md](../deployment/cloud/PI05.md) 检查资产、环境、服务和 GPU 后重建隧道。
+
+## 11. 2026-12-01 JetRover 控制与反馈并行核验快照
+
+小车已重启；第10节的串口切换只代表上次开机。当前分支及远端均为 `2589d5d`，工作区干净。`start_app_node.service` active、`Restart=always`，其厂商 `ros_robot_controller` 子进程是 `/dev/rrc→ttyACM0` 唯一打开者；`idc-stage1-feedback.service` inactive，`/run` 的上次临时覆盖已消失。2026-12-01 现场核验时 PID 分别为父829、驱动3808，**再次操作必须重新核验，不能照搬**。研究 raw/status Topic 不存在；当前 ROS 图有 `controller_manager`、`servo_manager` 和 `/servo_controller` 等厂商控制节点/Topic。单独 overlay 位于 `/home/ubuntu/zsy_projects/runtime/ros2_overlay/install`，新终端加载其 `setup.bash` 后可解析 `handeye_calibration`。本轮没有启动采集或发送运动命令。
+
+厂商进程实际导入 `/home/ubuntu/ros2_ws/build/ros_robot_controller/ros_robot_controller/ros_robot_controller_node.py`，SHA256 `4d37d84c...`；反馈冻结包使用独立源码，节点 SHA256 `4a24e882...`。厂商运行节点没有 `readback_maintenance` 参数，不能因为反馈包已部署就假定当前进程在发布真实反馈。Teach CLI 经 `/servo_controller` 和厂商 `controller_manager` 发送目标；`/controller_manager/servo_states` 是目标缓存。研究驱动的维护模式关闭该传统运动链下游订阅，并仅接受单独审核的 A/B 指令。实际并行能力与最小兼容方案见[开发状态](DEVELOPMENT_STATUS.md)和[手眼标定操作说明](../camera/calibration/README.md)。
