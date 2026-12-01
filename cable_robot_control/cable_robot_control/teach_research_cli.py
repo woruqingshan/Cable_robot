@@ -35,9 +35,22 @@ def wait_for_command(path, command_id, timeout_s):
 
 
 def run(path, *, wait_timeout_s=15):
+    try:
+        startup = request(path, 'status')
+    except (FileNotFoundError, ConnectionRefusedError):
+        print(f'DRIVER_NOT_RUNNING: Motion API socket unavailable: {path}')
+        return 2
+    except (OSError, MotionRejected, ValueError) as exc:
+        print(f'DRIVER_NOT_READY: Motion API status failed: {exc}')
+        return 2
     token = None
     step = 10
     duration = .4
+    print('JetRover Motion Console')
+    print('Driver: READY')
+    print('Real feedback:', 'VALID' if startup['feedback_valid'] else 'INVALID')
+    print('Joints:', list(IDS))
+    print('Actual pulses:', startup['actual_pulses'])
     print('Research Teach CLI. Default: NO MOTION AUTHORIZATION.')
     print('AUTH, SET 1 p1 2 p2 3 p3 4 p4 5 p5 10 p10, 1+/1-..5+/5-, G+/G-, STEP n, DUR s, P, STOP, Q')
     print('P reads the research driver’s current real six-Pulse snapshot; SET and Jog await a STABLE result.')
@@ -108,7 +121,7 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if not 1 <= args.wait_timeout_s <= 30:
         parser.error('wait timeout must be 1..30 s')
-    run(args.socket, wait_timeout_s=args.wait_timeout_s)
+    return run(args.socket, wait_timeout_s=args.wait_timeout_s)
 
 
-if __name__ == '__main__':main()
+if __name__ == '__main__':raise SystemExit(main())

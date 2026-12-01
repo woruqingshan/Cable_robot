@@ -12,6 +12,7 @@ from cable_robot_control.general_motion import (
     CONFIRMATION, GeneralMotionController, GeneralMotionLimits, MotionRejected)
 from cable_robot_control.motion_socket import MotionApiServer, request
 from cable_robot_control.teach_commands import parse_jog, parse_set_command
+from cable_robot_control import teach_research_cli
 
 
 class Clock:
@@ -229,3 +230,25 @@ def test_shared_teach_parser_rejects_duplicate_and_invalid_values():
     assert parse_jog('G-')==(10,-1)
     with pytest.raises(RuntimeError,match='duplicate'):
         parse_set_command('SET 1 500 1 501 3 20 4 220 5 500 10 500')
+
+
+def test_teach_cli_refuses_missing_driver_before_prompt(monkeypatch, capsys, tmp_path):
+    missing = tmp_path / 'driver.sock'
+    monkeypatch.setattr(teach_research_cli, 'input',
+                        lambda prompt: pytest.fail('must not prompt without backend'), raising=False)
+    assert teach_research_cli.run(missing) == 2
+    output = capsys.readouterr().out
+    assert 'DRIVER_NOT_RUNNING' in output
+    assert 'Driver: READY' not in output
+
+
+def test_teach_cli_shows_real_feedback_readiness(monkeypatch, capsys, tmp_path):
+    actual = {str(i): 500 for i in (1, 2, 3, 4, 5, 10)}
+    monkeypatch.setattr(teach_research_cli, 'request',
+                        lambda path, operation, **payload: dict(feedback_valid=True, actual_pulses=actual))
+    monkeypatch.setattr(teach_research_cli, 'input', lambda prompt: 'Q', raising=False)
+    assert teach_research_cli.run(tmp_path / 'driver.sock') is None
+    output = capsys.readouterr().out
+    assert 'Driver: READY' in output
+    assert 'Real feedback: VALID' in output
+    assert 'Actual pulses:' in output

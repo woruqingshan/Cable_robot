@@ -2,6 +2,12 @@
 
 更新：2026-12-01。分支 `feat/real-operation-pipeline`。本接口供手眼标定、视觉专家脚本与示教记录器复用；没有 VLA 动作入口，也没有位置 PID 闭环。本轮没有切换当前厂商驱动、使机械臂运动或取得手眼标定样本。
 
+## Stage 1 T1/T2 当前部署诊断
+
+2026-12-01 复核：`start_app_node.service` 仍为 `active`/`Restart=always`，厂商 `ros_robot_controller` 是 `/dev/rrc` 唯一打开者；`idc-stage1-feedback.service` inactive。三个已有 `feedback.json` 均来自通用 Motion API 开发前的冻结包，缺少 `general_motion_socket_path` 和 `general_motion_limits_path`。`runtime/motion_api/` 尚不存在；新驱动没有启动，所以 `driver.sock` 不存在。CLI 原先只启动客户端，现已增加启动前 `status` 握手：Socket 缺失或连接被拒绝会立即输出 `DRIVER_NOT_RUNNING` 并退出；驱动回应后显示 READY、六路真实反馈有效性和 Pulse。`DRIVER_NOT_READY` 表示 Socket 路径存在但状态请求未成功，不应授权运动。
+
+当前提交的打包流程已用**示例限位**在 `/tmp/idc_general_motion_packaging_diagnostic_20261201/` 离线验证，生成40个受清单约束的文件，包含 GeneralMotionController、MotionApiServer 和两项配置。这个临时包的 Socket 指向 `/tmp`，**仅是打包诊断证据，不得启动或用于实机运动**。正式冻结包必须在现场审核六路实际 Pulse 安全范围后，以干净的最终 Git SHA 和仓库外策略文件另行生成。Stage 1 真实驱动启动、Jog、SET、采样及求解仍 NOT_RUN；不涉及厂商驱动融合。
+
 ## 拓扑与权限边界
 
 ```text
@@ -48,6 +54,8 @@ ros2 pkg prefix handeye_calibration
 sudo lsof -nP /dev/rrc
 ```
 
+`ros2 pkg prefix cable_robot_control` 必须指向 `runtime/ros2_general_motion_overlay/install/cable_robot_control`。若终端预先加载了旧 overlay，旧包可能排在搜索路径前面；开一个干净的 shell 重新依次 source 上述四个 setup 文件并复核 prefix，不能只凭 `ros2 run` 找到同名入口就继续。`handeye_calibration` 应来自既有 `runtime/ros2_overlay/install/handeye_calibration`。
+
 提交固定且工作区干净后，以下命令**只准备包，不启动驱动**。将已审核的策略放在仓库外，避免以后修改仓库版本而改变运行配置；路径中的 `<SHA>` 改为本次审核提交的完整 SHA：
 
 ```bash
@@ -63,6 +71,25 @@ python3 -m patches.jetrover_readback.prepare_feedback_stage \
 ```
 
 现场批准并依[Stage 1 维护流程](STAGE1_USER_GUIDE.md)设置本次开机临时 `Restart=no`、核验并停止**当前**厂商驱动后，确认 `/dev/rrc` 无打开者。然后以**新冻结包**的 `run_feedback.py` 启动唯一驱动；下例中 `<SHA>` 必须替换为实际冻结包 SHA，命令本身不会授权运动：
+
+批准后的切换检查顺序：现场确认静止、周围无人且有物理停止手段；读取当前 USB/RRC 身份、`systemctl show start_app_node.service -p ActiveState -p Restart -p MainPID`、`sudo lsof -nP /dev/rrc`、串口打开者的完整命令行与源码；核验新包清单及限位策略。按照维护方案在 `/run/systemd/system/start_app_node.service.d/` 写入本次开机临时 `Restart=no` 并 `daemon-reload`，验证生效；**只对刚核对的厂商驱动子进程**发送 SIGTERM，确认它退出、父服务未重启且 `/dev/rrc` 没有打开者。任一步与预期不同即停止，不用旧 PID、不发送 SIGKILL、不自动恢复厂商驱动。随后才运行下方单一研究服务。服务启动后先核对 `/dev/rrc` 唯一打开者、配置路径、Socket 权限、`feedback/status` 的 `valid=true`/无故障/运动权限初始关闭，再用 CLI 输入 `P`；不满足条件不授权运动。
+
+在**取得本次现场批准且完成上述核验后**，临时覆盖与退出当前厂商子进程的命令模板如下；`<CURRENT_VERIFIED_DRIVER_PID>` 必须由当时的 `lsof` 和进程源码核对结果填写，绝不能照抄历史 PID。若覆盖文件已存在，先人工审查，不覆盖它：
+
+```bash
+sudo -n install -d -m 755 /run/systemd/system/start_app_node.service.d
+test ! -e /run/systemd/system/start_app_node.service.d/91-idc-r1-no-restart.conf
+printf '[Service]\nRestart=no\n' | sudo -n tee /run/systemd/system/start_app_node.service.d/91-idc-r1-no-restart.conf >/dev/null
+sudo -n systemctl daemon-reload
+systemctl show start_app_node.service -p ActiveState -p Restart -p MainPID -p NRestarts
+sudo -n lsof -nP /dev/rrc
+ps -fp <CURRENT_VERIFIED_DRIVER_PID>
+sudo -n kill -TERM <CURRENT_VERIFIED_DRIVER_PID>
+sudo -n lsof -nP /dev/rrc
+systemctl show start_app_node.service -p ActiveState -p Restart -p MainPID -p NRestarts
+```
+
+每项结果须人工检查后才运行下一项；`lsof` 返回无打开者才能启动研究驱动。若异常，不继续下方启动命令，也不自动恢复原驱动。
 
 ```bash
 STAGE_ROOT=/home/ubuntu/zsy_projects/real_operation_deployments/general_motion_<SHA>
@@ -82,6 +109,7 @@ source /opt/ros/humble/setup.bash
 source /home/ubuntu/ros2_ws/install/setup.bash
 source /home/ubuntu/zsy_projects/runtime/ros2_overlay/install/setup.bash
 source /home/ubuntu/zsy_projects/runtime/ros2_general_motion_overlay/install/setup.bash
+test "$(ros2 pkg prefix cable_robot_control)" = /home/ubuntu/zsy_projects/runtime/ros2_general_motion_overlay/install/cable_robot_control || { echo WRONG_CONTROL_OVERLAY; exit 1; }
 ros2 run cable_robot_control teach_research_cli \
   --socket /home/ubuntu/zsy_projects/runtime/motion_api/driver.sock
 

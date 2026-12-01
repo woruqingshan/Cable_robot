@@ -44,6 +44,8 @@ Open `http://127.0.0.1:8765/` locally. This preview is diagnostic JPEG; saved RG
 
 After the separate on-site driver and motion approval, the **on-site operator** moves the arm with `teach_research_cli`, checks `STABLE` and live six-Pulse feedback, then types `C` and Enter in the collector. A rejected capture prints a reason and contributes no valid sample. `Q` ends collection. Do not automate motion from the collector. Collect 25–30 valid poses spanning reachable distances, pitch, modest base rotation and combinations, while board and robot base stay fixed. Reserve independent validation poses. Five-DOF reachability constraints govern actual choices.
 
+For the first on-site session, capture only 3–5 distinct stable poses. Inspect every sample's lossless RGB, detected corner order and reprojection error, six raw feedback Pulse, nominal FK, time skew, manifest and data paths before collecting the full 25–30. Keep the board and base fixed; reject blurred, stale or near-duplicate views. The collector's `C` is valid only after the separate Motion API reports stable real feedback. A solved transform remains nominal until independent physical validation.
+
 Per accepted sample, `samples/sample_NNNN/` contains RGB PNG, optional depth PNG, CameraInfo, original raw report/status, six Pulse values and nominal rad, conversion config hash, image/feedback host receive times, link4 FK, corner pixels, PnP `T_camera_target` and reprojection/stability checks. `expanded_urdf.urdf` and copied servo YAML freeze the computation sources. The receive-time skew gate is 100 ms, but **device exposure and servo acquisition times are not known**; this is not independently verified sensor synchronization. Depth unit is recorded as unknown.
 
 ## Offline solve on Mac
