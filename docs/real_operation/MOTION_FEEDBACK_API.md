@@ -42,6 +42,7 @@ git rev-parse HEAD
 source /opt/ros/humble/setup.bash
 source /home/ubuntu/ros2_ws/install/setup.bash
 source /home/ubuntu/zsy_projects/runtime/ros2_overlay/install/setup.bash
+source /home/ubuntu/zsy_projects/runtime/ros2_general_motion_overlay/install/setup.bash
 ros2 pkg prefix cable_robot_control
 ros2 pkg prefix handeye_calibration
 sudo lsof -nP /dev/rrc
@@ -80,6 +81,7 @@ sudo -n systemd-run --unit=idc-general-motion-feedback --uid=ubuntu \
 source /opt/ros/humble/setup.bash
 source /home/ubuntu/ros2_ws/install/setup.bash
 source /home/ubuntu/zsy_projects/runtime/ros2_overlay/install/setup.bash
+source /home/ubuntu/zsy_projects/runtime/ros2_general_motion_overlay/install/setup.bash
 ros2 run cable_robot_control teach_research_cli \
   --socket /home/ubuntu/zsy_projects/runtime/motion_api/driver.sock
 

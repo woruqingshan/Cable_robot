@@ -9,6 +9,8 @@
 
 命令按真实六路新鲜 Pulse 检查关节范围、单步/总位移、速度、时长和故障；发送后要求连续稳定反馈且目标偏差达标，不把串口写入当作到位。反馈中断、调度超时、异常跳变、未稳定、发送/停止失败会撤销权限并尽力通过同一事务队列发送停止帧，锁存故障，不自动恢复。示例限值仅为软件约束，**尚未核准具体现场物理安全范围**。JetRover 临时目录中的候选源码完成 31 项纯软件/模拟串口/历史 A/B/隔离 ROS 域测试，独立 `cable_robot_control` overlay 增量编译通过；测试没有打开真实串口。当前运行仍为重启后的厂商驱动，研究反馈和通用运动服务均未启动，**本轮没有实机动作或 C 标定样本**。复现及权限边界见[Motion/Feedback API](real_operation/MOTION_FEEDBACK_API.md)与[相机标定流程](../camera/calibration/README.md)。下一步需审核冻结包内实际限位并取得本次开机现场授权，再切换唯一串口拥有者，完成小幅运动、真实反馈及 C 采集验收。
 
+最终提交 `5d359743` 已在 JetRover 同步并以仓库源码重测：定向 pytest **28 passed**（显式将仓库 `vla_protocol/src` 加入 PYTHONPATH，关闭无关 ROS pytest 自动插件）。从该提交增量编译 `/home/ubuntu/zsy_projects/runtime/ros2_general_motion_overlay/`，1 包成功；`ros2 pkg prefix`、`teach_research_cli --help` 通过。只读复核仍是厂商 PID 3808 独占 `/dev/rrc`，研究反馈服务 inactive，研究 Topic 不存在。以上是软件验收，物理运动仍 NOT_RUN。
+
 ## 2026-12-01 增量：Teach CLI 与真实反馈并行能力核验
 
 **BLOCKED / MOTION NOT_RUN：**JetRover 当前在重启后的厂商模式，`start_app_node.service` 为 `Restart=always`，厂商 `ros_robot_controller` 单独持有 `/dev/rrc`；研究反馈服务 inactive，`/idc_vla/real/raw_feedback` 不存在。项目分支与远端同为 `2589d5d`，工作区干净。独立 ROS2 overlay 中的 `handeye_calibration` 已安装，但本轮未启动 D405 或采集。没有切换驱动、调用运动/扭矩接口或采集标定样本。
