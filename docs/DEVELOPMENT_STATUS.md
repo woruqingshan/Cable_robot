@@ -3,6 +3,12 @@
 > 更新：2026-12-01｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > 本轮通用接口开发起点 HEAD：`604fce1b5404f9dd66587e63dee890d7a097f765`；先前环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## 2026-12-01 增量：Stage 1 手动运动接口简化
+
+上次实机 `STEP 10` 因首测 5 Pulse 限制被拒绝；`STEP 5` 的 ID1 505 Pulse 帧已通过现有 SDK 写入串口，真实反馈却仍约499 Pulse，随后旧版到位门控报 `SETTLE_TIMEOUT` 并发送 STOP。与历史成功运动帧对照，位置指令格式一致；舵机未响应的具体原因仍未知，不能将 `SENT` 当作实际运动。
+
+当前源码已移除首测 5 Pulse、总位移、速度和窄 Pulse 范围约束，保留 SDK 0–1000 Pulse 范围、有效六路反馈、串口写入检查、唯一驱动、现场授权及 STOP。CLI 支持 `STEP 20`、`DUR 2.0`、Jog 与六路 `SET`；时长结束后以真实反馈报告 Pulse 与偏差，未到位不再触发通信故障。上次冻结包来源仍是 `8fe7e71`，本版尚未部署，也未重启驱动或执行实机动作。本机定向测试 **19 passed、2 skipped**（Linux Socket 凭证和 ROS2 集成须在 JetRover 测试）；JetRover overlay 编译和新冻结包待连接恢复后完成。操作说明见 [Motion/Feedback API](real_operation/MOTION_FEEDBACK_API.md)。
+
 ## 2026-12-01 增量：Stage 1 研究驱动首次实机启动
 
 **READ_ONLY_LIVE_PASS / MOTION_NOT_RUN / CALIBRATION_NOT_RUN：**经用户本次开机现场授权，先核对 `/dev/rrc→ttyACM0`、USB `1a86:55d4`/序列号 `5A25000846`、厂商串口唯一进程的父进程与命令路径，再设置仅 `/run` 生效的 `start_app_node.service Restart=no`。只向本次核验的厂商串口子进程发送 SIGTERM，确认父级 bringup 仍 active、`NRestarts=0`、串口释放后，启动独立 `idc-general-motion-feedback-8fe7e71.service`。研究进程成为唯一串口打开者，Socket 权限0600；没有修改永久服务或厂商源码。

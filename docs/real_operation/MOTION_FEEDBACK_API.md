@@ -1,4 +1,12 @@
-# JetRover 通用运动与真实反馈接口（软件实现，待实机运动验收）
+# JetRover 通用运动与真实反馈接口
+
+## Stage 1 手动控制修订（软件通过，待实机部署）
+
+首测 `1+` 的 505 Pulse 帧 `aa55050701e8030101f9017c` 与历史成功的 4 轴位置帧 `aa55051001a00f0401f70102fc02030f0004db0080` 均使用现有 SDK 的位置指令格式；前者只指定 ID1，后者指定 ID1–4。历史实机记录中 ID1 从约503降至303并返回约499；首测 505 帧写出后真实反馈仍约499，原因尚未确定。`SENT` 不代表舵机执行。
+
+当前源码移除了首测专用 5 Pulse、总位移、速度及窄 Pulse 区间限制。`STEP 20`、`DUR 2.0`、单轴 Jog 和完整六路 `SET` 可由现场用户指定；目标仅受 SDK 的 0–1000 Pulse 范围约束。运动时长为 0.02–5.0 秒，保留会话授权、反馈有效性、单一串口、写入检查和 `STOP`。时长结束后的有效六路真实反馈使命令进入 `REPORTED`，CLI 显示目标减实际的偏差；未到位本身不再锁故障或自动发送 STOP。反馈丢失、串口写入失败、运动结束后无有效反馈仍报错。`REPORTED` 表示取得一次真实反馈，不等于稳定或到位；现场采集前应再按 `P` 检查，并由 handeye_collect 自行执行静止性检查。
+
+这版仅完成本地纯软件测试，尚未编译 JetRover overlay、生成新冻结包、重启驱动或实机运动。上次部署的旧 `8fe7e71` 冻结包不会被源码修改影响；其 `SETTLE_TIMEOUT` 故障也不会因提交而自行清除。部署时必须从本版干净 Git 提交和匹配的新 JSON 配置生成新包，先核验运行中的服务和唯一串口所有者，再另行决定现场切换。下文早期部署诊断为历史记录，以本节的修订状态为准。
 
 更新：2026-12-01。分支 `feat/real-operation-pipeline`。本接口供手眼标定、视觉专家脚本与示教记录器复用；没有 VLA 动作入口，也没有位置 PID 闭环。本轮没有切换当前厂商驱动、使机械臂运动或取得手眼标定样本。
 
@@ -16,7 +24,7 @@
 ```text
 Teach Research CLI / 后续本机专家脚本
   → 私有 Unix socket Motion API（同 UID + 会话 token + 120 秒上限 + 撤销）
-  → UnifiedFeedbackNode 校验六路新鲜 Pulse、限位、步长、速度、时长
+  → UnifiedFeedbackNode 校验六路新鲜 Pulse、硬件 Pulse 范围和时长
   → 既有 ContinuousFeedbackCollector 事务队列
   → 唯一 Board / RRC 串口 → 舵机目标帧
 
@@ -28,9 +36,9 @@ Teach Research CLI / 后续本机专家脚本
 
 ## Motion API v1
 
-使用 `cable_robot_control.motion_socket.request(path, operation, **payload)` 向本机 Unix socket 发送一行 JSON。`authorize(reference, confirmation, ttl_s)` 取得 token；`move(token, targets, duration_s)` 接受指定 ID（1–5、10）的整数 Pulse，可只发一个关节或完整六路；`status(command_id)` 查询命令与当前六路实际值；`revoke(token)` 撤销授权；`stop()` 是同 UID 本机无需 token 的紧急停止请求。`move` 响应 `ACCEPTED` 只表示校验与入队；`SENT` 表示串口完整写入，不能当作舵机到位。命令到位必须在指定运动时间后取得连续反馈：至少10组六路、约0.8秒窗口内 Pulse 变化不超过3，且目标关节偏差不超过8，才成为 `STABLE`。实际限制取决于冻结包内经现场审核的 JSON 策略；示例默认单关节最大30 Pulse、总位移45 Pulse、速度100 Pulse/s、时长0.4–5秒、会话最长120秒/30条。示例是软件上限，**不是已认证物理安全范围**。
+使用 `cable_robot_control.motion_socket.request(path, operation, **payload)` 向本机 Unix socket 发送一行 JSON。`authorize(reference, confirmation, ttl_s)` 取得 token；`move(token, targets, duration_s)` 接受指定 ID（1–5、10）的整数 Pulse，可只发一个关节或完整六路；`status(command_id)` 查询命令与当前六路实际值；`revoke(token)` 撤销授权；`stop()` 是同 UID 本机无需 token 的紧急停止请求。`move` 响应 `ACCEPTED` 只表示校验与入队；`SENT` 表示串口完整写入。运动时长结束后的有效六路反馈使命令成为 `REPORTED`，同时返回实际 Pulse 和偏差；不要求目标误差落入阈值。配置中的六路范围必须为 SDK 有效值 0–1000 Pulse；这不代表物理无碰撞范围。
 
-命令可进入 `ACCEPTED`、`SENT`、`STABLE`、`STOP_QUEUED`、`STOP_SENT`、`STOP_FAILED`、`FAILED`、`CANCELLED`。`STOP_SENT` 也仅证明停止帧完成写入，无法证明机械臂已物理停止；停止失败会锁存 `STOP_NOT_CONFIRMED_OPERATOR_REQUIRED` 并拒绝后续运动。接收后超过0.5秒未调度、反馈过期/中断、串口写入不确定、异常 Pulse 跳变、非目标关节意外变化、未到位超时、授权到期均关闭权限；运动中尽力在同一队列发送停止帧，不自动恢复或重试。完整事件写在仓库外 `general_motion_events.jsonl`，不记录 token。非目标关节与故障边界是研究保护，不能替代物理急停和现场监督。
+命令可进入 `ACCEPTED`、`SENT`、`REPORTED`、`STOP_QUEUED`、`STOP_SENT`、`STOP_FAILED`、`FAILED`、`CANCELLED`。`STOP_SENT` 仅证明停止帧写入，不证明机械臂已物理停止。接收后超过0.5秒未调度、反馈过期/中断、串口写入不确定、运动结束后无有效反馈、授权到期均关闭权限；运动中尽力在同一队列发送停止帧，不自动恢复或重试。完整事件写在仓库外 `general_motion_events.jsonl`，不记录 token。
 
 ## Feedback API
 
@@ -42,7 +50,7 @@ Teach Research CLI / 后续本机专家脚本
 
 ## 准备、启动与交互（只有取得本次开机现场批准后才执行驱动切换和运动）
 
-先在 JetRover 核验 Git、USB 身份、唯一 RRC 打开者及 `start_app_node.service` 状态；**不可直接运行第二个驱动**。用[Stage 1 维护流程](STAGE1_USER_GUIDE.md)完成现场审核的单一拥有者切换，不能照抄历史 PID。批准前可做以下只读核验和冻结包准备；`approved_general_motion.json` 需结合现场机械限位重新审核，不能把示例文件视为最终物理边界：
+先在 JetRover 核验 Git、USB 身份、唯一 RRC 打开者及 `start_app_node.service` 状态；**不可直接运行第二个驱动**。用[Stage 1 维护流程](STAGE1_USER_GUIDE.md)完成现场审核的单一拥有者切换，不能照抄历史 PID。批准前可做以下只读核验和冻结包准备；`approved_general_motion.json` 使用本版 `cable_robot_control/config/general_motion.example.json` 的字段及 0–1000 Pulse 范围，目标姿态由现场用户确认：
 
 ```bash
 cd /home/ubuntu/zsy_projects/Cable_robot
@@ -69,7 +77,7 @@ python3 -m patches.jetrover_readback.prepare_feedback_stage \
   --output /home/ubuntu/zsy_projects/real_operation_deployments/general_motion_<SHA> \
   --vendor-directory /home/ubuntu/ros2_ws/src/driver/ros_robot_controller/ros_robot_controller \
   --recordings /home/ubuntu/zsy_projects/real_operation_evidence/general_motion_<SHA> \
-  --general-motion-policy /home/ubuntu/zsy_projects/runtime/motion_api/approved_general_motion.json \
+  --general-motion-policy /home/ubuntu/zsy_projects/Cable_robot/cable_robot_control/config/general_motion.example.json \
   --motion-socket /home/ubuntu/zsy_projects/runtime/motion_api/driver.sock
 ```
 
@@ -125,8 +133,8 @@ export PYTHONPATH="/home/ubuntu/zsy_projects/runtime/python:$PWD/workspace_analy
 ros2 run handeye_calibration handeye_collect
 ```
 
-终端 A 输入 `P` 查看真实六路 Pulse；输入 `AUTH` 并填写现场授权记录与完整确认文本；`STEP 5`、`DUR 1.0` 后输入 `1+` 等小幅 Jog。`SET 1 <p1> 2 <p2> 3 <p3> 4 <p4> 5 <p5> 10 <p10>` 的六个数必须取自当前 `P`，仅将经审核的目标关节改动允许的幅度。每条指令都会显示 `ACCEPTED`、`SENT` 与最终 `STABLE` 或故障；再次 `P` 可看目标与真实反馈偏差。`STOP` 撤销授权并请求停止，`Q` 退出时撤销仍持有的授权。机械臂静止、反馈有效后，终端 B 输入 `C` 保存标定样本，`Q` 退出。现场急停优先于软件 STOP。
+终端 A 输入 `P` 查看真实六路 Pulse；输入 `AUTH` 并填写现场授权记录与完整确认文本；输入 `STEP 20`、`DUR 2.0`、`1+` 或 `1-`。`SET 1 <p1> 2 <p2> 3 <p3> 4 <p4> 5 <p5> 10 <p10>` 指定完整六路目标，由现场用户确认目标姿态。每条指令显示 `ACCEPTED`、`SENT`、`REPORTED`、实际 Pulse 和目标减实际的偏差；继续输入 `P` 可查看最新反馈。`STOP` 撤销授权并请求停止，`Q` 退出时撤销仍持有的授权。机械臂静止、反馈有效后，终端 B 输入 `C` 保存标定样本，`Q` 退出。现场急停优先于软件 STOP。
 
 ## 验证状态
 
-纯软件限位、授权、到位、故障注入和历史 A/B 测试在 JetRover 上通过；隔离 ROS 域117与假串口联测通过；独立 overlay 增量编译通过。以上均不等于实机运动通过。正式运行前仍需审核实际 Pulse 边界和现场授权，随后再做一次小幅运动、真实反馈及 C 采样验收。
+修订版在本机纯软件测试通过（19 passed，2 skipped：Linux Socket 凭证和 ROS2 集成需 JetRover 环境）；JetRover ROS2 overlay 增量编译、正式冻结包及实机动作均未执行。历史版的 ROS2 编译和限位测试结果不能作为修订版的实机证据。

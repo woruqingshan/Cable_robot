@@ -88,7 +88,7 @@ try:
  assert accepted['state']=='ACCEPTED' and ports[0].moves==0
  spin(1.7)
  status=request(path,'status',command_id=accepted['command_id'])
- assert status['command']['state']=='STABLE',status
+ assert status['command']['state']=='REPORTED',status
  assert status['actual_pulses']['1']==505 and ports[0].moves==1
  assert ports[0].requests>20 and ports[0].stops==0
  assert request(path,'revoke',token=token)['authorized'] is False

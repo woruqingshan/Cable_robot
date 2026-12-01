@@ -1,9 +1,8 @@
-"""Bounded manual position commands on the existing feedback driver's bus queue.
+"""Manual position commands on the existing feedback driver's bus queue.
 
 This module does not open a serial port, plan a trajectory, or close a position loop.
-Its pulse bounds are software limits, not a physical collision certification.
+The protocol's 0..1000 Pulse range is not a physical collision certification.
 """
-from collections import deque
 from dataclasses import dataclass
 import math
 import secrets
@@ -22,15 +21,9 @@ class MotionRejected(ValueError):
 @dataclass(frozen=True)
 class GeneralMotionLimits:
     pulse_bounds: dict
-    max_delta: int
-    max_total_delta: int
-    max_speed: float
     min_duration_s: float
     max_duration_s: float
-    target_tolerance: int
-    stable_span: int
-    stable_window_s: float
-    settle_timeout_s: float
+    feedback_timeout_s: float
     max_session_s: float
     max_commands: int
 
@@ -44,30 +37,25 @@ class GeneralMotionLimits:
             raise MotionRejected('SIX_SERVO_BOUNDS_REQUIRED')
         parsed = {}
         for key, pair in bounds.items():
-            if (not isinstance(pair, list) or len(pair) != 2 or
-                    any(type(v) is not int for v in pair) or not 0 <= pair[0] < pair[1] <= 1000):
+            if pair != [0, 1000]:
                 raise MotionRejected('INVALID_PULSE_BOUND')
             parsed[int(key)] = tuple(pair)
-        for key in ('max_delta', 'max_total_delta', 'target_tolerance', 'stable_span', 'max_commands'):
+        for key in ('max_commands',):
             if type(data[key]) is not int or data[key] <= 0:
                 raise MotionRejected('INVALID_LIMIT:' + key)
-        for key in ('max_speed', 'min_duration_s', 'max_duration_s', 'stable_window_s',
-                    'settle_timeout_s', 'max_session_s'):
+        for key in ('min_duration_s', 'max_duration_s', 'feedback_timeout_s', 'max_session_s'):
             value = data[key]
             if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
                 raise MotionRejected('INVALID_LIMIT:' + key)
-        if (data['max_delta'] > 100 or data['max_total_delta'] > 200 or
-                data['max_speed'] > 200 or not .1 <= data['min_duration_s'] < data['max_duration_s'] <= 8 or
-                data['max_session_s'] > 600 or data['max_commands'] > 100 or
-                not .5 <= data['stable_window_s'] <= 2 or
-                not data['stable_window_s'] <= data['settle_timeout_s'] <= 5 or
-                data['target_tolerance'] > 10 or data['stable_span'] > 5):
+        if (not .02 <= data['min_duration_s'] < data['max_duration_s'] <= 5 or
+                not .1 <= data['feedback_timeout_s'] <= 5 or
+                data['max_session_s'] > 600 or data['max_commands'] > 100):
             raise MotionRejected('LIMITS_EXCEED_EXPERIMENT_CEILING')
         return cls(parsed, *(data[key] for key in cls.__dataclass_fields__ if key != 'pulse_bounds'))
 
 
 class GeneralMotionController:
-    """One active command; command acceptance, bus write and stability are distinct."""
+    """One active command; report real feedback after the requested duration."""
     def __init__(self, *, collector, board, limits, evidence, clock_ns=time.monotonic_ns):
         self.collector, self.board = collector, board
         self.limits, self.evidence, self.clock_ns = limits, evidence, clock_ns
@@ -79,8 +67,6 @@ class GeneralMotionController:
         self.remaining = 0
         self.current = None
         self.last = None
-        self.last_report = None
-        self.samples = deque(maxlen=100)
         self.fault = None
         self.stop_pending = False
 
@@ -94,9 +80,8 @@ class GeneralMotionController:
                 not row.get('outer_frame_validated') for row in rows):
             raise MotionRejected('INVALID_SIX_CHANNEL_FEEDBACK')
         actual = {row['servo_id']: row['raw_pulse'] for row in rows}
-        if any(not self.limits.pulse_bounds[i][0] <= actual[i] <= self.limits.pulse_bounds[i][1]
-               for i in IDS):
-            raise MotionRejected('CURRENT_PULSE_OUTSIDE_REVIEWED_BOUNDS')
+        if any(not 0 <= actual[i] <= 1000 for i in IDS):
+            raise MotionRejected('CURRENT_PULSE_OUTSIDE_HARDWARE_RANGE')
         return actual, snap['report']
 
     def _authorized(self, token):
@@ -144,23 +129,17 @@ class GeneralMotionController:
                     not self.limits.min_duration_s <= duration_s <= self.limits.max_duration_s):
                 raise MotionRejected('INVALID_DURATION')
             actual, report = self._feedback()
-            total = 0
             for servo_id, target in parsed.items():
                 low, high = self.limits.pulse_bounds[servo_id]
-                delta = abs(target - actual[servo_id])
-                if not low <= target <= high or delta > self.limits.max_delta or delta / duration_s > self.limits.max_speed:
-                    raise MotionRejected('POSITION_LIMIT_OR_SPEED_EXCEEDED')
-                total += delta
-            if total == 0 or total > self.limits.max_total_delta:
-                raise MotionRejected('ZERO_OR_EXCESSIVE_TOTAL_DELTA')
+                if not low <= target <= high:
+                    raise MotionRejected('TARGET_OUTSIDE_HARDWARE_RANGE')
             command = dict(command_id=uuid.uuid4().hex, state='ACCEPTED', targets=parsed,
                            start_pulses=actual, duration_s=float(duration_s),
                            accepted_monotonic_ns=self.clock_ns(), sent_monotonic_ns=None,
-                           settled_monotonic_ns=None, failure=None,
+                           feedback_monotonic_ns=None, failure=None,
                            feedback_sequence=report.get('sequence'))
             self.evidence(dict(event='ACCEPTED', **command))
             self.current = command
-            self.samples.clear()
             try:
                 self.collector.submit(lambda: self._execute(command))
             except Exception as exc:
@@ -195,7 +174,6 @@ class GeneralMotionController:
         with self.lock:
             command = self.current
             if not command or command['state'] != 'SENT':
-                self.last_report = report if report and report.get('complete') else None
                 return
             if not report or not report.get('complete'):
                 self._latch('FEEDBACK_INTERRUPTED', stop=True)
@@ -206,49 +184,22 @@ class GeneralMotionController:
                 return
             now = max(r['response_received_at_ns'] for r in rows)
             pulses = {r['servo_id']: r['raw_pulse'] for r in rows}
-            if self.last_report and self.last_report.get('complete'):
-                before = {r['servo_id']: r for r in self.last_report['channels']}
-                for row in rows:
-                    old = before[row['servo_id']]
-                    dt = (row['response_received_at_ns'] - old['response_received_at_ns']) / 1e9
-                    delta = abs(row['raw_pulse'] - old['raw_pulse'])
-                    if dt <= 0 or delta > max(20, 200 * dt):
-                        self._latch('ABNORMAL_FEEDBACK_JUMP', stop=True)
-                        return
-                    if row['servo_id'] not in command['targets'] and delta > 10:
-                        self._latch('UNCOMMANDED_ACTUATOR_CHANGED', stop=True)
-                        return
-            self.last_report = report
             if self.clock_ns() >= self.expires_ns:
                 self._latch('AUTHORIZATION_EXPIRED_DURING_MOTION', stop=True)
                 return
             sent_ns = command['sent_monotonic_ns']
-            if now > sent_ns + int(command['duration_s'] * 1e9):
-                self.samples.append((now, pulses))
-                while self.samples and now - self.samples[0][0] > int(self.limits.stable_window_s * 1e9):
-                    self.samples.popleft()
-                if (len(self.samples) >= 10 and
-                        now - self.samples[0][0] >= int(.8 * self.limits.stable_window_s * 1e9)):
-                    stable = all(max(sample[1][i] for sample in self.samples) -
-                                 min(sample[1][i] for sample in self.samples) <= self.limits.stable_span
-                                 for i in IDS)
-                    arrived = all(abs(pulses[i] - target) <= self.limits.target_tolerance
-                                  for i, target in command['targets'].items())
-                    if stable and arrived:
-                        try:self.evidence(dict(event='STABLE', command_id=command['command_id'],
-                                               actual_pulses=pulses, settled_monotonic_ns=now))
-                        except Exception:
-                            self._latch('MOTION_EVIDENCE_WRITE_FAILED', stop=True)
-                            return
-                        command.update(state='STABLE', settled_monotonic_ns=now,
-                                       actual_pulses=pulses,
-                                       target_error={i: pulses[i]-v for i, v in command['targets'].items()})
-                        self.writer.general_policy.active = False
-                        self.writer.motion_active = False
-                        self.last = command
-                        return
-            if now >= sent_ns + int((command['duration_s'] + self.limits.settle_timeout_s) * 1e9):
-                self._latch('SETTLE_TIMEOUT', stop=True)
+            if now >= sent_ns + int(command['duration_s'] * 1e9):
+                try:self.evidence(dict(event='FEEDBACK_REPORTED', command_id=command['command_id'],
+                                       actual_pulses=pulses, feedback_monotonic_ns=now))
+                except Exception:
+                    self._latch('MOTION_EVIDENCE_WRITE_FAILED', stop=True)
+                    return
+                command.update(state='REPORTED', actual_pulses=pulses,
+                               target_error={i: pulses[i]-v for i, v in command['targets'].items()},
+                               feedback_monotonic_ns=now)
+                self.writer.general_policy.active = False
+                self.writer.motion_active = False
+                self.last = command
 
     def poll(self):
         with self.lock:
@@ -263,8 +214,8 @@ class GeneralMotionController:
                 elif self.clock_ns() >= self.expires_ns:
                     self._latch('AUTHORIZATION_EXPIRED_DURING_MOTION', stop=True)
                 elif self.clock_ns() >= self.current['sent_monotonic_ns'] + int(
-                        (self.current['duration_s'] + self.limits.settle_timeout_s) * 1e9):
-                    self._latch('SETTLE_TIMEOUT', stop=True)
+                        (self.current['duration_s'] + self.limits.feedback_timeout_s) * 1e9):
+                    self._latch('FEEDBACK_REPORT_TIMEOUT', stop=True)
             elif self.token and (self.clock_ns() >= self.expires_ns or self.remaining <= 0):
                 self._revoke('AUTHORIZATION_EXPIRED')
 
@@ -299,7 +250,12 @@ class GeneralMotionController:
             command.update(state='CANCELLED', failure=reason)
             self.writer.general_policy.pending = None
             return
-        if self.stop_pending or not self.writer.general_policy.active:
+        if self.stop_pending:
+            return
+        if command and command['state'] == 'REPORTED':
+            # A position frame can still be moving after the requested duration.
+            self.writer.general_policy.active = True
+        if not self.writer.general_policy.active:
             return
         self.stop_pending = True
         if command:

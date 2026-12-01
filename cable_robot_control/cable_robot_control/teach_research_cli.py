@@ -9,7 +9,7 @@ from .motion_socket import request
 from .teach_commands import parse_duration, parse_jog, parse_set_command, parse_step
 
 DEFAULT_SOCKET = Path('/home/ubuntu/zsy_projects/runtime/motion_api/driver.sock')
-TERMINAL = {'STABLE', 'FAILED', 'STOP_SENT', 'STOP_FAILED', 'CANCELLED', 'REJECTED'}
+TERMINAL = {'REPORTED', 'FAILED', 'STOP_SENT', 'STOP_FAILED', 'CANCELLED', 'REJECTED'}
 
 
 def wait_for_command(path, command_id, timeout_s):
@@ -53,7 +53,7 @@ def run(path, *, wait_timeout_s=15):
     print('Actual pulses:', startup['actual_pulses'])
     print('Research Teach CLI. Default: NO MOTION AUTHORIZATION.')
     print('AUTH, SET 1 p1 2 p2 3 p3 4 p4 5 p5 10 p10, 1+/1-..5+/5-, G+/G-, STEP n, DUR s, P, STOP, Q')
-    print('P reads the research driver’s current real six-Pulse snapshot; SET and Jog await a STABLE result.')
+    print('P reads real six-Pulse feedback; SET and Jog report actual Pulse and target difference after DUR.')
     try:
         while True:
             line = input('teach-real> ').strip().upper()

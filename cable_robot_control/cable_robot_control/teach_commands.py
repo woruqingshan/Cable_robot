@@ -42,8 +42,8 @@ def parse_jog(command):
 def parse_step(command):
     try:step = int(command.split(maxsplit=1)[1])
     except (IndexError, ValueError) as exc:raise RuntimeError('Usage: STEP 10') from exc
-    if not 1 <= step <= 200:
-        raise RuntimeError('Jog step must be in 1..200 pulse.')
+    if not 1 <= step <= 1000:
+        raise RuntimeError('Jog step must be in 1..1000 pulse.')
     return step
 
 

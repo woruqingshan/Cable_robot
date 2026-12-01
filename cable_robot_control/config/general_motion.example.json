@@ -1,14 +1,8 @@
 {
   "pulse_bounds": {"1": [0, 1000], "2": [0, 1000], "3": [0, 1000], "4": [0, 1000], "5": [0, 1000], "10": [0, 1000]},
-  "max_delta": 30,
-  "max_total_delta": 45,
-  "max_speed": 100.0,
-  "min_duration_s": 0.4,
+  "min_duration_s": 0.02,
   "max_duration_s": 5.0,
-  "target_tolerance": 8,
-  "stable_span": 3,
-  "stable_window_s": 0.8,
-  "settle_timeout_s": 3.0,
+  "feedback_timeout_s": 3.0,
   "max_session_s": 120.0,
   "max_commands": 30
 }

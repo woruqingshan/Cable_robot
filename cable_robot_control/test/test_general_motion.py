@@ -11,7 +11,7 @@ from cable_robot_control.feedback_motion import UnifiedFrameWriter
 from cable_robot_control.general_motion import (
     CONFIRMATION, GeneralMotionController, GeneralMotionLimits, MotionRejected)
 from cable_robot_control.motion_socket import MotionApiServer, request
-from cable_robot_control.teach_commands import parse_jog, parse_set_command
+from cable_robot_control.teach_commands import parse_jog, parse_set_command, parse_step
 from cable_robot_control import teach_research_cli
 
 
@@ -78,7 +78,7 @@ def authorize(motion):
     return motion.authorize('operator onsite fixture',CONFIRMATION,20)['token']
 
 
-def test_authorization_and_limits_reject_without_bus_write(rig):
+def test_authorization_and_hardware_range_reject_without_bus_write(rig):
     _,board,collector,motion,_=rig
     with pytest.raises(MotionRejected,match='AUTHORIZATION'):
         motion.authorize('operator', 'wrong',20)
@@ -87,33 +87,78 @@ def test_authorization_and_limits_reject_without_bus_write(rig):
         authorize(motion)
     collector.valid=True
     token=authorize(motion)
-    for targets,duration in [({'1':531},.4),({'1':520},.1),({'1':510},.01),
-                             ({'9':510},.4),({'1':500},.4),({'1':True},.4)]:
+    for targets,duration in [({'1':1001},.4),({'1':-1},.4),({'1':510},.01),
+                             ({'9':510},.4),({'1':True},.4)]:
         with pytest.raises(MotionRejected):motion.move(token,targets,duration)
     assert not board.port.frames
     with pytest.raises(MotionRejected,match='AUTHORIZATION'):
         motion.move('not-token',{'1':510},.4)
 
 
-def test_accept_send_stable_and_real_feedback_error(rig):
+def test_accept_send_report_and_real_feedback_error(rig):
     clock,board,collector,motion,evidence=rig
     token=authorize(motion)
-    accepted=motion.move(token,{'1':510},.4)
+    accepted=motion.move(token,{'1':520},2.0)
     assert accepted['state']=='ACCEPTED' and not board.port.frames
     collector.dispatch()
     assert motion.status()['command']['state']=='SENT'
     assert board.port.frames[0][4]==1
-    for _ in range(25):
-        clock.advance(.05);collector.pulses[1]=510;collector.sequence+=1
-        motion.on_feedback(collector.report())
+    clock.advance(2.05);collector.pulses[1]=516;collector.sequence+=1
+    motion.on_feedback(collector.report())
     result=motion.status()
-    assert result['command']['state']=='STABLE'
-    assert result['actual_pulses'][1]==510
-    assert result['command']['target_error']=={1:0}
-    assert [row['event'] for row in evidence if row['event'] in ('ACCEPTED','SENT','STABLE')]==[
-        'ACCEPTED','SENT','STABLE']
+    assert result['command']['state']=='REPORTED'
+    assert result['actual_pulses'][1]==516
+    assert result['command']['target_error']=={1:-4}
+    assert [row['event'] for row in evidence if row['event'] in ('ACCEPTED','SENT','FEEDBACK_REPORTED')]==[
+        'ACCEPTED','SENT','FEEDBACK_REPORTED']
     assert len(board.port.frames)==1
     assert motion.move(token,{'2':765},.4)['state']=='ACCEPTED'
+
+
+def test_20_pulse_jog_and_six_servo_set_use_existing_position_frame(rig):
+    clock,board,collector,motion,_=rig
+    token=authorize(motion)
+    assert parse_step('STEP 20')==20
+    motion.move(token,{'1':520},2.0);collector.dispatch()
+    assert board.port.frames[0].hex()=='aa55050701d00701010802f0'
+    clock.advance(2.05);motion.on_feedback(collector.report())
+    assert motion.status()['command']['state']=='REPORTED'
+    targets={str(i):p for i,p in {1:503,2:764,3:15,4:219,5:500,10:499}.items()}
+    assert motion.move(token,targets,2.0)['state']=='ACCEPTED'
+    collector.dispatch()
+    assert board.port.frames[1][4]==1 and board.port.frames[1][7]==6
+
+
+def test_unreached_target_reports_difference_without_fault_or_stop(rig):
+    clock,board,collector,motion,_=rig
+    token=authorize(motion)
+    motion.move(token,{'1':520},2.0);collector.dispatch()
+    clock.advance(2.05);collector.sequence+=1
+    motion.on_feedback(collector.report())
+    status=motion.status()
+    assert status['command']['state']=='REPORTED'
+    assert status['command']['target_error']=={1:-20}
+    assert status['fault'] is None
+    assert status['authorized'] is True
+    assert len(board.port.frames)==1
+    motion.stop();collector.dispatch()
+    assert board.port.frames[-1][4]==3
+
+
+def test_505_frame_matches_historical_position_command_format(rig):
+    _,board,collector,motion,_=rig
+    token=authorize(motion)
+    motion.move(token,{'1':505},1.0);collector.dispatch()
+    # The fake port uses a sum checksum; the deployed SDK uses CRC8.
+    assert board.port.frames[0][:-1].hex()=='aa55050701e8030101f901'
+    deployed=bytes.fromhex('aa55050701e8030101f9017c')
+    assert deployed[:-1]==board.port.frames[0][:-1]
+    historical=bytes.fromhex('aa55051001a00f0401f70102fc02030f0004db0080')
+    assert historical[:3]==board.port.frames[0][:3]
+    assert historical[4]==board.port.frames[0][4]==1
+    assert historical[5:7]==(4000).to_bytes(2,'little')
+    assert board.port.frames[0][5:7]==(1000).to_bytes(2,'little')
+    assert historical[7]==4 and board.port.frames[0][7]==1
 
 
 def test_fault_injection_stops_and_latches(rig):
@@ -121,9 +166,8 @@ def test_fault_injection_stops_and_latches(rig):
     token=authorize(motion)
     motion.move(token,{'1':510},.4);collector.dispatch()
     clock.advance(.05);motion.on_feedback(collector.report())
-    clock.advance(.05);collector.pulses[2]=790
-    motion.on_feedback(collector.report())
-    assert motion.status()['fault']=='ABNORMAL_FEEDBACK_JUMP'
+    collector.valid=False;motion.poll()
+    assert motion.status()['fault']=='FEEDBACK_STALE_DURING_MOTION'
     assert motion.status()['command']['state']=='STOP_QUEUED'
     collector.dispatch()
     assert board.port.frames[-1][4]==3
@@ -199,10 +243,10 @@ def test_accepted_command_expires_without_late_send(rig):
     assert not board.port.frames
 
 
-def test_limits_config_cannot_disable_stability_gate():
+def test_limits_config_cannot_expand_hardware_range():
     source=json.loads((Path(__file__).parents[1]/'config/general_motion.example.json').read_text())
-    source['target_tolerance']=1000
-    with pytest.raises(MotionRejected,match='CEILING'):
+    source['pulse_bounds']['1']=[0,1001]
+    with pytest.raises(MotionRejected,match='PULSE_BOUND'):
         GeneralMotionLimits.from_dict(source)
 
 
@@ -233,7 +277,7 @@ def test_shared_teach_parser_rejects_duplicate_and_invalid_values():
 
 
 def test_teach_cli_refuses_missing_driver_before_prompt(monkeypatch, capsys, tmp_path):
-    missing = tmp_path / 'driver.sock'
+    missing = Path('/tmp') / (tmp_path.name + '.sock')
     monkeypatch.setattr(teach_research_cli, 'input',
                         lambda prompt: pytest.fail('must not prompt without backend'), raising=False)
     assert teach_research_cli.run(missing) == 2
@@ -252,3 +296,18 @@ def test_teach_cli_shows_real_feedback_readiness(monkeypatch, capsys, tmp_path):
     assert 'Driver: READY' in output
     assert 'Real feedback: VALID' in output
     assert 'Actual pulses:' in output
+
+
+def test_teach_cli_reports_unreached_target_without_stop(monkeypatch, capsys):
+    calls=[]
+    states=iter(('SENT','REPORTED'))
+    def fake_request(path, operation, **payload):
+        calls.append(operation)
+        assert operation=='status'
+        return dict(command=dict(state=next(states),targets={'1':520},failure=None),
+                    actual_pulses={'1':500,'2':760,'3':20,'4':220,'5':500,'10':500})
+    monkeypatch.setattr(teach_research_cli,'request',fake_request)
+    result=teach_research_cli.wait_for_command('/unused','command-id',1)
+    assert result['command']['state']=='REPORTED'
+    assert calls==['status','status']
+    assert 'target minus actual: {\'1\': 20}' in capsys.readouterr().out
