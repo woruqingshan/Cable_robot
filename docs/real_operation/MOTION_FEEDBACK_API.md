@@ -9,6 +9,7 @@
 当前提交的打包流程已用**示例限位**在 `/tmp/idc_general_motion_packaging_diagnostic_20261201/` 离线验证，生成40个受清单约束的文件，包含 GeneralMotionController、MotionApiServer 和两项配置。这个临时包的 Socket 指向 `/tmp`，**仅是打包诊断证据，不得启动或用于实机运动**。正式冻结包必须在现场审核六路实际 Pulse 安全范围后，以干净的最终 Git SHA 和仓库外策略文件另行生成。Stage 1 真实驱动启动、Jog、SET、采样及求解仍 NOT_RUN；不涉及厂商驱动融合。
 
 最终源码 `e4a2c14` 又生成独立诊断包 `/tmp/idc_general_motion_packaging_diagnostic_e4a2c14/`：40/40文件清单哈希匹配，配置含 Socket 和限位路径，新 CLI 源码在包内。JetRover 定向软件测试30项通过，增量编译通过；缺后端时 `ros2 run ... teach_research_cli` 实测报 `DRIVER_NOT_RUNNING` 并以2退出。这些都没有打开串口。
+随后已建立仓库外 `runtime/motion_api/`，权限0700、所有者ubuntu；这只准备私有 Socket 父目录。`driver.sock` 仍须由正式研究驱动启动后创建。
 
 ## 拓扑与权限边界
 

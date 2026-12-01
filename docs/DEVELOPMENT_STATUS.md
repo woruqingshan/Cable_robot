@@ -11,6 +11,8 @@
 
 提交 `e4a2c14` 已同步 JetRover 并重测：30项定向 pytest PASS；`cable_robot_control` 独立 overlay 增量编译1包 PASS；干净 shell 中 `ros2 pkg prefix` 分别解析新控制包和既有手眼采集包，两个可执行入口均存在。实测缺失 Socket 时 CLI 输出 `DRIVER_NOT_RUNNING`，退出码2，不进入键盘提示。以该最终源码重新生成40文件 `/tmp/idc_general_motion_packaging_diagnostic_e4a2c14/`，清单40/40哈希匹配、Socket/限位参数均写入，仍仅供打包诊断。只读复核厂商进程独占串口，未开第二驱动或下发运动。
 
+软件准备补充：已建立仓库外 `/home/ubuntu/zsy_projects/runtime/motion_api/`（`ubuntu:ubuntu`、0700）；`driver.sock` 仍不存在，须由经现场审核后启动的唯一研究驱动创建。此前“目录不存在”是准备前快照，不再是当前状态。
+
 **IMPLEMENTED / MOCK_PASS / PHYSICAL_NOT_RUN：**在现有 `UnifiedFeedbackNode` 中增加默认关闭的通用位置模式，保留原始六路约20 Hz反馈、单一 RRC Board、顺序事务队列和历史哈希绑定 A→B→A 模式。Motion API 使用仅限同 UID 本机连接的私有 Unix socket、显式现场授权记录、交互确认、随机会话 token、到期/撤销与逐条校验；没有把多个厂商节点共用的 `/servo_controller` 当作授权凭据。反馈 API 继续提供原始报告和状态 Topic，并新增六路 Pulse/主机回复时间/有效性/故障摘要 Topic。`teach_research_cli` 复用 Teach 的 `SET`、Jog、STEP、DUR 解析，以真实反馈初始化 Jog，提供 P/STOP，分别报告命令接收、串口发送、稳定及异常。`handeye_collect` 保持只读，未改标定算法。
 
 命令按真实六路新鲜 Pulse 检查关节范围、单步/总位移、速度、时长和故障；发送后要求连续稳定反馈且目标偏差达标，不把串口写入当作到位。反馈中断、调度超时、异常跳变、未稳定、发送/停止失败会撤销权限并尽力通过同一事务队列发送停止帧，锁存故障，不自动恢复。示例限值仅为软件约束，**尚未核准具体现场物理安全范围**。JetRover 临时目录中的候选源码完成 31 项纯软件/模拟串口/历史 A/B/隔离 ROS 域测试，独立 `cable_robot_control` overlay 增量编译通过；测试没有打开真实串口。当前运行仍为重启后的厂商驱动，研究反馈和通用运动服务均未启动，**本轮没有实机动作或 C 标定样本**。复现及权限边界见[Motion/Feedback API](real_operation/MOTION_FEEDBACK_API.md)与[相机标定流程](../camera/calibration/README.md)。下一步需审核冻结包内实际限位并取得本次开机现场授权，再切换唯一串口拥有者，完成小幅运动、真实反馈及 C 采集验收。
