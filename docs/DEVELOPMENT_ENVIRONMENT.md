@@ -1,6 +1,6 @@
 # DEVELOPMENT_ENVIRONMENT — 开发与部署环境入口
 
-> 更新：2026-12-01｜第11节为最新 JetRover 运行快照；前文保留 Stage 1 历史可复现配置。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
+> 更新：2026-12-01｜第12节为最新 JetRover 开发环境；前文保留 Stage 1 历史可复现配置。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
 ## 1. Git 仓库和工作方式
@@ -238,3 +238,9 @@ AutoDL 官方[实例数据说明](https://www.autodl.com/docs/instance_data/)指
 小车已重启；第10节的串口切换只代表上次开机。当前分支及远端均为 `2589d5d`，工作区干净。`start_app_node.service` active、`Restart=always`，其厂商 `ros_robot_controller` 子进程是 `/dev/rrc→ttyACM0` 唯一打开者；`idc-stage1-feedback.service` inactive，`/run` 的上次临时覆盖已消失。2026-12-01 现场核验时 PID 分别为父829、驱动3808，**再次操作必须重新核验，不能照搬**。研究 raw/status Topic 不存在；当前 ROS 图有 `controller_manager`、`servo_manager` 和 `/servo_controller` 等厂商控制节点/Topic。单独 overlay 位于 `/home/ubuntu/zsy_projects/runtime/ros2_overlay/install`，新终端加载其 `setup.bash` 后可解析 `handeye_calibration`。本轮没有启动采集或发送运动命令。
 
 厂商进程实际导入 `/home/ubuntu/ros2_ws/build/ros_robot_controller/ros_robot_controller/ros_robot_controller_node.py`，SHA256 `4d37d84c...`；反馈冻结包使用独立源码，节点 SHA256 `4a24e882...`。厂商运行节点没有 `readback_maintenance` 参数，不能因为反馈包已部署就假定当前进程在发布真实反馈。Teach CLI 经 `/servo_controller` 和厂商 `controller_manager` 发送目标；`/controller_manager/servo_states` 是目标缓存。研究驱动的维护模式关闭该传统运动链下游订阅，并仅接受单独审核的 A/B 指令。实际并行能力与最小兼容方案见[开发状态](DEVELOPMENT_STATUS.md)和[手眼标定操作说明](../camera/calibration/README.md)。
+
+## 12. 2026-12-01 通用运动接口开发环境
+
+本轮只读环境核验仍见第11节；没有更换当前 RRC 打开者。通用运动候选源码先复制到 JetRover `/tmp/idc_motion_candidate_20261201/`，从该目录在隔离 ROS 域117、假串口中运行31项测试。`cable_robot_control` 增量编译使用独立 `/home/ubuntu/zsy_projects/runtime/ros2_motion_candidate/{build,install,log}`，没有重编厂商工作空间或启动真实驱动。正式部署须从最终 Git 提交重新增量编译或准备哈希冻结包，不能把 `/tmp` 候选源码视为持久运行来源。
+
+通用 Motion API 使用驱动用户独占目录中的 Unix socket，不对网络开放；`general_motion_socket_path` 与 `general_motion_limits_path` 两项配置必须同时存在才启用，原冻结反馈包缺少两项，仍默认禁止通用运动。反馈 API 是独立 ROS Topic，包括原始报告、状态与新增 `pulse_state`。准备包、启动、权限和交互命令见 [MOTION_FEEDBACK_API.md](real_operation/MOTION_FEEDBACK_API.md)。策略 JSON 与事件记录应在仓库外保存；示例数值不是物理标定或碰撞安全证明。

@@ -23,6 +23,8 @@ from ros_robot_controller import ros_robot_controller_sdk as sdk
 from ros_robot_controller.ros_robot_controller_node import RosRobotController
 from patches.jetrover_readback.continuous_feedback import ExperimentalReadbackGate, ContinuousFeedbackCollector
 from .feedback_motion import MotionPolicy, UnifiedFrameWriter, MotionFeedbackMonitor
+from .general_motion import GeneralMotionController, GeneralMotionLimits
+from .motion_socket import MotionApiServer
 from .feedback_recording import FeedbackRecorder
 from cable_robot_vla.robot_state_provider import RobotStateProvider
 
@@ -50,12 +52,28 @@ class UnifiedFeedbackNode(RosRobotController):
         self.board._bounded_bus_feedback.configure_terminal_statuses(terminal['statuses'],terminal['contract_reference'])
         self.board._bounded_bus_feedback.arm_experiment('R1 experimental continuous '+self.source_sha)
         self.raw_pub=self.create_publisher(String,'/idc_vla/real/raw_feedback',10)
+        self.pulse_pub=self.create_publisher(String,PREFIX+'/pulse_state',10)
         self.joint_pub=self.create_publisher(JointState,'/idc_vla/real/feedback_joint_states',10)
         self.status_pub=self.create_publisher(String,PREFIX+'/status',10)
         self.collector=ContinuousFeedbackCollector(self.board,hz=param('feedback_hz',20.))
         self.collector.max_consecutive_errors=param('feedback_max_consecutive_errors',3)
         self.collector.on_record=self._archive
         self.collector.on_fault=self._fault_stop
+        socket_path=param('general_motion_socket_path','')
+        limits_path=param('general_motion_limits_path','')
+        if bool(socket_path)!=bool(limits_path):
+            raise RuntimeError('GENERAL_MOTION_SOCKET_AND_LIMITS_REQUIRED_TOGETHER')
+        self.general_motion=None;self.motion_socket=None
+        if socket_path:
+            limits=GeneralMotionLimits.from_dict(json.loads(Path(limits_path).read_text()))
+            def evidence(row):
+                row['host_system_ns']=time.time_ns()
+                with (self.root/'general_motion_events.jsonl').open('a') as out:
+                    out.write(json.dumps(row,sort_keys=True)+'\n')
+            self.general_motion=GeneralMotionController(
+                collector=self.collector,board=self.board,limits=limits,evidence=evidence)
+            self.motion_socket=MotionApiServer(socket_path,self.general_motion)
+            self.motion_socket.start()
         self.create_service(Trigger,PREFIX+'/start_recording',self._record_start)
         self.create_service(Trigger,PREFIX+'/stop_recording',self._record_stop)
         self.create_service(Trigger,PREFIX+'/arm_reviewed_motion',self._arm_motion)
@@ -67,6 +85,7 @@ class UnifiedFeedbackNode(RosRobotController):
         self.collector.start()
 
     def _archive(self,report):
+        if self.general_motion:self.general_motion.on_feedback(report)
         if report['complete']:
             try:self.motion_monitor.check(report,self.board._maintenance_writer)
             except Exception as error:
@@ -101,6 +120,16 @@ class UnifiedFeedbackNode(RosRobotController):
         if report is not None:
             report.update(runtime_source_sha=self.source_sha,ros_publication_time_ns=self.get_clock().now().nanoseconds)
             self.raw_pub.publish(String(data=json.dumps(report)))
+            snap=self.collector.snapshot()
+            valid=bool(snap.get('valid') and report.get('complete'))
+            rows=report.get('channels',[]) if valid else []
+            pulse_state=dict(valid=valid,servo_ids=[1,2,3,4,5,10],
+                raw_pulses=[r['raw_pulse'] for r in rows] if len(rows)==6 else None,
+                host_response_received_at_ns=[r['response_received_at_ns'] for r in rows] if len(rows)==6 else None,
+                sequence=report.get('sequence'),source_type='unknown',physical_calibrated=False,
+                gate_error=self.board._bounded_bus_feedback.fault,
+                motion_fault=self.general_motion.fault if self.general_motion else None)
+            self.pulse_pub.publish(String(data=json.dumps(pulse_state)))
             if not report['complete']:self.provider.raw_feedback.reject('CURRENT_GROUP_INVALID')
             if report['complete'] and self.collector.snapshot()['valid']:
                 converted=self.provider.offer_diagnostic_report(report)
@@ -109,22 +138,28 @@ class UnifiedFeedbackNode(RosRobotController):
                     self.joint_pub.publish(msg)  # No invented device acquisition stamp.
         now=time.monotonic()
         writer=self.board._maintenance_writer
+        if self.general_motion:self.general_motion.poll()
         if writer.policy and time.monotonic_ns()>getattr(self,'motion_until_ns',2**63):
             writer.motion_active=False
             if writer.policy.index>=2:writer.policy.enabled=False
         if now-self.last_status>=.1:
             self.last_status=now
             status=dict(collector_state='PAUSED' if self.collector.paused else 'STOPPED' if self.collector.stop_event.is_set() else 'RUNNING',
-                motion_permission=bool(self.board._maintenance_writer.policy and self.board._maintenance_writer.policy.enabled),
+                motion_permission=bool((writer.policy and writer.policy.enabled) or
+                    (self.general_motion and self.general_motion.status()['authorized'])),
                 source_sha=self.source_sha,collector=self.collector.stats.copy(),
                 gate=self.board._bounded_bus_feedback.status(),feedback=self.collector.snapshot(),
                 recording=self.recorder.status() if self.recorder else self.last_recording,
                 commands=list(self.commands),motion_error=self.motion_error,
+                general_motion=self.general_motion.status() if self.general_motion else dict(enabled=False),
                 source_type='unknown',physical_calibrated=False,canonical_observation_eligible=False)
             self.status_pub.publish(String(data=json.dumps(status)))
 
     def _arm_motion(self,request,response):
         try:
+            if self.general_motion and (self.general_motion.token or self.general_motion.fault or
+                    self.board._maintenance_writer.general_policy.active):
+                raise RuntimeError('GENERAL_MOTION_MODE_ACTIVE')
             if getattr(self,'motion_ever_armed',False):raise RuntimeError('MOTION_CAPABILITY_ALREADY_USED')
             snap=self.collector.snapshot()
             if not snap['valid']:raise RuntimeError('FRESH_FEEDBACK_REQUIRED')
@@ -198,7 +233,9 @@ class UnifiedFeedbackNode(RosRobotController):
 
     def _fault_stop(self,report):
         writer=self.board._maintenance_writer
-        if writer.motion_active:
+        if self.general_motion and writer.general_policy.active:
+            self.general_motion.fail('FEEDBACK_GATE_FAULT')
+        elif writer.motion_active:
             try:
                 if not self.board._bounded_bus_feedback.lock.acquire(timeout=.05):raise RuntimeError('STOP_LOCK_BUSY')
                 try:self._send_stop()
@@ -217,6 +254,14 @@ class UnifiedFeedbackNode(RosRobotController):
         except Exception as error:self.get_logger().error('FAULT_EVIDENCE_WRITE_FAILED:'+type(error).__name__)
 
     def close_feedback(self):
+        if self.general_motion:
+            self.general_motion.stop()
+            deadline=time.monotonic()+1.
+            while self.general_motion.stop_pending and time.monotonic()<deadline:time.sleep(.01)
+            if self.general_motion.stop_pending:
+                self.motion_error='STOP_NOT_CONFIRMED_OPERATOR_REQUIRED:SHUTDOWN_TIMEOUT'
+                print(self.motion_error,flush=True)
+        if self.motion_socket:self.motion_socket.close()
         self.collector.stop()
         if self.recorder and self.recorder.thread.is_alive():self.last_recording=self.recorder.stop()
         self.running=False

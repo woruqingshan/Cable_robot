@@ -40,6 +40,40 @@ class MotionPolicy:
                 or abs(duration-self.duration)>.0005):
             raise ReadbackFault('UNREVIEWED_MOTION_REJECTED')
 
+
+class GeneralPositionFramePolicy:
+    """One exact, prevalidated position frame at a time; no broad ROS motion topic."""
+    stop_ids = (1, 2, 3, 4, 5, 10)
+
+    def __init__(self):
+        self.pending = None
+        self.active = False
+        self.enabled = False
+
+    def expect(self, pulses, duration):
+        if not self.enabled or self.pending is not None or self.active:
+            raise ReadbackFault('GENERAL_MOTION_NOT_READY')
+        self.pending = (dict(pulses), float(duration))
+        # A subsequent write can fail after reaching the device. Permit a stop
+        # frame even when delivery of the position frame is uncertain.
+        self.active = True
+
+    def validate(self, pulses, duration):
+        if (not self.enabled or self.pending is None or
+                pulses != self.pending[0] or abs(duration - self.pending[1]) > .0005):
+            raise ReadbackFault('GENERAL_MOTION_FRAME_REJECTED')
+
+    def sent(self):
+        if self.pending is None:
+            raise ReadbackFault('GENERAL_MOTION_FRAME_NOT_EXPECTED')
+        self.pending = None
+        self.active = True
+
+    def stopped(self):
+        self.pending = None
+        self.active = False
+        self.enabled = False
+
 class UnifiedFrameWriter(MaintenanceFrameWriter):
     """Adds only exact A/B frames after explicit reviewed capability activation."""
     def __init__(self,*args,**kwargs):
@@ -47,21 +81,27 @@ class UnifiedFrameWriter(MaintenanceFrameWriter):
         self.policy=None
         self.last_motion_frame=None
         self.motion_active=False
+        self.general_policy=GeneralPositionFramePolicy()
 
     def _allowed(self,function,payload):
         if super()._allowed(function,payload):return True
-        if function!=5 or not self.policy:return False
+        if function!=5:return False
         if len(payload)>=2 and payload[0]==3:
             ids=list(payload[2:])
-            return (payload[1]==len(ids) and ids==sorted(self.policy.A)
-                    and self.policy is not None)
+            if payload[1]!=len(ids):return False
+            if self.policy is not None:
+                return ids==sorted(self.policy.A)
+            return self.general_policy.active and ids==list(self.general_policy.stop_ids)
         if len(payload)<7 or payload[0]!=1:return False
         duration=int.from_bytes(payload[1:3],'little')/1000
         count=payload[3]
         if len(payload)!=4+3*count:return False
         rows=[struct.unpack('<BH',payload[i:i+3]) for i in range(4,len(payload),3)]
         if len({i for i,_ in rows})!=len(rows):return False
-        self.policy.validate(dict(rows),duration)
+        if self.policy is not None:
+            self.policy.validate(dict(rows),duration)
+        else:
+            self.general_policy.validate(dict(rows),duration)
         return True
 
     def write(self,frame,**kwargs):
@@ -71,11 +111,13 @@ class UnifiedFrameWriter(MaintenanceFrameWriter):
         if motion:
             self.last_motion_frame=raw.hex()
             if raw[4]==1:
-                self.policy.index+=1
+                if self.policy is not None:self.policy.index+=1
+                else:self.general_policy.sent()
                 self.motion_active=True
             else:
                 self.motion_active=False
-                self.policy.stopped=True
+                if self.policy is not None:self.policy.stopped=True
+                else:self.general_policy.stopped()
         return written
 
 class MotionFeedbackMonitor:

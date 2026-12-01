@@ -12,6 +12,10 @@
   <depend>launch</depend>
   <depend>launch_ros</depend>
   <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>cable_robot_vla</depend>
   <depend>kinematics_msgs</depend>
   <depend>ros_robot_controller_msgs</depend>
   <depend>servo_controller_msgs</depend>

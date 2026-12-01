@@ -5,9 +5,12 @@ import json
 from pathlib import Path
 import subprocess
 from .prepare_sdk_stage import prepare
+from cable_robot_control.general_motion import GeneralMotionLimits
 
 
-def stage(output,vendor,revision,recordings,hz=20.):
+def stage(output,vendor,revision,recordings,hz=20.,*,general_motion_policy=None,motion_socket=None):
+    if bool(general_motion_policy) != bool(motion_socket):
+        raise ValueError('GENERAL_MOTION_POLICY_AND_SOCKET_REQUIRED_TOGETHER')
     repo=Path(__file__).resolve().parents[2];output=Path(output)
     prepare(output,vendor,revision)
     paths=[]
@@ -25,6 +28,13 @@ def stage(output,vendor,revision,recordings,hz=20.):
         'readback_maintenance':True,'feedback_hz':hz,'feedback_source_sha':revision,
         'feedback_output_directory':str(Path(recordings).resolve()),
         'feedback_configuration_path':str(output.resolve()/'mapping.yaml')}}}
+    if general_motion_policy:
+        source=Path(general_motion_policy)
+        GeneralMotionLimits.from_dict(json.loads(source.read_text()))
+        (output/'general_motion_limits.json').write_bytes(source.read_bytes())
+        params['ros_robot_controller']['ros__parameters'].update(
+            general_motion_socket_path=str(Path(motion_socket).resolve()),
+            general_motion_limits_path=str(output.resolve()/'general_motion_limits.json'))
     (output/'feedback.json').write_text(json.dumps(params,indent=2)+'\n')
     launcher='''from pathlib import Path
 import hashlib,json,sys
@@ -54,10 +64,13 @@ def main():
     parser.add_argument('--vendor-directory',type=Path,required=True)
     parser.add_argument('--recordings',type=Path,required=True)
     parser.add_argument('--hz',type=float,default=20.)
+    parser.add_argument('--general-motion-policy',type=Path)
+    parser.add_argument('--motion-socket',type=Path)
     a=parser.parse_args()
     if subprocess.check_output(['git','status','--porcelain'],text=True).strip():raise RuntimeError('COMMIT_FIRST')
     revision=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-    m=stage(a.output,a.vendor_directory,revision,a.recordings,a.hz)
+    m=stage(a.output,a.vendor_directory,revision,a.recordings,a.hz,
+            general_motion_policy=a.general_motion_policy,motion_socket=a.motion_socket)
     print(json.dumps(dict(prepared_only=True,source_sha=revision,files=len(m['files']))))
 
 if __name__=='__main__':main()

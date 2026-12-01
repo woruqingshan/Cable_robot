@@ -1,7 +1,6 @@
 """Interactive joint teaching scaffold for JetRover cable trajectories."""
 
 import os
-import re
 import time
 from typing import Dict
 
@@ -15,6 +14,7 @@ from cable_robot_control.arm_interface import ArmInterface, ServoReadback
 from cable_robot_control.cartesian_motion import CartesianMotionPlanner
 from cable_robot_control.config import limits_from_config, load_yaml
 from cable_robot_control.experiment_logger import ExperimentLogger
+from cable_robot_control.teach_commands import parse_set_command, parse_jog, parse_step, parse_duration
 
 
 def param_bool(value) -> bool:
@@ -211,12 +211,11 @@ class TeachTrajectoryNode(Node):
         self.get_logger().warning(f'Hold command published at current pulses: {held}')
 
     def try_jog(self, command: str) -> bool:
-        match = re.fullmatch(r'([1-5]|G)([+-])', command)
-        if not match:
+        parsed = parse_jog(command)
+        if not parsed:
             return False
-        target, direction = match.groups()
-        servo_id = self.limits.gripper_servo_id if target == 'G' else int(target)
-        delta = self.jog_step if direction == '+' else -self.jog_step
+        servo_id, direction = parsed
+        delta = direction * self.jog_step
         self.jog_servo(servo_id, delta)
         return True
 
@@ -471,24 +470,18 @@ class TeachTrajectoryNode(Node):
 
     def set_jog_step(self, command: str) -> None:
         try:
-            step = int(command.split(maxsplit=1)[1])
-        except (IndexError, ValueError):
-            self.get_logger().error('Usage: STEP 10')
-            return
-        if step <= 0 or step > 200:
-            self.get_logger().error('Jog step must be in 1..200 pulse.')
+            step = parse_step(command)
+        except RuntimeError as exc:
+            self.get_logger().error(str(exc))
             return
         self.jog_step = step
         self.get_logger().info(f'Jog step set to {self.jog_step} pulse.')
 
     def set_jog_duration(self, command: str) -> None:
         try:
-            duration = float(command.split(maxsplit=1)[1])
-        except (IndexError, ValueError):
-            self.get_logger().error('Usage: DUR 0.4')
-            return
-        if duration < 0.02 or duration > 5.0:
-            self.get_logger().error('Jog duration must be in 0.02..5.0 seconds.')
+            duration = parse_duration(command)
+        except RuntimeError as exc:
+            self.get_logger().error(str(exc))
             return
         self.jog_duration = duration
         self.get_logger().info(f'Jog duration set to {self.jog_duration:.2f}s.')
@@ -588,28 +581,7 @@ class TeachTrajectoryNode(Node):
         return pulses
 
     def _parse_set_command(self, command: str) -> Dict[int, int]:
-        parts = command.split()[1:]
-        if len(parts) % 2 != 0:
-            raise RuntimeError('Usage: SET 1 500 2 765 3 15 4 220 5 500 10 500')
-        pulses = {}
-        try:
-            for index in range(0, len(parts), 2):
-                servo_id = int(parts[index])
-                pulse = int(parts[index + 1])
-                pulses[servo_id] = pulse
-        except ValueError as exc:
-            raise RuntimeError('SET expects numeric id/pulse pairs') from exc
-        required = set(self.limits.arm_servo_ids + [self.limits.gripper_servo_id])
-        missing = sorted(required - set(pulses))
-        if missing:
-            raise RuntimeError(f'SET requires complete 1-5 and gripper pulses; missing id(s): {missing}')
-        extra = sorted(set(pulses) - required)
-        if extra:
-            raise RuntimeError(f'SET contains illegal servo id(s): {extra}')
-        for servo_id, pulse in pulses.items():
-            if pulse < self.limits.pulse_min or pulse > self.limits.pulse_max:
-                raise RuntimeError(f'servo {servo_id} pulse {pulse} outside {self.limits.pulse_min}..{self.limits.pulse_max}')
-        return pulses
+        return parse_set_command(command,pulse_min=self.limits.pulse_min,pulse_max=self.limits.pulse_max)
 
     def _parse_four_floats(self, command: str, usage: str):
         parts = command.split()[1:]

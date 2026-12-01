@@ -28,6 +28,7 @@ setup(
             'fixed_trajectory_node = cable_robot_control.fixed_trajectory_node:main',
             'fixed_insert_node = cable_robot_control.fixed_trajectory_node:insert_main',
             'fixed_pull_out_node = cable_robot_control.fixed_trajectory_node:pull_out_main',
+            'teach_research_cli = cable_robot_control.teach_research_cli:main',
         ],
     },
 )
