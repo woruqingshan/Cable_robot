@@ -9,7 +9,7 @@
 
 首次故障于 14:21:13.865409+08:00 记录，约在运动帧后35.004秒、`REPORTED` 后32.983秒。故障轮序号2708，ID1/2位置读回分别2.554/2.566 ms且CRC有效；ID3查询 TX=`aa5505020503d3`，RX=null，100.241 ms 后 `READ_TIMEOUT`。采集器转 `PAUSED_NO_QUERY`；`command_errors=0`、该轮调度迟到1.331 ms、唯一串口进程PID17344，内核日志在故障前后无USB事件。现有证据不支持将故障归因于运动队列竞争，也不足以断言 ID3 舵机、RRC 固件或USB链路哪一层丢失回复。历史20Hz静/动态正式窗口50秒、6018次查询全成功，但动态结束约1074秒后曾出现ID10 `DEVICE_ERROR`；连续读回长期可靠性此前就未验收。
 
-原始证据保留在仓库外 `/home/ubuntu/zsy_projects/real_operation_evidence/general_motion_57c6869521d6152b8b9d7f992143680e779dd4c4_manual/` 的 `general_motion_events.jsonl`、`fault_events.jsonl`、`fault_d618fb18ba5f4cbfbed124c016303f4c.json`，完整 systemd journal 可按服务 `idc-general-motion-manual-57c68695.service` 读取。100 ms 截止已明显大于历史P99和Max读回延迟，当前无证据支持盲目增大或在同一串口会话内自动重试。已最小修复：即使运动命令已 `REPORTED`，后续读回 gate 故障也立即撤销运动授权并记录原始 `READ_TIMEOUT`；保持暂停、不混用潜在迟到回复。修订版尚未部署或重启驱动，重复运动验收仍 NOT_RUN。
+原始证据保留在仓库外 `/home/ubuntu/zsy_projects/real_operation_evidence/general_motion_57c6869521d6152b8b9d7f992143680e779dd4c4_manual/` 的 `general_motion_events.jsonl`、`fault_events.jsonl`、`fault_d618fb18ba5f4cbfbed124c016303f4c.json`，完整 systemd journal 可按服务 `idc-general-motion-manual-57c68695.service` 读取。100 ms 截止已明显大于历史P99和Max读回延迟，当前无证据支持盲目增大或在同一串口会话内自动重试。已最小修复：即使运动命令已 `REPORTED`，后续读回 gate 故障也立即撤销运动授权并记录原始 `READ_TIMEOUT`；保持暂停、不混用潜在迟到回复。提交 `cc76032d` 已在 JetRover 以假串口和隔离 ROS 域完成 **68 passed** 定向测试，控制包增量编译通过，新冻结包 `general_motion_cc76032d4edcbb66046c92433a179ffe76eaa9b6_read_timeout_guard` 40/40哈希匹配。新包未启动；旧服务仍为PID17344，重复运动验收仍 NOT_RUN。若需恢复读回，不能只在当前会话解除故障；必须由现场确认并批准新通信会话的建立与只读验收，且单纯重启进程不能证明控制板内部已清除迟到回复。
 
 ## 2026-12-01 增量：Stage 1 手动运动接口简化
 

@@ -1,6 +1,6 @@
 # JetRover 通用运动与真实反馈接口
 
-2026-12-01 现场更新：ID1 `STEP 20 / DUR 2.0` 已取得真实反馈512→516 Pulse，但约35秒后 ID3 查询在100 ms内无回复，采集器按既有门控暂停。原始证据见 `docs/DEVELOPMENT_STATUS.md` 顶部。当前运行服务 `idc-general-motion-manual-57c68695.service` 为旧冻结包，故障不会随源码更新消失。修订代码只使 `REPORTED` 后的反馈 gate 故障立即撤销运动授权；仍不自动重试、调大读超时或恢复旧会话。要继续实机测试，须先确定并批准安全的新通信会话建立方式，核对唯一串口所有者、现场静止状态和新包哈希；仅重启进程本身不证明控制板内部已清除迟到回复。**不要在当前 `PAUSED/READ_TIMEOUT` 会话继续 Jog。**
+2026-12-01 现场更新：ID1 `STEP 20 / DUR 2.0` 已取得真实反馈512→516 Pulse，但约35秒后 ID3 查询在100 ms内无回复，采集器按既有门控暂停。原始证据见 `docs/DEVELOPMENT_STATUS.md` 顶部。当前运行服务 `idc-general-motion-manual-57c68695.service` 为旧冻结包，故障不会随源码更新消失。修订代码只使 `REPORTED` 后的反馈 gate 故障立即撤销运动授权；仍不自动重试、调大读超时或恢复旧会话。JetRover 定向软件测试68项通过，增量编译通过，新包 `general_motion_cc76032d4edcbb66046c92433a179ffe76eaa9b6_read_timeout_guard` 的40个文件哈希匹配，但未启动。要继续实机测试，须先确定并批准安全的新通信会话建立方式，核对唯一串口所有者、现场静止状态和新包哈希；仅重启进程本身不证明控制板内部已清除迟到回复。**不要在当前 `PAUSED/READ_TIMEOUT` 会话继续 Jog。**
 
 ## Stage 1 手动控制修订（软件通过，待实机部署）
 
