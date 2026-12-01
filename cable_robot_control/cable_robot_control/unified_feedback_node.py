@@ -233,9 +233,9 @@ class UnifiedFeedbackNode(RosRobotController):
 
     def _fault_stop(self,report):
         writer=self.board._maintenance_writer
-        if self.general_motion and writer.general_policy.active:
-            self.general_motion.fail('FEEDBACK_GATE_FAULT')
-        elif writer.motion_active:
+        if self.general_motion and (writer.general_policy.active or self.board._bounded_bus_feedback.fault):
+            self.general_motion.fail(self.board._bounded_bus_feedback.fault or 'FEEDBACK_GATE_FAULT')
+        if writer.policy and writer.motion_active:
             try:
                 if not self.board._bounded_bus_feedback.lock.acquire(timeout=.05):raise RuntimeError('STOP_LOCK_BUSY')
                 try:self._send_stop()

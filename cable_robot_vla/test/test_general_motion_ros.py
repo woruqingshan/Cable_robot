@@ -35,7 +35,7 @@ class Port:
   assert not ports
   ports.append(self);self.write_timeout=kwargs['write_timeout'];self.q=queue.Queue()
   self.pulses={1:500,2:760,3:20,4:220,5:500,10:500};self.moves=0;self.stops=0;self.requests=0
-  self.is_open=False
+  self.is_open=False;self.drop_id=None
  def setPort(self,p):self.port=p
  def open(self):self.is_open=True
  def close(self):self.is_open=False
@@ -57,6 +57,7 @@ class Port:
    self.stops+=1;return len(b)
   assert b[4]==5 and len(b)==7,b.hex()
   i=b[5];self.requests+=1
+  if i==self.drop_id:return len(b)
   data=bytes([0xaa,0x55,5,5])+struct.pack('<BBbh',i,5,0,self.pulses[i])
   data+=bytes([checksum_crc8(data[2:])])
   for v in data:self.q.put(bytes([v]))
@@ -91,7 +92,19 @@ try:
  assert status['command']['state']=='REPORTED',status
  assert status['actual_pulses']['1']==505 and ports[0].moves==1
  assert ports[0].requests>20 and ports[0].stops==0
- assert request(path,'revoke',token=token)['authorized'] is False
+ # A later missing ID3 reply must pause readback and revoke motion permission.
+ ports[0].drop_id=3
+ spin(.5)
+ failed=request(path,'status')
+ assert node.collector.paused and failed['fault']=='READ_TIMEOUT',failed
+ assert failed['authorized'] is False
+ request_count=ports[0].requests
+ spin(.2)
+ assert ports[0].requests==request_count  # No automatic retry of ambiguous ID3 read.
+ from cable_robot_control.general_motion import MotionRejected
+ try:request(path,'move',token=token,targets={'1':510},duration_s=.4)
+ except MotionRejected:pass
+ else:raise AssertionError('motion after feedback timeout must be refused')
  assert len(ports)==1
 finally:
  executor.shutdown(timeout_sec=1);node.close_feedback();monitor.destroy_node();node.destroy_node();rclpy.shutdown()

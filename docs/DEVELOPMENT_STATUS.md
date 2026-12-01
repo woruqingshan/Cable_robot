@@ -3,6 +3,14 @@
 > 更新：2026-12-01｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > 本轮通用接口开发起点 HEAD：`604fce1b5404f9dd66587e63dee890d7a097f765`；先前环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## 2026-12-01 增量：首次 20 Pulse Jog 后 ID3 读回超时
+
+**MOTION_AND_REAL_FEEDBACK_PASS / CONTINUOUS_FEEDBACK_PARTIAL：**运行中的 `57c68695` 冻结包在 14:20:38.861846+08:00 将 ID1 目标520 Pulse、时长2秒的位置帧写入唯一串口；14:20:40.882519 真实反馈512 Pulse，随后故障轮 ID1 为516 Pulse。命令 `REPORTED`，证明手动运动和真实读回在本次试验中成立，不代表到位或物理精度标定。
+
+首次故障于 14:21:13.865409+08:00 记录，约在运动帧后35.004秒、`REPORTED` 后32.983秒。故障轮序号2708，ID1/2位置读回分别2.554/2.566 ms且CRC有效；ID3查询 TX=`aa5505020503d3`，RX=null，100.241 ms 后 `READ_TIMEOUT`。采集器转 `PAUSED_NO_QUERY`；`command_errors=0`、该轮调度迟到1.331 ms、唯一串口进程PID17344，内核日志在故障前后无USB事件。现有证据不支持将故障归因于运动队列竞争，也不足以断言 ID3 舵机、RRC 固件或USB链路哪一层丢失回复。历史20Hz静/动态正式窗口50秒、6018次查询全成功，但动态结束约1074秒后曾出现ID10 `DEVICE_ERROR`；连续读回长期可靠性此前就未验收。
+
+原始证据保留在仓库外 `/home/ubuntu/zsy_projects/real_operation_evidence/general_motion_57c6869521d6152b8b9d7f992143680e779dd4c4_manual/` 的 `general_motion_events.jsonl`、`fault_events.jsonl`、`fault_d618fb18ba5f4cbfbed124c016303f4c.json`，完整 systemd journal 可按服务 `idc-general-motion-manual-57c68695.service` 读取。100 ms 截止已明显大于历史P99和Max读回延迟，当前无证据支持盲目增大或在同一串口会话内自动重试。已最小修复：即使运动命令已 `REPORTED`，后续读回 gate 故障也立即撤销运动授权并记录原始 `READ_TIMEOUT`；保持暂停、不混用潜在迟到回复。修订版尚未部署或重启驱动，重复运动验收仍 NOT_RUN。
+
 ## 2026-12-01 增量：Stage 1 手动运动接口简化
 
 上次实机 `STEP 10` 因首测 5 Pulse 限制被拒绝；`STEP 5` 的 ID1 505 Pulse 帧已通过现有 SDK 写入串口，真实反馈却仍约499 Pulse，随后旧版到位门控报 `SETTLE_TIMEOUT` 并发送 STOP。与历史成功运动帧对照，位置指令格式一致；舵机未响应的具体原因仍未知，不能将 `SENT` 当作实际运动。
