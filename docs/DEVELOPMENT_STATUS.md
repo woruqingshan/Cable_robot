@@ -7,7 +7,7 @@
 
 上次实机 `STEP 10` 因首测 5 Pulse 限制被拒绝；`STEP 5` 的 ID1 505 Pulse 帧已通过现有 SDK 写入串口，真实反馈却仍约499 Pulse，随后旧版到位门控报 `SETTLE_TIMEOUT` 并发送 STOP。与历史成功运动帧对照，位置指令格式一致；舵机未响应的具体原因仍未知，不能将 `SENT` 当作实际运动。
 
-当前源码已移除首测 5 Pulse、总位移、速度和窄 Pulse 范围约束，保留 SDK 0–1000 Pulse 范围、有效六路反馈、串口写入检查、唯一驱动、现场授权及 STOP。CLI 支持 `STEP 20`、`DUR 2.0`、Jog 与六路 `SET`；时长结束后以真实反馈报告 Pulse 与偏差，未到位不再触发通信故障。上次冻结包来源仍是 `8fe7e71`，本版尚未部署，也未重启驱动或执行实机动作。本机定向测试 **19 passed、2 skipped**（Linux Socket 凭证和 ROS2 集成须在 JetRover 测试）；JetRover overlay 编译和新冻结包待连接恢复后完成。操作说明见 [Motion/Feedback API](real_operation/MOTION_FEEDBACK_API.md)。
+当前源码已移除首测 5 Pulse、总位移、速度和窄 Pulse 范围约束，保留 SDK 0–1000 Pulse 范围、有效六路反馈、串口写入检查、唯一驱动、现场授权及 STOP。CLI 支持 `STEP 20`、`DUR 2.0`、Jog 与六路 `SET`；时长结束后以真实反馈报告 Pulse 与偏差，未到位不再触发通信故障。提交 `57c68695` 已同步 JetRover；ROS2 隔离假串口等定向测试 **21 passed**，`cable_robot_control` 独立 overlay 增量编译成功，CLI 入口可解析。从该提交生成 `general_motion_57c6869521d6152b8b9d7f992143680e779dd4c4_manual` 冻结包，40/40文件哈希一致，配置六路0–1000 Pulse、时长0.02–5秒。**新包仅准备，未启动。**旧 `8fe7e71` 研究驱动仍是 PID15638、`Restart=no`、唯一串口所有者；本轮未重启驱动或执行实机动作。操作说明见 [Motion/Feedback API](real_operation/MOTION_FEEDBACK_API.md)。
 
 ## 2026-12-01 增量：Stage 1 研究驱动首次实机启动
 
