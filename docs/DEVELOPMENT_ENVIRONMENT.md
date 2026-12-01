@@ -241,6 +241,8 @@ AutoDL 官方[实例数据说明](https://www.autodl.com/docs/instance_data/)指
 
 ## 12. 2026-12-01 通用运动接口开发环境
 
+本次开机新增运行快照：用户现场授权后，研究服务 `idc-general-motion-feedback-8fe7e71.service`（`Restart=no`）是 `/dev/rrc` 唯一打开者；父级 `start_app_node.service` 使用 `/run/systemd/system/start_app_node.service.d/91-idc-r1-no-restart.conf` 临时 `Restart=no`，仍 active、无重启。研究冻结包 `/home/ubuntu/zsy_projects/real_operation_deployments/general_motion_8fe7e7178bd9096c15fd02c5dcf3d50fd579a88d_first_jog/` 来自干净源码8fe7e71，40/40文件哈希通过；策略在 `runtime/motion_api/first_jog_8fe7e71.json`，Socket 位于 `runtime/motion_api/driver.sock`（ubuntu、0600）。相机服务为 `idc-stage1-d405-8fe7e71.service`，RGB/CameraInfo 已实收。当前不自动切回厂商控制模式，重启后必须重新核验所有服务和串口拥有者。
+
 本轮只读环境核验仍见第11节；没有更换当前 RRC 打开者。通用运动候选源码先复制到 JetRover `/tmp/idc_motion_candidate_20261201/`，从该目录在隔离 ROS 域117、假串口中运行31项测试。候选版 `cable_robot_control` 增量编译使用独立 `/home/ubuntu/zsy_projects/runtime/ros2_motion_candidate/{build,install,log}`。随后同步最终提交 `5d359743`，从仓库源码完成28项定向测试，并增量编译到持久独立 `/home/ubuntu/zsy_projects/runtime/ros2_general_motion_overlay/{build,install,log}`；`ros2 pkg prefix cable_robot_control` 指向该新安装目录，`ros2 run cable_robot_control teach_research_cli --help` 成功。没有重编厂商工作空间或启动真实驱动。冻结反馈包仍需在审核实际策略后另行准备，不能把 `/tmp` 候选源码视为运行来源。新终端在既有 `runtime/ros2_overlay/install/setup.bash` 后再加载 `runtime/ros2_general_motion_overlay/install/setup.bash`。
 
 通用 Motion API 使用驱动用户独占目录中的 Unix socket，不对网络开放；`general_motion_socket_path` 与 `general_motion_limits_path` 两项配置必须同时存在才启用，原冻结反馈包缺少两项，仍默认禁止通用运动。反馈 API 是独立 ROS Topic，包括原始报告、状态与新增 `pulse_state`。准备包、启动、权限和交互命令见 [MOTION_FEEDBACK_API.md](real_operation/MOTION_FEEDBACK_API.md)。策略 JSON 与事件记录应在仓库外保存；示例数值不是物理标定或碰撞安全证明。

@@ -3,6 +3,14 @@
 > 更新：2026-12-01｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > 本轮通用接口开发起点 HEAD：`604fce1b5404f9dd66587e63dee890d7a097f765`；先前环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## 2026-12-01 增量：Stage 1 研究驱动首次实机启动
+
+**READ_ONLY_LIVE_PASS / MOTION_NOT_RUN / CALIBRATION_NOT_RUN：**经用户本次开机现场授权，先核对 `/dev/rrc→ttyACM0`、USB `1a86:55d4`/序列号 `5A25000846`、厂商串口唯一进程的父进程与命令路径，再设置仅 `/run` 生效的 `start_app_node.service Restart=no`。只向本次核验的厂商串口子进程发送 SIGTERM，确认父级 bringup 仍 active、`NRestarts=0`、串口释放后，启动独立 `idc-general-motion-feedback-8fe7e71.service`。研究进程成为唯一串口打开者，Socket 权限0600；没有修改永久服务或厂商源码。
+
+正式冻结包来源 `8fe7e7178bd9096c15fd02c5dcf3d50fd579a88d`，40/40文件哈希一致；现场首测策略存于仓库外，六路 Pulse 边界为 ID1 `[498,508]`、ID2 `[759,769]`、ID3 `[5,21]`、ID4 `[212,225]`、ID5 `[499,501]`、ID10 `[498,500]`，单次及总变化最多5 Pulse、最高5 Pulse/s、时长1–1.5秒、到位容差2 Pulse。这些是根据历史实测邻域制定的保守**候选**，不是物理限位标定；当前真实姿态、运动方向和工作空间仍须现场确认。
+
+只读验收：`raw_feedback`、`feedback/status`、`feedback/pulse_state` 均收到消息，六路顺序 `[1,2,3,4,5,10]`、示例实际 Pulse `[500,764,9,219,500,499]`，`feedback.valid=true`、gate/motion fault 均空、`motion_permission=false`。CLI `P` 又读到六路有效值（夹爪在498–499间波动），没有命令历史。独立 D405 服务 `idc-stage1-d405-8fe7e71.service` 已启动，真实 RGB 与 CameraInfo 均为848×480、`rgb8`、`wrist_color_optical_frame`。**尚未由本代理发送运动/扭矩命令或按 C 采集。**现场操作员下一步只做经审核的 ID1 5 Pulse Jog，检查真实反馈和稳定状态，再试采3–5组棋盘样本。厂商控制路径在研究模式下暂不可用；不自动恢复原驱动。
+
 ## 2026-12-01 增量：通用位置运动与真实反馈 API
 
 ### Stage 1 T1/T2 部署核对与最小 CLI 修复

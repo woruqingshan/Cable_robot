@@ -1,5 +1,7 @@
 # JetRover D405 hand-eye calibration: software and operator procedure
 
+2026-12-01 update: after fresh on-site approval, the research driver became the sole `/dev/rrc` owner and published valid six-Pulse feedback; the Motion API `P` query returned live values with motion permission off. The D405 node now publishes live 848×480 `rgb8` and CameraInfo on `wrist_color_optical_frame`. The first manual Jog and `C` sample are still pending operator action. Do not start a second D405 node; the running unit is `idc-stage1-d405-8fe7e71.service`. The new research driver unit is `idc-general-motion-feedback-8fe7e71.service`.
+
 ## Current boundary
 
 The D405 is confirmed mounted on `link4`. The hand-eye unknown is `T_link4_camera`, mapping the color optical camera frame into `link4`; the sample equation is `T_base_link4 · T_link4_camera · T_camera_target = T_base_target`. FK uses joints 1–4 of the actual expanded URDF. Joint 5 and gripper ID10 remain in the raw sample but must not be inserted into the camera mounting transform. All six nominal angles come from the existing vendor configuration and raw diagnostic pulses. These are **not physically calibrated joint angles**. The computed transform is a research candidate, not a certified physical calibration or permission to execute model actions.
