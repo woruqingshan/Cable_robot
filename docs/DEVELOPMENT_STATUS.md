@@ -1,7 +1,13 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
-> 更新：2026-12-01｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
+> 更新：2026-12-02｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > 本轮通用接口开发起点 HEAD：`604fce1b5404f9dd66587e63dee890d7a097f765`；先前环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+
+## 2026-12-02 增量：手眼初版外参与下一阶段
+
+**SOFTWARE_SOLVED / INTERNAL_VALIDATION_PASS_WITH_LIMITATIONS / PHYSICAL_ACCURACY_UNVERIFIED：**已将两次连续采集因驱动重启分开的 `handeye_session_002` 与 `_003`（各 7 张）无损复制为仓库外 `handeye_session_002_003_merged`，依采集顺序编号为 `sample_0001`–`sample_0014`，保留原始 Session 和逐样本来源映射。两组均使用实测 24 mm 方格、9×6 内角点、相同 D405 内参、`link4`、URDF 与舵机配置。正式 Horaud 求解的初版 `T_link4_camera` 平移为 **[-72.36, 0.25, 94.52] mm**，四元数 `xyzw` 为 **[-0.02442, 0.02067, -0.68875, 0.72429]**。11 张求解、3 张留出验证的固定棋盘位姿一致性为平移 RMS 3.53 mm、旋转 RMS 0.56°；跨 Session 验证约 6–7 mm，`sample_0013` 为可能异常值。用户确认棋盘采集过程中未移动。该结果作为可追溯的**初版候选外参**保存，不宣称毫米级物理精度或关节已物理标定。完整矩阵、文件哈希、数据位置和局限见 [手眼初版结果](real_operation/calibration/HANDEYE_INITIAL_RESULT_20261202.md)。
+
+下一阶段先将真实六路 Pulse 读回最小化融入厂商驱动，保留机械臂与底盘原控制路径以及 RRC 唯一串口所有者，并实机验收控制、真实反馈和故障行为；其后开发拔网线专家程序及示教数据采集。真实 Pulse 不等于已物理标定的关节角或准确的底盘全局位姿。历史 Teach CLI 授权到期与采集器重启序号问题本轮不开发，后续研究驱动不作为目标部署路径。
 
 ## 2026-12-02 增量：Stage 1 反馈持续采集修订
 
