@@ -92,19 +92,21 @@ try:
  assert status['command']['state']=='REPORTED',status
  assert status['actual_pulses']['1']==505 and ports[0].moves==1
  assert ports[0].requests>20 and ports[0].stops==0
- # A later missing ID3 reply must pause readback and revoke motion permission.
+ # Missing ID3 replies invalidate feedback but do not stop the collector.
  ports[0].drop_id=3
  spin(.5)
  failed=request(path,'status')
- assert node.collector.paused and failed['fault']=='READ_TIMEOUT',failed
- assert failed['authorized'] is False
+ assert not node.collector.paused and not failed['feedback_valid'],failed
  request_count=ports[0].requests
  spin(.2)
- assert ports[0].requests==request_count  # No automatic retry of ambiguous ID3 read.
+ assert ports[0].requests>request_count
  from cable_robot_control.general_motion import MotionRejected
  try:request(path,'move',token=token,targets={'1':510},duration_s=.4)
  except MotionRejected:pass
  else:raise AssertionError('motion after feedback timeout must be refused')
+ ports[0].drop_id=None
+ spin(.4)
+ assert request(path,'status')['feedback_valid']
  assert len(ports)==1
 finally:
  executor.shutdown(timeout_sec=1);node.close_feedback();monitor.destroy_node();node.destroy_node();rclpy.shutdown()

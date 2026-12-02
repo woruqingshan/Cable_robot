@@ -42,6 +42,7 @@ class UnifiedFeedbackNode(RosRobotController):
         self.root=Path(param('feedback_output_directory','feedback_recordings'))
         self.root.mkdir(parents=True,exist_ok=True)
         self.recorder=None;self.last_recording=None;self.commands=[];self.motion_error=None
+        self.last_fault_print_ns=0
         self.motion_monitor=MotionFeedbackMonitor()
         self.declare_parameter('motion_plan_path','')
         self.declare_parameter('motion_plan_sha256','')
@@ -123,9 +124,13 @@ class UnifiedFeedbackNode(RosRobotController):
             snap=self.collector.snapshot()
             valid=bool(snap.get('valid') and report.get('complete'))
             rows=report.get('channels',[]) if valid else []
+            last_valid=snap.get('last_valid',{})
             pulse_state=dict(valid=valid,servo_ids=[1,2,3,4,5,10],
                 raw_pulses=[r['raw_pulse'] for r in rows] if len(rows)==6 else None,
                 host_response_received_at_ns=[r['response_received_at_ns'] for r in rows] if len(rows)==6 else None,
+                last_valid_pulses=[last_valid.get(i,{}).get('raw_pulse') for i in (1,2,3,4,5,10)],
+                last_valid_response_received_at_ns=[last_valid.get(i,{}).get('response_received_at_ns') for i in (1,2,3,4,5,10)],
+                current_channel_valid=[any(r['servo_id']==i and r['error'] is None for r in report.get('channels',[])) for i in (1,2,3,4,5,10)],
                 sequence=report.get('sequence'),source_type='unknown',physical_calibrated=False,
                 gate_error=self.board._bounded_bus_feedback.fault,
                 motion_fault=self.general_motion.fault if self.general_motion else None)
@@ -242,14 +247,18 @@ class UnifiedFeedbackNode(RosRobotController):
                 finally:self.board._bounded_bus_feedback.lock.release()
             except Exception as e:self.motion_error='STOP_NOT_CONFIRMED_OPERATOR_REQUIRED:'+str(e)
         if writer.policy:writer.policy.enabled=False;writer.policy.stopped=True
-        evidence=dict(report=report,rejection=self.board._bounded_bus_feedback.last_rejection,
-            collection_state='PAUSED' if self.collector.paused else 'RUNNING_INVALID_GROUP',motion_permitted=False,gate=self.board._bounded_bus_feedback.status(),
-            collector=self.collector.stats.copy(),source_sha=self.source_sha,
-            host_system_ns=time.time_ns(),host_monotonic_ns=time.monotonic_ns(),motion_error=self.motion_error)
-        print('FEEDBACK_FAULT_EVIDENCE '+json.dumps(evidence,sort_keys=True),flush=True)
+        evidence=dict(sequence=report.get('sequence') if report else None,
+            errors=[r for r in report.get('channels',[]) if r.get('error')] if report else [],
+            rejection=self.board._bounded_bus_feedback.last_rejection,
+            collection_state='RUNNING_INVALID_GROUP',motion_permitted=False,
+            diagnostic_events=report.get('diagnostic_events',[]) if report else [],
+            source_sha=self.source_sha,host_system_ns=time.time_ns(),
+            host_monotonic_ns=time.monotonic_ns(),motion_error=self.motion_error)
+        now=time.monotonic_ns()
+        if now-self.last_fault_print_ns>5_000_000_000:
+            print('FEEDBACK_FAULT_EVIDENCE '+json.dumps(evidence,sort_keys=True),flush=True)
+            self.last_fault_print_ns=now
         try:
-            path=self.root/('fault_'+uuid.uuid4().hex+'.json')
-            with path.open('x') as f:json.dump(evidence,f,indent=2)
             with (self.root/'fault_events.jsonl').open('a') as f:f.write(json.dumps(evidence)+'\n')
         except Exception as error:self.get_logger().error('FAULT_EVIDENCE_WRITE_FAILED:'+type(error).__name__)
 

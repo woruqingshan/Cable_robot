@@ -195,7 +195,7 @@ class ReadbackGate:
                     remaining = (deadline-self.clock_ns())/1e9
                     if remaining <= 0:
                         self.fail("READ_TIMEOUT")
-                        raise ReadbackFault(self.fault)
+                        raise ReadbackFault(self.fault or "READ_TIMEOUT")
                     if self.reply is not None:
                         return self.reply
                     self.condition.wait(timeout=remaining)
@@ -310,7 +310,7 @@ class PositionCapture:
         for servo_id in ids:
             row = self._capture(servo_id)
             rows.append(row)
-            if row["error"]:
+            if row["error"] and not getattr(self, "continue_on_error", False):
                 break
         report = dict(sequence=sequence, channels=rows,
             complete=len(rows)==len(ids) and all(r["error"] is None for r in rows),
