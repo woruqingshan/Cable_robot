@@ -3,6 +3,12 @@
 > 更新：2026-12-01｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > 本轮通用接口开发起点 HEAD：`604fce1b5404f9dd66587e63dee890d7a097f765`；先前环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## 2026-12-02 增量：Stage 1 反馈持续采集修订
+
+用户要求一次或连续通信异常均不得自动暂停采集。源码 `cf2a5ae5` 已在现有 ExperimentalReadbackGate / ContinuousFeedbackCollector 上实现：每次错误使该轮六路报告无效，记录错误 ID、TX/RX、时间及诊断事件；本轮继续读取后续 ID，下一轮按原20Hz调度继续。移除连续3次错误暂停条件。逐路 `last_valid` 保存最近有效 Pulse 与接收时间，坏样本不覆盖；`raw_pulses` 仍只在最新六路完整有效时发布，旧值仅以独立字段展示。无回复后的同 ID 首个回复作为归属不确定的探测样本丢弃并记录；协议缺少请求序号和设备采样时间，因此仍不能宣称严格的内层新鲜度证明。运动入口仅接受当前完整且新鲜的六路快照，无效时拒绝当次运动，采集不停止。
+
+JetRover 假串口与隔离 ROS2 定向测试 **70 passed**，`cable_robot_control` 增量编译通过；准备包 `general_motion_cf2a5ae5c63b11fe7f9e1a846fb50b3f4cb13289_continuous` 清单40/40哈希匹配。**新包未启动、实机连续多次 Jog 未验收。**当前原服务 `idc-general-motion-cc76032d.service` 仍为 PID7399、`Restart=no`、唯一 `/dev/rrc` 打开者。源码同步和软件测试不改变该进程的运行代码。
+
 ## 2026-12-01 增量：首次 20 Pulse Jog 后 ID3 读回超时
 
 **MOTION_AND_REAL_FEEDBACK_PASS / CONTINUOUS_FEEDBACK_PARTIAL：**运行中的 `57c68695` 冻结包在 14:20:38.861846+08:00 将 ID1 目标520 Pulse、时长2秒的位置帧写入唯一串口；14:20:40.882519 真实反馈512 Pulse，随后故障轮 ID1 为516 Pulse。命令 `REPORTED`，证明手动运动和真实读回在本次试验中成立，不代表到位或物理精度标定。
