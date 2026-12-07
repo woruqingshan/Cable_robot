@@ -1,22 +1,29 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
 > 更新：2026-12-07｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
-> 本轮通用接口开发起点 HEAD：`604fce1b5404f9dd66587e63dee890d7a097f765`；先前环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+> Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+
+## Task 02 增量：厂商单一驱动真实反馈候选（2026-12-07）
+
+`IMPLEMENTED` / `SOFTWARE_PASS` / 原厂机械臂及夹爪控制与反馈共存 `PASS_WITH_LIMITATIONS`：基于实际厂商 `ros_robot_controller` 节点及 SDK 固定哈希，在隔离 overlay 中集成持续六路真实 Pulse 读取。保留原厂臂、夹爪、底盘、停止/扭矩回调与 `/controller_manager/servo_states` 目标缓存；同一 Board 增加写锁、有限读取事务、CRC/回复 ID/命令检查、迟到回复隔离和普通错误后的持续采集。默认关闭，可显式配置 1–20 Hz，候选默认10 Hz。`raw_feedback`、`feedback/status`、`feedback/pulse_state` 格式与现有上层兼容；历史值只作诊断，不补成当前数据。协议没有请求 nonce 和设备采样时钟，严格内层回复归属与物理角度标定仍未证明。
+
+JetRover 精确源码假串口/上层契约测试 **13 passed**，已有反馈与手眼测试回归 **34 passed**，`ros_robot_controller` 独立 `colcon` 编译 PASS；候选源码、安装文件哈希一致，路径见[集成审计、测试与现场步骤](real_operation/VENDOR_FEEDBACK_INTEGRATION.md)。用户现场授权后临时停止原厂 bringup：先运行候选只读单节点，**10分钟 5976/5976 组六路完整、9.959 Hz**；再经单独授权于14:42运行候选完整厂商 bringup，唯一持有 RRC，原厂控制 Topic 与真实反馈共存。完整模式3分钟监视 **1764/1769 组完整**，5组异常被标无效后采集持续。现场获批原厂接口的 ID1 目标 550 Pulse、六路目标 `[900,400,200,180,500,500]` 与夹爪 ID10 目标550 Pulse：真实读回分别升至约551、`[896,396,193,181,498,499]`、540 Pulse。最初一次 `ros2 topic pub --once` 向550未改变目标缓存，随后用 DDS 订阅等待与3秒 keep-alive 复测成功，不能计入首次成功。底盘0.05 rps短时试验现场未见运动，物理位移 `NOT_RUN`；反馈关闭/5/20 Hz对照及长期稳定性仍未完成。原厂位置服务偶发 `success=True` 但空 `position`，需调用方检查字段。源码与实际运行候选的边界见专项文档；本轮不开展后续 VLA 研究。
 
 ## 当前事实与下一阶段入口（2026-12-07）
 
-本轮审计起点：JetRover 本地及 GitHub 原分支均为 `67906b96cb086278a4885580d87b326c186a9696`，工作区干净。**Git HEAD、已准备冻结包、实际运行进程是不同版本概念。**12月7日只读核验显示厂商 `ros_robot_controller` 是 `/dev/rrc→ttyACM0` 唯一打开者（厂商节点源码 SHA256 `4d37d84c…`）；独立研究驱动未运行。该运行快照不可作为后续开机的永久状态。下列旧增量段落保留各自日期的证据，其中“当前”“待部署”“未采集”等措辞仅适用于当时，不覆盖本节。
+Task 02 起点：JetRover 本地及 GitHub 原分支均为文档提交 `6488d7061b3e02a559b4cd349b8b60caf00fb9e6`，工作区干净。**Git HEAD、已准备冻结包、实际运行进程是不同版本概念。**12月7日14:29前原厂 `ros_robot_controller` 是 `/dev/rrc→ttyACM0` 唯一打开者（节点源码 SHA256 `4d37d84c…`）；现场授权后先切为候选只读单节点，再于14:42切为候选完整 bringup。最后只读核验时完整候选仍运行、原厂 `start_app_node.service` inactive，唯一 RRC 打开者为候选；该快照不代表重启后状态。下列旧增量段落保留各自日期的证据，其中“当前”“待部署”“未采集”等措辞仅适用于当时，不覆盖本节。
 
 | 能力 | 实现与验收 | 当前边界 |
 | --- | --- | --- |
 | SmolVLA Base | `LIVE_PASS`：2026-11-24 真实端云诊断 52/52 已上传请求，`50×6` 原生动作返回；processor 离线实测 `SOFTWARE_PASS` | 实际 checkpoint 仅有 SO-100 三组 action 统计，缺标准 state/action 键；固定处理器的该配置未执行有效统计变换。源动作物理语义与 JetRover 映射未知，未执行。 |
 | π₀.₅ Base | `LIVE_PASS`：2026-11-30 实时 JetRover 观测经 GPU `/v1/inspect`，97/97 已上传请求返回有限 `50×32`；45秒主实验 RTT mean/P95 0.290/0.418 s，Adapter 推理 mean 0.131 s | 真实六路反馈已进入 Observation/协议，模型 Backend 仍使用**六维诊断零 State**；无统计归一化、物理 Action Adapter 或执行授权。最终 VLA 未定。 |
-| 机械臂与真实反馈 | `IMPLEMENTED` / `SOFTWARE_PASS`：研究驱动支持六路真实 Pulse、异常轮无效标记和继续采集；`LIVE_PASS` / `PASS_WITH_LIMITATIONS`：现场多次 Jog/SET、`SENT→REPORTED` 与真实 Pulse 增量已验证，14张手眼样本依赖此反馈 | 研究驱动与厂商驱动不能分别同时占用 RRC；目前运行的是厂商驱动，尚未融合真实反馈。普通读取异常不得永久暂停采集；延迟回复的严格事务身份仍不可证。历史 READ_TIMEOUT、DEVICE_ERROR 证据保留。 |
+| 机械臂与真实反馈 | `IMPLEMENTED` / `SOFTWARE_PASS`：研究驱动支持六路真实 Pulse、异常轮无效标记和继续采集；`LIVE_PASS` / `PASS_WITH_LIMITATIONS`：研究驱动历史 Jog/SET 及本轮厂商候选的原厂接口目标与真实 Pulse 增量已验证，14张手眼样本依赖真实反馈 | 当前临时运行的是厂商集成候选**完整 bringup**，不是独立研究驱动。普通读取异常未永久暂停本次采集；延迟回复的严格事务身份仍不可证。历史 READ_TIMEOUT、DEVICE_ERROR 证据保留。 |
+| 厂商驱动内持续反馈候选 | `IMPLEMENTED` / `SOFTWARE_PASS`：隔离包13项定向测试及增量编译通过；10分钟只读静态反馈 `LIVE_PASS`；完整 bringup 原厂机械臂/夹爪接口与反馈共存 `PASS_WITH_LIMITATIONS` | 底盘物理移动现场未见，标为 `NOT_RUN`；0.1秒读超时下有少量无效轮，原厂位置服务可偶发返回空位置；反馈关闭/5/20 Hz与长时运行对照未做。见[专项证据](real_operation/VENDOR_FEEDBACK_INTEGRATION.md)。 |
 | D405 与手眼 | 真实 RGB/CameraInfo、14张样本采集 `LIVE_PASS`；初版 `T_link4_camera` `PASS_WITH_LIMITATIONS` | 24 mm 方格、11张求解/3张留出；平移 [-72.36, 0.25, 94.52] mm、四元数 xyzw [-0.02442, 0.02067, -0.68875, 0.72429]。留出固定棋盘一致性 3.53 mm / 0.56° RMS，跨 Session 约6–7 mm；`sample_0013` 可疑。用户接受为初版，物理绝对精度未独立验证，标定优化暂时冻结。见[正式报告](real_operation/calibration/HANDEYE_INITIAL_RESULT_20261202.md)。 |
 | Workspace 基线 | `IMPLEMENTED` / `SOFTWARE_PASS`：URDF/Xacro、FK/IK、参数化 IDC 场景、任务可达性、全臂碰撞、RRT-Connect、多起点、shortcut/轨迹优化与 RViz/历史仿真 | 标准方法及仿真结果不是已成立的论文创新；未验证真实整机碰撞安全、RJ45 TCP 或任务成功率。 |
 | 专家程序、数据、训练 | 历史确定性固定轨迹拔出有实机证据；JetRover Dataset Schema/校验器 `IMPLEMENTED` / `SOFTWARE_PASS` | 视觉引导通用拔出专家、正式示教数据集、JetRover 专属 VLA checkpoint、后训练及 VLA 实机闭环均 `NOT_RUN`。Schema 不等于有效训练数据。 |
 
-**当前阻塞与路线：**工程 P1 为在厂商原驱动的唯一 RRC 串口所有者内最小化加入持续六路真实读回，保留官方机械臂/底盘控制路径；P2 验收原控制、真实反馈、错误标记与串口事务兼容。研究 R1 为公开数据集与预训练 VLA 的 State/Action Contract 调研；R2 为跨本体状态映射和动作重定向可行性；R3 为公开轨迹离线六自由度到五自由度转换；R4 为工作空间约束下的动作适配/规划；R5 为真实 IDC 操作验证。工程 P1/P2 与离线 R1–R3 可并行，但本轮均**未启动功能开发**。优先探索冻结权重、无 JetRover 后训练路线；自身示教与后训练为备选，历史 SmolVLA 文档中的“主推荐后训练”只代表当时判断。方法及模型选择待后续用户 Instruction。
+**当前阻塞与路线：**工程 P1 厂商单一 Board 反馈候选已软件实现并在本次临时进程实机验证；P2 的原厂机械臂/夹爪控制与真实反馈初步共存，底盘物理位移、长时间稳定性和原厂位置服务偶发空值仍有边界。候选尚未成为永久开机部署；用户认为底盘位移暂非项目重点，本轮不扩大试验。研究 R1 为公开数据集与预训练 VLA 的 State/Action Contract 调研；R2 为跨本体状态映射和动作重定向可行性；R3 为公开轨迹离线六自由度到五自由度转换；R4 为工作空间约束下的动作适配/规划；R5 为真实 IDC 操作验证。离线 R1–R3 可与工程验收并行，**本轮未启动 VLA 研究开发**。优先探索冻结权重、无 JetRover 后训练路线；自身示教与后训练为备选，历史 SmolVLA 文档中的“主推荐后训练”只代表当时判断。方法及模型选择待后续用户 Instruction。
 
 验收词汇：`IMPLEMENTED`=代码已实现；`SOFTWARE_PASS`=软件/模拟测试；`LIVE_PASS`=真实硬件通过；`PASS_WITH_LIMITATIONS`=限定条件下通过；`NOT_RUN`=未执行；`BLOCKED`=存在前置阻塞；`PLANNED`=计划。同一能力须同时注明实现层级和实机边界。
 
