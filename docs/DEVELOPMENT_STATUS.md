@@ -3,6 +3,12 @@
 > 更新：2026-12-07｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## R1.5 增量：π₀.₅-LIBERO 契约恢复（2026-12-07）
+
+`SOFTWARE_PASS`（处理器离线）/ `BLOCKED`（实际策略推理）：固定 openpi-RLT `c1e40ac` 的 `pi05_libero` 配置为八维状态、双实图、10 步预测、模型内部 32 维动作，经官方 LIBERO quantile 统计和输出变换成为 `10×7`。只获取并核验 1,914 字节官方统计；使用固定环境在 CPU 实际运行官方 Input/Normalize/Tokenizer/Padding/Unnormalize/Output 变换，合成状态与合成动作数值检查通过。完整契约、物理语义与证据见 [R1.5 专项报告](model_adaptation/03_Pi05_LIBERO_Official_Contract_R15.md)。
+
+AutoDL 本次只有 `pi05_base` 权重、没有约 11.58 GiB 的 `pi05_libero` checkpoint，且 JAX 当前仅见 CPU、`nvidia-smi` 无设备；因此**没有**真正的 LIBERO 权重加载、GPU forward、状态扰动敏感性或 checkpoint/统计同源核验。现有 Base 诊断 Backend 未改，JetRover 未连接/运动。R2 应先解决 LIBERO checkpoint/GPU 和双视角输入契约，再做离线 JetRover 状态映射与任务空间动作重定向；当前输出不得进入执行器。下文 Task 02 的“本轮未启动 VLA 研究开发”仅适用于 Task 02 当时。
+
 ## Task 02 增量：厂商单一驱动真实反馈候选（2026-12-07）
 
 `IMPLEMENTED` / `SOFTWARE_PASS` / 原厂机械臂及夹爪控制与反馈共存 `PASS_WITH_LIMITATIONS`：基于实际厂商 `ros_robot_controller` 节点及 SDK 固定哈希，在隔离 overlay 中集成持续六路真实 Pulse 读取。保留原厂臂、夹爪、底盘、停止/扭矩回调与 `/controller_manager/servo_states` 目标缓存；同一 Board 增加写锁、有限读取事务、CRC/回复 ID/命令检查、迟到回复隔离和普通错误后的持续采集。默认关闭，可显式配置 1–20 Hz，候选默认10 Hz。`raw_feedback`、`feedback/status`、`feedback/pulse_state` 格式与现有上层兼容；历史值只作诊断，不补成当前数据。协议没有请求 nonce 和设备采样时钟，严格内层回复归属与物理角度标定仍未证明。
