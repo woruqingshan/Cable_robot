@@ -1,7 +1,22 @@
 # DEVELOPMENT_ENVIRONMENT — 开发与部署环境入口
 
-> 更新：2026-12-01｜第12节为最新 JetRover 开发环境；前文保留 Stage 1 历史可复现配置。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
+> 更新：2026-12-07｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
+
+## 当前环境快照与版本边界（2026-12-07）
+
+| 对象 | 当前核验或最新可追溯记录 |
+| --- | --- |
+| Git | `feat/real-operation-pipeline`；本轮审计起点 JetRover、GitHub HEAD 均为 `67906b96cb086278a4885580d87b326c186a9696`，工作区干净。提交后以新 HEAD 为准。 |
+| JetRover | `ssh ubuntu@jetrover`，`/home/ubuntu/zsy_projects/Cable_robot`；2026-12-07 实测 Ubuntu 22.04.4 aarch64、Python 3.10.12。ROS2 Humble 安装于 `/opt/ros/humble`，厂商 underlay `/home/ubuntu/ros2_ws/install`。 |
+| 项目 ROS2 overlay | `/home/ubuntu/zsy_projects/runtime/ros2_overlay/install` 提供 `d405_bringup`、`handeye_calibration`；`runtime/ros2_general_motion_overlay/install` 提供研究 `cable_robot_control` CLI，均为曾编译的独立 overlay，不是当前驱动进程身份。 |
+| RRC 当前运行 | `/dev/rrc→/dev/ttyACM0`，VID:PID `1a86:55d4`、序列号 `5A25000846`。2026-12-07 只读核验：`start_app_node.service` active、`Restart=always`，厂商 `ros_robot_controller` 为唯一串口打开者；厂商节点源码 SHA256 `4d37d84c6eff0629f5f73ddca2b140cc0af555175fe3f68f8a3359123a716627`。研究服务当时未运行。不可复用当时 PID。 |
+| 反馈候选部署 | 仓库外 `real_operation_deployments/general_motion_cf2a5ae5c63b11fe7f9e1a846fb50b3f4cb13289_continuous/` 为已软件测试且曾实机运行的研究冻结包，**当前未加载到厂商进程**；下一步是最小化融合，不启动第二串口拥有者。 |
+| D405 与标定 | D405 历史实测 RGB8/Depth 848×480、固件5.15.1.55，安装于 `link4`；当前相机节点是否运行未核验。原始 `handeye_session_002`、`_003` 与合并14张的 `handeye_session_002_003_merged` 在 `/home/ubuntu/zsy_projects/data/calibration/`。正式初版结果在合并目录 `results/solve_20261202T052218Z/`；见[手眼报告](real_operation/calibration/HANDEYE_INITIAL_RESULT_20261202.md)。 |
+| π₀.₅ 历史云端 | 最新实测为2026-11-30：AutoDL `ssh -p 29876 root@connect.bjb1.seetacloud.com`，工作目录 `/root/autodl-tmp/idc-vla/`、长期存储 `/root/autodl-fs/idc-vla/`；RTX 4090 D、Python 3.11.14、JAX 0.5.3、独立 `venvs/pi05`、openpi-RLT `c1e40ac...`、锁定 LeRobot `0cf8648...`、Orbax Base 权重。云端 `127.0.0.1:8005`、JetRover 端历史隧道 `127.0.0.1:18005`。**2026-12-07 未登录 AutoDL，GPU/服务/隧道当前状态 UNKNOWN**；重启前先检查，不能照搬11月进程。 |
+| SmolVLA 历史环境 | 2026-11-26 实测 `venvs/vla-model` Python 3.12.3、torch 2.8.0+cu128、LeRobot 0.7.1 与 checkout `ff0acf5...`；`lerobot/smolvla_base` revision `5e8d12a...`。旧 RTX 4080 / 端口8000 / SSH 46118 仅属 Stage 1 历史部署，当前是否存在 UNKNOWN。 |
+
+AutoDL 访问外网的历史代理脚本为 `/root/autodl-tmp/idc-vla/runs/bootstrap/use_proxy.sh`，每个新 shell 需按实际环境核验后 `source`；不记录凭证。真实模型服务只有在 GPU、文件清单、已运行进程与配置均重新核验后才能恢复。厂商控制器和研究读回目前不能作为两个独立进程同时打开 RRC；不使用厂商目标缓存充当真实位置。
 
 ## 1. Git 仓库和工作方式
 
@@ -25,7 +40,7 @@ git rev-parse HEAD
 
 如果快进合并失败、工作区不干净或当前远端身份异常，先核对差异，不强行覆盖。上述 Git 命令是本轮建议操作流程，不代表本文件生成时已经执行了远端同步。
 
-## 2. AutoDL 云端
+## 2. 2026-11-26 AutoDL 云端历史配置（SSH 46118）
 
 ```bash
 ssh -p 46118 root@connect.bjb1.seetacloud.com
@@ -123,7 +138,7 @@ nvidia-smi
 
 历史日志 `../runs/stage1_20261124/server.v2.log`，逐请求 diagnostics 位于同一 run 下。当前无卡模式不要运行 GPU 服务。
 
-## 5. JetRover 实机环境
+## 5. 2026-11-26 JetRover 实机历史配置
 
 ```bash
 ssh ubuntu@100.70.140.51
@@ -169,7 +184,7 @@ ros2 launch d405_bringup d405.launch.py
 
 启动/恢复细节以 [STAGE1_USER_GUIDE.md](real_operation/STAGE1_USER_GUIDE.md) 与 [R1_SDK_MAINTENANCE_PLAN.md](real_operation/R1_SDK_MAINTENANCE_PLAN.md) 为准。
 
-## 6. 端云通信与真实推理
+## 6. 2026-11-24 SmolVLA 端云通信历史配置
 
 历史结构：JetRover `127.0.0.1:18000` → SSH 隧道 → AutoDL `127.0.0.1:8000`。
 

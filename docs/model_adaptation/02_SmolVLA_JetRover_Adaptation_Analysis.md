@@ -2,6 +2,8 @@
 
 > 2026-11-26｜基于 AutoDL 实际 checkpoint 文件输出、JetRover 本体资料与固定版本 LeRobot 源码｜不执行实机动作
 
+> **研究路线更新（2026-12-07）：**本文的 processor 实测、训练契约审计和当时的“主推荐 JetRover 数据后训练”判断保留为历史证据。用户与导师现决定优先研究公开数据/预训练 VLA 的跨本体 State/Action 适配，并在冻结权重下检验五自由度任务空间重定向；自身示教与后训练改为备选。该新路线尚未证明可行或创新，不改变本文所揭示的缺键统计、未知物理语义和禁止直接执行的边界。当前优先级见[PROJECT_CONTEXT](../PROJECT_CONTEXT.md)与[DEVELOPMENT_STATUS](../DEVELOPMENT_STATUS.md)。
+
 ## 1. 核心结论
 
 - JetRover 与 SO-100 均可按五个臂关节和一个夹爪表示，关节功能顺序基本一致，直接关节空间适配值得优先研究。

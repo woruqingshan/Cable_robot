@@ -1,7 +1,24 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
-> 更新：2026-12-02｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
+> 更新：2026-12-07｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > 本轮通用接口开发起点 HEAD：`604fce1b5404f9dd66587e63dee890d7a097f765`；先前环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+
+## 当前事实与下一阶段入口（2026-12-07）
+
+本轮审计起点：JetRover 本地及 GitHub 原分支均为 `67906b96cb086278a4885580d87b326c186a9696`，工作区干净。**Git HEAD、已准备冻结包、实际运行进程是不同版本概念。**12月7日只读核验显示厂商 `ros_robot_controller` 是 `/dev/rrc→ttyACM0` 唯一打开者（厂商节点源码 SHA256 `4d37d84c…`）；独立研究驱动未运行。该运行快照不可作为后续开机的永久状态。下列旧增量段落保留各自日期的证据，其中“当前”“待部署”“未采集”等措辞仅适用于当时，不覆盖本节。
+
+| 能力 | 实现与验收 | 当前边界 |
+| --- | --- | --- |
+| SmolVLA Base | `LIVE_PASS`：2026-11-24 真实端云诊断 52/52 已上传请求，`50×6` 原生动作返回；processor 离线实测 `SOFTWARE_PASS` | 实际 checkpoint 仅有 SO-100 三组 action 统计，缺标准 state/action 键；固定处理器的该配置未执行有效统计变换。源动作物理语义与 JetRover 映射未知，未执行。 |
+| π₀.₅ Base | `LIVE_PASS`：2026-11-30 实时 JetRover 观测经 GPU `/v1/inspect`，97/97 已上传请求返回有限 `50×32`；45秒主实验 RTT mean/P95 0.290/0.418 s，Adapter 推理 mean 0.131 s | 真实六路反馈已进入 Observation/协议，模型 Backend 仍使用**六维诊断零 State**；无统计归一化、物理 Action Adapter 或执行授权。最终 VLA 未定。 |
+| 机械臂与真实反馈 | `IMPLEMENTED` / `SOFTWARE_PASS`：研究驱动支持六路真实 Pulse、异常轮无效标记和继续采集；`LIVE_PASS` / `PASS_WITH_LIMITATIONS`：现场多次 Jog/SET、`SENT→REPORTED` 与真实 Pulse 增量已验证，14张手眼样本依赖此反馈 | 研究驱动与厂商驱动不能分别同时占用 RRC；目前运行的是厂商驱动，尚未融合真实反馈。普通读取异常不得永久暂停采集；延迟回复的严格事务身份仍不可证。历史 READ_TIMEOUT、DEVICE_ERROR 证据保留。 |
+| D405 与手眼 | 真实 RGB/CameraInfo、14张样本采集 `LIVE_PASS`；初版 `T_link4_camera` `PASS_WITH_LIMITATIONS` | 24 mm 方格、11张求解/3张留出；平移 [-72.36, 0.25, 94.52] mm、四元数 xyzw [-0.02442, 0.02067, -0.68875, 0.72429]。留出固定棋盘一致性 3.53 mm / 0.56° RMS，跨 Session 约6–7 mm；`sample_0013` 可疑。用户接受为初版，物理绝对精度未独立验证，标定优化暂时冻结。见[正式报告](real_operation/calibration/HANDEYE_INITIAL_RESULT_20261202.md)。 |
+| Workspace 基线 | `IMPLEMENTED` / `SOFTWARE_PASS`：URDF/Xacro、FK/IK、参数化 IDC 场景、任务可达性、全臂碰撞、RRT-Connect、多起点、shortcut/轨迹优化与 RViz/历史仿真 | 标准方法及仿真结果不是已成立的论文创新；未验证真实整机碰撞安全、RJ45 TCP 或任务成功率。 |
+| 专家程序、数据、训练 | 历史确定性固定轨迹拔出有实机证据；JetRover Dataset Schema/校验器 `IMPLEMENTED` / `SOFTWARE_PASS` | 视觉引导通用拔出专家、正式示教数据集、JetRover 专属 VLA checkpoint、后训练及 VLA 实机闭环均 `NOT_RUN`。Schema 不等于有效训练数据。 |
+
+**当前阻塞与路线：**工程 P1 为在厂商原驱动的唯一 RRC 串口所有者内最小化加入持续六路真实读回，保留官方机械臂/底盘控制路径；P2 验收原控制、真实反馈、错误标记与串口事务兼容。研究 R1 为公开数据集与预训练 VLA 的 State/Action Contract 调研；R2 为跨本体状态映射和动作重定向可行性；R3 为公开轨迹离线六自由度到五自由度转换；R4 为工作空间约束下的动作适配/规划；R5 为真实 IDC 操作验证。工程 P1/P2 与离线 R1–R3 可并行，但本轮均**未启动功能开发**。优先探索冻结权重、无 JetRover 后训练路线；自身示教与后训练为备选，历史 SmolVLA 文档中的“主推荐后训练”只代表当时判断。方法及模型选择待后续用户 Instruction。
+
+验收词汇：`IMPLEMENTED`=代码已实现；`SOFTWARE_PASS`=软件/模拟测试；`LIVE_PASS`=真实硬件通过；`PASS_WITH_LIMITATIONS`=限定条件下通过；`NOT_RUN`=未执行；`BLOCKED`=存在前置阻塞；`PLANNED`=计划。同一能力须同时注明实现层级和实机边界。
 
 ## 2026-12-02 增量：手眼初版外参与下一阶段
 
@@ -91,7 +108,7 @@ JetRover 假串口与隔离 ROS2 定向测试 **70 passed**，`cable_robot_contr
 
 该成果是模型接口与在线推理兼容性证明。状态使用未归一化的诊断零值，D405 只占一条被标记有效的基础相机槽；没有真实 JetRover state/action 映射、后训练、RL Token 训练、机器人执行或闭环验证。原 SmolVLA 环境与驱动未改动。下文 Stage 1 与 SmolVLA 结论继续保留其原证据边界。
 
-## 1. 当前结论
+## 1. 2026-11-26 历史结论
 
 **SmolVLA Stage 2：M1 已实测，M2/M3 已形成有边界的决策，M4 进入自身数据后训练准备。Stage 1：PASS_WITH_LIMITATIONS。** 已经通过真实观测→云端 GPU 推理→动作返回并记录的端到端实验，尚未通过 VLA 实际执行和反馈控制闭环。π₀.₅ Base 诊断部署已另行完成，两个模型都未建立可执行的 JetRover 本体映射。
 
@@ -143,7 +160,7 @@ Stage 1 实验客户端与服务端运行源码 `95621edcb758e653d42473958374802
 
 证据：[T5.3-C 历史实验](../workspace_analysis/docs/t5_3_c_robustness_shortcut.md)。不要在本轮模型语义审计中重写工作空间模块。
 
-## 3. 当前核心问题：模型语义与归一化
+## 3. 2026-11-26 模型语义与归一化审计
 
 ### JetRover 名义本体
 
@@ -267,7 +284,7 @@ deployment/local/
 
 ## 9. Stage 2 本轮结果（2026-11-26）
 
-工作基线 `abf447e8198f1ae2576049a177027f4e94f43604`，沿用原分支。本节是最新进展，第4节与专项分析第7节的待执行清单作为历史候选保留，后续优先按本节推进。
+工作基线 `abf447e8198f1ae2576049a177027f4e94f43604`，沿用原分支。本节记录当时进展；第4节与专项分析第7节的待执行清单作为历史候选保留。当前优先级以文首 2026-12-07 路线为准。
 
 - M1 COMPLETE：固定官方 normalization step 和完整 pre/postprocessor（CPU device override）运行成功，未加载模型。state零/非零/历史输入、action零/非零及完整链路检查均原样返回；两个隔离正控制变换断言通过。10项结构化检查。三组统计被加载但不匹配标准特征键，实际未使用。峰值RSS约744MiB。
 - 受管checkpoint哈希与原receipt完全相同，inventory `340a52a2b92f41fc9b8410bed0cd93743543bdb276e36125a74b73e0446add28`；原server配置只override device，无dataset_stats。52条历史diagnostics缺中间Tensor，不能逐次实证旧变换。Stage 1链路结论不变，动作物理语义仍unknown。

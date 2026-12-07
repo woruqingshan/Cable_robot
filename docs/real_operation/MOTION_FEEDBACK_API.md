@@ -1,5 +1,7 @@
 # JetRover 通用运动与真实反馈接口
 
+> **状态提示（2026-12-07）：**本页主要记录独立研究驱动的开发与当时的切换操作。2026-12-02 现场已验证多次 Jog/SET、真实六路读回及14张手眼采集；当日新持续反馈包曾运行。2026-12-07 只读核验时，厂商 `ros_robot_controller` 是 `/dev/rrc` 唯一拥有者，研究驱动未运行。以下所有“当前服务”“待实机部署”均是对应日期的历史快照，不可照抄 PID 或直接运行第二驱动。下一阶段目标是将持续真实读回最小化融入厂商驱动，保留原控制路径；不继续扩展本页独立 Motion API。见[当前开发状态](../DEVELOPMENT_STATUS.md)。
+
 **2026-12-02 修订，待实机部署：**新冻结包 `general_motion_cf2a5ae5c63b11fe7f9e1a846fb50b3f4cb13289_continuous` 已完成70项隔离软件测试、增量编译与40/40哈希校验，尚未替换当前服务。新逻辑对单次或连续读回错误只作无效样本与诊断记录，持续读取本轮其他 ID 和后续周期；没有错误次数暂停阈值。`pulse_state.raw_pulses` 仅代表当前完整有效六路；`last_valid_pulses`、`last_valid_response_received_at_ns` 与 `current_channel_valid` 用于显示逐路历史和有效性，历史值不参与 Jog。迟到或归属不确定的帧被记录并丢弃；由于协议没有请求序号，软件仍不声称严格证明内层采样新鲜度。下面关于 `PAUSED_NO_QUERY` 的文字属于旧冻结包历史行为。
 
 2026-12-01 现场更新：ID1 `STEP 20 / DUR 2.0` 已取得真实反馈512→516 Pulse，但约35秒后 ID3 查询在100 ms内无回复，采集器按既有门控暂停。原始证据见 `docs/DEVELOPMENT_STATUS.md` 顶部。当前运行服务 `idc-general-motion-manual-57c68695.service` 为旧冻结包，故障不会随源码更新消失。修订代码只使 `REPORTED` 后的反馈 gate 故障立即撤销运动授权；仍不自动重试、调大读超时或恢复旧会话。JetRover 定向软件测试68项通过，增量编译通过，新包 `general_motion_cc76032d4edcbb66046c92433a179ffe76eaa9b6_read_timeout_guard` 的40个文件哈希匹配，但未启动。要继续实机测试，须先确定并批准安全的新通信会话建立方式，核对唯一串口所有者、现场静止状态和新包哈希；仅重启进程本身不证明控制板内部已清除迟到回复。**不要在当前 `PAUSED/READ_TIMEOUT` 会话继续 Jog。**
