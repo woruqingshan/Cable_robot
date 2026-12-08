@@ -40,9 +40,13 @@ class RealObservationNode(Node):
             raise VLAError("INVALID_REAL_RUNTIME", "physical namespace and system clock required")
         self.add_on_set_parameters_callback(self._validate_clock_parameter)
         camera = param("camera_topic", "/depth_cam/rgb/image_raw")
+        wrist_camera_topic = param("wrist_camera_topic", "") or camera
+        environment_camera_topic = param("environment_camera_topic", "")
         joint = param("joint_state_topic", "/controller_manager/joint_states")
         gripper = param("gripper_state_topic", "")
-        if not camera.startswith("/") or not joint.startswith("/") or gripper and not gripper.startswith("/"):
+        if (not wrist_camera_topic.startswith("/") or environment_camera_topic and
+                (not environment_camera_topic.startswith("/") or environment_camera_topic == wrist_camera_topic)
+                or not joint.startswith("/") or gripper and not gripper.startswith("/")):
             raise VLAError("INVALID_SENSOR_TOPIC", "explicit absolute camera/state topics required")
         evidence_path = param("state_evidence_path", "")
         evidence_sha = param("state_evidence_sha256", "")
@@ -52,7 +56,15 @@ class RealObservationNode(Node):
             "scene_sha256": param("scene_sha256", ""),
             "model_id": param("model_id", "unregistered_model"),
             "instruction": param("instruction", "Observe the RJ45 workspace; do not execute actions."),
-            "camera_id": param("camera_id", "real_rgb")}
+            "camera_id": param("wrist_camera_id", "") or param("camera_id", "real_rgb")}
+        if context["camera_id"] not in ("real_rgb", "wrist_rgb"):
+            raise VLAError("INVALID_CAMERA_ID", "wrist camera must be wrist_rgb or explicit legacy real_rgb")
+        if environment_camera_topic and context["camera_id"] != "wrist_rgb":
+            raise VLAError("INVALID_CAMERA_ID", "dual-camera collection requires explicit wrist_camera_id=wrist_rgb")
+        environment_camera_id = param("environment_camera_id", "environment_rgb")
+        max_camera_skew_s = param("max_camera_skew_s", 0.05)
+        camera_time_semantics_verified = param("camera_time_semantics_verified", False)
+        environment_sync_policy = param("environment_sync_policy", "omit_unusable")
         if len(context["scene_sha256"]) != 64:
             raise VLAError("SCENE_IDENTITY_REQUIRED", "SHA256 of explicit real scene manifest required; unknown geometry is permitted")
         hz = param("observation_hz", 2.0)
@@ -60,9 +72,17 @@ class RealObservationNode(Node):
             raise VLAError("INVALID_RATE", "observation_hz must be in (0,30]")
         limits = RuntimeLimits(max_horizon=256, request_timeout_s=param("request_timeout_s", 30.0))
         self.core = RealObservationCore(state_topic=joint, gripper_topic=gripper, evidence=evidence,
-                                        limits=limits, **context)
+                                        limits=limits, environment_enabled=bool(environment_camera_topic),
+                                        environment_camera_id=environment_camera_id,
+                                        max_camera_skew_s=max_camera_skew_s,
+                                        camera_time_semantics_verified=camera_time_semantics_verified,
+                                        environment_sync_policy=environment_sync_policy, **context)
         self.recorder = RealRecorder(param("output_directory", "real_observations"), {
-            **context, "camera_topic": camera, "joint_state_topic": joint, "gripper_state_topic": gripper,
+            **context, "camera_topic": wrist_camera_topic, "environment_camera_topic": environment_camera_topic,
+            "environment_camera_id": environment_camera_id, "max_camera_skew_s": max_camera_skew_s,
+            "camera_time_semantics_verified": camera_time_semantics_verified,
+            "environment_sync_policy": environment_sync_policy,
+            "joint_state_topic": joint, "gripper_state_topic": gripper,
             "state_evidence_sha256": evidence_sha or None, "state_evidence": evidence,
             "limits": limits.model_dump(), "motion_status": "unknown"})
         self.camera = CameraRecordAdapter(self.recorder, sample_hz=param("sensor_record_hz", 2.0))
@@ -110,8 +130,11 @@ class RealObservationNode(Node):
             raise VLAError("INVALID_REAL_RUNTIME", "diagnostics must remain inside physical private namespace")
         self.status_publisher = self.create_publisher(String, "diagnostics", 10)
         self.subscriptions_owned = [
-            self.create_subscription(Image, camera, lambda m: self._sensor("image", m), qos_profile_sensor_data),
+            self.create_subscription(Image, wrist_camera_topic, lambda m: self._sensor("image", m), qos_profile_sensor_data),
             self.create_subscription(JointState, joint, lambda m: self._sensor("joints", m), qos_profile_sensor_data)]
+        if environment_camera_topic:
+            self.subscriptions_owned.append(self.create_subscription(Image, environment_camera_topic,
+                lambda m: self._sensor("environment_image", m), qos_profile_sensor_data))
         if gripper:
             self.subscriptions_owned.append(self.create_subscription(JointState, gripper,
                 lambda m: self._sensor("gripper", m), qos_profile_sensor_data))
@@ -148,6 +171,8 @@ class RealObservationNode(Node):
                     return
                 self.core.image(converted)
                 self.core.image_provenance.update(self.camera.provenance)
+            elif kind == "environment_image":
+                self.core.environment_image(message)
             else:
                 getattr(self.core, kind)(message)
         except Exception as exc:
@@ -220,6 +245,8 @@ class RealObservationNode(Node):
             stamp = observation.images[0].stamp.nanoseconds
             if self.last_image_stamp != stamp:
                 self.recorder.record(observation, {"image": self.core.image_provenance,
+                    "environment_image": getattr(self.core, "environment_image_provenance", None),
+                    "environment_pairing": getattr(getattr(self.core, "source", None), "environment_pairing", None),
                     "state_evidence": self.core.evidence, "motion_status": "unknown"})
                 self.sequence += 1
                 self.counts["valid"] += 1

@@ -57,6 +57,7 @@ class PolicyActionChunk(Identity):
     synthetic: bool
     horizon: NativeHorizon | None = None
     session_generation: int | None = Field(default=None, ge=0)
+    research_metadata: dict[str, Any] | None = None
 
     @model_validator(mode="after")
     def dimensions_and_timing(self):

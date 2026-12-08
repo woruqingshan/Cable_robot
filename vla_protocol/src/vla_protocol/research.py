@@ -3,6 +3,7 @@ from typing import Literal
 from pydantic import Field, model_validator
 from .profiles import StrictModel
 from .observation import Identity, JointPositions, GripperState, ImagePayload
+from .errors import VLAError
 
 class ResearchSource(StrictModel):
     profile_id: Literal["real_research_inspection_v1"] = "real_research_inspection_v1"
@@ -19,7 +20,7 @@ class ResearchObservation(Identity):
     instruction: str = Field(min_length=1,max_length=2048)
     joints: JointPositions
     gripper: GripperState
-    images: list[ImagePayload] = Field(min_length=1,max_length=1)
+    images: list[ImagePayload] = Field(min_length=1,max_length=2)
     feedback_report: dict
     conversion_evidence: dict
     timing_evidence: dict
@@ -27,6 +28,11 @@ class ResearchObservation(Identity):
 
     @model_validator(mode="after")
     def inspection_only(self):
+        cameras = [image.camera_id for image in self.images]
+        if len(set(cameras)) != len(cameras):
+            raise VLAError("INVALID_IMAGE", "duplicate camera IDs")
+        if set(cameras) not in ({"real_rgb"}, {"wrist_rgb"}, {"wrist_rgb", "environment_rgb"}):
+            raise VLAError("CAMERA_MAPPING_UNKNOWN", "research images require wrist_rgb with optional environment_rgb, or one legacy real_rgb")
         if self.capture_mode=="recorded_replay" and not self.replay_reference:raise ValueError("REPLAY_REFERENCE_REQUIRED")
         r=self.feedback_report;c=r.get("channels",[])
         if (not r.get("complete") or r.get("source_type")!="unknown" or r.get("canonical_observation_eligible") is not False

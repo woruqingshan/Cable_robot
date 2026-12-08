@@ -77,6 +77,7 @@ class RealObservationCore:
         self.state_topic, self.gripper_topic = state_topic, gripper_topic
         self.gripper_sample = None
         self.image_provenance = None
+        self.environment_image_provenance = None
         self.last_error = "WAITING_FOR_SENSORS"
 
     def clear_state(self):
@@ -142,6 +143,22 @@ class RealObservationCore:
             self.source.collector.parts.pop("image", None)
             self.image_provenance = None
             raise
+
+    def environment_image(self, message):
+        try:
+            converted = rgb_message(message)
+            accepted = self.source.environment_image(converted)
+        except Exception:
+            self.source.environment_history.clear()
+            self.environment_image_provenance = None
+            raise
+        if not accepted:
+            self.environment_image_provenance = None
+            return
+        self.environment_image_provenance = {
+            "original_encoding": message.encoding, "original_step": message.step,
+            "transport_encoding": "rgb8", "conversion": "bgr_to_rgb" if message.encoding == "bgr8" else "rgb_rows",
+            "source_stamp_ns": self.source.stamp(message).nanoseconds, "frame_id": message.header.frame_id}
 
     def snapshot(self, sequence, now_ros_ns):
         self.trust()

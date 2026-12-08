@@ -84,6 +84,8 @@ def wire_value(value):
         data.pop("horizon", None)
     if isinstance(value, PolicyActionChunk) and value.session_generation is None:
         data.pop("session_generation", None)
+    if isinstance(value, PolicyActionChunk) and value.research_metadata is None:
+        data.pop("research_metadata", None)
     if isinstance(value, ValidatedTrajectory) and value.trajectory is not None:
         data["trajectory"] = wire_value(value.trajectory)
     return data

@@ -9,6 +9,7 @@ def sample():
  d=observation().model_dump()
  for k in ['simulated','calibration_status','source_profile']:d.pop(k,None)
  d['gripper'].update(simulated=False,calibrated=False)
+ d['images'][0]['camera_id']='real_rgb'
  vals=d['joints']['positions']+[d['gripper']['position']]
  d['feedback_report']={'complete':True,'source_type':'unknown','canonical_observation_eligible':False,'channels':[dict(servo_id=i,raw_pulse=500,source_type='unknown',outer_frame_validated=True,error=None) for i in [1,2,3,4,5,10]]}
  d['conversion_evidence']={'positions':vals,'raw_pulses':[500]*6,'physical_calibrated':False}

@@ -90,7 +90,7 @@ def create_app(policy=None, limits: RuntimeLimits | None = None, config=None) ->
                 "session_generation": runner.generation, "inference_timeout_s": inference_timeout,
                 "protocol_extensions": ["native_actions_v1", "source_profiles_v1", "session_state_v1"],
                 "supported_native_action_spaces": policy.native_action_spaces,
-                "supported_robot_profiles": [] if policy.model_type == "pi05" else [ROBOT_PROFILE], "limits": limits.model_dump()}
+                "supported_robot_profiles": [] if policy.model_type in ("pi05", "pi05_libero") else [ROBOT_PROFILE], "limits": limits.model_dump()}
 
     async def read_body(request):
         content_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
@@ -134,6 +134,8 @@ def create_app(policy=None, limits: RuntimeLimits | None = None, config=None) ->
         from vla_protocol.research import ResearchObservation
         observation = codec.loads(data, ResearchObservation if research else Observation, limits)
         request_id = observation.request_id
+        if not research and policy.model_type == "pi05_libero":
+            raise VLAError("DIAGNOSTIC_ONLY", "LIBERO native controller actions have no JetRover execution mapping", request_id=request_id)
         if not app.state.started:
             if diagnostics:
                 diagnostics.error(request_id=request_id, code="POLICY_NOT_READY")
@@ -172,7 +174,7 @@ def create_app(policy=None, limits: RuntimeLimits | None = None, config=None) ->
             if diagnostics:
                 diagnostics.error(request_id=request_id, code=exc.code)
             token.cancelled.set()
-            if exc.code in ("CAMERA_MAPPING_MISSING", "CAMERA_MAPPING_UNKNOWN", "IMAGE_FEATURE_SHAPE_MISMATCH", "INVALID_TASK", "OBSERVATION_SOURCE_UNSUPPORTED", "INVALID_IMAGE", "DIAGNOSTIC_ONLY"):
+            if exc.code in ("CAMERA_MAPPING_MISSING", "CAMERA_MAPPING_UNKNOWN", "CAMERA_SYNC_INVALID", "STALE_OBSERVATION", "IMAGE_FEATURE_SHAPE_MISMATCH", "INVALID_TASK", "OBSERVATION_SOURCE_UNSUPPORTED", "INVALID_IMAGE", "DIAGNOSTIC_ONLY"):
                 exc.request_id = request_id
                 return JSONResponse(exc.report(), status_code=422)
             if exc.code == "POLICY_NOT_READY":

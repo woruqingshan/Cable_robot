@@ -3,6 +3,12 @@
 > 更新：2026-12-08｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
+## R1.7 云端研究服务与双相机配置（2026-12-08）
+
+本轮只使用 AutoDL `ssh -p 22541 root@connect.bjb2.seetacloud.com`，仓库 `/root/autodl-tmp/idc-vla/Cable_robot`、固定 Python `/root/autodl-tmp/idc-vla/venvs/pi05/bin/python`、LIBERO checkpoint `/root/autodl-fs/idc-vla/models/pi05_libero`、OpenPI `c1e40ac...`。当次 `nvidia-smi` 为 RTX 5090，模型实测 `cuda:0`；检查时 8005/8006 无监听，探针短时独占回环 `127.0.0.1:8006` 并在结束后关闭。Base 8005 未启动、未覆盖。完整命令、结果及约束见 [R1.7 报告](model_adaptation/05_Pi05_LIBERO_Dual_Camera_HTTP_R17.md)；旧端口/服务快照仍只适用于各自日期。
+
+新增服务配置 [`deployment/cloud/config/pi05_libero.research.example.yaml`](../deployment/cloud/config/pi05_libero.research.example.yaml)：`pi05_libero`、`research_inspection_enabled=true`、`camera_adapter.missing_environment_policy=duplicate_if_unusable`、`legacy_real_rgb_as_wrist=true`，仅供独立研究推理。`source_revision` 示例为 `null`，部署时应填入实际提交 SHA。ROS2 `RealObservationNode` 新参数 `wrist_camera_topic`（空时沿用 `camera_topic`）、`wrist_camera_id`（空时沿用 `camera_id`）、`environment_camera_topic`（默认空）、`environment_camera_id=environment_rgb`、`max_camera_skew_s=0.05`、`camera_time_semantics_verified=false`、`environment_sync_policy=omit_unusable`。启用环境相机须明确 `wrist_camera_id=wrist_rgb`；真实双路时钟语义经核验后才能设置 verified。现有 `max_observation_age_s=0.5`、`max_sync_skew_s=0.02` 不因双相机而放宽。小车本轮未登录或构建，硬件运行配置仍以将来的现场核验为准。
+
 ## 当前环境快照与版本边界（2026-12-07）
 
 | 对象 | 当前核验或最新可追溯记录 |

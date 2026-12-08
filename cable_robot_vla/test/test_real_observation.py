@@ -52,6 +52,47 @@ def test_real_roundtrip_and_original_stamps():
     assert obs.joints.stamp.nanoseconds == obs.images[0].stamp.nanoseconds == 10_000_000_000
 
 
+def test_optional_environment_pairing_and_degradation_without_wrist_state_relaxation():
+    now = [1.]
+    c = RealObservationCore(state_topic="/fixture/measured", evidence=evidence(),
+        scene_id="fixture_scene", scene_sha256="a"*64, model_id="fixture_model",
+        instruction="Fixture observation", robot_id="fixture_robot", camera_id="wrist_rgb",
+        environment_enabled=True, camera_time_semantics_verified=True, clock=lambda: now[0])
+    c.joints(joints()); c.image(image())
+    assert len(c.snapshot(0, 10_000_000_000).images) == 1
+    c.environment_image(image(ns=10_010_000_000))
+    paired = c.snapshot(1, 10_020_000_000)
+    assert [im.camera_id for im in paired.images] == ["wrist_rgb", "environment_rgb"]
+    assert c.source.environment_pairing["camera_to_camera_skew_s"] == pytest.approx(.01)
+    c.environment_image(image(ns=10_010_000_000))
+    assert len(c.snapshot(2, 10_020_000_000).images) == 1
+    assert c.source.environment_pairing["reason"] == "environment_missing"
+    c.environment_image(image(ns=10_100_000_000))
+    assert len(c.snapshot(3, 10_020_000_000).images) == 1
+    assert c.source.environment_pairing["reason"] == "camera_skew_exceeded"
+    c.joints(joints(ns=9_970_000_000))
+    c.image(image())
+    with pytest.raises(VLAError) as err:
+        c.snapshot(4, 10_020_000_000)
+    assert err.value.code == "OBSERVATION_SKEW"
+
+
+def test_environment_unverified_or_stale_never_blocks_wrist_by_default():
+    now = [1.]
+    c = RealObservationCore(state_topic="/fixture/measured", evidence=evidence(),
+        scene_id="fixture_scene", scene_sha256="a"*64, model_id="fixture_model",
+        instruction="Fixture observation", robot_id="fixture_robot", camera_id="wrist_rgb",
+        environment_enabled=True, clock=lambda: now[0])
+    c.joints(joints()); c.image(image()); c.environment_image(image(ns=10_005_000_000))
+    assert len(c.snapshot(0, 10_000_000_000).images) == 1
+    assert c.source.environment_pairing["reason"] == "camera_time_semantics_unverified"
+    c.source.camera_time_semantics_verified = True
+    now[0] = 1.6
+    c.joints(joints(ns=10_100_000_000)); c.image(image(ns=10_100_000_000))
+    assert len(c.snapshot(1, 10_100_000_000).images) == 1
+    assert c.source.environment_pairing["reason"] == "environment_stale"
+
+
 def test_bgr_rows_are_explicitly_converted_without_changing_stamp():
     original=image(encoding="bgr8"); converted=rgb_message(original)
     assert converted.data == bytes([1,2,3,4,5,6])

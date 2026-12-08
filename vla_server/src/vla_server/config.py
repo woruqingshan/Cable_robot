@@ -6,6 +6,7 @@ from pydantic import Field, model_validator
 from vla_protocol.profiles import StrictModel, Identifier, RuntimeLimits
 from vla_protocol.errors import VLAError
 from .observation_adapter import ModelFeatureSpec
+from .libero_camera import LiberoCameraConfig
 
 
 class NativeActionSpec(StrictModel):
@@ -26,9 +27,10 @@ class NativeActionSpec(StrictModel):
 
 
 class PolicyConfig(StrictModel):
-    type: Literal["mock", "fake", "smolvla", "pi05"] = "mock"
+    type: Literal["mock", "fake", "smolvla", "pi05", "pi05_libero"] = "mock"
     feature_spec: ModelFeatureSpec | None = None
     native_spec: NativeActionSpec | None = None
+    camera_adapter: LiberoCameraConfig | None = None
     fake_horizon: int = Field(default=50, ge=1, le=256)
     fake_dimension: int = Field(default=7, ge=1, le=256)
     fake_delay_s: float = Field(default=0.0, ge=0, le=60)
@@ -61,6 +63,12 @@ class PolicyConfig(StrictModel):
         missing = [name for name in fields if getattr(self, name) is None]
         if missing:
             raise VLAError("DEPLOYMENT_UNRESOLVED", "resolve and verify π₀.₅ settings: " + ", ".join(missing))
+
+    def require_pi05_libero_pins(self):
+        fields = ("openpi_checkout", "openpi_revision", "openpi_data_home", "checkpoint_path", "native_spec", "camera_adapter")
+        missing = [name for name in fields if getattr(self, name) is None]
+        if missing:
+            raise VLAError("DEPLOYMENT_UNRESOLVED", "resolve and verify LIBERO settings: " + ", ".join(missing))
 
 
 class ServiceTiming(StrictModel):

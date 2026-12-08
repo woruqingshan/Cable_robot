@@ -1,0 +1,37 @@
+# Separate loopback research service. Never exposes LIBERO controller commands for execution.
+schema_version: 1
+host: 127.0.0.1
+port: 8006
+source_revision: null
+research_inspection_enabled: true
+policy:
+  type: pi05_libero
+  openpi_checkout: /root/autodl-tmp/idc-vla/third_party/openpi-RLT
+  openpi_revision: c1e40ac360185778c98cf20da2820e22d2d415e7
+  openpi_data_home: /root/autodl-tmp/idc-vla/cache/openpi
+  checkpoint_path: /root/autodl-fs/idc-vla/models/pi05_libero
+  device: cuda
+  offline: true
+  camera_adapter:
+    wrist_required: true
+    environment_optional: true
+    missing_environment_policy: duplicate_if_unusable
+    max_camera_skew_s: 0.05
+    max_observation_age_s: 0.5
+    legacy_real_rgb_as_wrist: true
+  native_spec:
+    space_id: pi05_libero_osc_pose_native_v1
+    channels: [delta_x, delta_y, delta_z, delta_axis_angle_x, delta_axis_angle_y, delta_axis_angle_z, gripper_command]
+    units: [controller_input, controller_input, controller_input, controller_input, controller_input, controller_input, controller_input]
+    semantics: unknown
+    step_s: 0.05
+    processor_id: official_openpi_pi05_libero_v1
+    normalization_id: libero_quantile_checkpoint_stats_v1
+    semantics_source: "Research-only 20 Hz LIBERO evaluation timing assumption; training interval unknown; no JetRover execution semantics."
+limits:
+  max_horizon: 64
+  request_timeout_s: 120.0
+timing:
+  inference_timeout_s: 120.0
+  startup_timeout_s: 180.0
+  warmup_timeout_s: 60.0

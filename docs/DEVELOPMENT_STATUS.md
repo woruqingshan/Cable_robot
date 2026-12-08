@@ -3,6 +3,16 @@
 > 更新：2026-12-08｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## R1.7 增量：可选双相机协议与 LIBERO 云端推理（2026-12-08）
+
+`IMPLEMENTED` / `SOFTWARE_PASS`：研究协议可接收明确角色的单腕部或腕部+环境 RGB；旧 `real_rgb` 单图仍可读，LIBERO Backend 只在显式开关下将其当作腕部。ROS2 观测节点新增可选环境相机订阅与最多8帧的最近邻缓存，腕部/状态原有0.5秒时效与20毫秒差阈值不变，环境相机独立初始50毫秒窗口；过期、重复/倒退、不同步或时钟语义未核验时默认省略并记录原因。云端按角色绑定官方双视觉槽；单图复制仅在模型输入构建阶段发生，保留来源及降级证据。新增独立 `pi05_libero` 研究 Backend，原 Base 后端及既有 `/v1/infer` 安全门控保持；LIBERO 的 `/v1/infer` 为 `422 DIAGNOSTIC_ONLY`。
+
+`GPU_PASS`（**离线 HTTP、非 JetRover 实机**）：AutoDL RTX 5090 上，固定官方 LIBERO 权重、同 checkpoint 的 quantile 统计与官方 Policy 实际加载。临时回环8006的 `/v1/inspect` 在历史腕部图单图复制模式和“历史腕部图+合成外部图”模式均返回完整有限 `[10,7]`。首次请求 HTTP RTT 21.689秒/Policy 21.623秒（含编译），第二次0.219秒/0.122秒；不将单次后续值视为稳态分布。动作保留原值、六维 JetRover 映射未开发；八维 State 为明确的诊断零值，固定配置的动作预测不使用其数值。`time_offsets_s` 是研究用20 Hz评估占位，训练动作周期仍未知。详细技术、测试与运行边界见 [R1.7 专项报告](model_adaptation/05_Pi05_LIBERO_Dual_Camera_HTTP_R17.md)。
+
+AutoDL 固定环境的协议/服务/采集核心回归 **145 passed**；ROS2 节点级测试因该环境无 `rclpy` 未运行，不能算软件通过或硬件失败。
+
+真实 JetRover 腕部相机采集、环境相机接入、两相机时间同步、JetRover→AutoDL SSH 联调、机械臂运动本轮均为 `NOT_RUN — Deferred by user; JetRover unavailable. Requires separate authorization.` 下一轮实机需分别核验两路 frame ID/源采集时间与时钟域、相机间实际 skew、腕部-真实反馈 skew、掉帧/重复帧降级、2图请求大小、隧道延迟和身份关联。R2-A 现有可靠的**模型研究输出接口**，尚无物理可执行动作或跨本体可行性结论。本轮到此停止，不进入 R2-A/R2-B。
+
 ## R1.6 增量：π₀.₅-LIBERO 真实 GPU 推理（2026-12-08）
 
 `PASS_WITH_LIMITATIONS`：AutoDL 新实例 RTX 5090 / JAX CUDA 0.5.3 已运行 GPU JIT；官方 `pi05_libero` checkpoint 的16个对象共12,439,085,481字节，统计 SHA256 与 R1.5 官方文件一致。固定 openpi-RLT `c1e40ac` 的 `create_trained_policy()` 完整恢复 LIBERO 权重，在 `cuda:0` 执行真实推理并返回有限的 `10×7` 动作。第二次受控运行加载37.76秒、首次编译/推理20.96秒，随后五次约0.060–0.073秒；JAX 分配峰值约7.14 GB，`nvidia-smi` 采样最高约8812 MiB。Base checkpoint、原有后端和 JetRover 均未改动。完整证据与动作样本见 [R1.6 专项报告](model_adaptation/04_Pi05_LIBERO_Real_GPU_R16.md)。
