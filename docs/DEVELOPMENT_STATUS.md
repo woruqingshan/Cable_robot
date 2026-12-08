@@ -3,6 +3,16 @@
 > 更新：2026-12-08｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## 当前增量：R2-D 厂商模型与 R1.7-Live 真实 Shadow（2026-12-08）
+
+正式实验冻结 SHA `c30dafb6d6c20d40b242c6b6bdcf02fb41292c61`，GitHub、JetRover、AutoDL checkout 与运行中 LIBERO 服务 `source_revision` 已四方核对。JetRover 使用**本次获单独授权的临时只读厂商反馈候选**独占 RRC；原厂整车 `start_app_node.service` 已临时停止，未改永久开机配置，也未发送运动。D405 单腕图像与真实六路原始反馈已构成 `ResearchObservation`，经 SSH 隧道送 AutoDL RTX 5090 官方 π₀.₅-LIBERO `/v1/inspect`；`/v1/infer` 保持 `422 DIAGNOSTIC_ONLY`。历史 R1.7/R2 段落中的“JetRover 暂不可用/真实联调 NOT_RUN”仅指各段发生时，**已由本节实测更新**。
+
+R2-D `REAL_VENDOR_MODEL_SOFTWARE_PASS`：使用实际厂商 Xacro、PyKDL、五关节 URDF，已知 FK、零增量、warm-start、小平移/旋转通过，强姿态、远位置和超限目标被拒绝；厂商模型 FK 回归33项、R2定向13项通过。真实原厂只读服务六路 Pulse 完整，但单次顺序组读跨50.84 ms、无设备时戳；名义 Pulse→rad 不等于物理关节标定。R1.7 离线动作在该 q0 和未标定帧假设下均首步 IK 拒绝，不代表真实任务不可行。
+
+R1.7-Live `LIVE_FEEDBACK_PASS / LIVE_CAMERA_PASS / LIVE_CLOUD_INFERENCE_PASS`：35.54秒连续实验，41/41有效观测得到身份匹配、完整有限 `[10,7]` GPU 响应；另15次观测候选因原始报告过期、序号复用或接收时差超过20 ms被拒绝。稳定 RTT 均值/P95 `0.319/0.372 s`，云端推理均值/P95 `0.113/0.136 s`；首次编译请求约22.1秒。单腕图在云端明确复制为 `duplicated_single_wrist`，**无真实环境相机**。R2 Shadow `PASS_WITH_LIMITATIONS`：41次本地实际 URDF 计算，各模式6次完整十步，32次首步拒绝，其余在第5或第7步拒绝；无物理执行、无连续路径安全证明。云端仍使用八维诊断零 State，真实反馈已传输并用于本地 q0，**没有参与模型状态条件化**。完整运行身份、误差、测试与原始数据位置见[本轮报告](model_adaptation/07_JetRover_Real_Model_R2D_and_R17_Live.md)。
+
+当前仍 `NOT_RUN`：外部环境相机、设备级双相机/图像状态同步标定、RJ45 TCP、源/目标坐标映射、关节物理零点与方向、真实运动执行。`PHYSICAL_MOTION_NOT_RUN`。下一轮如需小幅运动，必须另行核验可运动厂商 bringup 的启动风险与唯一 RRC 所有权，并在现场授权后单独验收；不能把当前只读进程或十步 Shadow 候选当作可执行控制。当前优先保持 R1.7/R2 研究输出和执行器分离，本轮不进入 R3/R4。
+
 ## R2 增量：冻结 LIBERO 动作离线跨本体重定向（2026-12-08）
 
 起点原分支 HEAD `a97fccebb1b3b0c4fa49e7cdcf5f6786b155cec7`；本轮不连接 JetRover、不运行真实控制器、不改 R1.7 模型/协议或现有执行门控。R2-A `IMPLEMENTED / SOFTWARE_PASS`：已建立严格的 R1.7 完整 `[10,7]`、OpenPI/checkpoint/processor/统计身份核验，保留原生值并复现 Robosuite v1.4.1 前六维裁剪、平移/轴角缩放、基座增量及旋转左乘、夹爪正闭负开符号语义。固定哈希原厂函数对22行动作进行数值比较，缩放和平移差0，旋转矩阵最大差 `1.3215e-7`。R1.7 时间偏移仍是研究假设，不被解释为训练周期或实机执行时间。

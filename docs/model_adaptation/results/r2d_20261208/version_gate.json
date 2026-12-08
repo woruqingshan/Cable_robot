@@ -1,0 +1,37 @@
+{
+  "repository": "woruqingshan/Cable_robot",
+  "branch": "feat/real-operation-pipeline",
+  "test_commit": "c30dafb6d6c20d40b242c6b6bdcf02fb41292c61",
+  "github_branch_head": "c30dafb6d6c20d40b242c6b6bdcf02fb41292c61",
+  "jetrover_checkout_head": "c30dafb6d6c20d40b242c6b6bdcf02fb41292c61",
+  "autodl_checkout_head": "c30dafb6d6c20d40b242c6b6bdcf02fb41292c61",
+  "jetrover_runtime_source": {
+    "inspection_client": "repository deployment/local/stage1_inspection.py at test_commit, run directly with repository PYTHONPATH",
+    "feedback_mode": "read_only_vendor_candidate_single_rrc_owner",
+    "feedback_unit": "idc-r2d-readonly-feedback-3204019.service",
+    "feedback_node_pid_at_audit": 11365,
+    "feedback_node_sha256": "9cc19d0e640fabdcc92b63a559a01f119d949b2a687f2eafeacc0c0cc088412a",
+    "feedback_module_sha256": "e1daef9a9ea7cdd49a2847822ddc82936127c5bd0e8c50cb9870e34b538fa175",
+    "camera_launch": "repository camera/ros2/d405_bringup/launch/d405.launch.py via project overlay",
+    "rrc_device": "/dev/rrc -> /dev/ttyACM0",
+    "rrc_usb_serial": "5A25000846"
+  },
+  "autodl_runtime_source": {
+    "server_pid_at_audit": 20975,
+    "server_source_revision": "c30dafb6d6c20d40b242c6b6bdcf02fb41292c61",
+    "server_source_path": "/root/autodl-tmp/idc-vla/Cable_robot/vla_server/src",
+    "server_config_sha256": "893cbe04e6e4acba486b63df9d4e5db389a76049fac1e7b93b65f465e15350eb",
+    "python": "/root/autodl-tmp/idc-vla/venvs/pi05/bin/python",
+    "openpi_revision": "c1e40ac360185778c98cf20da2820e22d2d415e7",
+    "checkpoint_params_metadata_sha256": "303a4e354814928e1d29b75e310f2c1ac7e7e29b62f48395b631045ca1cffc73",
+    "normalization_sha256": "b3a44bb2810436fb62917decaea58bd4d9110255df527dea21e8fd40c960bd84",
+    "gpu": "NVIDIA GeForce RTX 5090",
+    "host": "127.0.0.1",
+    "port": 8006
+  },
+  "protocol_version": "ResearchObservation schema_version=1; pi05_libero_osc_pose_native_v1 [10,7]",
+  "tunnel": "JetRover 127.0.0.1:18006 -> AutoDL 127.0.0.1:8006 via verified SSH host key",
+  "execution_enabled": false,
+  "physical_motion_not_run": true,
+  "runtime_pids_are_snapshot_only": true
+}

@@ -3,6 +3,16 @@
 > 更新：2026-12-08｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
+## R2-D + R1.7-Live 双端环境快照（2026-12-08）
+
+正式测试冻结 Git `c30dafb6d6c20d40b242c6b6bdcf02fb41292c61`，GitHub、JetRover、AutoDL 和 LIBERO `/health.source_revision` 一致；提交交接链 `7a8a44c→3204019→199aaa8→c30dafb`，见[专项报告](model_adaptation/07_JetRover_Real_Model_R2D_and_R17_Live.md)。此处的服务、PID 和端口是当时快照，不是永久部署。
+
+JetRover `ssh ubuntu@jetrover`，仓库 `/home/ubuntu/zsy_projects/Cable_robot`；ROS2 `/opt/ros/humble/setup.bash`、厂商 `/home/ubuntu/ros2_ws/install/setup.bash`、项目相机 overlay `/home/ubuntu/zsy_projects/runtime/ros2_overlay/install/setup.bash`。本次经单独授权停止原厂 `start_app_node.service`，只读候选 `/home/ubuntu/zsy_projects/runtime/vendor_feedback_candidate_task02_readonly/install` 由临时 `idc-r2d-readonly-feedback-3204019.service` 启动；候选不注册运动订阅，唯一持有 `/dev/rrc→/dev/ttyACM0`。D405 独立临时 `idc-r17-d405-camera-3204019.service` 使用项目 `d405_bringup`，RGB `/d405/wrist/color/image_rect_raw`，六路原始报告 `/idc_vla/real/raw_feedback`、状态 `/idc_vla/real/feedback/status`。本轮记录 RGB `848×480 rgb8` / `wrist_color_optical_frame`，反馈约10 Hz。当前只读部署**不具原厂整车运动控制能力**；恢复原厂完整 bringup 可能运行 `init_pose`，不得自动恢复。
+
+JetRover `/usr/bin/python3` 为 ROS2 Humble 兼容环境，含 PyKDL、xacro、SciPy；`urdf_parser_py` 来自 `/home/ubuntu/zsy_projects/runtime/python`。从仓库根目录运行只读 Shadow 客户端时，`PYTHONPATH` 需包含 `cable_robot_vla`、`vla_protocol/src`、`workspace_analysis/src`、上述 `runtime/python`。客户端入口 [`deployment/local/stage1_inspection.py`](../deployment/local/stage1_inspection.py) 使用 `--camera-id wrist_rgb --shadow-r2 --expected-policy-type pi05_libero --expected-native-space pi05_libero_osc_pose_native_v1 --expected-shape 10 7`，默认 Shadow 主机接收配对阈值20 ms；实际原始记录在 `/home/ubuntu/zsy_projects/data/experiments/r17_live_20261208/`，仓库不保存大图或完整 JSON。厂商 Xacro/IK 离线工具在 [`r2_vendor_model_probe.py`](../workspace_analysis/experiments/r2_vendor_model_probe.py)，实际厂商模型、原始和展开哈希见专项结果。只读原厂六路服务工具在 [`vendor_servo_snapshot.py`](../deployment/local/vendor_servo_snapshot.py)；它的顺序组读没有设备时间戳，不替代带原始帧的连续反馈 Topic。
+
+AutoDL `ssh -p 22541 root@connect.bjb2.seetacloud.com`，仓库 `/root/autodl-tmp/idc-vla/Cable_robot`，独立 `/root/autodl-tmp/idc-vla/venvs/pi05/bin/python`、OpenPI `c1e40ac...`、checkpoint `/root/autodl-fs/idc-vla/models/pi05_libero`，本次 GPU RTX 5090。独立配置 `/root/autodl-tmp/idc-vla/runs/r2d_r17_live_20261208/pi05_libero.yaml`（SHA256 `893cbe04...`）把 `source_revision` 固定到实验提交，服务仅绑定 `127.0.0.1:8006`；Base 环境与端口未修改。JetRover 经已核验 Host Key 的 SSH 隧道 `127.0.0.1:18006→AutoDL 127.0.0.1:8006`，仅供诊断。实验时配置文件、运行进程及 checkpoint 身份均已核对；重用前再次执行 Git、`/health`、RRC 所有者及端口检查。AutoDL 外网 shell 如需 GitHub，按实际需要加载 `/root/autodl-tmp/idc-vla/runs/bootstrap/use_proxy.sh`，不记录代理凭证。
+
 ## R1.7 云端研究服务与双相机配置（2026-12-08）
 
 本轮只使用 AutoDL `ssh -p 22541 root@connect.bjb2.seetacloud.com`，仓库 `/root/autodl-tmp/idc-vla/Cable_robot`、固定 Python `/root/autodl-tmp/idc-vla/venvs/pi05/bin/python`、LIBERO checkpoint `/root/autodl-fs/idc-vla/models/pi05_libero`、OpenPI `c1e40ac...`。当次 `nvidia-smi` 为 RTX 5090，模型实测 `cuda:0`；检查时 8005/8006 无监听，探针短时独占回环 `127.0.0.1:8006` 并在结束后关闭。Base 8005 未启动、未覆盖。完整命令、结果及约束见 [R1.7 报告](model_adaptation/05_Pi05_LIBERO_Dual_Camera_HTTP_R17.md)；旧端口/服务快照仍只适用于各自日期。

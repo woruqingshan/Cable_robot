@@ -1,0 +1,114 @@
+{
+  "run_path": "/home/ubuntu/zsy_projects/data/experiments/r17_live_20261208/run_20261208T070151Z_252e7e2e05a9403fb674accbb0c99d4e",
+  "duration_s": 35.54364621600007,
+  "camera_hz": 21.99941260863667,
+  "feedback_status_hz": 9.106170397459724,
+  "observation_count": 41,
+  "response_count": 41,
+  "response_success_fraction": 1.0,
+  "request_ids_match": true,
+  "shadow_count": 41,
+  "all_actions_shape_10x7": true,
+  "all_actions_finite": true,
+  "camera_modes": {
+    "duplicated_single_wrist": 41
+  },
+  "state_source_modes": {
+    "synthetic_diagnostic_zero_8d_not_real_panda_or_jetrover": 41
+  },
+  "host_receive_pair_skew_ms": {
+    "mean": 6.228147195132606,
+    "p50": 5.700673000319512,
+    "p95": 15.05651300021782,
+    "max": 19.48140600006809
+  },
+  "rtt_s": {
+    "mean": 0.3191322778048277,
+    "p50": 0.3168661360000442,
+    "p95": 0.37222526699997616,
+    "max": 0.4492111719996501
+  },
+  "model_inference_s": {
+    "mean": 0.11260041331009167,
+    "p50": 0.10601532785221934,
+    "p95": 0.1360853910446167,
+    "max": 0.18754061311483383
+  },
+  "encoding_s": {
+    "mean": 0.010409665902465705,
+    "p50": 0.010715083999912167,
+    "p95": 0.015155177999986336,
+    "max": 0.015778459000102885
+  },
+  "errors": [
+    {
+      "kind": "observation_error",
+      "message": "STALE_HOST_TRANSACTION",
+      "count": 7
+    },
+    {
+      "kind": "observation_error",
+      "message": "RAW_SEQUENCE_REUSED",
+      "count": 4
+    },
+    {
+      "kind": "observation_error",
+      "message": "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED",
+      "count": 4
+    }
+  ],
+  "policy_identity": {
+    "policy_type": "pi05_libero",
+    "policy_version": "official_openpi_libero_research_v1",
+    "framework_revision": "c1e40ac360185778c98cf20da2820e22d2d415e7",
+    "checkpoint_revision": "303a4e354814928e1d29b75e310f2c1ac7e7e29b62f48395b631045ca1cffc73",
+    "processor_id": "official_openpi_pi05_libero_v1",
+    "normalization_id": "libero_quantile_checkpoint_stats_v1"
+  },
+  "first_observation_feedback_sequence": 2086426920527,
+  "last_observation_feedback_sequence": 2086426920852,
+  "shadow_modes": {
+    "source_faithful": {
+      "completed_steps": {
+        "0": 32,
+        "5": 2,
+        "10": 6,
+        "7": 1
+      },
+      "first_failure_index": {
+        "0": 32,
+        "5": 2,
+        "None": 6,
+        "7": 1
+      },
+      "first_failure_reasons": {
+        "POSITION_RESIDUAL_EXCEEDED": 34,
+        "POSITION_RESIDUAL_EXCEEDED,ORIENTATION_RESIDUAL_EXCEEDED": 1
+      },
+      "mean_conversion_elapsed_s": 0.09163570082925683
+    },
+    "tool_local": {
+      "completed_steps": {
+        "0": 32,
+        "5": 2,
+        "10": 6,
+        "7": 1
+      },
+      "first_failure_index": {
+        "0": 32,
+        "5": 2,
+        "None": 6,
+        "7": 1
+      },
+      "first_failure_reasons": {
+        "POSITION_RESIDUAL_EXCEEDED": 34,
+        "POSITION_RESIDUAL_EXCEEDED,ORIENTATION_RESIDUAL_EXCEEDED": 1
+      },
+      "mean_conversion_elapsed_s": 0.07922606565855347
+    }
+  },
+  "scope": "live_research_shadow_no_execution",
+  "physical_motion_not_run": true,
+  "feedback_sequences_strict_increasing": true,
+  "all_feedback_complete": true
+}
