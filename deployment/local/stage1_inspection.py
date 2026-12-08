@@ -86,23 +86,23 @@ def main():
       validate_candidate(result.candidate,policy_type=a.expected_policy_type,native_space=a.expected_native_space,shape=a.expected_shape)
       data=result.candidate.model_dump();data.update(round_trip_s=result.round_trip_s,encoding_s=result.encoding_s);results.append(data)
       with (r.path/'inference_responses.jsonl').open('a') as f:f.write(json.dumps(data)+'\n')
-     if a.shadow_r2:
-      q0=shadow_model.validate_q(result.observation.joints.positions)
-      source_T0=shadow_fk(q0)
-      rows={mode:retarget_offline(result.candidate.model_dump(),shadow_ik,q0,source_T0,np.eye(4),mode=mode)
-            for mode in ('source_faithful','tool_local')}
-      evidence={'request_id':result.observation.request_id,'observation_seq':result.observation.observation_seq,
-                'feedback_sequence':result.observation.feedback_report['sequence'],
-                'source_type':result.observation.feedback_report['source_type'],
-                'q0_nominal_rad':q0.tolist(),'model_metadata':shadow_model.metadata(),
-                'source_pose_assumption':'source_T0_equals_uncalibrated_JetRover_EE_pose',
-                'frame_map_assumption':'identity_unmeasured','tcp_assumption':'EE_equals_TCP_unmeasured',
-                'offline_only':True,'research_only':True,'hardware_validated':False,'physical_motion_not_run':True,
-                'results':rows}
-      (r.path/f'shadow_{result.observation.observation_seq:06d}.json').write_text(json.dumps(evidence,indent=2)+'\n')
-      shadow_results.append({'request_id':evidence['request_id'],'observation_seq':evidence['observation_seq'],
-                             'modes':{mode:{'completed_steps':row['completed_steps'],'first_failure_index':row['first_failure_index']}
-                                      for mode,row in rows.items()}})
+      if a.shadow_r2:
+       q0=shadow_model.validate_q(result.observation.joints.positions)
+       source_T0=shadow_fk(q0)
+       rows={mode:retarget_offline(result.candidate.model_dump(),shadow_ik,q0,source_T0,np.eye(4),mode=mode)
+             for mode in ('source_faithful','tool_local')}
+       evidence={'request_id':result.observation.request_id,'observation_seq':result.observation.observation_seq,
+                 'feedback_sequence':result.observation.feedback_report['sequence'],
+                 'source_type':result.observation.feedback_report['source_type'],
+                 'q0_nominal_rad':q0.tolist(),'model_metadata':shadow_model.metadata(),
+                 'source_pose_assumption':'source_T0_equals_uncalibrated_JetRover_EE_pose',
+                 'frame_map_assumption':'identity_unmeasured','tcp_assumption':'EE_equals_TCP_unmeasured',
+                 'offline_only':True,'research_only':True,'hardware_validated':False,'physical_motion_not_run':True,
+                 'results':rows}
+       (r.path/f'shadow_{result.observation.observation_seq:06d}.json').write_text(json.dumps(evidence,indent=2)+'\n')
+       shadow_results.append({'request_id':evidence['request_id'],'observation_seq':evidence['observation_seq'],
+                              'modes':{mode:{'completed_steps':row['completed_steps'],'first_failure_index':row['first_failure_index']}
+                                       for mode,row in rows.items()}})
     except Exception as e:errors.append({'at':time.time(),'inference_error':str(e)})
    if now>=next_sample and now-start<a.seconds and not (client and client.busy):
     next_sample=now+.5
