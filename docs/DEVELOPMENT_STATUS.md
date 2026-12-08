@@ -3,6 +3,14 @@
 > 更新：2026-12-08｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## 当前增量：R2-E 跨本体离线失败归因（2026-12-08）
+
+在 JetRover 实际厂商 Xacro/PyKDL CPU 环境，逐 Request ID 核验 41 组原始观测、官方 π₀.₅-LIBERO `[10,7]` 响应和原始 Shadow，冻结配置双模式重放均精确复现：6 组完整、32 组首步拒绝、2 组第 5 步拒绝、1 组第 7 步。`BASELINE_REPRODUCED / REAL_VENDOR_MODEL_ANALYSIS_PASS`；测试 integration 57 passed、core 15 passed。原始图像与完整日志仍在 JetRover 仓库外。
+
+`KINEMATIC_SENSITIVITY_PASS / IK_ABLATION_PASS`：首步失败 31/32 仅位置残差超 5 mm，1/32 同时姿态超限。通过/失败组源平移增量中位 4.87/23.71 mm；joint3 的 41 个实际 q0 均距名义 URDF 上限约 0.025–0.037 rad，20/32 首步失败候选触该边界。固定目标换合法 seed 仍 9/41 首步通过；反事实 joint3 内移并重构目标为 12/41，不能解释成实际运动。Position-only 首步 41/41 通过，但 29/41 姿态误差超过 0.10 rad；降低姿态权重后首步 17/41，通过预算 30→300 和多 seed 不变。5→10 mm 容差仅把原候选重标记为 9→18 个通过。原始 5 mm 基线未改。
+
+`FRAME_MAPPING_ANALYSIS_PASS / PASS_WITH_LIMITATIONS`：现有单位映射且源/目标初始朝向一致，使两模式首步参考目标相同；后续真实数据逐步目标位置最多差约 3.10 mm，但完成分布仍相同。合成坐标旋转下两模式目标位置相差 12–33 mm，证明一般不等价。真实源/目标帧、RJ45 TCP、训练时间语义、Workspace/碰撞与实机执行仍未验证；`PHYSICAL_MOTION_NOT_RUN`。详见 [R2-E 专项报告](model_adaptation/08_R2E_Retargeting_Failure_Analysis.md)及其脱敏指标和六张图。下一阶段 R3 应优先研究五自由度任务空间投影、任务轴约束和姿态松弛；本轮没有实现 R3 Adapter，也没有修改模型、协议、驱动或求解器。
+
 ## 当前增量：R2-D 厂商模型与 R1.7-Live 真实 Shadow（2026-12-08）
 
 正式实验冻结 SHA `c30dafb6d6c20d40b242c6b6bdcf02fb41292c61`，GitHub、JetRover、AutoDL checkout 与运行中 LIBERO 服务 `source_revision` 已四方核对。JetRover 使用**本次获单独授权的临时只读厂商反馈候选**独占 RRC；原厂整车 `start_app_node.service` 已临时停止，未改永久开机配置，也未发送运动。D405 单腕图像与真实六路原始反馈已构成 `ResearchObservation`，经 SSH 隧道送 AutoDL RTX 5090 官方 π₀.₅-LIBERO `/v1/inspect`；`/v1/infer` 保持 `422 DIAGNOSTIC_ONLY`。历史 R1.7/R2 段落中的“JetRover 暂不可用/真实联调 NOT_RUN”仅指各段发生时，**已由本节实测更新**。

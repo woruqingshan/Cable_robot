@@ -2802,6 +2802,39 @@
       "level": "integration",
       "requires": [],
       "artifacts": []
+    },
+    "test_r2e_failure_analysis.py::test_missing_original_run_rejected": {
+      "level": "integration", "requires": [], "artifacts": []
+    },
+    "test_r2e_failure_analysis.py::test_mismatched_request_identity_rejected": {
+      "level": "integration", "requires": [], "artifacts": []
+    },
+    "test_r2e_failure_analysis.py::test_real_41_request_alignment_and_baseline": {
+      "level": "integration", "requires": [], "artifacts": []
+    },
+    "test_r2e_failure_analysis.py::test_vendor_fk_ik_known_reachable": {
+      "level": "integration", "requires": [], "artifacts": []
+    },
+    "test_r2e_failure_analysis.py::test_near_limit_q_and_seed_diagnostics": {
+      "level": "integration", "requires": [], "artifacts": []
+    },
+    "test_r2e_failure_analysis.py::test_position_only_and_weighted_are_distinct_acceptance_contracts": {
+      "level": "integration", "requires": [], "artifacts": []
+    },
+    "test_r2e_failure_analysis.py::test_solver_budget_config_is_explicit": {
+      "level": "integration", "requires": [], "artifacts": []
+    },
+    "test_r2e_failure_analysis.py::test_solver_budget_on_known_fk_target": {
+      "level": "integration", "requires": [], "artifacts": []
+    },
+    "test_r2e_failure_analysis.py::test_frame_modes_equivalent_when_aligned": {
+      "level": "integration", "requires": [], "artifacts": []
+    },
+    "test_r2e_failure_analysis.py::test_frame_modes_diverge_for_synthetic_unaligned_pose": {
+      "level": "integration", "requires": [], "artifacts": []
+    },
+    "test_r2e_failure_analysis.py::test_no_execution_surface_in_analysis_module": {
+      "level": "integration", "requires": [], "artifacts": []
     }
   }
 }
