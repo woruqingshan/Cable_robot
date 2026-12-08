@@ -2,6 +2,8 @@
 
 > 2026-12-07；`offline_only` / `research_inspection`。冻结源码为 openpi-RLT `c1e40ac360185778c98cf20da2820e22d2d415e7`。本报告不构成 JetRover 运动授权。
 
+> **2026-12-08 R1.6 更正：**R1.5 曾把 `discrete_state_input=False` 解释成“仍走连续状态输入”。这是不成立的推断。固定源码中 tokenizer 此时不接收 State，而 `Pi0.embed_suffix()` 仅在 `not self.pi05` 时创建连续 `state_proj` token；`pi05_libero` 因此没有这两条 State 条件化路径。官方处理器仍读取、归一化并填充八维 State，不能据此声称模型使用了它。GPU 固定噪声实测及详细边界见 [R1.6 报告](04_Pi05_LIBERO_Real_GPU_R16.md)。
+
 ## 身份与资产
 
 AutoDL 的 `venvs/pi05` 为 Python 3.11.14、JAX/JAXLIB 0.5.3、LeRobot 0.1.0（锁定 Git revision `0cf864870cf29f4738d3ade893e6fd13fbd7cdb5`）；OpenPI checkout 干净且与上述 revision 一致。2026-12-07 核验时 JAX 仅发现 CPU，`nvidia-smi` 无设备；工作盘约 21 GiB 空闲，长期存储约 177 GiB 空闲。仓库 AutoDL checkout 当时仍为 `2589d5d`，不是本地/GitHub 已知 `b77309b`；未把 checkout 版本当作运行进程版本。
@@ -16,7 +18,7 @@ AutoDL 的 `venvs/pi05` 为 Python 3.11.14、JAX/JAXLIB 0.5.3、LeRobot 0.1.0（
 | --- | --- |
 | 配置 | `pi05_libero`：`Pi0Config(pi05=True, action_horizon=10, discrete_state_input=False)`；模型内部 32 个 action 通道，LeRobot repo `physical-intelligence/libero`，`extra_delta_transform=False`。配置里的 Base `weight_loader` 仅用于微调初始化。 |
 | 状态 | `observation/state` 八维：`robot0_eef_pos` 3、`robot0_eef_quat` 转轴角向量 3、`robot0_gripper_qpos` 2。仿真末端位置/朝向处于 world 坐标；位置与两根滑动手指关节的 qpos 用米，轴角用弧度。手指关节不是单一开合标量。 |
-| 图像和语言 | `observation/image` → `base_0_rgb`，`observation/wrist_image` → `left_wrist_0_rgb`，两者 mask=true；`right_wrist_0_rgb` 置零、mask=false。图像经 224×224 调整；prompt 由 PaliGemma tokenizer 转 token。`discrete_state_input=False` 表示 state 不加入离散文本 token，仍走连续状态输入。 |
+| 图像和语言 | `observation/image` → `base_0_rgb`，`observation/wrist_image` → `left_wrist_0_rgb`，两者 mask=true；`right_wrist_0_rgb` 置零、mask=false。图像经 224×224 调整；prompt 由 PaliGemma tokenizer 转 token。`discrete_state_input=False` 表示 State 不加入离散文本 token；是否存在其他有效条件化路径须另看模型源码，不能从该标志推断。 |
 | 归一化 | LIBERO 统计键为 `state` 八维、`actions` 七维；`PI05` 使用 quantile。状态第 i 维：`2*(x-q01)/(q99-q01+1e-6)-1`，然后补零到32维。动作模型原生 `[10,32]`；反归一化针对前七维 `(z+1)/2*(q99-q01+1e-6)+q01`，其余填充通道保留；`LiberoOutputs` 截取 `[10,7]`。官方 `Policy.infer` 同时传入 state 与 actions 供严格输出变换。 |
 | 动作物理含义 | LIBERO 使用 robosuite Panda `OSC_POSE`。前 3 维是无量纲的末端平移**增量控制量**，控制器通常将 `[-1,1]` 缩放至每步 `±0.05 m`；后 3 维是轴角旋转增量控制量，缩放至每步 `±0.5 rad`，在当前末端姿态左侧合成；第 7 维是夹爪开/闭命令符号（负开、正闭），不是夹爪绝对位置。缩放与目标坐标的解释取自 [robosuite v1.4.1 OSC_POSE](https://github.com/ARISE-Initiative/robosuite/blob/v1.4.1/robosuite/controllers/config/osc_pose.json)、[OSC 实现](https://github.com/ARISE-Initiative/robosuite/blob/v1.4.1/robosuite/controllers/osc.py)及[PandaGripper 实现](https://github.com/ARISE-Initiative/robosuite/blob/v1.4.1/robosuite/models/grippers/panda_gripper.py)，属于下游仿真控制器语义，**并非输出七维本身的米/弧度单位**。 |
 | 时间 | 模型 horizon=10。官方示例的 LIBERO 环境 20 Hz，默认每预测5步重规划；但数据转换脚本的 LeRobot 数据集元数据写 `fps=10`。训练样本实际时间间隔与评估控制周期的关系尚未核实，R2 不应直接假定一个 JetRover 控制周期。 |

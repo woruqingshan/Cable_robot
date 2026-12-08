@@ -1,7 +1,13 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
-> 更新：2026-12-07｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
+> 更新：2026-12-08｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+
+## R1.6 增量：π₀.₅-LIBERO 真实 GPU 推理（2026-12-08）
+
+`PASS_WITH_LIMITATIONS`：AutoDL 新实例 RTX 5090 / JAX CUDA 0.5.3 已运行 GPU JIT；官方 `pi05_libero` checkpoint 的16个对象共12,439,085,481字节，统计 SHA256 与 R1.5 官方文件一致。固定 openpi-RLT `c1e40ac` 的 `create_trained_policy()` 完整恢复 LIBERO 权重，在 `cuda:0` 执行真实推理并返回有限的 `10×7` 动作。第二次受控运行加载37.76秒、首次编译/推理20.96秒，随后五次约0.060–0.073秒；JAX 分配峰值约7.14 GB，`nvidia-smi` 采样最高约8812 MiB。Base checkpoint、原有后端和 JetRover 均未改动。完整证据与动作样本见 [R1.6 专项报告](model_adaptation/04_Pi05_LIBERO_Real_GPU_R16.md)。
+
+**关键契约更正：**`discrete_state_input=False` 使八维 State 不进入语言 token；π₀.₅ 模型分支也不使用连续 `state_proj`。官方处理器确实归一化 State，但固定噪声实验中处理后的 State 差值0.2035、动作差值0；改语言、外部图和腕部图则分别有非零动作差异。因此该 checkpoint 在当前配置的**模型预测不受 State 数值条件化**。R1.5 的错误推断已更正。以上仅用合成图像，不是任务能力或 JetRover 适配验证。R2 可启动离线接口和可行性研究；双视角来源、训练动作时间间隔、源/目标坐标转换及真实跨本体效果仍待验证。
 
 ## R1.5 增量：π₀.₅-LIBERO 契约恢复（2026-12-07）
 
