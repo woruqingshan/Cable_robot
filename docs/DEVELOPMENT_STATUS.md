@@ -3,6 +3,14 @@
 > 更新：2026-12-08｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## R2 增量：冻结 LIBERO 动作离线跨本体重定向（2026-12-08）
+
+起点原分支 HEAD `a97fccebb1b3b0c4fa49e7cdcf5f6786b155cec7`；本轮不连接 JetRover、不运行真实控制器、不改 R1.7 模型/协议或现有执行门控。R2-A `IMPLEMENTED / SOFTWARE_PASS`：已建立严格的 R1.7 完整 `[10,7]`、OpenPI/checkpoint/processor/统计身份核验，保留原生值并复现 Robosuite v1.4.1 前六维裁剪、平移/轴角缩放、基座增量及旋转左乘、夹爪正闭负开符号语义。固定哈希原厂函数对22行动作进行数值比较，缩放和平移差0，旋转矩阵最大差 `1.3215e-7`。R1.7 时间偏移仍是研究假设，不被解释为训练周期或实机执行时间。
+
+R2-B `IMPLEMENTED / SOFTWARE_PASS`（**合成五自由度测试夹具**）：通用有界参考位姿 IK 复用既有 PyKDL FK 生产接口，支持 position-only、全姿态加权与 warm-start，分别报告位置/姿态残差、关节连续性、限位以及可选 Workspace/碰撞检查。R2-C `IMPLEMENTED / SOFTWARE_PASS`（合成夹具）：源忠实与 TCP 局部两种研究模式、十步假设完美追踪展开、FK 复算与首个失败索引已实现；定向测试 `13 passed`。合成夹具通过不等于 JetRover URDF 运动学通过。
+
+R1.6 基线和 R1.7 单腕复制/离线双图两组**真实模型 GPU 输出**均完成源动作数值解释。当前 AutoDL 无 PyKDL、厂商 URDF/Xacro，因此真实 JetRover 五自由度 IK 候选、Chunk Completion Rate、位置/姿态残差、Workspace/碰撞可行性 `NOT_RUN`；不得用合成测试值填充。真实 JetRover 验证：`NOT_RUN — Deferred by user; JetRover unavailable.` 源 Panda 当前位姿、源/目标帧对应、真实 RJ45 TCP、训练动作时间间隔未核定；全部输出 `offline_only=true / research_only=true / hardware_validated=false`，不产生可执行 `RobotActionChunk`。证据、数据哈希、接口与 R3 前置问题见 [R2 专项报告](model_adaptation/06_Training_Free_Retargeting_R2.md)。
+
 ## R1.7 增量：可选双相机协议与 LIBERO 云端推理（2026-12-08）
 
 `IMPLEMENTED` / `SOFTWARE_PASS`：研究协议可接收明确角色的单腕部或腕部+环境 RGB；旧 `real_rgb` 单图仍可读，LIBERO Backend 只在显式开关下将其当作腕部。ROS2 观测节点新增可选环境相机订阅与最多8帧的最近邻缓存，腕部/状态原有0.5秒时效与20毫秒差阈值不变，环境相机独立初始50毫秒窗口；过期、重复/倒退、不同步或时钟语义未核验时默认省略并记录原因。云端按角色绑定官方双视觉槽；单图复制仅在模型输入构建阶段发生，保留来源及降级证据。新增独立 `pi05_libero` 研究 Backend，原 Base 后端及既有 `/v1/infer` 安全门控保持；LIBERO 的 `/v1/infer` 为 `422 DIAGNOSTIC_ONLY`。

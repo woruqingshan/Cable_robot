@@ -1,0 +1,16 @@
+{
+  "reference": "robosuite_v1.4.1",
+  "source_sha256": {
+    "base_controller.py": "6dc278b614e78d8c3e7656b430c59cc600c42fcd1db0f4293bea1bf4925541dd",
+    "control_utils.py": "c599f39eaae07b581155ec42c498cb3888cd3e50f72062bd1d2ff13b69e164b5",
+    "transform_utils.py": "f2580092ef324104d3757a5c4b9ddec7d69601a86e1f7725a167ea36aa76fc7b",
+    "panda_gripper.py": "1c395d5ab96d097aa95e4542981901a6d54609d27fb72217788a7e63167052f5",
+    "osc_pose.json": "f734733e8a3a14acdaf9e6c482a7edaa0e89885eec8e4a66a1c4c031de9f3f7f"
+  },
+  "rows_checked": 22,
+  "max_abs_scale_difference": 0.0,
+  "max_abs_position_difference_m": 0.0,
+  "max_abs_rotation_matrix_difference": 1.3214973651476392e-07,
+  "gripper_sign_checked": true,
+  "status": "SOFTWARE_PASS"
+}

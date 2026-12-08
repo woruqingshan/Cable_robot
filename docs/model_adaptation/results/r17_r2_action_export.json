@@ -1,0 +1,421 @@
+{
+  "scope": "offline_only/research_only",
+  "source_sha256": "002f44c4dda11426dcd1d834b1cc9ec0b805d325961467195f2391e908d7e2be",
+  "source_path": "/root/autodl-tmp/idc-vla/runs/r17_pi05_libero_http.json",
+  "source_image_note": "wrist is historical recorded D405 sample; external image is synthetic inverted PNG",
+  "runs": {
+    "duplicated_single_wrist": {
+      "http_rtt_s": 21.689178723841906,
+      "image_sha256": [
+        "c2877367618def5bcd8989087c92f2c9eeaa33230215a0e69110d58a21ed8cc3"
+      ],
+      "action": {
+        "schema_version": 1,
+        "request_id": "df3ef5f6f2f547909e4a543444ccfbbb",
+        "session_id": "0cceb74515074c42b722becb1759d4d3",
+        "observation_seq": 0,
+        "task_revision": 0,
+        "robot_id": "jetrover_real_inspection",
+        "robot_profile_id": "jetrover_joint_abs_rad_v1",
+        "state_revision": 589,
+        "scene_id": "unregistered_static_scene",
+        "scene_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "model_id": "smolvla_base_research_inspection_v1",
+        "action_id": "a4e534d6-6200-45d3-b47f-2846e78ba5ea",
+        "policy": {
+          "policy_type": "pi05_libero",
+          "policy_version": "official_openpi_libero_research_v1",
+          "framework_revision": "c1e40ac360185778c98cf20da2820e22d2d415e7",
+          "checkpoint_revision": "303a4e354814928e1d29b75e310f2c1ac7e7e29b62f48395b631045ca1cffc73",
+          "processor_id": "official_openpi_pi05_libero_v1",
+          "normalization_id": "libero_quantile_checkpoint_stats_v1"
+        },
+        "native_action_space": "pi05_libero_osc_pose_native_v1",
+        "channel_names": [
+          "delta_x",
+          "delta_y",
+          "delta_z",
+          "delta_axis_angle_x",
+          "delta_axis_angle_y",
+          "delta_axis_angle_z",
+          "gripper_command"
+        ],
+        "units": [
+          "controller_input",
+          "controller_input",
+          "controller_input",
+          "controller_input",
+          "controller_input",
+          "controller_input",
+          "controller_input"
+        ],
+        "semantics": "unknown",
+        "shape": [
+          10,
+          7
+        ],
+        "values": [
+          [
+            -0.4681942160980702,
+            0.42414180271458624,
+            -0.48740001368641855,
+            0.009668214770385597,
+            -0.11752700323938119,
+            0.031011516834577563,
+            -0.9951443824326992
+          ],
+          [
+            -0.3690054233987332,
+            0.6311301838624477,
+            -0.4393706735998392,
+            0.007925929862596437,
+            -0.1077552399592265,
+            0.03125677110091629,
+            -0.9965698410999775
+          ],
+          [
+            -0.3209967087433935,
+            0.722206993912339,
+            -0.43547397779977326,
+            0.008884065240286898,
+            -0.09461232274224683,
+            0.03077959455516807,
+            -0.9980523896252513
+          ],
+          [
+            -0.3084949946619869,
+            0.7563016742289066,
+            -0.4291469031975269,
+            0.011075087438527392,
+            -0.08877391010052246,
+            0.031624154813129524,
+            -0.9977224245482981
+          ],
+          [
+            -0.30062502136707314,
+            0.7711330382894277,
+            -0.42718654363268616,
+            0.011524725103069428,
+            -0.08455848975370672,
+            0.030761074555225643,
+            -1.0003656611363887
+          ],
+          [
+            -0.29766967736455807,
+            0.7881911842361686,
+            -0.4248981259480715,
+            0.010980090341671078,
+            -0.0832289414511364,
+            0.030342926738935627,
+            -0.9957634319576025
+          ],
+          [
+            -0.3006171898485423,
+            0.7929063566405772,
+            -0.42381830521595476,
+            0.009594674045927676,
+            -0.08197438613183675,
+            0.02906676602628952,
+            -1.0009695741018654
+          ],
+          [
+            -0.2981397190825344,
+            0.7900567863438128,
+            -0.41275338306784637,
+            0.008459775395484342,
+            -0.078517126045418,
+            0.027544702545678007,
+            -0.998326277921021
+          ],
+          [
+            -0.29788579715478425,
+            0.7889308133182524,
+            -0.4125440448909402,
+            0.007937207429596721,
+            -0.07678405700250249,
+            0.02693559362248965,
+            -0.9997318922013343
+          ],
+          [
+            -0.293141302582264,
+            0.7852921737565992,
+            -0.3999513507156969,
+            0.007552389069295201,
+            -0.07483240116935183,
+            0.026950222612672214,
+            -0.9970383593291641
+          ]
+        ],
+        "time_offsets_s": [
+          0.05,
+          0.1,
+          0.15000000000000002,
+          0.2,
+          0.25,
+          0.30000000000000004,
+          0.35000000000000003,
+          0.4,
+          0.45,
+          0.5
+        ],
+        "inference_duration_s": 21.623351528309286,
+        "synthetic": false,
+        "horizon": {
+          "generated": 10,
+          "transmitted": 10,
+          "transmission": "full"
+        },
+        "session_generation": 1,
+        "research_metadata": {
+          "offline_only": true,
+          "execution_enabled": false,
+          "camera": {
+            "camera_mode": "duplicated_single_wrist",
+            "fallback_reason": "environment_missing",
+            "source_camera_id": "wrist_rgb",
+            "source_image_sha256": "c2877367618def5bcd8989087c92f2c9eeaa33230215a0e69110d58a21ed8cc3",
+            "model_slots": {
+              "observation/image": {
+                "camera_id": "wrist_rgb",
+                "sha256": "c2877367618def5bcd8989087c92f2c9eeaa33230215a0e69110d58a21ed8cc3"
+              },
+              "observation/wrist_image": {
+                "camera_id": "wrist_rgb",
+                "sha256": "c2877367618def5bcd8989087c92f2c9eeaa33230215a0e69110d58a21ed8cc3"
+              }
+            },
+            "source_capture_stamps_ns": {
+              "wrist": 1795517521391981201,
+              "environment": null
+            },
+            "receive_ages_s": {
+              "wrist": 0.4122185119999813,
+              "environment": null
+            },
+            "camera_to_camera_skew_s": null,
+            "camera_time_semantics_verified": false,
+            "distinct_source_cameras": false,
+            "real_dual_camera_hardware_verified": false,
+            "max_camera_skew_s": 0.05
+          },
+          "image_masks": {
+            "base_0_rgb": true,
+            "left_wrist_0_rgb": true,
+            "right_wrist_0_rgb": false
+          },
+          "state_source": "synthetic_diagnostic_zero_8d_not_real_panda_or_jetrover",
+          "time_offsets_source": "research_only_20hz_evaluation_assumption_training_interval_unknown",
+          "training_action_interval_verified": false,
+          "checkpoint_norm_stats_sha256": "b3a44bb2810436fb62917decaea58bd4d9110255df527dea21e8fd40c960bd84"
+        }
+      }
+    },
+    "dual_offline_fixture": {
+      "http_rtt_s": 0.21869050525128841,
+      "image_sha256": [
+        "c2877367618def5bcd8989087c92f2c9eeaa33230215a0e69110d58a21ed8cc3",
+        "fd2b1f8cff23e767692d5d96191051130a211279a75e81a08a711225f468ca3e"
+      ],
+      "action": {
+        "schema_version": 1,
+        "request_id": "b02bd62877d443d1a92e8c56f4a0e106",
+        "session_id": "0cceb74515074c42b722becb1759d4d3",
+        "observation_seq": 1,
+        "task_revision": 0,
+        "robot_id": "jetrover_real_inspection",
+        "robot_profile_id": "jetrover_joint_abs_rad_v1",
+        "state_revision": 589,
+        "scene_id": "unregistered_static_scene",
+        "scene_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "model_id": "smolvla_base_research_inspection_v1",
+        "action_id": "9d9cd011-5dae-44b0-962f-ab1ba8c349c3",
+        "policy": {
+          "policy_type": "pi05_libero",
+          "policy_version": "official_openpi_libero_research_v1",
+          "framework_revision": "c1e40ac360185778c98cf20da2820e22d2d415e7",
+          "checkpoint_revision": "303a4e354814928e1d29b75e310f2c1ac7e7e29b62f48395b631045ca1cffc73",
+          "processor_id": "official_openpi_pi05_libero_v1",
+          "normalization_id": "libero_quantile_checkpoint_stats_v1"
+        },
+        "native_action_space": "pi05_libero_osc_pose_native_v1",
+        "channel_names": [
+          "delta_x",
+          "delta_y",
+          "delta_z",
+          "delta_axis_angle_x",
+          "delta_axis_angle_y",
+          "delta_axis_angle_z",
+          "gripper_command"
+        ],
+        "units": [
+          "controller_input",
+          "controller_input",
+          "controller_input",
+          "controller_input",
+          "controller_input",
+          "controller_input",
+          "controller_input"
+        ],
+        "semantics": "unknown",
+        "shape": [
+          10,
+          7
+        ],
+        "values": [
+          [
+            -0.3310054898298979,
+            0.28179591782784463,
+            -0.38614011504685886,
+            0.08064455173340562,
+            -0.1256534643343395,
+            0.06210940188450648,
+            0.9962580848913192
+          ],
+          [
+            -0.2149650765256882,
+            0.3570827571589945,
+            -0.25323724531972414,
+            0.0813619972779045,
+            -0.11439552395257177,
+            0.043300848881073384,
+            0.9977119097093343
+          ],
+          [
+            -0.08715379046553384,
+            0.4813842582008838,
+            -0.0964527277535201,
+            0.07879057465663794,
+            -0.08016875772196005,
+            0.02964170042189679,
+            1.0036373363901374
+          ],
+          [
+            -0.03803721715033059,
+            0.5631600968544481,
+            -0.04141304487586028,
+            0.08705729069767373,
+            -0.052986276681477595,
+            0.0290185054401203,
+            1.0047173954572677
+          ],
+          [
+            -0.008456316608280057,
+            0.6200207478152513,
+            -0.0336291508711577,
+            0.09692624532395244,
+            -0.0340436862343266,
+            0.02845868264055726,
+            1.0123929421272275
+          ],
+          [
+            -0.005189017117619654,
+            0.6560881012940405,
+            -0.05697692211067684,
+            0.09611981535025371,
+            -0.025818700235302555,
+            0.026104501084356052,
+            1.013316391437769
+          ],
+          [
+            -0.029771551361441717,
+            0.7194380476262567,
+            -0.08138378697699311,
+            0.0826190873748584,
+            -0.0215885946329884,
+            0.020008163513726668,
+            1.009796843407273
+          ],
+          [
+            -0.04982104203307636,
+            0.7595122269382475,
+            -0.10134912927484518,
+            0.06836009180932717,
+            -0.020899828993879738,
+            0.017272934466853046,
+            1.0070720243394375
+          ],
+          [
+            -0.06324024863159661,
+            0.7876226714754102,
+            -0.12310242184638986,
+            0.05439860120816764,
+            -0.023040137092188412,
+            0.01581121180038625,
+            1.0059302271795274
+          ],
+          [
+            -0.05731670890384921,
+            0.7903624075936078,
+            -0.13128298013079176,
+            0.048808926247409234,
+            -0.025096866659559514,
+            0.01451909493143791,
+            1.0027160324187276
+          ]
+        ],
+        "time_offsets_s": [
+          0.05,
+          0.1,
+          0.15000000000000002,
+          0.2,
+          0.25,
+          0.30000000000000004,
+          0.35000000000000003,
+          0.4,
+          0.45,
+          0.5
+        ],
+        "inference_duration_s": 0.12169813364744186,
+        "synthetic": false,
+        "horizon": {
+          "generated": 10,
+          "transmitted": 10,
+          "transmission": "full"
+        },
+        "session_generation": 1,
+        "research_metadata": {
+          "offline_only": true,
+          "execution_enabled": false,
+          "camera": {
+            "camera_mode": "distinct_dual_camera",
+            "fallback_reason": null,
+            "source_camera_id": "wrist_rgb",
+            "source_image_sha256": "c2877367618def5bcd8989087c92f2c9eeaa33230215a0e69110d58a21ed8cc3",
+            "model_slots": {
+              "observation/image": {
+                "camera_id": "environment_rgb",
+                "sha256": "fd2b1f8cff23e767692d5d96191051130a211279a75e81a08a711225f468ca3e"
+              },
+              "observation/wrist_image": {
+                "camera_id": "wrist_rgb",
+                "sha256": "c2877367618def5bcd8989087c92f2c9eeaa33230215a0e69110d58a21ed8cc3"
+              }
+            },
+            "source_capture_stamps_ns": {
+              "wrist": 1795517521391981201,
+              "environment": 1795517521401981201
+            },
+            "receive_ages_s": {
+              "wrist": 0.4122185119999813,
+              "environment": 0.1
+            },
+            "camera_to_camera_skew_s": 0.01,
+            "camera_time_semantics_verified": true,
+            "distinct_source_cameras": true,
+            "real_dual_camera_hardware_verified": false,
+            "max_camera_skew_s": 0.05
+          },
+          "image_masks": {
+            "base_0_rgb": true,
+            "left_wrist_0_rgb": true,
+            "right_wrist_0_rgb": false
+          },
+          "state_source": "synthetic_diagnostic_zero_8d_not_real_panda_or_jetrover",
+          "time_offsets_source": "research_only_20hz_evaluation_assumption_training_interval_unknown",
+          "training_action_interval_verified": false,
+          "checkpoint_norm_stats_sha256": "b3a44bb2810436fb62917decaea58bd4d9110255df527dea21e8fd40c960bd84"
+        }
+      }
+    }
+  }
+}
