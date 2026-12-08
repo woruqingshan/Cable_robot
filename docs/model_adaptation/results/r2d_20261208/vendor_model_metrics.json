@@ -1,0 +1,372 @@
+{
+  "scope": "offline_only/research_only",
+  "hardware_validated": false,
+  "physical_motion_not_run": true,
+  "source_artifact_sha256": "66317348a74cbf05db8a6afa647857d7feeb01c60657342eb3ab8203c7b622f1",
+  "vendor_model": {
+    "base_frame": "base_link",
+    "ee_frame": "end_effector_link",
+    "joint_order": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5"
+    ],
+    "expanded_urdf_sha256": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "vendor_config_sha256": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "source_path": "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/jetrover.xacro",
+    "source_hashes": {
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/arm.urdf.xacro": "c1edcb014f9dc2dd42f0c9ad2cf53a43fe95b4e87e8f02738d06ba020f1c2ad0",
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/car_mecanum.urdf.xacro": "02919d15bd519d46f6fc323d8fc44575f06c201c23f0d35c1fd4c8b939134643",
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/common.urdf.xacro": "92d3a232986fc940fada9e9fcb44beffc120fc2f90a21cc38d647f5d649cd383",
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/connect.urdf.xacro": "9a03cd4b9896d9c5e25b0fcdc98cdac1d998af8c3c45effc0649b56f44cc17a8",
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/depth_camera.urdf.xacro": "3b1de35f0d4fa3fff5d93f2857c3602fd18eb7789a402d99f4e03e88b32d88e3",
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/gripper.urdf.xacro": "42c3bb8dca5edc6727b17f2bac24800e3e1b84529134c58e1b2d5c4c591682cf",
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/imu.urdf.xacro": "bfddaa8a1b7629ed5a40c1da763856e96866d4b928f0a341e3426e0c8bc7c683",
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/inertial_matrix.xacro": "a6e9c97cf27bdb88b19e5281dbb0bda956ed14394c772a15903abea8c112fd26",
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/jetrover.xacro": "c30b054e3d9283c43c0b91cdba004aa1210d9cd7272aceb50dc19a955021ad35",
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/lidar.urdf.xacro": "6fc7bf1ef26a5263a3f17245f0d310a047570f71d7dd6bebecaf126b2a5f6753",
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/lidar_a1.urdf.xacro": "46d73e308a156eb7d90df05a31eed656ba4423c1e346a44a39337b11278f016b",
+      "/home/ubuntu/ros2_ws/src/simulations/jetrover_description/urdf/materials.xacro": "3dbbb155a81bae537ef67c20ebdaddd61112d44110acea63d6def692893daae4"
+    },
+    "xacro_environment": {
+      "MACHINE_TYPE": "JetRover_Mecanum",
+      "LIDAR_TYPE": "A1"
+    }
+  },
+  "feedback": {
+    "source_type": "vendor_sdk_get_state_service",
+    "vendor_node_source_sha256": "4d37d84c6eff0629f5f73ddca2b140cc0af555175fe3f68f8a3359123a716627",
+    "pulses": {
+      "1": 504,
+      "2": 765,
+      "3": 9,
+      "4": 222,
+      "5": 498,
+      "10": 505
+    },
+    "host_transaction_span_ms": 50.842373,
+    "raw_tx_rx_available": false,
+    "device_sample_time_ns": null,
+    "physical_calibrated": false
+  },
+  "q0_nominal_rad": [
+    -0.016755160819145562,
+    -1.1100294042683936,
+    2.056695990550118,
+    1.1644836769306166,
+    0.008377580409572781
+  ],
+  "q0_joint_margin_rad": [
+    2.0732448391808544,
+    0.9799705957316063,
+    0.03330400944988199,
+    0.9255163230693833,
+    2.081622419590427
+  ],
+  "T_base_ee_q0": [
+    [
+      -0.5142089152405558,
+      -0.021062892147073006,
+      0.8574062899591602,
+      0.12956205056778383
+    ],
+    [
+      -0.016995117880019756,
+      0.9997523423063881,
+      0.01436732477306586,
+      0.0017498925338926667
+    ],
+    [
+      -0.8574965641070377,
+      -0.007183914482459367,
+      -0.5144395337815063,
+      0.1752733672262371
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "assumptions": {
+    "source_pose": "source_T0_equals_uncalibrated_JetRover_EE_pose",
+    "frame_map": "identity_unmeasured",
+    "tcp": "EE_equals_TCP_unmeasured",
+    "calibration_status": "synthetic_uncalibrated"
+  },
+  "ik_cases": {
+    "zero": {
+      "accepted": true,
+      "q_rad": [
+        -0.016755160819145562,
+        -1.1100294042683936,
+        2.056695990550118,
+        1.1644836769306166,
+        0.008377580409572781
+      ],
+      "position_residual_m": 0.0,
+      "orientation_residual_rad": 0.0,
+      "joint_step_rad": 0.0,
+      "joint_margin_rad": [
+        2.0732448391808544,
+        0.9799705957316063,
+        0.03330400944988199,
+        0.9255163230693833,
+        2.081622419590427
+      ],
+      "iterations": null,
+      "solve_elapsed_s": null,
+      "failure_reason": null,
+      "workspace": "NOT_CHECKED",
+      "collision": "NOT_CHECKED"
+    },
+    "known_fk_reachable": {
+      "accepted": true,
+      "q_rad": [
+        0.0025003885349324886,
+        -1.1100295471376207,
+        2.0566958226136256,
+        1.1644841575979785,
+        0.008012842363403131
+      ],
+      "position_residual_m": 7.775332625714809e-05,
+      "orientation_residual_rad": 0.0006386466935879869,
+      "joint_step_rad": 0.019259003480172975,
+      "joint_margin_rad": [
+        2.0874996114650672,
+        0.9799704528623792,
+        0.033304177386374256,
+        0.9255158424020213,
+        2.081987157636597
+      ],
+      "iterations": null,
+      "solve_elapsed_s": null,
+      "failure_reason": null,
+      "workspace": "NOT_CHECKED",
+      "collision": "NOT_CHECKED"
+    },
+    "warm_start_same_goal": {
+      "accepted": true,
+      "q_rad": [
+        0.003210479916985728,
+        -1.1100294055935844,
+        2.0566959506883564,
+        1.1644837363946363,
+        0.008343377868852024
+      ],
+      "position_residual_m": 3.5886189507933893e-06,
+      "orientation_residual_rad": 3.3782555652907166e-05,
+      "joint_step_rad": 0.0007832520061121713,
+      "joint_margin_rad": [
+        2.086789520083014,
+        0.9799705944064154,
+        0.033304049311643436,
+        0.9255162636053635,
+        2.0816566221311477
+      ],
+      "iterations": null,
+      "solve_elapsed_s": null,
+      "failure_reason": null,
+      "workspace": "NOT_CHECKED",
+      "collision": "NOT_CHECKED"
+    },
+    "small_translation": {
+      "accepted": true,
+      "q_rad": [
+        -0.016048955754815304,
+        -1.077306203383716,
+        2.0588893152861854,
+        1.1299579036215315,
+        0.008377580409572781
+      ],
+      "position_residual_m": 0.0005049652806220325,
+      "orientation_residual_rad": 0.0008071015770071681,
+      "joint_step_rad": 0.04762505955607858,
+      "joint_margin_rad": [
+        2.0739510442451845,
+        1.012693796616284,
+        0.031110684713814507,
+        0.9600420963784684,
+        2.081622419590427
+      ],
+      "iterations": null,
+      "solve_elapsed_s": null,
+      "failure_reason": null,
+      "workspace": "NOT_CHECKED",
+      "collision": "NOT_CHECKED"
+    },
+    "small_rotation": {
+      "accepted": true,
+      "q_rad": [
+        -0.031943018158650194,
+        -1.0932896831380015,
+        2.0425053303329608,
+        1.1787920841367743,
+        -0.018963210766462478
+      ],
+      "position_residual_m": 0.0016090036949891048,
+      "orientation_residual_rad": 0.011802832596392974,
+      "joint_step_rad": 0.040798449607749046,
+      "joint_margin_rad": [
+        2.0580569818413497,
+        0.9967103168619984,
+        0.04749466966703908,
+        0.9112079158632256,
+        2.0710367892335375
+      ],
+      "iterations": null,
+      "solve_elapsed_s": null,
+      "failure_reason": null,
+      "workspace": "NOT_CHECKED",
+      "collision": "NOT_CHECKED"
+    },
+    "demanding_orientation": {
+      "accepted": false,
+      "q_rad": [
+        -0.7542226497621133,
+        -1.177275203159841,
+        1.9544098679534356,
+        1.4239941571021855,
+        -1.0072174362572213
+      ],
+      "position_residual_m": 0.07029033387874643,
+      "orientation_residual_rad": 0.43307180381357235,
+      "joint_step_rad": 1.2874865718870867,
+      "joint_margin_rad": [
+        1.3357773502378865,
+        0.9127247968401588,
+        0.13559013204656423,
+        0.6660058428978144,
+        1.0827825637427786
+      ],
+      "iterations": null,
+      "solve_elapsed_s": null,
+      "failure_reason": "POSITION_RESIDUAL_EXCEEDED,ORIENTATION_RESIDUAL_EXCEEDED",
+      "workspace": "NOT_CHECKED",
+      "collision": "NOT_CHECKED"
+    },
+    "out_of_workspace_position": {
+      "accepted": false,
+      "q_rad": [
+        -0.0021884118898257664,
+        1.4541704487616973,
+        0.0597354937552599,
+        0.10390799241522344,
+        0.01247568963346581
+      ],
+      "position_residual_m": 0.7139326936304882,
+      "orientation_residual_rad": 0.493528255650892,
+      "joint_step_rad": 3.4187749091301085,
+      "joint_margin_rad": [
+        2.087811588110174,
+        0.6358295512383025,
+        2.0302645062447398,
+        1.9860920075847763,
+        2.077524310366534
+      ],
+      "iterations": null,
+      "solve_elapsed_s": null,
+      "failure_reason": "POSITION_RESIDUAL_EXCEEDED,ORIENTATION_RESIDUAL_EXCEEDED",
+      "workspace": "NOT_CHECKED",
+      "collision": "NOT_CHECKED"
+    }
+  },
+  "r17_action_source_sha256": "002f44c4dda11426dcd1d834b1cc9ec0b805d325961467195f2391e908d7e2be",
+  "r17_pipeline": {
+    "duplicated_single_wrist": {
+      "source_faithful": {
+        "completed_steps": 0,
+        "first_failure_index": 0,
+        "chunk_completion_rate": 0.0,
+        "conversion_elapsed_s": 0.04609757499997613,
+        "first_step": {
+          "accepted": false,
+          "q_rad": [
+            -0.105034063842882,
+            -1.296023447998183,
+            2.0899999999999994,
+            1.333632585195987,
+            -0.028798748310858744
+          ],
+          "position_residual_m": 0.02088401983907076,
+          "orientation_residual_rad": 0.0972760792614346,
+          "failure_reason": "POSITION_RESIDUAL_EXCEEDED",
+          "joint_step_rad": 0.27108953991618173,
+          "workspace": "NOT_CHECKED",
+          "collision": "NOT_CHECKED"
+        }
+      },
+      "tool_local": {
+        "completed_steps": 0,
+        "first_failure_index": 0,
+        "chunk_completion_rate": 0.0,
+        "conversion_elapsed_s": 0.042913567000141484,
+        "first_step": {
+          "accepted": false,
+          "q_rad": [
+            -0.10503406321700509,
+            -1.2960234474789363,
+            2.0899999999999994,
+            1.3336325843697965,
+            -0.028798747758058352
+          ],
+          "position_residual_m": 0.020884019907410914,
+          "orientation_residual_rad": 0.09727607868828013,
+          "failure_reason": "POSITION_RESIDUAL_EXCEEDED",
+          "joint_step_rad": 0.27108953876479536,
+          "workspace": "NOT_CHECKED",
+          "collision": "NOT_CHECKED"
+        }
+      }
+    },
+    "dual_offline_fixture": {
+      "source_faithful": {
+        "completed_steps": 0,
+        "first_failure_index": 0,
+        "chunk_completion_rate": 0.0,
+        "conversion_elapsed_s": 0.03745958599984078,
+        "first_step": {
+          "accepted": false,
+          "q_rad": [
+            -0.10127050749043162,
+            -1.253479084660082,
+            2.0899999999999994,
+            1.2768750550447627,
+            -0.04769847416748852
+          ],
+          "position_residual_m": 0.01470023230338261,
+          "orientation_residual_rad": 0.07257852929316325,
+          "failure_reason": "POSITION_RESIDUAL_EXCEEDED",
+          "joint_step_rad": 0.21120169848798462,
+          "workspace": "NOT_CHECKED",
+          "collision": "NOT_CHECKED"
+        }
+      },
+      "tool_local": {
+        "completed_steps": 0,
+        "first_failure_index": 0,
+        "chunk_completion_rate": 0.0,
+        "conversion_elapsed_s": 0.03829332800000884,
+        "first_step": {
+          "accepted": false,
+          "q_rad": [
+            -0.10127050702121261,
+            -1.2534790836960061,
+            2.0899999999999994,
+            1.276875054024472,
+            -0.04769847387995382
+          ],
+          "position_residual_m": 0.014700232345056805,
+          "orientation_residual_rad": 0.07257852908382936,
+          "failure_reason": "POSITION_RESIDUAL_EXCEEDED",
+          "joint_step_rad": 0.21120169702612002,
+          "workspace": "NOT_CHECKED",
+          "collision": "NOT_CHECKED"
+        }
+      }
+    }
+  }
+}

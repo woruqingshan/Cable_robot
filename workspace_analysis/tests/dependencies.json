@@ -2747,6 +2747,61 @@
       "level": "core",
       "requires": [],
       "artifacts": []
+    },
+    "test_r2_retargeting.py::test_r17_contract_and_raw_preserved": {
+      "level": "integration",
+      "requires": [],
+      "artifacts": []
+    },
+    "test_r2_retargeting.py::test_bad_contract_rejected": {
+      "level": "integration",
+      "requires": [],
+      "artifacts": []
+    },
+    "test_r2_retargeting.py::test_bad_identity_and_nonfinite_rejected": {
+      "level": "integration",
+      "requires": [],
+      "artifacts": []
+    },
+    "test_r2_retargeting.py::test_zero_axis_combination_clipping_and_gripper": {
+      "level": "integration",
+      "requires": [],
+      "artifacts": []
+    },
+    "test_r2_retargeting.py::test_robosuite_left_multiply_and_base_translation": {
+      "level": "integration",
+      "requires": [],
+      "artifacts": []
+    },
+    "test_r2_retargeting.py::test_generic_ik_known_fk_and_warm_start": {
+      "level": "integration",
+      "requires": [],
+      "artifacts": []
+    },
+    "test_r2_retargeting.py::test_orientation_only_target_and_joint_bounds": {
+      "level": "integration",
+      "requires": [],
+      "artifacts": []
+    },
+    "test_r2_retargeting.py::test_five_dof_cannot_satisfy_arbitrary_roll": {
+      "level": "integration",
+      "requires": [],
+      "artifacts": []
+    },
+    "test_r2_retargeting.py::test_independent_workspace_rejection": {
+      "level": "integration",
+      "requires": [],
+      "artifacts": []
+    },
+    "test_r2_retargeting.py::test_mapping_modes_differ_with_unaligned_frames": {
+      "level": "integration",
+      "requires": [],
+      "artifacts": []
+    },
+    "test_r2_retargeting.py::test_ten_step_pipeline_and_first_failure": {
+      "level": "integration",
+      "requires": [],
+      "artifacts": []
     }
   }
 }
