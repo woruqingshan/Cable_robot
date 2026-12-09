@@ -2835,6 +2835,60 @@
     },
     "test_r2e_failure_analysis.py::test_no_execution_surface_in_analysis_module": {
       "level": "integration", "requires": [], "artifacts": []
+    },
+    "test_r3a_horizon.py::test_fixed_references_precede_optimization_and_preserve_action": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_horizon.py::test_zero_horizon_returns_ten_five_and_no_motion_authority": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_horizon.py::test_known_reachable_whole_horizon_and_fk_recheck": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_horizon.py::test_unreachable_target_and_joint_bound_rejection": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_horizon.py::test_position_only_keeps_orientation_failure_visible": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_horizon.py::test_near_limit_q0_remains_bounded": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_horizon.py::test_smoothness_weight_changes_second_difference": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_horizon.py::test_sparse_jacobian_dependencies_and_dense_check": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_horizon.py::test_invalid_horizon_seed_and_policy_rejected": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_task_constraints.py::test_synthetic_axis_lateral_and_along_components": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_task_constraints.py::test_reversed_tool_axis_rejected_not_unsigned_alignment": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_task_constraints.py::test_latch_direction_is_not_free_roll": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_task_constraints.py::test_bounded_relaxation_and_soft_penalty_do_not_override_checker": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_task_constraints.py::test_task_mode_acceptance_separate_from_strict_pose": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_task_constraints.py::test_task_penalty_reduces_lateral_but_cannot_fake_position_pass": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_task_constraints.py::test_invalid_geometry_and_missing_task_config_rejected": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_task_constraints.py::test_task_jacobian_block_dependencies": {
+      "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3a_horizon.py::test_full_action_pipeline_and_independent_constraint_rejection": {
+      "level": "core", "requires": [], "artifacts": []
     }
   }
 }

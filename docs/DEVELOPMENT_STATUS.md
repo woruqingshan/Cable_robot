@@ -1,7 +1,15 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
-> 更新：2026-12-08｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
+> 更新：2026-12-09｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+
+## 当前增量：R3-A 离线整段 IK 与任务约束（2026-12-09）
+
+起点 `e3b919a638d7a2ebfb8a2b80efd1aac1d3cca4d4`。用户确认 JetRover 暂不可用，本轮只用 AutoDL/GitHub；JetRover 同步 `DEFERRED_JETROVER_OFFLINE`，不连接或控制实机。正式[开发计划](model_adaptation/R3A_Development_Plan.md)已原样归档。
+
+`SOFTWARE_IMPLEMENTED / SYNTHETIC_TEST_PASS`：新增独立的 R3-A1 十步固定参考轨迹与有界整段 IK，以及 R3-A2 合成网口任务轴、横向、卡扣方向和有界姿态松弛的优化与独立验收；既有 R2 求解器、源动作解释、云端 LIBERO 和执行门控未改。输出 `[10,5]` 仅为离线候选，保留原生 `[10,7]` 和夹爪意图，位置/姿态原 5 mm/0.10 rad 判据不变，Workspace/碰撞未提供检查器时明确 `NOT_CHECKED`。18 项 R3-A core 定向测试和 13 项 R2 integration 回归通过。7 条合成十步轨迹 × 8 配置共 56 行对照与消融已运行；合成夹具中 R2 与 R3 加权严格通过步数相同，任务模式的姿态松弛不计为完整位姿成功。详见 [R3-A 报告](model_adaptation/09_R3A_Horizon_Aware_Retargeting.md)与结果目录。
+
+`DEFERRED_DATA_UNAVAILABLE / PHYSICAL_MOTION_NOT_RUN`：当前 AutoDL 实例没有原始 41 组 Observation/Action/Shadow、匹配的厂商 Xacro/展开 URDF或 PyKDL。R2-E 的历史 6/41 完整、32/41 首步拒绝**未在本轮复现**；`REAL_VENDOR_MODEL_PASS`、`R2E_41_REPLAY_PASS` 均未取得。下一步须先恢复原始数据和哈希、厂商模型/PyKDL，精确重放冻结 R2-E 基线后，再对同一 41 组动作比较 R3。真实 TCP/网口帧、任务容差、连续路径碰撞和物理执行仍需独立验证。
 
 ## 当前增量：R2-E 跨本体离线失败归因（2026-12-08）
 
