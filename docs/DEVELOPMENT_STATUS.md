@@ -3,6 +3,17 @@
 > 更新：2026-12-11｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## 当前验收：双相机按需启动、配对和本地预览（2026-12-11）
+
+`SOFTWARE_PASS / LIVE_PASS_WITH_LIMITATIONS`：复用厂商Orbbec1.5.11和未改动D405入口，双相机可独立启动/停止。共享记录器隔离图像、CameraInfo、设备身份及统计；R1.7源采集和研究客户端使用同一最近邻配对核心。本地HTTP/JPEG预览经Mac SSH隧道实测，显示双路画面、FPS、年龄、配对及反馈，不需要FastAPI。新增根AGENTS.md的独立文档提交为c96872c89bcb33735c3eaf3219dc5e2c077e5a6d。
+
+连续360.14秒：708个候选中537组有效观测，526组真实双图、11组降级；条件配对526/537=97.95%，全部候选双图526/708=74.29%。配对Mean/P95/Max为12.68/33.52/49.51ms；腕图/反馈Max19.96ms。169个候选因原20ms门槛拒绝，另2个启动缺输入。腕/环境RGB接收23.16/23.80Hz；3579/3579组六路反馈完整，窗口内驱动无效计数未增加。不能解释为设备曝光同步或30FPS保证。
+
+最终生命周期重测及旧单腕入口实测通过，软件122项、两包增量构建通过。[专项报告](real_operation/DUAL_CAMERA_20261211.md)及[摘要](real_operation/experiments/dual_camera_20261211/summary.json)记录分母、失败、源码哈希和限制；[相机Runbook](../camera/README.md)提供经核验的环境/启动/停止/预览/恢复流程。
+
+`NOT_RUN`：用户确认AutoDL未开机，本轮未进行真实双图GPU推理或云端FastAPI/HTTP回归，不启动付费实例。`PHYSICAL_MOTION_NOT_RUN`；空间标定、模型训练、R2/R3算法改动均未进行。原厂整车服务保持停止，仅获授权的已有只读候选独占RRC；相机、预览和隧道按需运行，无永久开机修改。
+
+
 ## 当前增量：实机审计与双相机任务开始（2026-12-11）
 
 `LIVE_AUDIT_PASS_WITH_LIMITATIONS`：JetRover干净源码从e3b919a快进到正式GitHub9c314235。D405和DaBai DCW均识别；复用未改动的D405 launch后，初始20秒两路RGB/Depth/CameraInfo均收到，RGB约26.79/25.86Hz，无重复/倒退stamp。初始原厂bringup占RRC、无研究反馈；用户已授权临时停止原厂服务并启动已有只读候选，后续状态以本轮验收为准。

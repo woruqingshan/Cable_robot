@@ -1,0 +1,9 @@
+<package format="3">
+  <name>environment_camera_bringup</name><version>0.1.0</version>
+  <description>On-demand vendor DaBai DCW camera launch; no robot bringup</description>
+  <maintainer email="dev@example.com">IDC VLA</maintainer><license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>peripherals</exec_depend><exec_depend>orbbec_camera</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

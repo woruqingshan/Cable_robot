@@ -4,6 +4,7 @@ from pydantic import Field, model_validator
 from .profiles import StrictModel
 from .observation import Identity, JointPositions, GripperState, ImagePayload
 from .errors import VLAError
+from .camera_pairing import validate_host_pair_evidence
 
 class ResearchSource(StrictModel):
     profile_id: Literal["real_research_inspection_v1"] = "real_research_inspection_v1"
@@ -46,6 +47,9 @@ class ResearchObservation(Identity):
         for name in ("feedback_receive_age_s","image_receive_age_s"):
             v=self.timing_evidence.get(name)
             if type(v) not in (float,int) or not 0<=v<=.5:raise ValueError("STALE_INSPECTION_INPUT")
+        if self.timing_evidence.get("pairing_basis") == "host_receive_diagnostic" and len(self.images) == 2:
+            by_role = {image.camera_id: image for image in self.images}
+            validate_host_pair_evidence(self.timing_evidence, by_role["wrist_rgb"], by_role["environment_rgb"])
         return self
 
     def gripper_positions(self):return [self.gripper.position]

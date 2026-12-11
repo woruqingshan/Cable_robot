@@ -8,6 +8,7 @@ from vla_protocol.observation import ImagePayload, JointPositions, GripperState,
 from vla_protocol.profiles import JOINT_NAMES
 from vla_protocol.png import encode_rgb
 from vla_protocol.errors import VLAError
+from vla_protocol.camera_pairing import TimedFrame, pair_environment
 from ..observation_node import ObservationAdapter, StateMetadata
 
 
@@ -156,28 +157,23 @@ class SensorObservationSource:
         observation = observation.model_copy(update={"capabilities": ["native_actions_v1", "session_state_v1", "source_profiles_v1"]})
         if not self.environment_enabled:
             return observation
-        reason = "environment_missing"
-        if self.environment_history:
-            wrist = observation.images[0]
-            payload, received_at = min(self.environment_history,
-                key=lambda row: abs(row[0].stamp.nanoseconds - wrist.stamp.nanoseconds))
-            skew_s = abs(payload.stamp.nanoseconds - wrist.stamp.nanoseconds) / 1e9
-            age_s = self.clock() - received_at
-            if payload.stamp.clock_domain != wrist.stamp.clock_domain:
-                reason = "camera_clock_domain_mismatch"
-            elif not self.camera_time_semantics_verified:
-                reason = "camera_time_semantics_unverified"
-            elif age_s < 0 or age_s > self.collector.limits.max_observation_age_s or now_ros_ns - payload.stamp.nanoseconds > self.collector.limits.max_observation_age_s * 1e9:
-                reason = "environment_stale"
-            elif skew_s > self.max_camera_skew_s:
-                reason = "camera_skew_exceeded"
-            else:
-                self.environment_pairing = {"status": "paired", "camera_to_camera_skew_s": skew_s,
-                    "environment_receive_age_s": age_s, "environment_capture_stamp_ns": payload.stamp.nanoseconds,
-                    "camera_time_semantics_verified": True}
-                return Observation.model_validate({**observation.model_dump(), "images": [*observation.images, payload]})
-        self.environment_pairing = {"status": "omitted", "reason": reason,
-                                    "camera_time_semantics_verified": self.camera_time_semantics_verified}
+        wrist = observation.images[0]
+        wrist_entry = self.collector.parts["image"]
+        paired, evidence = pair_environment(
+            TimedFrame(wrist, wrist.stamp.nanoseconds, wrist.stamp.clock_domain, wrist_entry[1]),
+            [TimedFrame(payload, payload.stamp.nanoseconds, payload.stamp.clock_domain, received_at)
+             for payload, received_at in self.environment_history],
+            now=self.clock(), now_source_ns=now_ros_ns,
+            source_verified=self.camera_time_semantics_verified,
+            max_skew_s=self.max_camera_skew_s,
+            max_age_s=self.collector.limits.max_observation_age_s)
+        self.environment_pairing = evidence
+        if paired is not None:
+            self.environment_pairing["environment_receive_age_s"] = evidence["environment_image_receive_age_s"]
+            self.environment_pairing["environment_capture_stamp_ns"] = paired.source_ns
+            return Observation.model_validate({**observation.model_dump(),
+                                               "images": [*observation.images, paired.value]})
+        reason = evidence["reason"]
         if self.environment_sync_policy == "reject_unusable":
             raise VLAError("CAMERA_SYNC_INVALID", reason)
         return observation

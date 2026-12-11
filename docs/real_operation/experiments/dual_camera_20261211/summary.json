@@ -1,0 +1,291 @@
+{
+  "duration_s": 360.14382773500006,
+  "observation_count": 537,
+  "pair_attempts": 537,
+  "paired": 526,
+  "fallback": 11,
+  "pair_success_ratio": 0.9795158286778398,
+  "pair_skew_s": {
+    "count": 526,
+    "mean": 0.01268128711977173,
+    "p50": 0.010858194999968873,
+    "p95": 0.03351997624992009,
+    "max": 0.04950726299989583
+  },
+  "wrist_feedback_skew_s": {
+    "count": 537,
+    "mean": 0.00820207957169642,
+    "p50": 0.008092417999932877,
+    "p95": 0.016559192999966398,
+    "max": 0.019955781999897226
+  },
+  "request_bytes": {
+    "count": 537,
+    "mean": 1412140.9310986965,
+    "p50": 1419068.0,
+    "p95": 1595507.6,
+    "max": 1672674.0
+  },
+  "errors": {
+    "'feedback'": 1,
+    "NO_RGB_FRAME": 1,
+    "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 169
+  },
+  "frame_rejections": {
+    "wrist": {},
+    "environment": {}
+  },
+  "wrist": {
+    "rgb": {
+      "received": 8275,
+      "receive_hz": 23.158547125332813,
+      "duplicate_stamps": 0,
+      "backward_stamps": 0,
+      "max_source_gap_ns": 400115723,
+      "large_source_gaps": 442,
+      "exact_driver_drop_count": null,
+      "last_receive_age_s": 0.1611603890000879
+    },
+    "depth": {
+      "received": 6847,
+      "receive_hz": 19.160593966038892,
+      "duplicate_stamps": 0,
+      "backward_stamps": 0,
+      "max_source_gap_ns": 333662110,
+      "large_source_gaps": 886,
+      "exact_driver_drop_count": null,
+      "last_receive_age_s": 0.16641827900002681
+    }
+  },
+  "environment": {
+    "rgb": {
+      "received": 8506,
+      "receive_hz": 23.79697572458106,
+      "duplicate_stamps": 0,
+      "backward_stamps": 0,
+      "max_source_gap_ns": 272109824,
+      "large_source_gaps": 383,
+      "exact_driver_drop_count": null,
+      "last_receive_age_s": 0.17698080999980448
+    },
+    "depth": {
+      "received": 10008,
+      "receive_hz": 27.99670395540131,
+      "duplicate_stamps": 0,
+      "backward_stamps": 0,
+      "max_source_gap_ns": 236333056,
+      "large_source_gaps": 84,
+      "exact_driver_drop_count": null,
+      "last_receive_age_s": 0.16988011500006905
+    }
+  },
+  "raw_feedback_received": 3579,
+  "raw_feedback_complete": 3579,
+  "feedback_status_hz": 8.982754148147182,
+  "feedback_counter_initial": {
+    "cycles": 9628,
+    "complete": 9627,
+    "invalid": 1,
+    "dropped": 0
+  },
+  "feedback_counter_final": {
+    "cycles": 13206,
+    "complete": 13205,
+    "invalid": 1,
+    "dropped": 0
+  },
+  "source_identity": {
+    "git_revision": "c96872c89bcb33735c3eaf3219dc5e2c077e5a6d",
+    "working_tree_dirty": true,
+    "source_sha256": {
+      "deployment/local/stage1_inspection.py": "9423b0618a6f295c95e6ca32a2e94530523701954d91ee58cd6844d18891fc1e",
+      "cable_robot_vla/cable_robot_vla/real_camera.py": "15c01131fa2b0c59425d91578271428885dae06304b192f9657fda23065009b5",
+      "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+      "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "0f632e9d90491b33eaa99f136135cf27d00fb52f860eee618b048a5c1644fe6d",
+      "vla_protocol/src/vla_protocol/camera_pairing.py": "229fa23e20ae59e2c342055eb00de640322fcd306e431c20032af79051b7f924",
+      "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838"
+    }
+  },
+  "resources": {
+    "samples": 300,
+    "cpu_busy_fraction": {
+      "count": 300,
+      "mean": 0.4985303496900577,
+      "p50": 0.4896103195164076,
+      "p95": 0.5665455576169862,
+      "max": 0.8936708860759494
+    },
+    "min_available_memory_gib": 10.698307037353516
+  },
+  "physical_synchronization_verified": false,
+  "cloud_inference": "NOT_RUN_USER_CONFIRMED_SERVER_OFF",
+  "physical_motion": "NOT_RUN",
+  "candidate_count": 708,
+  "all_candidate_dual_ratio": 0.7429378531073446,
+  "lifecycle": {
+    "duration_s": 75.04328132699993,
+    "observations": 73,
+    "paired": 56,
+    "fallback_reasons": {
+      "environment_stale": 17
+    },
+    "errors": {
+      "WAITING_FOR_FEEDBACK": 1,
+      "NO_RGB_FRAME": 1,
+      "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 44,
+      "NO_FRESH_RGB_FRAME": 25
+    },
+    "raw_received": 731,
+    "raw_complete": 731,
+    "source_identity": {
+      "git_revision": "c96872c89bcb33735c3eaf3219dc5e2c077e5a6d",
+      "working_tree_dirty": true,
+      "source_sha256": {
+        "deployment/local/stage1_inspection.py": "49825e9cb62dde60857f9d22bd970ae398c716848e5f8dfeace7b4e720d5bdc0",
+        "cable_robot_vla/cable_robot_vla/real_camera.py": "15c01131fa2b0c59425d91578271428885dae06304b192f9657fda23065009b5",
+        "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+        "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "046bca8791b6dc2cef08a31b16564bd1eadeee80f39f7c67ee48ce4166a21e38",
+        "vla_protocol/src/vla_protocol/camera_pairing.py": "e2e16873d6c6ec1ee9c9b31ed22eede5ac895961bf181957c74101f78a6914cd",
+        "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838"
+      }
+    },
+    "metrics_sha256": "d9b918a9269c6e2f0d54d239bd771d626cac79a6d17437d638855008e6326c80",
+    "events": [
+      {
+        "label": "both_before",
+        "at": 1796972509.908133,
+        "wrist_age_s": 0.05428788400013218,
+        "environment_age_s": 0.0020429780001904874,
+        "pairing": {
+          "pairing_basis": "host_receive_diagnostic",
+          "camera_time_semantics_verified": false,
+          "physical_synchronization_verified": false,
+          "max_camera_skew_s": 0.05,
+          "wrist_source_stamp_ns": 1796972509835398193,
+          "wrist_receive_monotonic_s": 2413.917690412,
+          "environment_source_stamp_ns": 1796972509819365120,
+          "environment_receive_monotonic_s": 2413.931518035,
+          "environment_image_receive_age_s": 0.04046026100013478,
+          "camera_source_stamp_difference_s": 0.016033073,
+          "camera_receive_pair_difference_s": 0.013827622999997402,
+          "camera_to_camera_skew_s": 0.013827622999997402,
+          "status": "paired",
+          "pairing_confidence": "host_receipt_only"
+        },
+        "feedback_valid": true
+      },
+      {
+        "label": "environment_stopped",
+        "at": 1796972514.4275007,
+        "wrist_age_s": 0.0021635260000039125,
+        "environment_age_s": 4.5230624190003255,
+        "pairing": {
+          "pairing_basis": "host_receive_diagnostic",
+          "camera_time_semantics_verified": false,
+          "physical_synchronization_verified": false,
+          "max_camera_skew_s": 0.05,
+          "wrist_source_stamp_ns": 1796972514403071533,
+          "wrist_receive_monotonic_s": 2418.490834211,
+          "status": "omitted",
+          "reason": "environment_stale"
+        },
+        "feedback_valid": true
+      },
+      {
+        "label": "environment_restarted",
+        "at": 1796972525.4462535,
+        "wrist_age_s": 0.01565177100019355,
+        "environment_age_s": 0.018899701000009372,
+        "pairing": {
+          "pairing_basis": "host_receive_diagnostic",
+          "camera_time_semantics_verified": false,
+          "physical_synchronization_verified": false,
+          "max_camera_skew_s": 0.05,
+          "wrist_source_stamp_ns": 1796972525405369873,
+          "wrist_receive_monotonic_s": 2429.494080483,
+          "environment_source_stamp_ns": 1796972525412998912,
+          "environment_receive_monotonic_s": 2429.490832553,
+          "environment_image_receive_age_s": 0.018899701000009372,
+          "camera_source_stamp_difference_s": 0.007629039,
+          "camera_receive_pair_difference_s": 0.003247929999815824,
+          "camera_to_camera_skew_s": 0.003247929999815824,
+          "status": "paired",
+          "pairing_confidence": "host_receipt_only"
+        },
+        "feedback_valid": true
+      },
+      {
+        "label": "wrist_stopped_environment_running",
+        "at": 1796972529.4876006,
+        "wrist_age_s": 4.057737457000258,
+        "environment_age_s": 0.020295925000027637,
+        "pairing": {
+          "pairing_basis": "host_receive_diagnostic",
+          "camera_time_semantics_verified": false,
+          "physical_synchronization_verified": false,
+          "max_camera_skew_s": 0.05,
+          "wrist_source_stamp_ns": 1796972525405369873,
+          "wrist_receive_monotonic_s": 2429.494080483,
+          "status": "omitted",
+          "reason": "wrist_stale"
+        },
+        "feedback_valid": true
+      },
+      {
+        "label": "both_restored",
+        "at": 1796972542.520216,
+        "wrist_age_s": 0.005726031999984116,
+        "environment_age_s": 0.05315114499990159,
+        "pairing": {
+          "pairing_basis": "host_receive_diagnostic",
+          "camera_time_semantics_verified": false,
+          "physical_synchronization_verified": false,
+          "max_camera_skew_s": 0.05,
+          "wrist_source_stamp_ns": 1796972542483825195,
+          "wrist_receive_monotonic_s": 2446.571157674,
+          "environment_source_stamp_ns": 1796972542445399040,
+          "environment_receive_monotonic_s": 2446.523732561,
+          "environment_image_receive_age_s": 0.05315114499990159,
+          "camera_source_stamp_difference_s": 0.038426155,
+          "camera_receive_pair_difference_s": 0.047425112999917474,
+          "camera_to_camera_skew_s": 0.047425112999917474,
+          "status": "paired",
+          "pairing_confidence": "host_receipt_only"
+        },
+        "feedback_valid": true
+      }
+    ]
+  },
+  "single_wrist_compat": {
+    "duration_s": 15.034960130999934,
+    "observations": 25,
+    "paired": 0,
+    "fallback_reasons": {},
+    "errors": {
+      "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 1
+    },
+    "raw_received": 153,
+    "raw_complete": 153,
+    "source_identity": {
+      "git_revision": "c96872c89bcb33735c3eaf3219dc5e2c077e5a6d",
+      "working_tree_dirty": true,
+      "source_sha256": {
+        "deployment/local/stage1_inspection.py": "49825e9cb62dde60857f9d22bd970ae398c716848e5f8dfeace7b4e720d5bdc0",
+        "cable_robot_vla/cable_robot_vla/real_camera.py": "15c01131fa2b0c59425d91578271428885dae06304b192f9657fda23065009b5",
+        "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+        "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "046bca8791b6dc2cef08a31b16564bd1eadeee80f39f7c67ee48ce4166a21e38",
+        "vla_protocol/src/vla_protocol/camera_pairing.py": "e2e16873d6c6ec1ee9c9b31ed22eede5ac895961bf181957c74101f78a6914cd",
+        "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838"
+      }
+    },
+    "metrics_sha256": "706187cf752f2b4b0bee1043c1d75f70d7983c565c0394490ccc5fb09cb691c1"
+  },
+  "software": {
+    "passed": 122,
+    "cloud_http": "NOT_RUN_MISSING_FASTAPI_ON_JETROVER_SERVER_OFF",
+    "build_packages": [
+      "cable_robot_vla",
+      "environment_camera_bringup"
+    ]
+  }
+}

@@ -3,6 +3,19 @@
 > 更新：2026-12-11｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
+## 双相机本地验收后运行入口（2026-12-11）
+
+新增环境包安装于 /home/ubuntu/zsy_projects/runtime/ros2_overlay/install/environment_camera_bringup；orbbec_camera来自 /home/ubuntu/third_party/orbbec_ws/install。干净shell已验证 ROS Humble→厂商ros2_ws→Orbbec→项目overlay 的source顺序及cv_bridge/rclpy导入；新包构建后，旧终端必须重新source项目overlay并核对ros2 pkg prefix，不能仅依据磁盘安装目录判断可用性。
+
+两个按需入口：`ros2 launch d405_bringup d405.launch.py`、`ros2 launch environment_camera_bringup environment.launch.py`。预览复用 `deployment/local/stage1_inspection.py --seconds 0 --preview-port 8765`（其余参数见[相机Runbook](../camera/README.md)）；HTTP仅绑定127.0.0.1。Mac已实测SSH本地转发127.0.0.1:8765→JetRover127.0.0.1:8765。此标准库HTTP/JPEG机制不依赖FastAPI；FastAPI属于云端模型HTTP服务。
+
+当前已有只读候选transient服务idc-dualcam-readonly-20261211.service、Restart=no；原厂start_app_node.service inactive。无新永久自启项。原厂已有开机配置未变，重启后可能重新启动整车和DaBai，须重新核验RRC/相机所有者，不能照搬本次进程或自动恢复完整bringup。
+
+Orbbec SDK序列号CH28A5300E4、固件RD2460；本次参数time_domain=device、enable_sync_host_time=true、depth_registration=true。D405 global_time_enabled=true、Sync Mode Off。这些设置未证明两设备曝光同步，本轮显式host_receive_diagnostic配对，原始source stamp保留，verified标志为false。底层SDK/驱动未修改。
+
+原始数据、进程启动日志、参数dump、设备身份JSON、指标、资源和测试日志在 /home/ubuntu/zsy_projects/data/experiments/dual_camera_20261211/；公开仓库仅保存汇总。360秒运行以文档提交c96872c为基线并记录实际未提交源码哈希，最终生命周期记录另有自己的来源哈希；Git HEAD不是所有历史进程版本。AutoDL本轮未参与部署，用户确认关机；历史22541入口一次轻量连接被关闭，不再重试，不启动GPU或模型服务。详细[审计和验收](real_operation/DUAL_CAMERA_20261211.md)。
+
+
 ## 2026-12-11 JetRover 实机审计
 
 最新入口 `ssh ubuntu@100.70.140.51`；历史别名可能不解析。干净 e3b919a 已快进到正式 GitHub 9c314235。origin 保留 GitHub SSH 地址，fetch 成功；Mac 历史工作区不参与开发或同步，不套用其他设备代理。

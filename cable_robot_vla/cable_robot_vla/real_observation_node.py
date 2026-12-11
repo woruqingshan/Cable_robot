@@ -86,6 +86,9 @@ class RealObservationNode(Node):
             "state_evidence_sha256": evidence_sha or None, "state_evidence": evidence,
             "limits": limits.model_dump(), "motion_status": "unknown"})
         self.camera = CameraRecordAdapter(self.recorder, sample_hz=param("sensor_record_hz", 2.0))
+        self.environment_camera = (CameraRecordAdapter(self.recorder,
+            sample_hz=param("sensor_record_hz", 2.0), camera_id="environment_rgb")
+            if environment_camera_topic else None)
         self.state_provider = RobotStateProvider()
         info_topic = param("rgb_camera_info_topic", "/depth_cam/rgb/camera_info")
         depth_topic = param("depth_topic", "")
@@ -172,6 +175,7 @@ class RealObservationNode(Node):
                 self.core.image(converted)
                 self.core.image_provenance.update(self.camera.provenance)
             elif kind == "environment_image":
+                self.environment_camera.rgb(message)
                 self.core.environment_image(message)
             else:
                 getattr(self.core, kind)(message)
@@ -258,7 +262,7 @@ class RealObservationNode(Node):
             self._reject(exc)
         status = {"mode": "shadow_only", "execution_enabled": False, "counts": self.counts,
             "last_rejection": self.last_rejection, "run": str(self.recorder.path), "motion_status": "unknown"}
-        sensor_status = {"camera": self.camera.status(), "robot_state": self.state_provider.get_source_status()}
+        sensor_status = {"environment_camera": self.environment_camera.status() if self.environment_camera else None, "camera": self.camera.status(), "robot_state": self.state_provider.get_source_status()}
         self.recorder.event("sensor_status", **sensor_status)
         self.status_publisher.publish(String(data=json.dumps(status)))
 

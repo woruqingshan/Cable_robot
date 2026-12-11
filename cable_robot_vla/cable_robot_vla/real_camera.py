@@ -51,12 +51,17 @@ class StreamStats:
 
 
 class CameraRecordAdapter:
-    def __init__(self, recorder, *, sample_hz=2.0, bridge=None, clock=monotonic):
+    def __init__(self, recorder, *, sample_hz=2.0, bridge=None, clock=monotonic, camera_id=None, device_identity=None):
         if not 0 < sample_hz <= 30:
             raise ValueError("sample_hz must be in (0,30]")
         if bridge is None:
             from cv_bridge import CvBridge
             bridge = CvBridge()
+        if camera_id not in (None, "wrist_rgb", "environment_rgb"):
+            raise ValueError("explicit supported camera identity required")
+        self.camera_id = camera_id
+        self.device_identity = dict(device_identity or {})
+        self.relative_root = "" if camera_id is None else f"cameras/{camera_id}/"
         self.bridge, self.recorder, self.clock = bridge, recorder, clock
         self.interval = 1/sample_hz
         self.stats = {kind: StreamStats(clock) for kind in ("rgb", "depth")}
@@ -65,7 +70,7 @@ class CameraRecordAdapter:
         self.info = {}
         self.provenance = None
         for name in ("camera", "depth"):
-            (recorder.path/name).mkdir()
+            (recorder.path/self.relative_root/name).mkdir(parents=True)
         self.samples_skipped = {"rgb": 0, "depth": 0}
 
     def _accept(self, kind, message):
@@ -80,13 +85,13 @@ class CameraRecordAdapter:
             raise ValueError("camera dimensions exceed protocol bounds")
         return True
 
-    def _save(self, kind, message, raw, converted_encoding):
+    def _save(self, kind, message, raw, converted_encoding, extension="png"):
         self.sequence[kind] += 1
         folder = "camera" if kind == "rgb" else "depth"
-        relative = f"{folder}/{kind}_{self.sequence[kind]:08d}.png"
+        relative = f"{self.relative_root}{folder}/{kind}_{self.sequence[kind]:08d}.{extension}"
         with (self.recorder.path/relative).open("xb") as stream:
             stream.write(raw)
-        provenance = {"original_encoding": message.encoding, "original_step": message.step,
+        provenance = {"camera_id": self.camera_id, "device_identity": self.device_identity, "original_encoding": message.encoding, "original_step": message.step,
             "source_stamp_ns": stamp_ns(message), "frame_id": message.header.frame_id,
             "width": message.width, "height": message.height, "png_path": relative,
             "png_sha256": sha256(raw).hexdigest(), "converted_encoding": converted_encoding,
@@ -113,16 +118,25 @@ class CameraRecordAdapter:
     def depth(self, message):
         if not self._accept("depth", message):
             return
-        if message.encoding != "16UC1":
-            raise ValueError("depth requires explicit 16UC1 encoding")
+        expected = {"16UC1": "uint16", "32FC1": "float32"}
+        if message.encoding not in expected:
+            raise ValueError("unsupported explicit depth encoding")
         image = self.bridge.imgmsg_to_cv2(message, desired_encoding="passthrough")
-        if image.dtype.name != "uint16" or tuple(image.shape) != (message.height, message.width):
+        if image.dtype.name != expected[message.encoding] or tuple(image.shape) != (message.height, message.width):
             raise ValueError("CvBridge depth dimensions/dtype mismatch")
-        import cv2
-        success, png = cv2.imencode(".png", image)
-        if not success:
-            raise ValueError("depth PNG encoding failed")
-        self._save("depth", message, png.tobytes(), "16UC1")
+        if message.encoding == "32FC1":
+            # Preserve floating point and NaN values; PNG would lose this contract.
+            import io
+            import numpy as np
+            output = io.BytesIO()
+            np.save(output, image, allow_pickle=False)
+            self._save("depth", message, output.getvalue(), "32FC1", "npy")
+        else:
+            import cv2
+            success, png = cv2.imencode(".png", image)
+            if not success:
+                raise ValueError("depth PNG encoding failed")
+            self._save("depth", message, png.tobytes(), "16UC1")
 
     def camera_info(self, kind, message):
         payload = {"source_stamp_ns": stamp_ns(message), "frame_id": message.header.frame_id,
@@ -134,6 +148,6 @@ class CameraRecordAdapter:
             self.recorder.event("camera_info", sensor=kind, **payload)
 
     def status(self):
-        return {"streams": {kind: stats.status() for kind, stats in self.stats.items()},
+        return {"camera_id": self.camera_id, "device_identity": self.device_identity, "streams": {kind: stats.status() for kind, stats in self.stats.items()},
             "saved_samples": dict(self.sequence), "intentional_sampling_skips": dict(self.samples_skipped),
             "camera_info": self.info, "rgb_depth_synchronization": "not_asserted"}

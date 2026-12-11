@@ -50,7 +50,7 @@ def test_unknown_encoding_fails_explicitly(tmp_path):
     recorder=RealRecorder(tmp_path,{})
     adapter=CameraRecordAdapter(recorder,bridge=Bridge())
     with pytest.raises(ValueError):adapter.rgb(msg("mono8"))
-    with pytest.raises(ValueError):adapter.depth(msg("32FC1"))
+    with pytest.raises(ValueError):adapter.depth(msg("16SC1"))
     recorder.close()
 
 
