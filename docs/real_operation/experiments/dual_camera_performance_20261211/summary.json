@@ -1,0 +1,1793 @@
+{
+  "base_revision": "5e2c8e9b53617957d0f01c095b973fef6a9d5479",
+  "scope": "local_static_read_only",
+  "raw_root": "/home/ubuntu/zsy_projects/data/experiments/dual_camera_performance_20261211",
+  "percentile_method": "sorted lower rank floor((n-1)*p)",
+  "runs": {
+    "A_wrist_only": {
+      "seconds": 60.0,
+      "candidate_count": 115,
+      "valid": 110,
+      "dual": 0,
+      "valid_per_s": 1.8333333333333333,
+      "dual_per_s": 0.0,
+      "all_candidate_dual_ratio": 0.0,
+      "errors": {
+        "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 5
+      },
+      "dual_skew_s": null,
+      "wrist_feedback_skew_s": {
+        "count": 110,
+        "mean": 0.011497584018153165,
+        "p50": 0.011838166000416095,
+        "p95": 0.016275048999887076,
+        "max": 0.019409088999964297
+      },
+      "feedback_age_s": {
+        "count": 110,
+        "mean": 0.058485649272783616,
+        "p50": 0.05604570099967532,
+        "p95": 0.09583838900016417,
+        "max": 0.20010955899942928
+      },
+      "image_age_s": {
+        "count": 110,
+        "mean": 0.06379492434547997,
+        "p50": 0.06168662999971275,
+        "p95": 0.11235581100027048,
+        "max": 0.21487236299981305
+      },
+      "reused_feedback": 0,
+      "reused_wrist": 0,
+      "reused_environment": 0,
+      "wrist": {
+        "rgb": {
+          "received": 1659,
+          "receive_hz": 27.689054223503213,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 133367187,
+          "large_source_gaps": 11,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.038908495000214316
+        },
+        "depth": {
+          "received": 1509,
+          "receive_hz": 25.231483551191616,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 200038086,
+          "large_source_gaps": 46,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.04448858799969457
+        }
+      },
+      "environment": null,
+      "cpu": {
+        "count": 59,
+        "mean": 0.39147113443028014,
+        "p50": 0.35572139303482586,
+        "p95": 0.547911547911548,
+        "max": 0.6666666666666667
+      },
+      "min_available_memory_gib": 10.567893981933594,
+      "preview_requests": {},
+      "collector_source": {
+        "git_revision": "5e2c8e9b53617957d0f01c095b973fef6a9d5479",
+        "working_tree_dirty": true,
+        "source_sha256": {
+          "deployment/local/stage1_inspection.py": "49825e9cb62dde60857f9d22bd970ae398c716848e5f8dfeace7b4e720d5bdc0",
+          "cable_robot_vla/cable_robot_vla/real_camera.py": "15c01131fa2b0c59425d91578271428885dae06304b192f9657fda23065009b5",
+          "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+          "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "046bca8791b6dc2cef08a31b16564bd1eadeee80f39f7c67ee48ce4166a21e38",
+          "vla_protocol/src/vla_protocol/camera_pairing.py": "e2e16873d6c6ec1ee9c9b31ed22eede5ac895961bf181957c74101f78a6914cd",
+          "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838"
+        }
+      },
+      "source_sha256": {
+        "deployment/local/benchmark_camera_performance.py": "4b565a38254d45c7e740f0ac8b9f90ca431320f094e554c68aa5075da25c1b14",
+        "deployment/local/stage1_inspection.py": "49825e9cb62dde60857f9d22bd970ae398c716848e5f8dfeace7b4e720d5bdc0"
+      },
+      "eligible_dual_ratio": 0.0,
+      "rrc": {
+        "reports": 574,
+        "complete": 574,
+        "invalid": 0,
+        "observed_hz": 9.565729180885663,
+        "sequence_errors": 0,
+        "per_id_errors": {},
+        "read_latency_ms": {
+          "count": 3444,
+          "mean": 2.708844917247389,
+          "p50": 2.576015,
+          "p95": 3.60954,
+          "max": 8.505181
+        },
+        "per_id_latency_ms": {
+          "1": {
+            "count": 574,
+            "mean": 2.854938334494775,
+            "p50": 2.690666,
+            "p95": 3.736598,
+            "max": 8.505181
+          },
+          "2": {
+            "count": 574,
+            "mean": 2.7376662247386765,
+            "p50": 2.629416,
+            "p95": 3.675423,
+            "max": 6.544079
+          },
+          "3": {
+            "count": 574,
+            "mean": 2.645452360627179,
+            "p50": 2.560398,
+            "p95": 3.421785,
+            "max": 4.866748
+          },
+          "4": {
+            "count": 574,
+            "mean": 2.656684585365852,
+            "p50": 2.535974,
+            "p95": 3.423611,
+            "max": 4.60205
+          },
+          "5": {
+            "count": 574,
+            "mean": 2.6390083275261342,
+            "p50": 2.480904,
+            "p95": 3.508484,
+            "max": 4.726477
+          },
+          "10": {
+            "count": 574,
+            "mean": 2.7193196707317076,
+            "p50": 2.516393,
+            "p95": 3.903284,
+            "max": 6.706884
+          }
+        },
+        "source_group_interval_ms": {
+          "count": 573,
+          "mean": 99.99709887958109,
+          "p50": 99.987308,
+          "p95": 103.646048,
+          "max": 110.032537
+        },
+        "monitor_receive_interval_ms": {
+          "count": 573,
+          "mean": 99.8363814101222,
+          "p50": 100.014774,
+          "p95": 120.19384,
+          "max": 122.160808
+        },
+        "source_end_to_callback_ms": {
+          "count": 574,
+          "mean": 5.5067567038327505,
+          "p50": 4.244729,
+          "p95": 20.23717,
+          "max": 97.634079
+        },
+        "driver_counter_delta": {
+          "cycles": 572,
+          "complete": 572,
+          "invalid": 0,
+          "dropped": 0
+        }
+      }
+    },
+    "B_dual_no_preview": {
+      "seconds": 60.0,
+      "candidate_count": 115,
+      "valid": 83,
+      "dual": 81,
+      "valid_per_s": 1.3833333333333333,
+      "dual_per_s": 1.35,
+      "all_candidate_dual_ratio": 0.7043478260869566,
+      "errors": {
+        "WAITING_FOR_FEEDBACK": 1,
+        "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 31
+      },
+      "dual_skew_s": {
+        "count": 81,
+        "mean": 0.014808024740785995,
+        "p50": 0.012324203000389389,
+        "p95": 0.03467292500045005,
+        "max": 0.04993438199926459
+      },
+      "wrist_feedback_skew_s": {
+        "count": 83,
+        "mean": 0.004428772457817629,
+        "p50": 0.0034202100005131797,
+        "p95": 0.01172982200023398,
+        "max": 0.016992263999782153
+      },
+      "feedback_age_s": {
+        "count": 83,
+        "mean": 0.04611065836143755,
+        "p50": 0.039989060999687354,
+        "p95": 0.09490497800015874,
+        "max": 0.12095982400023786
+      },
+      "image_age_s": {
+        "count": 83,
+        "mean": 0.045610459228960995,
+        "p50": 0.038024108999707096,
+        "p95": 0.0970211379999455,
+        "max": 0.12620681600037642
+      },
+      "reused_feedback": 0,
+      "reused_wrist": 0,
+      "reused_environment": 0,
+      "wrist": {
+        "rgb": {
+          "received": 1372,
+          "receive_hz": 22.864267399268353,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 233368164,
+          "large_source_gaps": 86,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.07017077100044844
+        },
+        "depth": {
+          "received": 1158,
+          "receive_hz": 19.322833115161956,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 366731933,
+          "large_source_gaps": 144,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.04478687199934939
+        }
+      },
+      "environment": {
+        "rgb": {
+          "received": 1377,
+          "receive_hz": 22.986573765847954,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 236024832,
+          "large_source_gaps": 75,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.03866015299990977
+        },
+        "depth": {
+          "received": 1687,
+          "receive_hz": 28.190306349165954,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 203281920,
+          "large_source_gaps": 11,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.04665026300062891
+        }
+      },
+      "cpu": {
+        "count": 59,
+        "mean": 0.4798643571107151,
+        "p50": 0.4815789473684211,
+        "p95": 0.5037220843672456,
+        "max": 0.578811369509044
+      },
+      "min_available_memory_gib": 10.209484100341797,
+      "preview_requests": {},
+      "collector_source": {
+        "git_revision": "5e2c8e9b53617957d0f01c095b973fef6a9d5479",
+        "working_tree_dirty": true,
+        "source_sha256": {
+          "deployment/local/stage1_inspection.py": "49825e9cb62dde60857f9d22bd970ae398c716848e5f8dfeace7b4e720d5bdc0",
+          "cable_robot_vla/cable_robot_vla/real_camera.py": "15c01131fa2b0c59425d91578271428885dae06304b192f9657fda23065009b5",
+          "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+          "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "046bca8791b6dc2cef08a31b16564bd1eadeee80f39f7c67ee48ce4166a21e38",
+          "vla_protocol/src/vla_protocol/camera_pairing.py": "e2e16873d6c6ec1ee9c9b31ed22eede5ac895961bf181957c74101f78a6914cd",
+          "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838"
+        }
+      },
+      "source_sha256": {
+        "deployment/local/benchmark_camera_performance.py": "4b565a38254d45c7e740f0ac8b9f90ca431320f094e554c68aa5075da25c1b14",
+        "deployment/local/stage1_inspection.py": "49825e9cb62dde60857f9d22bd970ae398c716848e5f8dfeace7b4e720d5bdc0"
+      },
+      "eligible_dual_ratio": 0.9759036144578314,
+      "rrc": {
+        "reports": 582,
+        "complete": 582,
+        "invalid": 0,
+        "observed_hz": 9.69922846872866,
+        "sequence_errors": 0,
+        "per_id_errors": {},
+        "read_latency_ms": {
+          "count": 3492,
+          "mean": 2.7476731440435267,
+          "p50": 2.586038,
+          "p95": 3.72355,
+          "max": 6.508171
+        },
+        "per_id_latency_ms": {
+          "1": {
+            "count": 582,
+            "mean": 2.746192341924401,
+            "p50": 2.621372,
+            "p95": 3.581434,
+            "max": 5.18334
+          },
+          "2": {
+            "count": 582,
+            "mean": 2.6748412113402034,
+            "p50": 2.552025,
+            "p95": 3.509523,
+            "max": 4.60482
+          },
+          "3": {
+            "count": 582,
+            "mean": 2.6472932749140914,
+            "p50": 2.531932,
+            "p95": 3.435706,
+            "max": 4.512274
+          },
+          "4": {
+            "count": 582,
+            "mean": 2.8040592422680413,
+            "p50": 2.614838,
+            "p95": 3.842775,
+            "max": 4.980433
+          },
+          "5": {
+            "count": 582,
+            "mean": 2.7457753762886616,
+            "p50": 2.576499,
+            "p95": 3.717427,
+            "max": 5.097365
+          },
+          "10": {
+            "count": 582,
+            "mean": 2.8678774175257735,
+            "p50": 2.637436,
+            "p95": 4.06719,
+            "max": 6.508171
+          }
+        },
+        "source_group_interval_ms": {
+          "count": 581,
+          "mean": 99.9982054681584,
+          "p50": 100.120406,
+          "p95": 103.235068,
+          "max": 105.742766
+        },
+        "monitor_receive_interval_ms": {
+          "count": 581,
+          "mean": 99.91881819277111,
+          "p50": 100.022329,
+          "p95": 119.908598,
+          "max": 124.279828
+        },
+        "source_end_to_callback_ms": {
+          "count": 582,
+          "mean": 5.927122620274911,
+          "p50": 4.575389,
+          "p95": 20.229813,
+          "max": 53.03082
+        },
+        "driver_counter_delta": {
+          "cycles": 582,
+          "complete": 582,
+          "invalid": 0,
+          "dropped": 0
+        }
+      }
+    },
+    "C_dual_preview": {
+      "seconds": 60.0,
+      "candidate_count": 116,
+      "valid": 98,
+      "dual": 97,
+      "valid_per_s": 1.6333333333333333,
+      "dual_per_s": 1.6166666666666667,
+      "all_candidate_dual_ratio": 0.8362068965517241,
+      "errors": {
+        "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 18
+      },
+      "dual_skew_s": {
+        "count": 97,
+        "mean": 0.01160358887634559,
+        "p50": 0.009181117000480299,
+        "p95": 0.0321533599999384,
+        "max": 0.04662579399973765
+      },
+      "wrist_feedback_skew_s": {
+        "count": 98,
+        "mean": 0.011160651938766654,
+        "p50": 0.011586117999286216,
+        "p95": 0.01818877900041116,
+        "max": 0.019384934000299836
+      },
+      "feedback_age_s": {
+        "count": 98,
+        "mean": 0.05372916891839887,
+        "p50": 0.05069815299975744,
+        "p95": 0.09696708300089085,
+        "max": 0.12328286599949934
+      },
+      "image_age_s": {
+        "count": 98,
+        "mean": 0.0523311441428799,
+        "p50": 0.051921984000728116,
+        "p95": 0.09878726900024049,
+        "max": 0.13044689299931633
+      },
+      "reused_feedback": 0,
+      "reused_wrist": 0,
+      "reused_environment": 0,
+      "wrist": {
+        "rgb": {
+          "received": 1400,
+          "receive_hz": 23.34688677379124,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 266716309,
+          "large_source_gaps": 66,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.6727841679994526
+        },
+        "depth": {
+          "received": 1186,
+          "receive_hz": 19.82278016928753,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 300061524,
+          "large_source_gaps": 134,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.7110879350002506
+        }
+      },
+      "environment": {
+        "rgb": {
+          "received": 1434,
+          "receive_hz": 23.971877267556682,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 200006912,
+          "large_source_gaps": 58,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.6897665530004815
+        },
+        "depth": {
+          "received": 1693,
+          "receive_hz": 28.31258085119617,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 202690048,
+          "large_source_gaps": 7,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.6614259050002147
+        }
+      },
+      "cpu": {
+        "count": 59,
+        "mean": 0.48786610324228274,
+        "p50": 0.48614609571788414,
+        "p95": 0.5050761421319797,
+        "max": 0.5913705583756346
+      },
+      "min_available_memory_gib": 10.187034606933594,
+      "preview_requests": {
+        "errors": 16,
+        "bytes": 21640342,
+        "ok": 344
+      },
+      "collector_source": {
+        "git_revision": "5e2c8e9b53617957d0f01c095b973fef6a9d5479",
+        "working_tree_dirty": true,
+        "source_sha256": {
+          "deployment/local/stage1_inspection.py": "49825e9cb62dde60857f9d22bd970ae398c716848e5f8dfeace7b4e720d5bdc0",
+          "cable_robot_vla/cable_robot_vla/real_camera.py": "15c01131fa2b0c59425d91578271428885dae06304b192f9657fda23065009b5",
+          "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+          "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "046bca8791b6dc2cef08a31b16564bd1eadeee80f39f7c67ee48ce4166a21e38",
+          "vla_protocol/src/vla_protocol/camera_pairing.py": "e2e16873d6c6ec1ee9c9b31ed22eede5ac895961bf181957c74101f78a6914cd",
+          "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838"
+        }
+      },
+      "source_sha256": {
+        "deployment/local/benchmark_camera_performance.py": "4b565a38254d45c7e740f0ac8b9f90ca431320f094e554c68aa5075da25c1b14",
+        "deployment/local/stage1_inspection.py": "49825e9cb62dde60857f9d22bd970ae398c716848e5f8dfeace7b4e720d5bdc0"
+      },
+      "eligible_dual_ratio": 0.9897959183673469,
+      "rrc": {
+        "reports": 600,
+        "complete": 600,
+        "invalid": 0,
+        "observed_hz": 9.997425631241494,
+        "sequence_errors": 0,
+        "per_id_errors": {},
+        "read_latency_ms": {
+          "count": 3600,
+          "mean": 2.6817828663888883,
+          "p50": 2.546859,
+          "p95": 3.531152,
+          "max": 7.160641
+        },
+        "per_id_latency_ms": {
+          "1": {
+            "count": 600,
+            "mean": 2.7629798733333346,
+            "p50": 2.635809,
+            "p95": 3.680495,
+            "max": 4.975951
+          },
+          "2": {
+            "count": 600,
+            "mean": 2.6581741899999987,
+            "p50": 2.546597,
+            "p95": 3.393157,
+            "max": 4.171537
+          },
+          "3": {
+            "count": 600,
+            "mean": 2.587576368333333,
+            "p50": 2.499488,
+            "p95": 3.172582,
+            "max": 4.861989
+          },
+          "4": {
+            "count": 600,
+            "mean": 2.748659641666668,
+            "p50": 2.600613,
+            "p95": 3.594089,
+            "max": 6.182371
+          },
+          "5": {
+            "count": 600,
+            "mean": 2.596624534999999,
+            "p50": 2.476486,
+            "p95": 3.341995,
+            "max": 4.338566
+          },
+          "10": {
+            "count": 600,
+            "mean": 2.7366825899999965,
+            "p50": 2.527303,
+            "p95": 3.937861,
+            "max": 7.160641
+          }
+        },
+        "source_group_interval_ms": {
+          "count": 599,
+          "mean": 100.0044631335559,
+          "p50": 100.029396,
+          "p95": 102.679082,
+          "max": 108.048079
+        },
+        "monitor_receive_interval_ms": {
+          "count": 599,
+          "mean": 99.99629721869789,
+          "p50": 100.027921,
+          "p95": 102.309781,
+          "max": 122.121553
+        },
+        "source_end_to_callback_ms": {
+          "count": 600,
+          "mean": 5.179118220000002,
+          "p50": 4.554441,
+          "p95": 7.859157,
+          "max": 22.768561
+        },
+        "driver_counter_delta": {
+          "cycles": 599,
+          "complete": 599,
+          "invalid": 0,
+          "dropped": 0
+        }
+      }
+    },
+    "before_180": {
+      "seconds": 180.0,
+      "candidate_count": 352,
+      "valid": 277,
+      "dual": 270,
+      "valid_per_s": 1.538888888888889,
+      "dual_per_s": 1.5,
+      "all_candidate_dual_ratio": 0.7670454545454546,
+      "errors": {
+        "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 75
+      },
+      "dual_skew_s": {
+        "count": 270,
+        "mean": 0.011357766374105807,
+        "p50": 0.010267524000482808,
+        "p95": 0.028963738000129524,
+        "max": 0.04920538999976998
+      },
+      "wrist_feedback_skew_s": {
+        "count": 277,
+        "mean": 0.008002452220261072,
+        "p50": 0.00783290900017164,
+        "p95": 0.016673408999849926,
+        "max": 0.019930862999899546
+      },
+      "feedback_age_s": {
+        "count": 277,
+        "mean": 0.05868440523102268,
+        "p50": 0.05821879299946886,
+        "p95": 0.12253079999936745,
+        "max": 0.27116224499968666
+      },
+      "image_age_s": {
+        "count": 277,
+        "mean": 0.05993904555236197,
+        "p50": 0.061752971999339934,
+        "p95": 0.12312273399948026,
+        "max": 0.2809260189997076
+      },
+      "reused_feedback": 0,
+      "reused_wrist": 0,
+      "reused_environment": 0,
+      "wrist": {
+        "rgb": {
+          "received": 4154,
+          "receive_hz": 23.07858523690795,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 306332276,
+          "large_source_gaps": 219,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.11332916599985765
+        },
+        "depth": {
+          "received": 3463,
+          "receive_hz": 19.24987113482647,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 333404785,
+          "large_source_gaps": 449,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.11264166699947964
+        }
+      },
+      "environment": {
+        "rgb": {
+          "received": 4237,
+          "receive_hz": 23.556346626864084,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 236058880,
+          "large_source_gaps": 187,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.11136046400042687
+        },
+        "depth": {
+          "received": 4985,
+          "receive_hz": 27.768728505634304,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 236397056,
+          "large_source_gaps": 39,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.40869758799999545
+        }
+      },
+      "cpu": {
+        "count": 178,
+        "mean": 0.4901514998342723,
+        "p50": 0.4886075949367089,
+        "p95": 0.5138539042821159,
+        "max": 0.5989847715736041
+      },
+      "min_available_memory_gib": 10.00338363647461,
+      "preview_requests": {
+        "errors": 17,
+        "bytes": 74019449,
+        "ok": 1063
+      },
+      "collector_source": {
+        "git_revision": "5e2c8e9b53617957d0f01c095b973fef6a9d5479",
+        "working_tree_dirty": true,
+        "source_sha256": {
+          "deployment/local/stage1_inspection.py": "49825e9cb62dde60857f9d22bd970ae398c716848e5f8dfeace7b4e720d5bdc0",
+          "cable_robot_vla/cable_robot_vla/real_camera.py": "15c01131fa2b0c59425d91578271428885dae06304b192f9657fda23065009b5",
+          "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+          "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "046bca8791b6dc2cef08a31b16564bd1eadeee80f39f7c67ee48ce4166a21e38",
+          "vla_protocol/src/vla_protocol/camera_pairing.py": "e2e16873d6c6ec1ee9c9b31ed22eede5ac895961bf181957c74101f78a6914cd",
+          "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838"
+        }
+      },
+      "source_sha256": {
+        "deployment/local/benchmark_camera_performance.py": "4b565a38254d45c7e740f0ac8b9f90ca431320f094e554c68aa5075da25c1b14",
+        "deployment/local/stage1_inspection.py": "49825e9cb62dde60857f9d22bd970ae398c716848e5f8dfeace7b4e720d5bdc0"
+      },
+      "eligible_dual_ratio": 0.9747292418772563,
+      "rrc": {
+        "reports": 1792,
+        "complete": 1792,
+        "invalid": 0,
+        "observed_hz": 9.954633025646125,
+        "sequence_errors": 0,
+        "per_id_errors": {},
+        "read_latency_ms": {
+          "count": 10752,
+          "mean": 2.720454268508191,
+          "p50": 2.569589,
+          "p95": 3.627649,
+          "max": 10.463168
+        },
+        "per_id_latency_ms": {
+          "1": {
+            "count": 1792,
+            "mean": 2.767089822544645,
+            "p50": 2.63941,
+            "p95": 3.605119,
+            "max": 5.11673
+          },
+          "2": {
+            "count": 1792,
+            "mean": 2.6752779603794643,
+            "p50": 2.557211,
+            "p95": 3.479651,
+            "max": 10.463168
+          },
+          "3": {
+            "count": 1792,
+            "mean": 2.69427569642857,
+            "p50": 2.556991,
+            "p95": 3.559241,
+            "max": 5.796125
+          },
+          "4": {
+            "count": 1792,
+            "mean": 2.7059781356026824,
+            "p50": 2.547418,
+            "p95": 3.602576,
+            "max": 5.349063
+          },
+          "5": {
+            "count": 1792,
+            "mean": 2.6807000630580338,
+            "p50": 2.523938,
+            "p95": 3.549538,
+            "max": 7.364076
+          },
+          "10": {
+            "count": 1792,
+            "mean": 2.7994039330357174,
+            "p50": 2.567752,
+            "p95": 4.089918,
+            "max": 6.791525
+          }
+        },
+        "source_group_interval_ms": {
+          "count": 1791,
+          "mean": 100.00057864489116,
+          "p50": 100.006664,
+          "p95": 103.14582,
+          "max": 108.17784
+        },
+        "monitor_receive_interval_ms": {
+          "count": 1791,
+          "mean": 99.99914096426578,
+          "p50": 100.007016,
+          "p95": 119.801526,
+          "max": 393.178927
+        },
+        "source_end_to_callback_ms": {
+          "count": 1792,
+          "mean": 5.937915505022319,
+          "p50": 4.548986,
+          "p95": 20.014849,
+          "max": 297.765001
+        },
+        "driver_counter_delta": {
+          "cycles": 1791,
+          "complete": 1791,
+          "invalid": 0,
+          "dropped": 0
+        }
+      }
+    },
+    "wait_60": {
+      "seconds": 60.0,
+      "candidate_count": 115,
+      "valid": 110,
+      "dual": 104,
+      "valid_per_s": 1.8333333333333333,
+      "dual_per_s": 1.7333333333333334,
+      "all_candidate_dual_ratio": 0.9043478260869565,
+      "errors": {
+        "NO_RGB_FRAME": 1,
+        "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 4
+      },
+      "dual_skew_s": {
+        "count": 104,
+        "mean": 0.013998057961526474,
+        "p50": 0.011306030999548966,
+        "p95": 0.035089873999822885,
+        "max": 0.046270928000012645
+      },
+      "wrist_feedback_skew_s": {
+        "count": 110,
+        "mean": 0.0064302450636039956,
+        "p50": 0.0056159469995691325,
+        "p95": 0.013850074999936623,
+        "max": 0.019502738000483077
+      },
+      "feedback_age_s": {
+        "count": 110,
+        "mean": 0.04737991773638648,
+        "p50": 0.04534948900072777,
+        "p95": 0.10910672299996804,
+        "max": 0.16482988000007026
+      },
+      "image_age_s": {
+        "count": 110,
+        "mean": 0.05245305525454155,
+        "p50": 0.05137315999945713,
+        "p95": 0.1139093009996941,
+        "max": 0.16668484799993166
+      },
+      "reused_feedback": 0,
+      "reused_wrist": 0,
+      "reused_environment": 0,
+      "wrist": {
+        "rgb": {
+          "received": 1363,
+          "receive_hz": 23.67005397289763,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 166701172,
+          "large_source_gaps": 54,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.09702216000005137
+        },
+        "depth": {
+          "received": 1061,
+          "receive_hz": 18.49209787101095,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 366757324,
+          "large_source_gaps": 148,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.10358741899926827
+        }
+      },
+      "environment": {
+        "rgb": {
+          "received": 1346,
+          "receive_hz": 23.48095584682467,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 268005120,
+          "large_source_gaps": 64,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.12242844799948216
+        },
+        "depth": {
+          "received": 1597,
+          "receive_hz": 27.87122670085072,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 236281088,
+          "large_source_gaps": 9,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.09232803199938644
+        }
+      },
+      "cpu": {
+        "count": 59,
+        "mean": 0.49314913285041556,
+        "p50": 0.48877805486284287,
+        "p95": 0.5306603773584906,
+        "max": 0.5653104925053534
+      },
+      "min_available_memory_gib": 10.358036041259766,
+      "preview_requests": {
+        "errors": 26,
+        "bytes": 23416520,
+        "ok": 334
+      },
+      "collector_source": {
+        "git_revision": "5e2c8e9b53617957d0f01c095b973fef6a9d5479",
+        "working_tree_dirty": true,
+        "source_sha256": {
+          "deployment/local/stage1_inspection.py": "22981046c3dd2b38884e08671ed31c53665ab8d7dc287d54280e749c669c6972",
+          "cable_robot_vla/cable_robot_vla/real_camera.py": "4da3a1d2779821599f77a38981e8782f8d35602bb127dff2b0859fc52cb9d428",
+          "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+          "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "046bca8791b6dc2cef08a31b16564bd1eadeee80f39f7c67ee48ce4166a21e38",
+          "vla_protocol/src/vla_protocol/camera_pairing.py": "e2e16873d6c6ec1ee9c9b31ed22eede5ac895961bf181957c74101f78a6914cd",
+          "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838",
+          "cable_robot_vla/cable_robot_vla/observation_schedule.py": "8dbf437a0abb627fd6ae80189a810e16f3a580b05dde1d1434c174b3bb87c73e"
+        }
+      },
+      "source_sha256": {
+        "deployment/local/benchmark_camera_performance.py": "66751fc3158b3cf6f94bcb4853e9ebcdf7f5f3f073e60b9bbea0e0c7476d428a",
+        "deployment/local/stage1_inspection.py": "22981046c3dd2b38884e08671ed31c53665ab8d7dc287d54280e749c669c6972"
+      },
+      "eligible_dual_ratio": 0.9454545454545454,
+      "rrc": {
+        "reports": 586,
+        "complete": 586,
+        "invalid": 0,
+        "observed_hz": 9.76571784937736,
+        "sequence_errors": 0,
+        "per_id_errors": {},
+        "read_latency_ms": {
+          "count": 3516,
+          "mean": 2.742447803185442,
+          "p50": 2.589678,
+          "p95": 3.684175,
+          "max": 7.11045
+        },
+        "per_id_latency_ms": {
+          "1": {
+            "count": 586,
+            "mean": 2.7616236023890806,
+            "p50": 2.634606,
+            "p95": 3.538729,
+            "max": 4.779086
+          },
+          "2": {
+            "count": 586,
+            "mean": 2.696311244027304,
+            "p50": 2.572717,
+            "p95": 3.571499,
+            "max": 5.258623
+          },
+          "3": {
+            "count": 586,
+            "mean": 2.674694083617745,
+            "p50": 2.578287,
+            "p95": 3.402054,
+            "max": 4.509289
+          },
+          "4": {
+            "count": 586,
+            "mean": 2.750106382252561,
+            "p50": 2.600942,
+            "p95": 3.649712,
+            "max": 6.088371
+          },
+          "5": {
+            "count": 586,
+            "mean": 2.7329198498293485,
+            "p50": 2.567566,
+            "p95": 3.671824,
+            "max": 4.629388
+          },
+          "10": {
+            "count": 586,
+            "mean": 2.839031656996589,
+            "p50": 2.577775,
+            "p95": 4.276131,
+            "max": 7.11045
+          }
+        },
+        "source_group_interval_ms": {
+          "count": 585,
+          "mean": 99.98942374358984,
+          "p50": 100.084148,
+          "p95": 103.069147,
+          "max": 106.55134
+        },
+        "monitor_receive_interval_ms": {
+          "count": 585,
+          "mean": 99.24873521709394,
+          "p50": 100.014321,
+          "p95": 120.152983,
+          "max": 127.779585
+        },
+        "source_end_to_callback_ms": {
+          "count": 586,
+          "mean": 7.557977464163835,
+          "p50": 4.200863,
+          "p95": 20.41482,
+          "max": 439.870509
+        },
+        "driver_counter_delta": {
+          "cycles": 585,
+          "complete": 585,
+          "invalid": 0,
+          "dropped": 0
+        }
+      },
+      "scheduling": {
+        "policy": "bounded_wait",
+        "period_s": 0.5,
+        "wait_budget_s": 0.12,
+        "slots": 115,
+        "checks": 556,
+        "accepted_wait_s": {
+          "count": 110,
+          "mean": 0.008192794345433702,
+          "p50": 0.0009218200002578669,
+          "p95": 0.06196038899997802,
+          "max": 0.11205409400008648
+        },
+        "build_s": {
+          "count": 110,
+          "mean": 0.17339637180911352,
+          "p50": 0.17420676200072194,
+          "p95": 0.1904918500003987,
+          "max": 0.20051911799964728
+        },
+        "intermediate_rejections": {
+          "WAITING_FOR_FEEDBACK": 13,
+          "NO_RGB_FRAME": 12,
+          "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 421
+        },
+        "feedback_age_at_finish_s": {
+          "count": 110,
+          "mean": 0.22165081228182648,
+          "p50": 0.22323872899960406,
+          "p95": 0.2839825259998179,
+          "max": 0.3311046360004184
+        },
+        "image_age_at_finish_s": {
+          "count": 110,
+          "mean": 0.22672394979998153,
+          "p50": 0.2318362989999514,
+          "p95": 0.2866453739998178,
+          "max": 0.3329596040002798
+        }
+      }
+    },
+    "after_180": {
+      "seconds": 180.0,
+      "candidate_count": 353,
+      "valid": 329,
+      "dual": 300,
+      "valid_per_s": 1.8277777777777777,
+      "dual_per_s": 1.6666666666666667,
+      "all_candidate_dual_ratio": 0.8498583569405099,
+      "errors": {
+        "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 24
+      },
+      "dual_skew_s": {
+        "count": 300,
+        "mean": 0.014076513880008861,
+        "p50": 0.011971670000093582,
+        "p95": 0.03822137400038628,
+        "max": 0.048381379000602465
+      },
+      "wrist_feedback_skew_s": {
+        "count": 329,
+        "mean": 0.0076315942188505004,
+        "p50": 0.006798852999963856,
+        "p95": 0.01591856200047914,
+        "max": 0.01988630999949237
+      },
+      "feedback_age_s": {
+        "count": 329,
+        "mean": 0.04312758285714236,
+        "p50": 0.03353691600023012,
+        "p95": 0.09835766499963938,
+        "max": 0.18694521100042039
+      },
+      "image_age_s": {
+        "count": 329,
+        "mean": 0.043444110243167126,
+        "p50": 0.03505684100036888,
+        "p95": 0.09937446499952785,
+        "max": 0.18111123299968312
+      },
+      "reused_feedback": 0,
+      "reused_wrist": 0,
+      "reused_environment": 0,
+      "wrist": {
+        "rgb": {
+          "received": 4161,
+          "receive_hz": 23.11398990051144,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 266753662,
+          "large_source_gaps": 226,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.14208738900015305
+        },
+        "depth": {
+          "received": 3513,
+          "receive_hz": 19.52432859986468,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 300070312,
+          "large_source_gaps": 431,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.14107372099988424
+        }
+      },
+      "environment": {
+        "rgb": {
+          "received": 4355,
+          "receive_hz": 24.20961821874008,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 204771840,
+          "large_source_gaps": 173,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.1514736079998329
+        },
+        "depth": {
+          "received": 5051,
+          "receive_hz": 28.087964339667135,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 236441088,
+          "large_source_gaps": 32,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.15774234199943749
+        }
+      },
+      "cpu": {
+        "count": 178,
+        "mean": 0.4905137067390228,
+        "p50": 0.48866498740554154,
+        "p95": 0.5140664961636829,
+        "max": 0.6020408163265306
+      },
+      "min_available_memory_gib": 10.170116424560547,
+      "preview_requests": {
+        "errors": 17,
+        "bytes": 63689642,
+        "ok": 1063
+      },
+      "collector_source": {
+        "git_revision": "5e2c8e9b53617957d0f01c095b973fef6a9d5479",
+        "working_tree_dirty": true,
+        "source_sha256": {
+          "deployment/local/stage1_inspection.py": "22981046c3dd2b38884e08671ed31c53665ab8d7dc287d54280e749c669c6972",
+          "cable_robot_vla/cable_robot_vla/real_camera.py": "4da3a1d2779821599f77a38981e8782f8d35602bb127dff2b0859fc52cb9d428",
+          "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+          "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "046bca8791b6dc2cef08a31b16564bd1eadeee80f39f7c67ee48ce4166a21e38",
+          "vla_protocol/src/vla_protocol/camera_pairing.py": "e2e16873d6c6ec1ee9c9b31ed22eede5ac895961bf181957c74101f78a6914cd",
+          "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838",
+          "cable_robot_vla/cable_robot_vla/observation_schedule.py": "8dbf437a0abb627fd6ae80189a810e16f3a580b05dde1d1434c174b3bb87c73e"
+        }
+      },
+      "source_sha256": {
+        "deployment/local/benchmark_camera_performance.py": "66751fc3158b3cf6f94bcb4853e9ebcdf7f5f3f073e60b9bbea0e0c7476d428a",
+        "deployment/local/stage1_inspection.py": "22981046c3dd2b38884e08671ed31c53665ab8d7dc287d54280e749c669c6972"
+      },
+      "eligible_dual_ratio": 0.9118541033434651,
+      "rrc": {
+        "reports": 1793,
+        "complete": 1793,
+        "invalid": 0,
+        "observed_hz": 9.960758726582744,
+        "sequence_errors": 0,
+        "per_id_errors": {},
+        "read_latency_ms": {
+          "count": 10758,
+          "mean": 2.7119593636363577,
+          "p50": 2.56857,
+          "p95": 3.573879,
+          "max": 9.528648
+        },
+        "per_id_latency_ms": {
+          "1": {
+            "count": 1793,
+            "mean": 2.7539839905186807,
+            "p50": 2.627963,
+            "p95": 3.583452,
+            "max": 9.528648
+          },
+          "2": {
+            "count": 1793,
+            "mean": 2.673833000557726,
+            "p50": 2.557177,
+            "p95": 3.490107,
+            "max": 5.371003
+          },
+          "3": {
+            "count": 1793,
+            "mean": 2.648442927495816,
+            "p50": 2.53356,
+            "p95": 3.46911,
+            "max": 5.523585
+          },
+          "4": {
+            "count": 1793,
+            "mean": 2.6831640039040736,
+            "p50": 2.545847,
+            "p95": 3.505211,
+            "max": 6.741062
+          },
+          "5": {
+            "count": 1793,
+            "mean": 2.6775823970998327,
+            "p50": 2.540152,
+            "p95": 3.520824,
+            "max": 5.896934
+          },
+          "10": {
+            "count": 1793,
+            "mean": 2.834749862242054,
+            "p50": 2.625596,
+            "p95": 4.000645,
+            "max": 7.105171
+          }
+        },
+        "source_group_interval_ms": {
+          "count": 1792,
+          "mean": 100.00004037555789,
+          "p50": 100.014593,
+          "p95": 102.816106,
+          "max": 108.47039
+        },
+        "monitor_receive_interval_ms": {
+          "count": 1792,
+          "mean": 99.76278669363843,
+          "p50": 100.008089,
+          "p95": 118.075266,
+          "max": 124.660654
+        },
+        "source_end_to_callback_ms": {
+          "count": 1793,
+          "mean": 5.910647211935309,
+          "p50": 4.438682,
+          "p95": 19.278949,
+          "max": 429.601378
+        },
+        "driver_counter_delta": {
+          "cycles": 1792,
+          "complete": 1792,
+          "invalid": 0,
+          "dropped": 0
+        }
+      },
+      "scheduling": {
+        "policy": "bounded_wait",
+        "period_s": 0.5,
+        "wait_budget_s": 0.12,
+        "slots": 353,
+        "checks": 2462,
+        "accepted_wait_s": {
+          "count": 329,
+          "mean": 0.012789513416384447,
+          "p50": 0.0009486720000495552,
+          "p95": 0.09114280599987978,
+          "max": 0.11582966100013437
+        },
+        "build_s": {
+          "count": 329,
+          "mean": 0.16706456783893892,
+          "p50": 0.16840560899981938,
+          "p95": 0.1862860270002784,
+          "max": 0.19850831999974616
+        },
+        "intermediate_rejections": {
+          "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 2133
+        },
+        "feedback_age_at_finish_s": {
+          "count": 329,
+          "mean": 0.21109164317326165,
+          "p50": 0.20643204699990747,
+          "p95": 0.2737597129998903,
+          "max": 0.3573510750002242
+        },
+        "image_age_at_finish_s": {
+          "count": 329,
+          "mean": 0.2114081705592864,
+          "p50": 0.21054975099923467,
+          "p95": 0.27656685300007666,
+          "max": 0.35835167999994155
+        }
+      }
+    },
+    "latest_instrumented_60": {
+      "seconds": 60.0,
+      "candidate_count": 115,
+      "valid": 90,
+      "dual": 88,
+      "valid_per_s": 1.5,
+      "dual_per_s": 1.4666666666666666,
+      "all_candidate_dual_ratio": 0.7652173913043478,
+      "errors": {
+        "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 25
+      },
+      "dual_skew_s": {
+        "count": 88,
+        "mean": 0.013181698818150588,
+        "p50": 0.011362520000147924,
+        "p95": 0.02808176500002446,
+        "max": 0.04730611400009366
+      },
+      "wrist_feedback_skew_s": {
+        "count": 90,
+        "mean": 0.010078476577766398,
+        "p50": 0.010249134999867238,
+        "p95": 0.016377165000449168,
+        "max": 0.019442588999481814
+      },
+      "feedback_age_s": {
+        "count": 90,
+        "mean": 0.05542855008881007,
+        "p50": 0.05170596099924296,
+        "p95": 0.09029085200018017,
+        "max": 0.15918216499994742
+      },
+      "image_age_s": {
+        "count": 90,
+        "mean": 0.049371267644447575,
+        "p50": 0.050421029000062845,
+        "p95": 0.08632629600015207,
+        "max": 0.14609632100018644
+      },
+      "reused_feedback": 0,
+      "reused_wrist": 0,
+      "reused_environment": 0,
+      "wrist": {
+        "rgb": {
+          "received": 1398,
+          "receive_hz": 23.28858120900467,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 200048829,
+          "large_source_gaps": 66,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.5034127239996451
+        },
+        "depth": {
+          "received": 1171,
+          "receive_hz": 19.539251617422032,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 300077881,
+          "large_source_gaps": 126,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.5082989479997195
+        }
+      },
+      "environment": {
+        "rgb": {
+          "received": 1434,
+          "receive_hz": 23.94460361394311,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 204035072,
+          "large_source_gaps": 64,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.5192884649995904
+        },
+        "depth": {
+          "received": 1680,
+          "receive_hz": 28.078876645983613,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 236123904,
+          "large_source_gaps": 8,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.5247280849998788
+        }
+      },
+      "cpu": {
+        "count": 59,
+        "mean": 0.49497268341539447,
+        "p50": 0.48586118251928023,
+        "p95": 0.5402298850574713,
+        "max": 0.5969773299748111
+      },
+      "min_available_memory_gib": 10.169567108154297,
+      "preview_requests": {
+        "errors": 17,
+        "bytes": 20498165,
+        "ok": 343
+      },
+      "collector_source": {
+        "git_revision": "5e2c8e9b53617957d0f01c095b973fef6a9d5479",
+        "working_tree_dirty": true,
+        "source_sha256": {
+          "deployment/local/stage1_inspection.py": "22981046c3dd2b38884e08671ed31c53665ab8d7dc287d54280e749c669c6972",
+          "cable_robot_vla/cable_robot_vla/real_camera.py": "4da3a1d2779821599f77a38981e8782f8d35602bb127dff2b0859fc52cb9d428",
+          "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+          "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "046bca8791b6dc2cef08a31b16564bd1eadeee80f39f7c67ee48ce4166a21e38",
+          "vla_protocol/src/vla_protocol/camera_pairing.py": "e2e16873d6c6ec1ee9c9b31ed22eede5ac895961bf181957c74101f78a6914cd",
+          "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838",
+          "cable_robot_vla/cable_robot_vla/observation_schedule.py": "8dbf437a0abb627fd6ae80189a810e16f3a580b05dde1d1434c174b3bb87c73e"
+        }
+      },
+      "source_sha256": {
+        "deployment/local/benchmark_camera_performance.py": "66751fc3158b3cf6f94bcb4853e9ebcdf7f5f3f073e60b9bbea0e0c7476d428a",
+        "deployment/local/stage1_inspection.py": "22981046c3dd2b38884e08671ed31c53665ab8d7dc287d54280e749c669c6972"
+      },
+      "eligible_dual_ratio": 0.9777777777777777,
+      "rrc": {
+        "reports": 588,
+        "complete": 588,
+        "invalid": 0,
+        "observed_hz": 9.79700649658022,
+        "sequence_errors": 0,
+        "per_id_errors": {},
+        "read_latency_ms": {
+          "count": 3528,
+          "mean": 2.678426999999992,
+          "p50": 2.533914,
+          "p95": 3.546495,
+          "max": 7.894169
+        },
+        "per_id_latency_ms": {
+          "1": {
+            "count": 588,
+            "mean": 2.756903180272106,
+            "p50": 2.639198,
+            "p95": 3.536733,
+            "max": 4.250871
+          },
+          "2": {
+            "count": 588,
+            "mean": 2.622779741496599,
+            "p50": 2.525274,
+            "p95": 3.333654,
+            "max": 4.50752
+          },
+          "3": {
+            "count": 588,
+            "mean": 2.6113966207482977,
+            "p50": 2.506394,
+            "p95": 3.330424,
+            "max": 4.072882
+          },
+          "4": {
+            "count": 588,
+            "mean": 2.6580663214285725,
+            "p50": 2.507834,
+            "p95": 3.463067,
+            "max": 4.742923
+          },
+          "5": {
+            "count": 588,
+            "mean": 2.635776527210885,
+            "p50": 2.483385,
+            "p95": 3.50534,
+            "max": 4.635621
+          },
+          "10": {
+            "count": 588,
+            "mean": 2.785639608843534,
+            "p50": 2.548635,
+            "p95": 4.014289,
+            "max": 7.894169
+          }
+        },
+        "source_group_interval_ms": {
+          "count": 587,
+          "mean": 100.00145458773429,
+          "p50": 100.021385,
+          "p95": 102.908568,
+          "max": 106.189959
+        },
+        "monitor_receive_interval_ms": {
+          "count": 587,
+          "mean": 99.87182410902902,
+          "p50": 100.028264,
+          "p95": 102.800607,
+          "max": 121.796257
+        },
+        "source_end_to_callback_ms": {
+          "count": 588,
+          "mean": 5.5754167040816265,
+          "p50": 4.786602,
+          "p95": 9.258729,
+          "max": 80.240952
+        },
+        "driver_counter_delta": {
+          "cycles": 587,
+          "complete": 587,
+          "invalid": 0,
+          "dropped": 0
+        }
+      },
+      "scheduling": {
+        "policy": "latest",
+        "period_s": 0.5,
+        "wait_budget_s": 0.0,
+        "slots": 115,
+        "checks": 115,
+        "accepted_wait_s": {
+          "count": 90,
+          "mean": 0.0009404617556053078,
+          "p50": 0.000910656999622006,
+          "p95": 0.0012380920006762608,
+          "max": 0.0022304799995254143
+        },
+        "build_s": {
+          "count": 90,
+          "mean": 0.17244046333333043,
+          "p50": 0.1719089329999406,
+          "p95": 0.1855197799995949,
+          "max": 0.19566552700052853
+        },
+        "intermediate_rejections": {
+          "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 25
+        },
+        "feedback_age_at_finish_s": {
+          "count": 90,
+          "mean": 0.2288094751777458,
+          "p50": 0.23012094800014893,
+          "p95": 0.2696676839996144,
+          "max": 0.3204677640005684
+        },
+        "image_age_at_finish_s": {
+          "count": 90,
+          "mean": 0.22275219273338331,
+          "p50": 0.2227299320002203,
+          "p95": 0.2657031279995863,
+          "max": 0.30738192000080744
+        }
+      }
+    },
+    "repeat_wait_60": {
+      "seconds": 60.0,
+      "candidate_count": 115,
+      "valid": 110,
+      "dual": 103,
+      "valid_per_s": 1.8333333333333333,
+      "dual_per_s": 1.7166666666666666,
+      "all_candidate_dual_ratio": 0.8956521739130435,
+      "errors": {
+        "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 5
+      },
+      "dual_skew_s": {
+        "count": 103,
+        "mean": 0.01369270537862108,
+        "p50": 0.011075893999986874,
+        "p95": 0.03473952999956964,
+        "max": 0.04604714899960527
+      },
+      "wrist_feedback_skew_s": {
+        "count": 110,
+        "mean": 0.006555875945386189,
+        "p50": 0.005806643000141776,
+        "p95": 0.01417312099965784,
+        "max": 0.018465308000486402
+      },
+      "feedback_age_s": {
+        "count": 110,
+        "mean": 0.044885461690963975,
+        "p50": 0.04566556000008859,
+        "p95": 0.09685050000007323,
+        "max": 0.16118646700033423
+      },
+      "image_age_s": {
+        "count": 110,
+        "mean": 0.04907694650911997,
+        "p50": 0.048977131999890844,
+        "p95": 0.10000375899926439,
+        "max": 0.16641161700044904
+      },
+      "reused_feedback": 0,
+      "reused_wrist": 0,
+      "reused_environment": 0,
+      "wrist": {
+        "rgb": {
+          "received": 1417,
+          "receive_hz": 23.75242017493721,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 166708252,
+          "large_source_gaps": 63,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.14536389899967617
+        },
+        "depth": {
+          "received": 1148,
+          "receive_hz": 19.263472578247992,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 366735108,
+          "large_source_gaps": 139,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.048993319000146585
+        }
+      },
+      "environment": {
+        "rgb": {
+          "received": 1409,
+          "receive_hz": 23.631382377028327,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 236014848,
+          "large_source_gaps": 61,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.07121064799957821
+        },
+        "depth": {
+          "received": 1667,
+          "receive_hz": 27.969670335376193,
+          "duplicate_stamps": 0,
+          "backward_stamps": 0,
+          "max_source_gap_ns": 203293952,
+          "large_source_gaps": 11,
+          "exact_driver_drop_count": null,
+          "last_receive_age_s": 0.042162220000136585
+        }
+      },
+      "cpu": {
+        "count": 59,
+        "mean": 0.49318501375237295,
+        "p50": 0.49100257069408737,
+        "p95": 0.5088607594936709,
+        "max": 0.616751269035533
+      },
+      "min_available_memory_gib": 10.166568756103516,
+      "preview_requests": {
+        "errors": 17,
+        "bytes": 20376791,
+        "ok": 343
+      },
+      "collector_source": {
+        "git_revision": "5e2c8e9b53617957d0f01c095b973fef6a9d5479",
+        "working_tree_dirty": true,
+        "source_sha256": {
+          "deployment/local/stage1_inspection.py": "22981046c3dd2b38884e08671ed31c53665ab8d7dc287d54280e749c669c6972",
+          "cable_robot_vla/cable_robot_vla/real_camera.py": "4da3a1d2779821599f77a38981e8782f8d35602bb127dff2b0859fc52cb9d428",
+          "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+          "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "046bca8791b6dc2cef08a31b16564bd1eadeee80f39f7c67ee48ce4166a21e38",
+          "vla_protocol/src/vla_protocol/camera_pairing.py": "e2e16873d6c6ec1ee9c9b31ed22eede5ac895961bf181957c74101f78a6914cd",
+          "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838",
+          "cable_robot_vla/cable_robot_vla/observation_schedule.py": "8dbf437a0abb627fd6ae80189a810e16f3a580b05dde1d1434c174b3bb87c73e"
+        }
+      },
+      "source_sha256": {
+        "deployment/local/benchmark_camera_performance.py": "66751fc3158b3cf6f94bcb4853e9ebcdf7f5f3f073e60b9bbea0e0c7476d428a",
+        "deployment/local/stage1_inspection.py": "22981046c3dd2b38884e08671ed31c53665ab8d7dc287d54280e749c669c6972"
+      },
+      "eligible_dual_ratio": 0.9363636363636364,
+      "rrc": {
+        "reports": 579,
+        "complete": 579,
+        "invalid": 0,
+        "observed_hz": 9.649472380359565,
+        "sequence_errors": 0,
+        "per_id_errors": {},
+        "read_latency_ms": {
+          "count": 3474,
+          "mean": 2.7077475086355802,
+          "p50": 2.579871,
+          "p95": 3.533058,
+          "max": 7.71769
+        },
+        "per_id_latency_ms": {
+          "1": {
+            "count": 579,
+            "mean": 2.7457489706390326,
+            "p50": 2.62608,
+            "p95": 3.529472,
+            "max": 4.768206
+          },
+          "2": {
+            "count": 579,
+            "mean": 2.699390768566492,
+            "p50": 2.590941,
+            "p95": 3.439453,
+            "max": 5.856564
+          },
+          "3": {
+            "count": 579,
+            "mean": 2.662101918825563,
+            "p50": 2.554204,
+            "p95": 3.42438,
+            "max": 4.389696
+          },
+          "4": {
+            "count": 579,
+            "mean": 2.7077906632124358,
+            "p50": 2.570206,
+            "p95": 3.554242,
+            "max": 4.878994
+          },
+          "5": {
+            "count": 579,
+            "mean": 2.6899646977547493,
+            "p50": 2.545438,
+            "p95": 3.610595,
+            "max": 7.71769
+          },
+          "10": {
+            "count": 579,
+            "mean": 2.741488032815198,
+            "p50": 2.575998,
+            "p95": 3.66263,
+            "max": 6.006457
+          }
+        },
+        "source_group_interval_ms": {
+          "count": 578,
+          "mean": 100.00124248269893,
+          "p50": 100.06563,
+          "p95": 102.642534,
+          "max": 106.070719
+        },
+        "monitor_receive_interval_ms": {
+          "count": 578,
+          "mean": 99.8156240986159,
+          "p50": 100.022088,
+          "p95": 101.744519,
+          "max": 123.638381
+        },
+        "source_end_to_callback_ms": {
+          "count": 579,
+          "mean": 5.0636032469775465,
+          "p50": 4.248284,
+          "p95": 6.627696,
+          "max": 111.334423
+        },
+        "driver_counter_delta": {
+          "cycles": 578,
+          "complete": 578,
+          "invalid": 0,
+          "dropped": 0
+        }
+      },
+      "scheduling": {
+        "policy": "bounded_wait",
+        "period_s": 0.5,
+        "wait_budget_s": 0.12,
+        "slots": 115,
+        "checks": 715,
+        "accepted_wait_s": {
+          "count": 110,
+          "mean": 0.01247186597272296,
+          "p50": 0.0009988199999497738,
+          "p95": 0.059802506999403704,
+          "max": 0.11121491999983846
+        },
+        "build_s": {
+          "count": 110,
+          "mean": 0.16769420205451255,
+          "p50": 0.16910564200043154,
+          "p95": 0.18644900400067854,
+          "max": 0.20306513200011977
+        },
+        "intermediate_rejections": {
+          "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 605
+        },
+        "feedback_age_at_finish_s": {
+          "count": 110,
+          "mean": 0.2134751800363698,
+          "p50": 0.2137562199995955,
+          "p95": 0.27012409300004947,
+          "max": 0.3368822620004721
+        },
+        "image_age_at_finish_s": {
+          "count": 110,
+          "mean": 0.21766666485452582,
+          "p50": 0.2188135569995211,
+          "p95": 0.2754376670000056,
+          "max": 0.3421074120005869
+        }
+      }
+    }
+  },
+  "decision": "keep bounded_wait as explicit opt-in; latest remains default",
+  "unchanged_limits": {
+    "wrist_feedback_s": 0.02,
+    "dual_camera_s": 0.05,
+    "max_age_s": 0.5,
+    "feedback_configured_hz": 10
+  },
+  "cloud": "NOT_RUN",
+  "physical_motion": "NOT_RUN",
+  "tests_passed": 139,
+  "final_checks": {
+    "smoke_duration_s": 10.060694546000377,
+    "smoke_valid": 16,
+    "smoke_candidate_slots": 16,
+    "smoke_errors": [],
+    "smoke_source_identity": {
+      "git_revision": "5e2c8e9b53617957d0f01c095b973fef6a9d5479",
+      "working_tree_dirty": true,
+      "source_sha256": {
+        "deployment/local/stage1_inspection.py": "307b595a58343e27f980cef8ebbbe43e070a57beae38d9a62eceded3f116f7bc",
+        "cable_robot_vla/cable_robot_vla/real_camera.py": "4da3a1d2779821599f77a38981e8782f8d35602bb127dff2b0859fc52cb9d428",
+        "cable_robot_vla/cable_robot_vla/research_camera.py": "5858fa9e03463844c78510b9dd23b9bcda917cbb30ba41738ba9091824aed6fc",
+        "cable_robot_vla/cable_robot_vla/dual_camera_preview.py": "046bca8791b6dc2cef08a31b16564bd1eadeee80f39f7c67ee48ce4166a21e38",
+        "vla_protocol/src/vla_protocol/camera_pairing.py": "e2e16873d6c6ec1ee9c9b31ed22eede5ac895961bf181957c74101f78a6914cd",
+        "vla_protocol/src/vla_protocol/research.py": "3caf2627aa576c750b0a9453223d81729c47149a893a08b10ada76f7da0af838",
+        "cable_robot_vla/cable_robot_vla/observation_schedule.py": "1527f77645c1ab06a7294c4184306fd9d0ced921b0f8de3e9401425079a6ce7e"
+      }
+    },
+    "kernel_usb_uvc_error_reset_disconnect_matches": 0,
+    "restored_preview_sampled_image_files": 0,
+    "controlled_windows_queue_drop_delta": 0,
+    "controlled_windows_driver_invalid_cycle_delta": 0,
+    "preview_port": 8765,
+    "cameras_restored": true,
+    "feedback_driver_switched": false
+  }
+}

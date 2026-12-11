@@ -137,6 +137,10 @@ python3 deployment/local/stage1_inspection.py \
 ```
 
 seconds=0 is permitted only for a local preview without a server URL; Ctrl-C exits.
+Pure indefinite preview now disables sampled RGB/depth file recording by default;
+live buffers, FPS and CameraInfo remain available. Add --record-preview-sensors to
+retain the previous sampled image saving. Bounded observation runs still record
+at --sensor-record-hz as before.
 Use a positive duration up to 600 seconds for bounded Observation capture.
 Camera identity JSON above is the audited physical-device mapping saved outside Git;
 verify/recreate it when devices or wiring change. Omitting it is allowed but leaves
@@ -199,3 +203,18 @@ PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python3 -m pytest -q 
 These tests do not connect VLA actions to an actuator. FastAPI-based server tests
 belong in the existing cloud environment; a missing FastAPI on JetRover does not
 mean local camera preview or HTTP client transport is unavailable.
+
+
+## Optional bounded observation pairing
+
+The stable default remains --feedback-pairing-policy latest. For bounded local
+observation capture, add --feedback-pairing-policy bounded_wait: each original
+approximately 0.5-second candidate may process adjacent callbacks for at most
+120 ms. All 20 ms wrist/feedback, 50 ms camera and 0.5 s age checks remain.
+Latest invalid/faulted feedback blocks capture; older valid data cannot hide it.
+Candidate slots and internal checks are reported separately.
+
+[Performance measurements and reproducible comparisons](../docs/real_operation/DUAL_CAMERA_PERFORMANCE.md)
+show higher throughput and fresher state, with increased added wait, camera skew
+and single-wrist fallback. This is an explicit option, not a universal performance
+or hardware-synchronization guarantee. No RRC/camera driver settings were changed.

@@ -17,6 +17,7 @@ from vla_protocol.profiles import RuntimeLimits
 from vla_protocol.camera_pairing import FrameBuffer, TimedFrame, pair_environment
 from cable_robot_vla.research_camera import research_images
 from cable_robot_vla.dual_camera_preview import start_preview
+from cable_robot_vla.observation_schedule import ObservationSchedule, current_feedback
 
 def validate_candidate(candidate, *, policy_type=None, native_space=None, shape=None):
  if policy_type and candidate.policy.policy_type!=policy_type:raise ValueError('UNEXPECTED_POLICY_TYPE')
@@ -43,6 +44,8 @@ def main():
  p.add_argument('--max-camera-skew-s',type=float,default=.05)
  p.add_argument('--camera-identities',type=Path)
  p.add_argument('--preview-port',type=int)
+ p.add_argument('--feedback-pairing-policy',choices=('latest','bounded_wait'),default='latest')
+ p.add_argument('--record-preview-sensors',action='store_true',help='opt in to sensor file saving during indefinite preview')
  p.add_argument('--sensor-record-hz',type=float,default=2.)
  p.add_argument('--shadow-r2',action='store_true',help='save offline-only JetRover URDF IK candidates; never publish motion')
  p.add_argument('--model-config',default='workspace_analysis/config/workspace.yaml')
@@ -73,8 +76,8 @@ def main():
   shadow_model=load_model(a.model_config);shadow_fk=ForwardKinematics(shadow_model)
   shadow_ik=ReferencePoseIK(shadow_model,fk=shadow_fk,T_ee_tcp=np.eye(4))
  r=RealRecorder(a.output,{'mode':'research_inspection_only','execution':False});manifest=json.loads((r.path/'manifest.json').read_text());manifest['profile']='real_research_inspection_v1';(r.path/'manifest.json').write_text(json.dumps(manifest,indent=2))
- cam=CameraRecordAdapter(r,sample_hz=a.sensor_record_hz,camera_id='wrist_rgb' if a.environment_camera_topic else None,device_identity=identities.get('wrist_rgb'));state=RobotStateProvider();state.configure_raw_conversion('/home/ubuntu/ros2_ws/src/driver/servo_controller/config/servo_controller.yaml')
- environment_cam=CameraRecordAdapter(r,sample_hz=a.sensor_record_hz,camera_id='environment_rgb',device_identity=identities.get('environment_rgb')) if a.environment_camera_topic else None
+ cam=CameraRecordAdapter(r,sample_hz=a.sensor_record_hz,camera_id='wrist_rgb' if a.environment_camera_topic else None,device_identity=identities.get('wrist_rgb'),record_samples=a.seconds!=0 or a.record_preview_sensors);state=RobotStateProvider();state.configure_raw_conversion('/home/ubuntu/ros2_ws/src/driver/servo_controller/config/servo_controller.yaml')
+ environment_cam=CameraRecordAdapter(r,sample_hz=a.sensor_record_hz,camera_id='environment_rgb',device_identity=identities.get('environment_rgb'),record_samples=a.seconds!=0 or a.record_preview_sensors) if a.environment_camera_topic else None
  wrist_buffer=FrameBuffer(30);environment_buffer=FrameBuffer(8);pairing_samples=[]
  latest={};raw_feedback_times=[];session=uuid.uuid4().hex;seq=0;errors=[];results=[];observations=[];feedback_times=[];shadow_results=[]
  client=PolicyClient(a.server_url,research_inspection=True,limits=RuntimeLimits(request_timeout_s=a.request_timeout_s,max_horizon=64)) if a.server_url else None
@@ -134,13 +137,15 @@ def main():
                   'source_sha256':{}}
  for name in ['deployment/local/stage1_inspection.py','cable_robot_vla/cable_robot_vla/real_camera.py',
               'cable_robot_vla/cable_robot_vla/research_camera.py','cable_robot_vla/cable_robot_vla/dual_camera_preview.py',
-              'vla_protocol/src/vla_protocol/camera_pairing.py','vla_protocol/src/vla_protocol/research.py']:
+              'vla_protocol/src/vla_protocol/camera_pairing.py','vla_protocol/src/vla_protocol/research.py','cable_robot_vla/cable_robot_vla/observation_schedule.py']:
   source_identity['source_sha256'][name]=sha256(Path(name).read_bytes()).hexdigest()
  manifest['source_identity']=source_identity;manifest['camera_identities']=identities
  (r.path/'manifest.json').write_text(json.dumps(manifest,indent=2))
- start=time.monotonic();next_sample=start+2
+ start=time.monotonic()
+ schedule=ObservationSchedule(start,wait_s=.12 if a.feedback_pairing_policy=='bounded_wait' and a.max_receive_pair_skew_s is not None else 0.)
+ performance=[]
  try:
-  while a.seconds==0 or time.monotonic()-start<a.seconds or (client and client.busy):
+  while a.seconds==0 or time.monotonic()-start<a.seconds or (client and client.busy) or schedule.pending is not None:
    rclpy.spin_once(node,timeout_sec=.005);now=time.monotonic()
    if client and client.busy:
     try:
@@ -167,20 +172,15 @@ def main():
                               'modes':{mode:{'completed_steps':row['completed_steps'],'first_failure_index':row['first_failure_index']}
                                        for mode,row in rows.items()}})
     except Exception as e:errors.append({'at':time.time(),'inference_error':str(e)})
-   if now>=next_sample and now-start<a.seconds and not (client and client.busy):
-    next_sample=now+.5
+   if not (client and client.busy) and schedule.current(now,allow_new=now-start<a.seconds):
+    slot=schedule.pending
+    if slot.checks and now>slot.deadline:
+     reason=slot.last_reason
+     schedule.reject(reason,now)
+     errors.append({'at':time.time(),'observation_error':reason})
+     continue
     try:
-     if 'feedback' not in latest:raise ValueError('WAITING_FOR_FEEDBACK')
-     d=latest['feedback']
-     if not d.get('feedback',{}).get('valid'):raise ValueError('FEEDBACK_INVALID_NO_QUERY_OR_INFERENCE')
-     if not d['feedback']['valid'] or d.get('motion_permission'):raise ValueError('FEEDBACK_INVALID_OR_MOTION_ENABLED')
-     report=d['feedback'].get('report')
-     report_received=latest['feedback_received']
-     if report is None:
-      report=latest['raw_report'];report_received=latest['raw_received']
-     if report['sequence']<=latest.get('last_observation_feedback_sequence',-1):raise ValueError('RAW_SEQUENCE_REUSED')
-     conv=state.offer_diagnostic_report(report)
-     if 'positions' not in conv:raise ValueError('INVALID_NOMINAL_CONVERSION')
+     report,report_received=current_feedback(latest,now,latest.get('last_observation_feedback_sequence',-1))
      if a.max_receive_pair_skew_s is None:
       m,im,received=latest['rgb'];raw=(r.path/im['png_path']).read_bytes()
      else:
@@ -188,6 +188,8 @@ def main():
       selected=wrist_buffer.nearest_receive(report_received,now=now)
       if selected is None:raise ValueError('NO_FRESH_RGB_FRAME')
       m,received=selected.value,selected.received_at
+      if a.feedback_pairing_policy=='bounded_wait' and stamp_ns(m)<=latest.get('last_observation_wrist_source_ns',-1):
+       raise ValueError('RGB_FRAME_REUSED')
       if abs(received-report_received)>a.max_receive_pair_skew_s:raise ValueError('IMAGE_STATE_RECEIVE_SKEW_EXCEEDED')
       if not environment_cam:
        if m.encoding not in ('rgb8','bgr8') or m.is_bigendian!=0:raise ValueError('UNSUPPORTED_RGB_ENCODING')
@@ -203,6 +205,10 @@ def main():
      if not 0<=image_age<=.5:raise ValueError('STALE_RGB_RECEIVE_AGE')
      joint_stamp={'nanoseconds':max(x['response_received_at_ns'] for x in channels[:5]),'clock_domain':'host_monotonic_group_end_not_sample'}
      grip_stamp={'nanoseconds':channels[5]['response_received_at_ns'],'clock_domain':'host_monotonic_receive_not_sample'}
+     conv=state.offer_diagnostic_report(report)
+     if 'positions' not in conv:raise ValueError('INVALID_NOMINAL_CONVERSION')
+     ready_at=time.monotonic()
+     if schedule.wait_s and ready_at>slot.deadline:raise ValueError('PAIRING_WAIT_EXPIRED')
      if environment_cam:
       wrist_frame=TimedFrame(m,stamp_ns(m),'driver_ros_header_unverified_acquisition',received)
       images,pairing=research_images(wrist_frame,environment_buffer.frames,now=now,
@@ -214,14 +220,28 @@ def main():
      values=dict(schema_version=1,request_id=uuid.uuid4().hex,session_id=session,observation_seq=seq,task_revision=0,robot_id='jetrover_real_inspection',robot_profile_id='jetrover_joint_abs_rad_v1',state_revision=report['sequence'],scene_id='unregistered_static_scene',scene_sha256='0'*64,model_id=a.model_id,instruction=a.instruction,joints=dict(names=conv['joint_names'][:5],positions=conv['positions'][:5],unit='rad',stamp=joint_stamp),gripper=dict(name='r_joint',position=conv['positions'][5],unit='rad',stamp=grip_stamp,simulated=False,calibrated=False),images=images,feedback_report=report,conversion_evidence=conv,timing_evidence=dict(feedback_receive_age_s=raw_age,image_receive_age_s=image_age,receive_pair_difference_s=abs(report_received-received),physical_synchronization_verified=False))
      if environment_cam:values['timing_evidence'].update(pairing)
      o=ResearchObservation.model_validate(values);body=codec.dumps(o);(r.path/f'observation_{seq:06d}.json').write_bytes(body);observations.append({'request_id':o.request_id,'bytes':len(body),'seq':seq,'timing':values['timing_evidence']});latest['last_observation_feedback_sequence']=report['sequence'];seq+=1
+     finished_at=time.monotonic()
+     performance.append({'build_s':finished_at-ready_at,'feedback_age_at_finish_s':finished_at-report_received,
+                         'image_age_at_finish_s':finished_at-received})
+     schedule.accept(ready_at,finished_at,feedback_sequence=report['sequence'],wrist_source_ns=stamp_ns(m))
+     latest['last_observation_wrist_source_ns']=stamp_ns(m)
      if client:client.submit(o)
-    except Exception as e:errors.append({'at':time.time(),'observation_error':str(e)})
+    except Exception as e:
+     reason=str(e)
+     retryable=reason in ('WAITING_FOR_FEEDBACK','FEEDBACK_INVALID_NO_QUERY_OR_INFERENCE',
+        'RAW_FEEDBACK_INVALID','WAITING_FOR_RAW_FEEDBACK','FEEDBACK_CURRENT_FAULT','RAW_SEQUENCE_REUSED','RGB_FRAME_REUSED','NO_RGB_FRAME',
+        'NO_FRESH_RGB_FRAME','IMAGE_STATE_RECEIVE_SKEW_EXCEEDED',
+        'STALE_FEEDBACK_RECEIVE_AGE','STALE_RAW_FEEDBACK_RECEIVE_AGE','STALE_RGB_RECEIVE_AGE')
+     if schedule.pending is None:
+      errors.append({'at':time.time(),'submission_error':reason})
+     elif schedule.reject(reason,time.monotonic(),retryable=retryable):
+      errors.append({'at':time.time(),'observation_error':reason})
  except KeyboardInterrupt:
   pass
  finally:
   if preview:preview.shutdown();preview.server_close()
   if client:client.close()
   node.destroy_node();rclpy.shutdown()
-  metrics=dict(duration_s=time.monotonic()-start,model_id=a.model_id,server_url=a.server_url,request_timeout_s=a.request_timeout_s,expected_policy_type=a.expected_policy_type,expected_native_space=a.expected_native_space,expected_shape=a.expected_shape,camera_id=a.camera_id,max_receive_pair_skew_s=a.max_receive_pair_skew_s,shadow_r2=a.shadow_r2,shadow_results=shadow_results,observations=observations,responses=len(results),camera=cam.status(),environment_camera=environment_cam.status() if environment_cam else None,pairing_samples=pairing_samples,frame_rejections=dict(wrist=dict(wrist_buffer.rejections),environment=dict(environment_buffer.rejections)),source_identity=source_identity,raw_feedback_received=len(raw_feedback_times),raw_feedback_complete=latest.get('raw_complete_count',0),initial_feedback=latest.get('first_feedback'),feedback_status_hz=(len(feedback_times)-1)/(feedback_times[-1]-feedback_times[0]) if len(feedback_times)>1 else None,errors=errors,final_feedback=latest.get('feedback'))
+  metrics=dict(duration_s=time.monotonic()-start,model_id=a.model_id,server_url=a.server_url,request_timeout_s=a.request_timeout_s,expected_policy_type=a.expected_policy_type,expected_native_space=a.expected_native_space,expected_shape=a.expected_shape,camera_id=a.camera_id,max_receive_pair_skew_s=a.max_receive_pair_skew_s,shadow_r2=a.shadow_r2,shadow_results=shadow_results,observations=observations,responses=len(results),camera=cam.status(),environment_camera=environment_cam.status() if environment_cam else None,pairing_samples=pairing_samples,frame_rejections=dict(wrist=dict(wrist_buffer.rejections),environment=dict(environment_buffer.rejections)),source_identity=source_identity,scheduling={'policy':a.feedback_pairing_policy,**schedule.status()},performance=performance,raw_feedback_received=len(raw_feedback_times),raw_feedback_complete=latest.get('raw_complete_count',0),initial_feedback=latest.get('first_feedback'),feedback_status_hz=(len(feedback_times)-1)/(feedback_times[-1]-feedback_times[0]) if len(feedback_times)>1 else None,errors=errors,final_feedback=latest.get('feedback'))
   (r.path/'metrics.json').write_text(json.dumps(metrics,indent=2));r.observations.close();r.events.close();print(str(r.path),json.dumps({'observations':len(observations),'responses':len(results),'errors':len(errors)}))
 if __name__=='__main__':main()

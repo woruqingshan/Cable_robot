@@ -85,7 +85,8 @@ class RealObservationNode(Node):
             "joint_state_topic": joint, "gripper_state_topic": gripper,
             "state_evidence_sha256": evidence_sha or None, "state_evidence": evidence,
             "limits": limits.model_dump(), "motion_status": "unknown"})
-        self.camera = CameraRecordAdapter(self.recorder, sample_hz=param("sensor_record_hz", 2.0))
+        self.camera = CameraRecordAdapter(self.recorder, sample_hz=param("sensor_record_hz", 2.0),
+            camera_id=context["camera_id"] if environment_camera_topic else None)
         self.environment_camera = (CameraRecordAdapter(self.recorder,
             sample_hz=param("sensor_record_hz", 2.0), camera_id="environment_rgb")
             if environment_camera_topic else None)

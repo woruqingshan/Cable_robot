@@ -3,6 +3,15 @@
 > 更新：2026-12-11｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## 当前增量：双相机性能分析与可选配对优化（2026-12-11）
+
+基线Git5e2c8e9。完成A单腕/B双相机/C双相机+固定2Hz预览各60秒，以及原实现/优化各180秒、同代码latest60秒与两次bounded_wait60秒。读取事务约2.7ms、反馈轮次约100ms，所有窗口收到的原始反馈均完整，无读取错误或队列丢弃，内核过滤无USB异常；未取得“环境相机拖慢RRC”的证据，不修改驱动或提高反馈频率。
+
+`SOFTWARE_PASS / LIVE_PASS_WITH_LIMITATIONS`：主180秒有效观测277→329、双图270→300，双图吞吐1.50→1.67/s（+11.1%）；全部候选双图比例76.70%→84.99%，候选352→353。反馈年龄P95 122.53→98.36ms，CPU均值约49%不变。代价是双图skew P95 28.96→38.22ms、降级7→29，未稳定达到90%目标。保留显式 `--feedback-pairing-policy bounded_wait`：每个原0.5秒候选槽最多120ms处理相邻回调，逐次核验最新状态；默认仍latest。全部窗口无反馈或图像复用；20ms/50ms/0.5秒门槛和严格源时间路径不变。
+
+另修复纯预览默认持续写图（可用record-preview-sensors恢复旧保存方式）及CameraInfo相机身份。139项测试及cable_robot_vla增量构建通过。完整分母、等待/构建耗时、事务统计、取舍和未解决项见[性能报告](real_operation/DUAL_CAMERA_PERFORMANCE.md)与[指标](real_operation/experiments/dual_camera_performance_20261211/summary.json)。本轮不连接AutoDL、不更改永久配置、R2/R3或机器人驱动，不进行物理运动。测试后恢复双相机和回环预览，RRC仍为原只读候选唯一所有者。
+
+
 ## 当前验收：双相机按需启动、配对和本地预览（2026-12-11）
 
 `SOFTWARE_PASS / LIVE_PASS_WITH_LIMITATIONS`：复用厂商Orbbec1.5.11和未改动D405入口，双相机可独立启动/停止。共享记录器隔离图像、CameraInfo、设备身份及统计；R1.7源采集和研究客户端使用同一最近邻配对核心。本地HTTP/JPEG预览经Mac SSH隧道实测，显示双路画面、FPS、年龄、配对及反馈，不需要FastAPI。新增根AGENTS.md的独立文档提交为c96872c89bcb33735c3eaf3219dc5e2c077e5a6d。

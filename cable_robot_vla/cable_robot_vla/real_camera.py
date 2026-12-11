@@ -51,7 +51,7 @@ class StreamStats:
 
 
 class CameraRecordAdapter:
-    def __init__(self, recorder, *, sample_hz=2.0, bridge=None, clock=monotonic, camera_id=None, device_identity=None):
+    def __init__(self, recorder, *, sample_hz=2.0, bridge=None, clock=monotonic, camera_id=None, device_identity=None, record_samples=True):
         if not 0 < sample_hz <= 30:
             raise ValueError("sample_hz must be in (0,30]")
         if bridge is None:
@@ -59,6 +59,7 @@ class CameraRecordAdapter:
             bridge = CvBridge()
         if camera_id not in (None, "wrist_rgb", "environment_rgb"):
             raise ValueError("explicit supported camera identity required")
+        self.record_samples = bool(record_samples)
         self.camera_id = camera_id
         self.device_identity = dict(device_identity or {})
         self.relative_root = "" if camera_id is None else f"cameras/{camera_id}/"
@@ -76,6 +77,9 @@ class CameraRecordAdapter:
     def _accept(self, kind, message):
         stamp = stamp_ns(message)
         self.stats[kind].observe(stamp)
+        if not self.record_samples:
+            self.samples_skipped[kind] += 1
+            return False
         now = self.clock()
         last = self.last_saved[kind]
         if last is not None and now-last < self.interval:
@@ -145,9 +149,9 @@ class CameraRecordAdapter:
         previous = self.info.get(kind)
         self.info[kind] = payload
         if previous is None or any(previous[k] != payload[k] for k in payload if k != "source_stamp_ns"):
-            self.recorder.event("camera_info", sensor=kind, **payload)
+            self.recorder.event("camera_info", sensor=kind, camera_id=self.camera_id, device_identity=self.device_identity, **payload)
 
     def status(self):
-        return {"camera_id": self.camera_id, "device_identity": self.device_identity, "streams": {kind: stats.status() for kind, stats in self.stats.items()},
+        return {"record_samples": self.record_samples, "camera_id": self.camera_id, "device_identity": self.device_identity, "streams": {kind: stats.status() for kind, stats in self.stats.items()},
             "saved_samples": dict(self.sequence), "intentional_sampling_skips": dict(self.samples_skipped),
             "camera_info": self.info, "rgb_depth_synchronization": "not_asserted"}

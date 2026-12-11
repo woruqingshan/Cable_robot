@@ -3,6 +3,13 @@
 > 更新：2026-12-11｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
+## 性能实验与纯预览经验（2026-12-11）
+
+有限性能实验复用现有只读反馈Monitor，独立记录源事务时间与订阅回调间隔，不能把回调到达延迟当作串口读耗时。A/B/C均保持10Hz反馈和相机配置；受控预览使用127.0.0.1:8766和固定2Hz请求，实验期间暂停原8765预览，避免重复采集/浏览器请求干扰。可复用入口deployment/local/benchmark_camera_performance.py只订阅、运行研究采集并保存指标，不启停设备或切换RRC。
+
+原始数据、cProfile、资源、完整候选槽和日志在/home/ubuntu/zsy_projects/data/experiments/dual_camera_performance_20261211/；仓库保存脱敏汇总。运行版本以各manifest源码哈希为准，不能将最终提交冒充旧实验的加载版本。新纯预览seconds=0默认仅维持实时缓存/统计与初始元信息，不再持续写PNG/NPY；record-preview-sensors显式恢复旧行为。普通有时长采集仍按原设置记录。120ms有界配对是显式可选项，默认latest和旧入口保持。[性能专项](real_operation/DUAL_CAMERA_PERFORMANCE.md)记录对照、限制和恢复方式。
+
+
 ## 双相机本地验收后运行入口（2026-12-11）
 
 新增环境包安装于 /home/ubuntu/zsy_projects/runtime/ros2_overlay/install/environment_camera_bringup；orbbec_camera来自 /home/ubuntu/third_party/orbbec_ws/install。干净shell已验证 ROS Humble→厂商ros2_ws→Orbbec→项目overlay 的source顺序及cv_bridge/rclpy导入；新包构建后，旧终端必须重新source项目overlay并核对ros2 pkg prefix，不能仅依据磁盘安装目录判断可用性。
