@@ -4,6 +4,13 @@ The existing `ros2/d405_bringup` package wraps the installed RealSense ROS 4.55.
 
 `ros2/handeye_calibration` is a read-only ROS2 sample collector. `calibration/solve.py` is the ROS-free offline solver. [Detailed procedure and frame contract](calibration/README.md).
 
+## Live audit — 2026-12-11
+
+The unchanged D405 manual launch was exercised with RGB/depth/CameraInfo. SDK serial 262622274500 matches history although the USB descriptor uses 262723079832. The DaBai DCW uses vendor orbbec_camera 1.5.11 at /home/ubuntu/third_party/orbbec_ws/install, through peripherals/launch/include/dabai_dcw.launch.py; it is not the older ascamera_listener driver. See [the dated audit](../docs/real_operation/DUAL_CAMERA_20261211.md).
+
+Cameras are on demand, without new boot services or automatic restarts. Check actual owners before launching duplicates. Ctrl-C in the foreground launch terminal stops only that camera; for existing managed processes identify their exact group/unit. Never restart whole-robot bringup to recover a camera: it can run init_pose. Final dual-camera commands and acceptance will be added after testing.
+
+
 ## Build the independent project overlay
 
 Run on JetRover from `/home/ubuntu/zsy_projects/Cable_robot`:

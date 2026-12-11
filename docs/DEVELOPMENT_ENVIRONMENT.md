@@ -1,7 +1,20 @@
 # DEVELOPMENT_ENVIRONMENT — 开发与部署环境入口
 
-> 更新：2026-12-08｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
+> 更新：2026-12-11｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
+
+## 2026-12-11 JetRover 实机审计
+
+最新入口 `ssh ubuntu@100.70.140.51`；历史别名可能不解析。干净 e3b919a 已快进到正式 GitHub 9c314235。origin 保留 GitHub SSH 地址，fetch 成功；Mac 历史工作区不参与开发或同步，不套用其他设备代理。
+
+Ubuntu22.04.4/aarch64、Python3.10.12、ROS Humble；NumPy1.26.4、SciPy1.14.1、Pydantic2.11.1、pytest8.3.2。按 ROS Humble→厂商 ros2_ws→项目 runtime/ros2_overlay 加载；Orbbec 还需 /home/ubuntu/third_party/orbbec_ws/install/setup.bash。干净shell以 ros2 pkg prefix 核验。urdf_parser_py 需 runtime/python；不要盲目重装。小车无rg，使用pathlib等已有工具；zsh历史文件损坏提示不影响SSH，本轮未修改它。
+
+初始原厂 start_app_node.service active/Restart=always，原厂驱动唯一持有RRC，无研究反馈；环境相机由整车启动，D405未启动。用户已授权临时改为历史哈希核验的只读候选；原厂服务现已停止，只读候选以 transient idc-dualcam-readonly-20261211.service 启动，Restart=no，后续采集结果另记。严禁自动恢复可能init_pose的完整bringup。
+
+实际环境相机为DaBai DCW、orbbec_camera1.5.11，而非旧ascamera_listener。独立入口在厂商peripherals/launch/include/dabai_dcw.launch.py；Orbbec安装前缀 /home/ubuntu/third_party/orbbec_ws/install/orbbec_camera。D405 USB描述符序列号262723079832与SDK序列号262622274500不同，SDK身份与历史相同；不据此认定换机。D405 USB3 5000M，DaBai与RRC共享USB2祖先。
+
+本次 sudo fuser 在整车停止后未及时返回；中止该只读检查后，使用 /proc/<pid>/fd 的readlink只读扫描确认串口已释放，再启动候选。后续此类扫描应设置timeout，不因诊断工具卡住盲目切换驱动。原始证据在仓库外 /home/ubuntu/zsy_projects/data/experiments/dual_camera_20261211/。详见[双相机记录](real_operation/DUAL_CAMERA_20261211.md)。相机仅按需启动；不改永久开机配置。
+
 
 ## R2-D + R1.7-Live 双端环境快照（2026-12-08）
 

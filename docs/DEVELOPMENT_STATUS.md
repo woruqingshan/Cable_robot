@@ -1,7 +1,14 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
-> 更新：2026-12-09｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
+> 更新：2026-12-11｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+
+## 当前增量：实机审计与双相机任务开始（2026-12-11）
+
+`LIVE_AUDIT_PASS_WITH_LIMITATIONS`：JetRover干净源码从e3b919a快进到正式GitHub9c314235。D405和DaBai DCW均识别；复用未改动的D405 launch后，初始20秒两路RGB/Depth/CameraInfo均收到，RGB约26.79/25.86Hz，无重复/倒退stamp。初始原厂bringup占RRC、无研究反馈；用户已授权临时停止原厂服务并启动已有只读候选，后续状态以本轮验收为准。
+
+`DOCUMENTATION_IMPLEMENTED`：新增根AGENTS.md，修正README及R2-E State条件化旧表述。[双相机专项记录](real_operation/DUAL_CAMERA_20261211.md)保存硬件、依赖、生命周期和限制。当前尚不宣称5分钟、真实双图Observation或云端验收通过。R2/R3算法不变；`PHYSICAL_MOTION_NOT_RUN`。
+
 
 ## 当前增量：R3-A 离线整段 IK 与任务约束（2026-12-09）
 
