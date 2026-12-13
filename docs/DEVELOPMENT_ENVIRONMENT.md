@@ -15,6 +15,8 @@ OpenPI长期目录干净c1e40ac360185778c98cf20da2820e22d2d415e7；`/root/autodl
 
 B0同步基线三端ac8716f6。最终源码版本以交付commit与输出final_git_state.json为准；实验中记录的基线HEAD、脚本SHA与已编译二进制身份分开保存。原始41组数据及历史展开URDF未恢复，JetRover未连接。环境完整机器可读审计见[environment_audit.json](model_adaptation/results/r3b_20261213/environment_audit.json)。
 
+本轮发布认证补充：本机HTTPS fetch可用，但push无法取得用户名/Token；本机已有SSH密钥也被GitHub拒绝，终端写入认证仍未配置。GitHub SSH主机指纹按官方文档核验，未关闭身份验证。实际交付使用已授权GitHub连接上传文件并核对完整Git tree与本地已验证内容完全相同，再正常快进正式分支；本地及AutoDL随后从正式分支同步。GitHub连接认证与本机Git凭证是两套配置，不需要在聊天中提供Token。一次在AutoDL source历史代理脚本并探测凭证配置的组合操作被自动审批以脚本副作用未核验为由拒绝，未执行；没有绕过该拒绝或执行代理脚本。
+
 ## 性能实验与纯预览经验（2026-12-11）
 
 有限性能实验复用现有只读反馈Monitor，独立记录源事务时间与订阅回调间隔，不能把回调到达延迟当作串口读耗时。A/B/C均保持10Hz反馈和相机配置；受控预览使用127.0.0.1:8766和固定2Hz请求，实验期间暂停原8765预览，避免重复采集/浏览器请求干扰。可复用入口deployment/local/benchmark_camera_performance.py只订阅、运行研究采集并保存指标，不启停设备或切换RRC。

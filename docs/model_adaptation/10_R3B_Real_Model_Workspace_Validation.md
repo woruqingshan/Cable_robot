@@ -12,7 +12,7 @@
 | GitHub `woruqingshan/Cable_robot` | 已知参考值不是同步依据 | 实际 fetch 确认为 `ac8716f6e643e26c29d88cc2dc1753a9e999e095` |
 | AutoDL `/root/autodl-tmp/idc-vla/Cable_robot` | 干净正式分支，`9c3142354730b88d531ae763dca880e6d5f73944` | behind 3 / ahead 0，`merge --ff-only` 后同为 `ac8716f6…` |
 
-用户后续要求直接在现有本地正式分支继续，已经照做。早期独立检查副本不参与交付。原未跟踪 `docs/develop/` 与 `workspace_analysis/results.zip` 移到本次聊天 `work/pre_r3b_untracked/`，没有提交或删除；旧分支及其提交保留。没有 hard reset、clean 或 force push。最终交付提交由本报告所在 Git commit 标识，三端最终完整 SHA 写入交付回执 `outputs/final_git_state.json`，不以实验时的 HEAD 冒充交付 HEAD。
+用户后续要求直接在现有本地正式分支继续，已经照做。早期独立检查副本不参与交付。原未跟踪 `docs/develop/` 与 `workspace_analysis/results.zip` 移到本次聊天 `work/pre_r3b_untracked/`，没有提交或删除；旧分支及其提交保留。没有 hard reset、clean 或 force push。首次本地未发布提交为 `23a451e80b00a0349fe289e11bccbbf7aff78212`，增量 bundle 保留。终端HTTPS缺写入认证、SSH密钥未获GitHub接受，改用已授权GitHub连接发布字节相同的Git tree；连接创建的正式提交元数据可与本地初始提交不同。后续以正式分支提交同步，不改代码内容。最终交付提交由本报告所在 Git commit 标识，三端最终完整 SHA 写入交付回执 `outputs/final_git_state.json`，不以实验时的 HEAD 冒充交付 HEAD。
 
 JetRover 实体未连接。没有启动厂商 bringup、`init_pose`、控制器或 GPU 推理；未发布 `JointTrajectory`。所有候选均研究专用，不是执行授权。
 
