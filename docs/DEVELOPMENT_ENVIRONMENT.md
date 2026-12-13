@@ -5,6 +5,18 @@
 > 更新：2026-12-13｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
+## R3-C 实际复用环境与复现（2026-12-13）
+
+本轮沿用下节R3-B的Ubuntu22.04.5/Humble、系统PyKDL、NumPy1.21.5/SciPy1.8.0、RViz/MoveIt和独立Pydantic目录，无新依赖安装。`<CHAT_DIR>/work/r3c/env.sh`设置已有vendor_prefix、项目/Pydantic PYTHONPATH、PYTHONDONTWRITEBYTECODE和独立MPLCONFIGDIR；没有source厂商完整bringup。BLAS/OMP单线程，三worker跑独立案例；CPU与wall分别记录，不作实时保证。
+
+复用原生backend `<LOCAL_REPO>/workspace_analysis/results/c3/assembly_build_20261104/build/collision_backend` 与既有rviz_snapshot；未声称重新编译overlay。运行身份、URDF/scene/backend SHA见[R3-C数值证据](model_adaptation/results/r3c_20261213/experiment.json.gz)。C1_BACKEND需显式指向已有有效二进制，缺失时测试会BLOCKED，不自动安装/绕过。跨机器需要从仓库C++源码在独立目录构建并记录新的运行身份。
+
+AutoDL本轮SSH成功，fresh fetch成功且三端基线d2384d35；持久化链接解析至真实AutoFS/fuse.autofs数据挂载，200G/36G/165G；LIBERO/Base元数据大小23493/21402字节并可实际读取。r3a-cpu仍可用且无PyKDL，pi05环境缺失；不把资产可读等同推理就绪。未启动模型服务/GPU任务或改权重。
+
+本轮所有实验写入 `<CHAT_DIR>/work/r3c/` 新目录；公开压缩数值、脱敏来源双哈希、静态科学图及实际RViz截图在 `docs/model_adaptation/results/r3c_20261213/`，完整私有证据保存在本地交付目录。两组最终RViz回放使用隔离ROS域94/95与ROS_LOCALHOST_ONLY=1，仅研究JointState/Marker，五方法动画切换明确标注；不向控制器发布JointTrajectory。截图辅助器等待正常退出，清理仅针对自己启动的进程组。无永久服务、无重启自动恢复；重开shell重新source ROS与独立环境，再按[R3-C报告](model_adaptation/11_R3C_Stage_Aware_Collision_Validation.md)启动新输出目录。
+
+Git说明更正：此前R3-B发布最终由用户终端正常push d2384d35完成；GitHub连接的试探性提交没有移动正式分支。用户终端与代理执行环境的认证可用性可能不同，不能将一次代理push失败写成整台机器未配置令牌。本轮新提交/发布与AutoDL最终状态以交付commit和本地final_git_state.json实测为准；不使用不同作者的连接API提交替代指定作者。
+
 ## R3-B 本地 Ubuntu 与 AutoDL 核验（2026-12-13）
 
 当前本地研究仓库 `<LOCAL_REPO>`，厂商只读源 `<VENDOR_SOURCE>`。Ubuntu22.04.5/x86_64、Humble、Python3.10、NumPy1.21.5/SciPy1.8.0、PyKDL/xacro2.1.1/urdf_parser_py/RViz/MoveIt可用。缺Pydantic后仅固定2.11.7及依赖到 `<CHAT_DIR>/work/r3b-python`。独立ament前缀 `.../work/vendor_prefix` 通过软链读取原厂description，不编译/修改原厂代码。重开shell先sourceROS，再设置该AMENT_PREFIX_PATH和项目/Pydantic PYTHONPATH。示例与通用运行脚本见[R3-B报告](model_adaptation/10_R3B_Real_Model_Workspace_Validation.md)。
@@ -17,7 +29,7 @@ OpenPI长期目录干净c1e40ac360185778c98cf20da2820e22d2d415e7；`<AUTODL_PROJ
 
 B0同步基线三端ac8716f6。最终源码版本以交付commit与输出final_git_state.json为准；实验中记录的基线HEAD、脚本SHA与已编译二进制身份分开保存。原始41组数据及历史展开URDF未恢复，JetRover未连接。环境完整机器可读审计见[environment_audit.json](model_adaptation/results/r3b_20261213/environment_audit.json)。
 
-本轮发布认证补充：本机HTTPS fetch可用，但push无法取得用户名/Token；本机已有SSH密钥也被GitHub拒绝，终端写入认证仍未配置。GitHub SSH主机指纹按官方文档核验，未关闭身份验证。实际交付使用已授权GitHub连接上传文件并核对完整Git tree与本地已验证内容完全相同，再正常快进正式分支；本地及AutoDL随后从正式分支同步。GitHub连接认证与本机Git凭证是两套配置，不需要在聊天中提供Token。一次在AutoDL source历史代理脚本并探测凭证配置的组合操作被自动审批以脚本副作用未核验为由拒绝，未执行；没有绕过该拒绝或执行代理脚本。
+R3-B发布认证记录以文首R3-C更正为准：用户终端已正常push d2384d35；API试探没有更新正式分支。
 
 ## 性能实验与纯预览经验（2026-12-11）
 

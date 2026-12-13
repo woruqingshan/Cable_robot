@@ -1,0 +1,180 @@
+{
+  "source": "explicit synthetic stage labels, not inferred VLA understanding",
+  "calibration_status": "SYNTHETIC_UNCALIBRATED",
+  "labels": [
+    "Approach",
+    "Approach",
+    "Pre-insertion",
+    "Pre-insertion",
+    "Alignment",
+    "Insertion",
+    "Insertion",
+    "Retraction",
+    "Retraction",
+    "Retraction"
+  ],
+  "rules": {
+    "Retraction": {
+      "active": [
+        "axis",
+        "lateral",
+        "latch",
+        "relaxation",
+        "axial_range",
+        "direction"
+      ],
+      "lateral_m": 0.005,
+      "axis_rad": 0.1,
+      "latch_rad": 0.15,
+      "relaxation_rad": 0.3,
+      "axial_range_m": [
+        -0.045,
+        0.014
+      ],
+      "direction": -1,
+      "minimum_progress_m": 0.001,
+      "weights": {
+        "axis": 1.0,
+        "lateral": 1.0,
+        "latch": 0.5,
+        "relaxation": 0.2
+      }
+    },
+    "Insertion": {
+      "active": [
+        "axis",
+        "lateral",
+        "latch",
+        "relaxation",
+        "axial_range",
+        "direction"
+      ],
+      "lateral_m": 0.005,
+      "axis_rad": 0.1,
+      "latch_rad": 0.15,
+      "relaxation_rad": 0.3,
+      "axial_range_m": [
+        -0.002,
+        0.014
+      ],
+      "direction": 1,
+      "minimum_progress_m": 0.001,
+      "weights": {
+        "axis": 1.0,
+        "lateral": 1.0,
+        "latch": 0.5,
+        "relaxation": 0.2
+      }
+    },
+    "Approach": {
+      "active": [],
+      "lateral_m": 0.005,
+      "axis_rad": 0.1,
+      "latch_rad": 0.15,
+      "relaxation_rad": 0.3,
+      "axial_range_m": [
+        -0.045,
+        0.014
+      ],
+      "direction": 0,
+      "minimum_progress_m": 0.0,
+      "weights": {
+        "axis": 1.0,
+        "lateral": 1.0,
+        "latch": 0.5,
+        "relaxation": 0.2
+      }
+    },
+    "Pre-insertion": {
+      "active": [
+        "axis",
+        "latch",
+        "relaxation",
+        "axial_range"
+      ],
+      "lateral_m": 0.005,
+      "axis_rad": 0.25,
+      "latch_rad": 0.35,
+      "relaxation_rad": 0.3,
+      "axial_range_m": [
+        -0.06,
+        0.014
+      ],
+      "direction": 0,
+      "minimum_progress_m": 0.0,
+      "weights": {
+        "axis": 1.0,
+        "lateral": 1.0,
+        "latch": 0.5,
+        "relaxation": 0.2
+      }
+    },
+    "Alignment": {
+      "active": [
+        "axis",
+        "lateral",
+        "latch",
+        "relaxation",
+        "axial_range"
+      ],
+      "lateral_m": 0.005,
+      "axis_rad": 0.1,
+      "latch_rad": 0.15,
+      "relaxation_rad": 0.3,
+      "axial_range_m": [
+        -0.005,
+        0.005
+      ],
+      "direction": 0,
+      "minimum_progress_m": 0.0,
+      "weights": {
+        "axis": 1.0,
+        "lateral": 1.0,
+        "latch": 0.5,
+        "relaxation": 0.2
+      }
+    }
+  },
+  "geometry_sources": {
+    "dimensions": "research fixture only",
+    "tolerances": "R3-A unchanged strict pose; stage rules are separate declared synthetic task ranges"
+  },
+  "tool": {
+    "T_ee_tcp": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0.03
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "box_size_m": [
+      0.012,
+      0.008,
+      0.03
+    ],
+    "status": "SYNTHETIC_UNCALIBRATED"
+  },
+  "insertion_m": 0.012,
+  "retraction_m": 0.04,
+  "preinsertion_m": 0.02,
+  "relaxation_ablation_note": "The residual scale stays 0.30 rad while the allowable bound changes; zero-bound ablation uses 1e-9 only for API positivity, independent acceptance epsilon is 1e-6."
+}

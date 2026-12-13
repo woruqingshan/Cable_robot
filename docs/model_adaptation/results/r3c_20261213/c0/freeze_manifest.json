@@ -1,0 +1,33 @@
+{
+  "baseline_git_sha": "d2384d35cdb9f8a00aa952a4b98bae4179f3a7f0",
+  "source": {
+    "AGENTS.md": "4d6bd766452f41ae3398ca6352764b61195d51fb52372947eae09b7f04e5ad1b",
+    "workspace_analysis/src/workspace_analysis/retargeting/horizon_ik.py": "89d2140e66f755747e16cbeabde2f039715ce9cb50e405e700dde56fab3a51cf",
+    "workspace_analysis/src/workspace_analysis/retargeting/task_constraints.py": "6537e812fe4c7c46bc9ef268580f3f0c13e2d7a11c523f0e409198106eccea77",
+    "workspace_analysis/src/workspace_analysis/retargeting/reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29",
+    "workspace_analysis/experiments/run_r3b_vendor.py": "f81e4b578e3042163e2611bcc913eb45ae069573b70f079cb5a9f07742f5b378",
+    "workspace_analysis/experiments/replay_r3b_vla.py": "07bd0f3916737d5c3155c9c56d724b56e68700f2da019af0c21ce183cbff002f",
+    "workspace_analysis/experiments/inspect_r3b_simulation.py": "1b6e9ce56d5cf7a2d4d34532a85e6ed1a2c00742d40d85f7b049b284c1a472ef",
+    "workspace_analysis/config/workspace.yaml": "0028f14160dc6bbf1dec0671c681961ebc46eedc0e0e7bd0c3d45c0ca5800b78",
+    "workspace_analysis/config/r3b_replay.json": "ec12cb0a8fd8374fc50e67d51354a400702b651e0d45674269ae7d82ad9a153f"
+  },
+  "outputs": {
+    "collision_task.log": "8ef1a5e8465f4b018e4e3e9e802bedf74b1a03efe9cac5803cb9e2379db83e59",
+    "vla.log": "df27d51fd47b26cf251c69bb6950f55ce3e030e827845498b394736de76eb70f",
+    "baseline_comparison.json": "3b8da2e9bfabfcb86ac8a2cc6b8b4b4f8f4b28e8bf18091eed04ab4b2068158c",
+    "tests.log": "b3534c17696aa6ed72a4a03f447c85d9698bf9ddf77d7026d9c4aa3fb4df9c66",
+    "collision_vla.log": "5f3e1480c29729fdaf1252da1477c1204cf1d7735d8e883da11418ab65b357c2",
+    "vendor.log": "0b020106c1a61ddce0ca016ddb57d45ca11638e118c3b4b3cfe246e85e63cf47",
+    "vla/summary.json": "48511f830f0e26b36f6e0ff3c01cdc75e473709076519d13d45f7d1223458059",
+    "vla/experiment.json": "e30861017f055e15ec4a3ff4ad1ba6dc9e2fcb85c972e85d03160a35a0fc2d78",
+    "vendor/summary.json": "1b584bd5bfa6fb0650b463f95b98f8b1d1ea6ad19c48b9cb402e8a44969217e4",
+    "vendor/experiment.json": "fa31af477cbbfb953efb135ae6dd2e81f60fb4e5896f1fcbb505e614123538ae",
+    "vendor/metrics.csv": "9d24001035d303dc3f2aa7350a9aa33d6e9aacf193b2f196a6b17c88e2b36448",
+    "collision_vla/scene.yaml": "dfb9d896ed90c9116c076ead845699b240c32d91dbb064889090adae1248ae73",
+    "collision_vla/manifest.json": "2156d2eb938b02f87fb982bec0d118f3a1e887f0b7f361627fe0a875bb6c0913",
+    "collision_vla/collision.json": "e1860277649c8236dce93b7feccfe20a53bf22aea2c0fe4cd69c7389af836e56",
+    "collision_task/scene.yaml": "24be8adde1ee817cd9a5a676515bef46b09b5c3ec0dd345ad95dac222c012f2a",
+    "collision_task/manifest.json": "5947d5b7a9738a36d4368cfb395ed5c882596328a03863474ab5802ae465313b",
+    "collision_task/collision.json": "23a168157b4838d16a132504549e0accfe1e077be0177ee346eb8a86261c1cc3"
+  }
+}

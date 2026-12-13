@@ -1,0 +1,10 @@
+{
+  "case": "vla_dual_offline_fixture_synthetic_ready_source_faithful",
+  "input_source": "REAL_VLA_ACTION_REPLAY",
+  "q0_provenance": "SYNTHETIC_Q0_COUNTERFACTUAL",
+  "candidate_display": "cycles all five JointState candidates; timing visualization only",
+  "stage_labels": "EXPLICIT_SYNTHETIC",
+  "collision_points": "actual Native FCL environment contact samples across trajectory, not instantaneous contacts",
+  "scene_sha256": "e13eaa62b1a098f74f6625c18a5d31a7b9710134e4ad486b23ad4255e1bdc2d3",
+  "physical_motion": "PHYSICAL_MOTION_NOT_RUN"
+}

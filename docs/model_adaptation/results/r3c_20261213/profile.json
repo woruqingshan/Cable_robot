@@ -1,0 +1,410 @@
+{
+  "baseline_case": "idc_d-0.04_yaw-0.35_near",
+  "fixed_task_solver": {
+    "success": false,
+    "status": 0,
+    "message": "The maximum number of function evaluations is exceeded.",
+    "nfev": 120,
+    "elapsed_s": 15.802050331000828
+  },
+  "hotspots": [
+    {
+      "file": "horizon_ik.py",
+      "line": 112,
+      "function": "solve_horizon",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_s": 0.00033278100000000004,
+      "cumulative_s": 15.803474370000002
+    },
+    {
+      "file": "least_squares.py",
+      "line": 240,
+      "function": "least_squares",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_s": 3.6276e-05,
+      "cumulative_s": 15.789701526000002
+    },
+    {
+      "file": "trf.py",
+      "line": 112,
+      "function": "trf",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_s": 9.931e-06,
+      "cumulative_s": 15.639221240000001
+    },
+    {
+      "file": "trf.py",
+      "line": 205,
+      "function": "trf_bounds",
+      "primitive_calls": 1,
+      "total_calls": 1,
+      "self_s": 0.006019171,
+      "cumulative_s": 15.639204106000001
+    },
+    {
+      "file": "horizon_ik.py",
+      "line": 142,
+      "function": "residual",
+      "primitive_calls": 1974,
+      "total_calls": 1974,
+      "self_s": 0.513547351,
+      "cumulative_s": 14.682997445000002
+    },
+    {
+      "file": "least_squares.py",
+      "line": 885,
+      "function": "jac_wrapped",
+      "primitive_calls": 103,
+      "total_calls": 103,
+      "self_s": 0.000480631,
+      "cumulative_s": 14.423461568
+    },
+    {
+      "file": "_numdiff.py",
+      "line": 275,
+      "function": "approx_derivative",
+      "primitive_calls": 103,
+      "total_calls": 103,
+      "self_s": 0.0016630570000000001,
+      "cumulative_s": 14.422980937
+    },
+    {
+      "file": "_numdiff.py",
+      "line": 606,
+      "function": "_sparse_difference",
+      "primitive_calls": 103,
+      "total_calls": 103,
+      "self_s": 0.037637093,
+      "cumulative_s": 14.398951960000002
+    },
+    {
+      "file": "_numdiff.py",
+      "line": 455,
+      "function": "fun_wrapped",
+      "primitive_calls": 1854,
+      "total_calls": 1854,
+      "self_s": 0.008874999,
+      "cumulative_s": 13.799081807
+    },
+    {
+      "file": "task_constraints.py",
+      "line": 78,
+      "function": "measure_task",
+      "primitive_calls": 19750,
+      "total_calls": 19750,
+      "self_s": 0.577100971,
+      "cumulative_s": 9.266718141
+    },
+    {
+      "file": "se3.py",
+      "line": 83,
+      "function": "validate_transform",
+      "primitive_calls": 80985,
+      "total_calls": 80985,
+      "self_s": 0.166428456,
+      "cumulative_s": 9.113935920000001
+    },
+    {
+      "file": "se3.py",
+      "line": 60,
+      "function": "validate_rotation",
+      "primitive_calls": 80985,
+      "total_calls": 80985,
+      "self_s": 0.47703283,
+      "cumulative_s": 5.985103144
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method numpy.core._multiarray_umath.implement_array_function>",
+      "primitive_calls": 535203,
+      "total_calls": 1144400,
+      "self_s": 0.5969879290000001,
+      "cumulative_s": 5.698502859
+    },
+    {
+      "file": "reference_ik.py",
+      "line": 74,
+      "function": "tcp",
+      "primitive_calls": 19750,
+      "total_calls": 19750,
+      "self_s": 0.06975547,
+      "cumulative_s": 4.219671153
+    },
+    {
+      "file": "se3.py",
+      "line": 20,
+      "function": "_array",
+      "primitive_calls": 161970,
+      "total_calls": 161970,
+      "self_s": 0.6829801940000001,
+      "cumulative_s": 4.007701047
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.any>",
+      "primitive_calls": 168557,
+      "total_calls": 168557,
+      "self_s": 0.22113175200000001,
+      "cumulative_s": 2.7579046120000004
+    },
+    {
+      "file": "se3.py",
+      "line": 24,
+      "function": "<genexpr>",
+      "primitive_calls": 2186595,
+      "total_calls": 2186595,
+      "self_s": 0.6922734620000001,
+      "cumulative_s": 2.5341290940000003
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 2,
+      "function": "allclose",
+      "primitive_calls": 80985,
+      "total_calls": 80985,
+      "self_s": 0.05478348,
+      "cumulative_s": 2.5090806270000003
+    },
+    {
+      "file": "numeric.py",
+      "line": 2179,
+      "function": "allclose",
+      "primitive_calls": 80985,
+      "total_calls": 80985,
+      "self_s": 0.07163380600000001,
+      "cumulative_s": 2.4017699820000002
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 2,
+      "function": "isclose",
+      "primitive_calls": 80985,
+      "total_calls": 80985,
+      "self_s": 0.048408998,
+      "cumulative_s": 2.052195585
+    },
+    {
+      "file": "numeric.py",
+      "line": 2257,
+      "function": "isclose",
+      "primitive_calls": 80985,
+      "total_calls": 80985,
+      "self_s": 0.28713743,
+      "cumulative_s": 1.9495080050000002
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method builtins.isinstance>",
+      "primitive_calls": 4506217,
+      "total_calls": 4506217,
+      "self_s": 0.5902677660000001,
+      "cumulative_s": 1.9047142380000002
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 2,
+      "function": "cross",
+      "primitive_calls": 39500,
+      "total_calls": 39500,
+      "self_s": 0.020978832000000003,
+      "cumulative_s": 1.577332645
+    },
+    {
+      "file": "numeric.py",
+      "line": 1478,
+      "function": "cross",
+      "primitive_calls": 39500,
+      "total_calls": 39500,
+      "self_s": 0.512108925,
+      "cumulative_s": 1.5242284270000002
+    },
+    {
+      "file": "fk.py",
+      "line": 76,
+      "function": "__call__",
+      "primitive_calls": 19750,
+      "total_calls": 19750,
+      "self_s": 0.033183553000000005,
+      "cumulative_s": 1.496533348
+    },
+    {
+      "file": "fk.py",
+      "line": 52,
+      "function": "pose",
+      "primitive_calls": 19750,
+      "total_calls": 19750,
+      "self_s": 0.334872023,
+      "cumulative_s": 1.463349795
+    },
+    {
+      "file": "abc.py",
+      "line": 117,
+      "function": "__instancecheck__",
+      "primitive_calls": 2033121,
+      "total_calls": 2033121,
+      "self_s": 0.27035887200000003,
+      "cumulative_s": 1.314448207
+    },
+    {
+      "file": "~",
+      "line": 0,
+      "function": "<built-in method _abc._abc_instancecheck>",
+      "primitive_calls": 2033121,
+      "total_calls": 2033121,
+      "self_s": 0.43237353500000003,
+      "cumulative_s": 1.044089335
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 2,
+      "function": "moveaxis",
+      "primitive_calls": 118500,
+      "total_calls": 118500,
+      "self_s": 0.053087525,
+      "cumulative_s": 0.9398822950000001
+    },
+    {
+      "file": "numeric.py",
+      "line": 2337,
+      "function": "within_tol",
+      "primitive_calls": 80985,
+      "total_calls": 80985,
+      "self_s": 0.37684613,
+      "cumulative_s": 0.9169131210000001
+    },
+    {
+      "file": "least_squares.py",
+      "line": 814,
+      "function": "fun_wrapped",
+      "primitive_calls": 120,
+      "total_calls": 120,
+      "self_s": 0.000592534,
+      "cumulative_s": 0.9004772950000001
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 2,
+      "function": "all",
+      "primitive_calls": 243417,
+      "total_calls": 243417,
+      "self_s": 0.109154417,
+      "cumulative_s": 0.8889651110000001
+    },
+    {
+      "file": "numeric.py",
+      "line": 1398,
+      "function": "moveaxis",
+      "primitive_calls": 118500,
+      "total_calls": 118500,
+      "self_s": 0.279172146,
+      "cumulative_s": 0.819112186
+    },
+    {
+      "file": "_ufunc_config.py",
+      "line": 32,
+      "function": "seterr",
+      "primitive_calls": 323942,
+      "total_calls": 323942,
+      "self_s": 0.361672639,
+      "cumulative_s": 0.781471718
+    },
+    {
+      "file": "<__array_function__ internals>",
+      "line": 2,
+      "function": "det",
+      "primitive_calls": 80985,
+      "total_calls": 80985,
+      "self_s": 0.039076811,
+      "cumulative_s": 0.754750306
+    }
+  ],
+  "cached_metric_maximum_difference": 0.0,
+  "metric_cpu_s": {
+    "original_measure_task": [
+      0.00023833021600000136,
+      0.0002362845880000002,
+      0.00023837362399999762
+    ],
+    "prepared_same_metric": [
+      5.330696799999757e-05,
+      5.309860199999861e-05,
+      5.293906600000042e-05
+    ]
+  },
+  "vendor_solver_equivalence": [
+    {
+      "case": "axial",
+      "repetitions": [
+        {
+          "maximum_joint_delta": 0.0,
+          "strict": true,
+          "stage": true,
+          "original_cpu_s": 0.749703665000002,
+          "cached_cpu_s": 0.4168811409999975,
+          "original_nfev": 9,
+          "cached_nfev": 9
+        },
+        {
+          "maximum_joint_delta": 0.0,
+          "strict": true,
+          "stage": true,
+          "original_cpu_s": 0.7497573410000022,
+          "cached_cpu_s": 0.41482772800000234,
+          "original_nfev": 9,
+          "cached_nfev": 9
+        },
+        {
+          "maximum_joint_delta": 0.0,
+          "strict": true,
+          "stage": true,
+          "original_cpu_s": 0.7509643550000007,
+          "cached_cpu_s": 0.4158619250000015,
+          "original_nfev": 9,
+          "cached_nfev": 9
+        }
+      ]
+    },
+    {
+      "case": "free_approach",
+      "repetitions": [
+        {
+          "maximum_joint_delta": 0.0,
+          "strict": true,
+          "stage": true,
+          "original_cpu_s": 0.8280834520000013,
+          "cached_cpu_s": 0.4626564799999997,
+          "original_nfev": 10,
+          "cached_nfev": 10
+        },
+        {
+          "maximum_joint_delta": 0.0,
+          "strict": true,
+          "stage": true,
+          "original_cpu_s": 0.8352108260000008,
+          "cached_cpu_s": 0.46227890500000157,
+          "original_nfev": 10,
+          "cached_nfev": 10
+        },
+        {
+          "maximum_joint_delta": 0.0,
+          "strict": true,
+          "stage": true,
+          "original_cpu_s": 0.8404622479999979,
+          "cached_cpu_s": 0.46549523799999903,
+          "original_nfev": 10,
+          "cached_nfev": 10
+        }
+      ]
+    }
+  ],
+  "baseline_source_sha256": "89d2140e66f755747e16cbeabde2f039715ce9cb50e405e700dde56fab3a51cf",
+  "scope": "isolated single caller but other experiment processes may run; CPU times only, no real-time claim",
+  "baseline_solver_modified": false,
+  "physical_motion": "PHYSICAL_MOTION_NOT_RUN"
+}

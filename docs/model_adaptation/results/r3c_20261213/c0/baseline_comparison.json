@@ -1,0 +1,18 @@
+{
+  "b1_b2b": {
+    "rows": 96,
+    "acceptance_identical": true,
+    "maximum_joint_candidate_difference": 0.0
+  },
+  "b2a": {
+    "rows": 32,
+    "acceptance_identical": true,
+    "maximum_joint_candidate_difference": 0.0
+  },
+  "collision_task": {
+    "counts_identical": true
+  },
+  "collision_vla": {
+    "counts_identical": true
+  }
+}

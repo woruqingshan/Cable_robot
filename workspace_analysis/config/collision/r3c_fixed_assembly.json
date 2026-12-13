@@ -1,0 +1,89 @@
+{
+  "id": "r3c_fixed_assembly",
+  "scope": "previously reviewed five fixed rigid assemblies; no moving exemptions",
+  "vendor_xacro_sha256": {
+    "arm.urdf.xacro": "c1edcb014f9dc2dd42f0c9ad2cf53a43fe95b4e87e8f02738d06ba020f1c2ad0",
+    "car_mecanum.urdf.xacro": "02919d15bd519d46f6fc323d8fc44575f06c201c23f0d35c1fd4c8b939134643",
+    "common.urdf.xacro": "92d3a232986fc940fada9e9fcb44beffc120fc2f90a21cc38d647f5d649cd383",
+    "connect.urdf.xacro": "9a03cd4b9896d9c5e25b0fcdc98cdac1d998af8c3c45effc0649b56f44cc17a8",
+    "depth_camera.urdf.xacro": "3b1de35f0d4fa3fff5d93f2857c3602fd18eb7789a402d99f4e03e88b32d88e3",
+    "gripper.urdf.xacro": "42c3bb8dca5edc6727b17f2bac24800e3e1b84529134c58e1b2d5c4c591682cf",
+    "imu.urdf.xacro": "bfddaa8a1b7629ed5a40c1da763856e96866d4b928f0a341e3426e0c8bc7c683",
+    "inertial_matrix.xacro": "a6e9c97cf27bdb88b19e5281dbb0bda956ed14394c772a15903abea8c112fd26",
+    "jetrover.xacro": "c30b054e3d9283c43c0b91cdba004aa1210d9cd7272aceb50dc19a955021ad35",
+    "lidar.urdf.xacro": "6fc7bf1ef26a5263a3f17245f0d310a047570f71d7dd6bebecaf126b2a5f6753",
+    "lidar_a1.urdf.xacro": "46d73e308a156eb7d90df05a31eed656ba4423c1e346a44a39337b11278f016b",
+    "materials.xacro": "3dbbb155a81bae537ef67c20ebdaddd61112d44110acea63d6def692893daae4"
+  },
+  "reviewed_pairs": [
+    [
+      "back_shell_black_link",
+      "back_shell_green_link"
+    ],
+    [
+      "back_shell_green_link",
+      "base_link"
+    ],
+    [
+      "gripper_link",
+      "link5"
+    ],
+    [
+      "link1",
+      "servo_link1"
+    ],
+    [
+      "link4",
+      "servo_link2"
+    ]
+  ],
+  "srdf_xml": "<robot name=\"jetrover\">\n  <group name=\"arm\">\n    <joint name=\"joint1\" />\n    <joint name=\"joint2\" />\n    <joint name=\"joint3\" />\n    <joint name=\"joint4\" />\n    <joint name=\"joint5\" />\n  </group>\n  <group name=\"gripper\">\n    <joint name=\"r_joint\" />\n  </group>\n  <disable_collisions link1=\"back_shell_black_link\" link2=\"back_shell_green_link\" reason=\"ReviewedFixedAssembly_ModelOnly\" />\n  <disable_collisions link1=\"back_shell_green_link\" link2=\"base_link\" reason=\"ReviewedFixedAssembly_ModelOnly\" />\n  <disable_collisions link1=\"gripper_link\" link2=\"link5\" reason=\"ReviewedFixedAssembly_ModelOnly\" />\n  <disable_collisions link1=\"link1\" link2=\"servo_link1\" reason=\"ReviewedFixedAssembly_ModelOnly\" />\n  <disable_collisions link1=\"link4\" link2=\"servo_link2\" reason=\"ReviewedFixedAssembly_ModelOnly\" />\n</robot>\n",
+  "historical_reviews": [
+    {
+      "links": [
+        "back_shell_black_link",
+        "back_shell_green_link"
+      ],
+      "decision": "disabled_model_only",
+      "evidence": "docs/c2_collision_pair_audit.md; URDF fixed connecting path + C1 hashed mesh records",
+      "rationale": "Explicit fixed relative transform and coincident collision meshes: model-only assembly candidate, not hardware approval"
+    },
+    {
+      "links": [
+        "back_shell_green_link",
+        "base_link"
+      ],
+      "decision": "disabled_model_only",
+      "evidence": "docs/c25_collision_visualization.md and docs/c26_collision_refinement.md; fixed URDF paths and Native contact regions",
+      "rationale": "Internal collision of a single fixed rigid assembly; relative transform invariant, source Mesh overlap verified in C2.5. Model-only scope excludes internal assembly interference; not hardware certification."
+    },
+    {
+      "links": [
+        "gripper_link",
+        "link5"
+      ],
+      "decision": "disabled_model_only",
+      "evidence": "docs/c2_collision_pair_audit.md; URDF fixed connecting path + C1 hashed mesh records",
+      "rationale": "Explicit fixed relative transform and coincident collision meshes: model-only assembly candidate, not hardware approval"
+    },
+    {
+      "links": [
+        "link1",
+        "servo_link1"
+      ],
+      "decision": "disabled_model_only",
+      "evidence": "docs/c2_collision_pair_audit.md; URDF fixed connecting path + C1 hashed mesh records",
+      "rationale": "Explicit fixed relative transform and coincident collision meshes: model-only assembly candidate, not hardware approval"
+    },
+    {
+      "links": [
+        "link4",
+        "servo_link2"
+      ],
+      "decision": "disabled_model_only",
+      "evidence": "docs/c25_collision_visualization.md and docs/c26_collision_refinement.md; fixed URDF paths and Native contact regions",
+      "rationale": "Internal collision of a single fixed rigid assembly; relative transform invariant, source Mesh overlap verified in C2.5. Model-only scope excludes internal assembly interference; not hardware certification."
+    }
+  ],
+  "hardware_validated": false
+}

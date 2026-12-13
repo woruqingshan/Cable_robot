@@ -1,0 +1,10 @@
+{
+  "status": "SOFTWARE_PASS",
+  "screenshot": true,
+  "viewer_exit": 0,
+  "published_frames": 116,
+  "domain": "94",
+  "loopback_only": true,
+  "case": "free_approach_y+0.000_near",
+  "scope": "display only; synthetic TCP and port; no execution authority"
+}

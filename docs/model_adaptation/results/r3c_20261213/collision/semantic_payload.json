@@ -1,0 +1,31 @@
+{
+  "semantic": {
+    "disabled_pairs": [
+      [
+        "back_shell_black_link",
+        "back_shell_green_link"
+      ],
+      [
+        "back_shell_green_link",
+        "base_link"
+      ],
+      [
+        "gripper_link",
+        "link5"
+      ],
+      [
+        "link1",
+        "servo_link1"
+      ],
+      [
+        "link4",
+        "servo_link2"
+      ]
+    ],
+    "review_canonical_json": "{\"disabled_pairs\":[[\"back_shell_black_link\",\"back_shell_green_link\"],[\"back_shell_green_link\",\"base_link\"],[\"gripper_link\",\"link5\"],[\"link1\",\"servo_link1\"],[\"link4\",\"servo_link2\"]],\"environment_exemptions\":[],\"evidence_status\":\"COLLISION_MODEL_REVIEWED_fixed_subset_only\",\"hardware_validated\":false,\"id\":\"r3c_fixed_assembly_subset\",\"pair_reviews\":[{\"decision\":\"disabled_model_only\",\"evidence\":\"Prior c3 semantic manifest + current matching vendor inputs + fixed joint path + fresh Native contact/relative-transform audit\",\"joint_path\":[\"back_shell_black_joint\",\"back_shell_green_joint\"],\"links\":[\"back_shell_black_link\",\"back_shell_green_link\"],\"scope\":\"fixed rigid assembly internal overlap only; physical assembly unverified\"},{\"decision\":\"disabled_model_only\",\"evidence\":\"Prior c3 semantic manifest + current matching vendor inputs + fixed joint path + fresh Native contact/relative-transform audit\",\"joint_path\":[\"back_shell_green_joint\"],\"links\":[\"back_shell_green_link\",\"base_link\"],\"scope\":\"fixed rigid assembly internal overlap only; physical assembly unverified\"},{\"decision\":\"disabled_model_only\",\"evidence\":\"Prior c3 semantic manifest + current matching vendor inputs + fixed joint path + fresh Native contact/relative-transform audit\",\"joint_path\":[\"gripper_joint\"],\"links\":[\"gripper_link\",\"link5\"],\"scope\":\"fixed rigid assembly internal overlap only; physical assembly unverified\"},{\"decision\":\"disabled_model_only\",\"evidence\":\"Prior c3 semantic manifest + current matching vendor inputs + fixed joint path + fresh Native contact/relative-transform audit\",\"joint_path\":[\"servo_joint1\"],\"links\":[\"link1\",\"servo_link1\"],\"scope\":\"fixed rigid assembly internal overlap only; physical assembly unverified\"},{\"decision\":\"disabled_model_only\",\"evidence\":\"Prior c3 semantic manifest + current matching vendor inputs + fixed joint path + fresh Native contact/relative-transform audit\",\"joint_path\":[\"servo_joint2\"],\"links\":[\"link4\",\"servo_link2\"],\"scope\":\"fixed rigid assembly internal overlap only; physical assembly unverified\"}],\"source_config_sha256\":\"230fa572c59f7b05d8b4c7a8aff69c4c215f98f74b72b12e6386be6f68602304\",\"srdf_sha256\":\"5bf9ddcf8167da5f5e448b9f8f84ca7cd1353b161a45d96eece87e014fac5df7\",\"status\":\"model_only_partial\",\"unresolved_moving_pairs\":\"REMAIN_CHECKED\",\"urdf_sha256\":\"784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7\"}",
+    "review_sha256": "cdda2f0796e7e3306d49a570c86f55a8745844e379854c53f1ed3d1f888552a5",
+    "srdf_sha256": "5bf9ddcf8167da5f5e448b9f8f84ca7cd1353b161a45d96eece87e014fac5df7",
+    "srdf_xml": "<robot name=\"jetrover\">\n  <group name=\"arm\">\n    <joint name=\"joint1\" />\n    <joint name=\"joint2\" />\n    <joint name=\"joint3\" />\n    <joint name=\"joint4\" />\n    <joint name=\"joint5\" />\n  </group>\n  <group name=\"gripper\">\n    <joint name=\"r_joint\" />\n  </group>\n  <disable_collisions link1=\"back_shell_black_link\" link2=\"back_shell_green_link\" reason=\"ReviewedFixedAssembly_ModelOnly\" />\n  <disable_collisions link1=\"back_shell_green_link\" link2=\"base_link\" reason=\"ReviewedFixedAssembly_ModelOnly\" />\n  <disable_collisions link1=\"gripper_link\" link2=\"link5\" reason=\"ReviewedFixedAssembly_ModelOnly\" />\n  <disable_collisions link1=\"link1\" link2=\"servo_link1\" reason=\"ReviewedFixedAssembly_ModelOnly\" />\n  <disable_collisions link1=\"link4\" link2=\"servo_link2\" reason=\"ReviewedFixedAssembly_ModelOnly\" />\n</robot>\n",
+    "urdf_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7"
+  }
+}

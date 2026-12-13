@@ -1,0 +1,10 @@
+{
+  "case": "free_approach_y+0.000_near",
+  "input_source": "SYNTHETIC_TASK_REFERENCE",
+  "q0_provenance": "EXPLICIT_SYNTHETIC_INITIAL_STATE",
+  "candidate_display": "cycles all five JointState candidates; timing visualization only",
+  "stage_labels": "EXPLICIT_SYNTHETIC",
+  "collision_points": "actual Native FCL environment contact samples across trajectory, not instantaneous contacts",
+  "scene_sha256": "beade25f15cbd98702266f7ff54b458838f274c2df7892a0cfae930dd1da828a",
+  "physical_motion": "PHYSICAL_MOTION_NOT_RUN"
+}

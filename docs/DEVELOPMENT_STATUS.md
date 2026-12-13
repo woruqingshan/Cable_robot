@@ -3,6 +3,18 @@
 > 更新：2026-12-13｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 
+## 当前增量：R3-C 碰撞子集审核与阶段条件化重定向（2026-12-13）
+
+起点本地/GitHub/AutoDL均为干净d2384d35，fresh fetch及真实持久化挂载/小型模型元数据读取成功；没有启动GPU任务。原85项测试、18任务与真实VLA重放和碰撞诊断全部原样复现，候选最大差0；旧结果目录未覆盖。
+
+`REAL_VENDOR_MODEL_SOFTWARE_PASS / STAGE_AWARE_SYNTHETIC_TASK_PASS / PHYSICAL_MOTION_NOT_RUN`：新增独立显式五阶段约束、冻结目标的十步联合求解、配置/原生反例测试、111输入共563方法/消融记录及两组实际RViz五方法轮换回放。96项定向测试及既有MoveIt/FCL原生回归通过；独立FK复核5630位姿、222次R2重算，差0。修正初版fixed-task辅助计数口径，原run保留，主要strict/stage结论未变。
+
+阶段判据与严格5mm/0.10rad独立：自由接近Stage3/6、Fixed0/6、Horizon3/6；75网格阶段Stage13/75、Fixed15/75、Horizon15/75，Stage未全面胜出。Stage预算29/75、Fixed36/75；原18组分别9/18、8/18。真实保存VLA全部0/8，q0仍为反事实、阶段标签合成。缓存度量在两例各3次重复中q完全相同、CPU约降44%，属于实现成本优化，不是算法优势。
+
+`COLLISION_MODEL_REVIEWED_FIXED_SUBSET_ONLY / COLLISION_CHECK_NOT_PASSED`：316状态、163pair，仅重新绑定原5对有固定链证据的装配许可；原始/审核后均316/316自碰撞，环境29/316。活动机构/非相邻运动/环境pair未豁免；lidar原厂碰撞几何覆盖也不完整。全部厂商候选碰撞验收未通过，不能宣称整体COLLISION_MODEL_REVIEWED或COLLISION_CHECK_PASS。无障碍检测正例仅合成primitive夹具。工具/网口未标定，41组数据仍DEFERRED_DATA_UNAVAILABLE。
+
+详见[R3-C完整报告与复现命令](model_adaptation/11_R3C_Stage_Aware_Collision_Validation.md)、[数值/图像及双哈希证据](model_adaptation/results/r3c_20261213/manifest.json)。原R2/R3-A及厂商源/权重/执行门控未改。下一步先补CAD/装配审核与TCP/网口实测、处理约束微小越界和预算失败，再研究碰撞优化；Gazebo和物理执行未启动。
+
 ## 当前增量：R3-B 本地真实模型、离线 VLA 重放与碰撞诊断（2026-12-13）
 
 `REAL_VENDOR_MODEL_SOFTWARE_PASS / SOFTWARE_PASS / PHYSICAL_MOTION_NOT_RUN`：本地原仓库已拉取全部远端分支并切至正式 `feat/real-operation-pipeline`。B0 基线 GitHub/本地/AutoDL 同为 ac8716f6；AutoDL 从干净9c314235安全快进，SSH、真实 fuse.autofs 挂载和模型可读性已核验。历史 pi05 环境缺失，r3a-cpu 可用；未重装云端或启动 GPU。

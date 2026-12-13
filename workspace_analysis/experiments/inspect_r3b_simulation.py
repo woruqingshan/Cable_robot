@@ -129,16 +129,18 @@ def rviz(model,scene,case,rows,out,snapshot_executable,seconds=0.):
     markers=node.create_publisher(MarkerArray,"/r3b/markers",qos)
     joints=node.create_publisher(JointState,"/r3b/joint_states",10)
     fk=ForwardKinematics(model)
+    display_tool=np.asarray(case.get("T_ee_tcp",np.eye(4)),dtype=float)
+    display_tcp=lambda q:fk(q)@display_tool
     specs=list(scene_specs(scene))
-    colors=[(.9,.25,.25,1.),(.95,.75,.1,1.),(.2,.7,1.,1.),(.2,1.,.4,1.)]
+    colors=[(.9,.25,.25,1.),(.95,.75,.1,1.),(.2,.7,1.,1.),(.2,1.,.4,1.),(.8,.3,1.,1.)]
     for i,row in enumerate(rows):
-        positions=tuple(tuple(fk(q)[:3,3]) for q in row["q_candidate_rad"])
-        specs.append(MarkerSpec("r3b_paths",i,"LINE_STRIP",(0,0,0),(0,0,0,1),(.003,0,0),colors[i],positions))
+        positions=tuple(tuple(display_tcp(q)[:3,3]) for q in row["q_candidate_rad"])
+        specs.append(MarkerSpec("r3b_paths",i,"LINE_STRIP",(0,0,0),(0,0,0,1),(.003,0,0),colors[i%len(colors)],positions))
         specs.append(MarkerSpec("r3b_labels",i,"TEXT_VIEW_FACING",(.10,-.24,.38-i*.025),(0,0,0,1),
-                                (0,0,.015),colors[i],text=row["mode"]))
+                                (0,0,.015),colors[i%len(colors)],text=row["mode"]))
     for j,row in enumerate(rows):
-        failed=tuple(tuple(fk(q)[:3,3]) for q,step in zip(row["q_candidate_rad"],row["steps"])
-                     if not step["strict_pose_pass"])
+        failed=tuple(tuple(display_tcp(q)[:3,3]) for q,step in zip(row["q_candidate_rad"],row["steps"])
+                     if not step["strict_pose_pass"] or not step.get("stage_task_pass",True))
         if failed:
             specs.append(MarkerSpec("r3b_failed_segments",j,"SPHERE_LIST",(0,0,0),(0,0,0,1),
                                     (.009,.009,.009),(1,.05,.05,.7),failed))
@@ -151,8 +153,19 @@ def rviz(model,scene,case,rows,out,snapshot_executable,seconds=0.):
     specs.append(MarkerSpec("r3b_pre_insertion",0,"SPHERE",targets[2],(0,0,0,1),(.010,.010,.010),
                            (.2,1,1,1)))
     specs.append(MarkerSpec("r3b_targets",0,"SPHERE_LIST",(0,0,0),(0,0,0,1),(.006,.006,.006),(1,1,1,1),targets))
-    specs.append(MarkerSpec("r3b_notice",0,"TEXT_VIEW_FACING",(.10,-.24,.28),(0,0,0,1),(0,0,.015),
-                           (1,.8,.4,1),text=("OFFLINE VLA" if case.get("input_source")=="REAL_VLA_ACTION_REPLAY" else "SYNTHETIC TASK")))
+    specs.append(MarkerSpec("r3b_notice",0,"TEXT_VIEW_FACING",(.10,-.24,.38-.025*len(rows)-.025),(0,0,0,1),(0,0,.015),
+                           (1,.8,.4,1),text=("OFFLINE_VLA" if case.get("input_source")=="REAL_VLA_ACTION_REPLAY" else "SYNTHETIC_TASK")))
+    if case.get("stage_schedule"):
+        previous=None
+        for index,phase in enumerate(case["stage_schedule"]):
+            if phase!=previous:
+                point=targets[index]
+                specs.append(MarkerSpec("r3c_stages",index,"SPHERE",point,(0,0,0,1),(.010,)*3,(.8,.3,1.,1.)))
+                specs.append(MarkerSpec("r3c_stage_labels",index,"TEXT_VIEW_FACING",tuple(np.array(point)+[0,0,.015]),(0,0,0,1),(0,0,.009),(.9,.6,1.,1.),text=phase))
+            previous=phase
+    if case.get("collision_points"):
+        specs.append(MarkerSpec("r3c_collision_samples",0,"SPHERE_LIST",(0,0,0),(0,0,0,1),(.007,)*3,
+            (1.,.35,.05,.8),tuple(tuple(v) for v in case["collision_points"])))
     processes=[];logs=[]
     try:
         log=(out/"robot_state_publisher.log").open("w");logs.append(log)
@@ -164,9 +177,14 @@ def rviz(model,scene,case,rows,out,snapshot_executable,seconds=0.):
         index=0;started=time.monotonic()
         while (seconds<=0 or time.monotonic()-started<seconds) and viewer.poll() is None:
             stamp=node.get_clock().now().to_msg()
-            markers.publish(marker_array(tuple(specs),"base_link",stamp))
+            active_index=(index//10)%len(rows) if case.get("cycle_candidates") else len(rows)-1
+            active_row=rows[active_index]
+            frame_specs=tuple(specs)
+            if case.get("cycle_candidates"):
+                frame_specs+=(MarkerSpec("r3c_active",0,"TEXT_VIEW_FACING",(.10,-.24,.18),(0,0,0,1),(0,0,.012),colors[active_index%len(colors)],text="Showing_"+active_row["mode"]),)
+            markers.publish(marker_array(frame_specs,"base_link",stamp))
             state=JointState();state.header.stamp=stamp
-            q=rows[-1]["q_candidate_rad"][index%10]
+            q=active_row["q_candidate_rad"][index%10]
             positions=model.joint_positions(q,{"r_joint":0.})
             state.name=list(positions);state.position=[float(v) for v in positions.values()]
             joints.publish(state)

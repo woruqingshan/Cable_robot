@@ -1,0 +1,1064 @@
+{
+  "mixed6": {
+    "R2_weighted": {
+      "cases": 6,
+      "strict_complete": 2,
+      "stage_complete": 2,
+      "stage_geometric_complete": 2,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 0.05749432166658153,
+      "p95_s": 0.06513110274977407,
+      "cpu_mean_s": 0.05747074366666046,
+      "cpu_p95_s": 0.06511444324996774,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 10,
+          "steps": 12
+        },
+        "Pre-insertion": {
+          "passed": 12,
+          "steps": 12
+        },
+        "Alignment": {
+          "passed": 3,
+          "steps": 6
+        },
+        "Insertion": {
+          "passed": 6,
+          "steps": 12
+        },
+        "Retraction": {
+          "passed": 9,
+          "steps": 18
+        }
+      }
+    },
+    "R2_position_only": {
+      "cases": 6,
+      "strict_complete": 1,
+      "stage_complete": 1,
+      "stage_geometric_complete": 1,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 0.05269356200036176,
+      "p95_s": 0.061516943750120845,
+      "cpu_mean_s": 0.05248795033333901,
+      "cpu_p95_s": 0.060674865249993104,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 10,
+          "steps": 12
+        },
+        "Pre-insertion": {
+          "passed": 9,
+          "steps": 12
+        },
+        "Alignment": {
+          "passed": 1,
+          "steps": 6
+        },
+        "Insertion": {
+          "passed": 2,
+          "steps": 12
+        },
+        "Retraction": {
+          "passed": 3,
+          "steps": 18
+        }
+      }
+    },
+    "R3_horizon": {
+      "cases": 6,
+      "strict_complete": 3,
+      "stage_complete": 3,
+      "stage_geometric_complete": 3,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 0.39117771366682064,
+      "p95_s": 0.5022671192502912,
+      "cpu_mean_s": 0.39081642549999174,
+      "cpu_p95_s": 0.5018091504999944,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 12,
+          "steps": 12
+        },
+        "Pre-insertion": {
+          "passed": 12,
+          "steps": 12
+        },
+        "Alignment": {
+          "passed": 3,
+          "steps": 6
+        },
+        "Insertion": {
+          "passed": 6,
+          "steps": 12
+        },
+        "Retraction": {
+          "passed": 9,
+          "steps": 18
+        }
+      }
+    },
+    "R3_task": {
+      "cases": 6,
+      "strict_complete": 0,
+      "stage_complete": 0,
+      "stage_geometric_complete": 0,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 4.080781665333082,
+      "p95_s": 8.108541195749694,
+      "cpu_mean_s": 4.079231286500004,
+      "cpu_p95_s": 8.107765458500012,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 0,
+          "steps": 12
+        },
+        "Pre-insertion": {
+          "passed": 12,
+          "steps": 12
+        },
+        "Alignment": {
+          "passed": 3,
+          "steps": 6
+        },
+        "Insertion": {
+          "passed": 6,
+          "steps": 12
+        },
+        "Retraction": {
+          "passed": 9,
+          "steps": 18
+        }
+      }
+    },
+    "R3C_stage": {
+      "cases": 6,
+      "strict_complete": 3,
+      "stage_complete": 3,
+      "stage_geometric_complete": 3,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 1,
+      "mean_s": 2.889435138666613,
+      "p95_s": 4.396730971250008,
+      "cpu_mean_s": 2.8885154915000064,
+      "cpu_p95_s": 4.394832403250021,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 12,
+          "steps": 12
+        },
+        "Pre-insertion": {
+          "passed": 12,
+          "steps": 12
+        },
+        "Alignment": {
+          "passed": 3,
+          "steps": 6
+        },
+        "Insertion": {
+          "passed": 6,
+          "steps": 12
+        },
+        "Retraction": {
+          "passed": 9,
+          "steps": 18
+        }
+      }
+    }
+  },
+  "obstacle2": {
+    "R2_weighted": {
+      "cases": 2,
+      "strict_complete": 2,
+      "stage_complete": 1,
+      "stage_geometric_complete": 1,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 0.04967177749995244,
+      "p95_s": 0.04991916724998191,
+      "cpu_mean_s": 0.049671485499999335,
+      "cpu_p95_s": 0.049918787950005594,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 1,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 3,
+          "steps": 6
+        }
+      }
+    },
+    "R2_position_only": {
+      "cases": 2,
+      "strict_complete": 1,
+      "stage_complete": 2,
+      "stage_geometric_complete": 2,
+      "fixed_task_geometric_complete": 1,
+      "budget_exhausted": 0,
+      "mean_s": 0.049509833000229264,
+      "p95_s": 0.0503855645004478,
+      "cpu_mean_s": 0.04951082750000069,
+      "cpu_p95_s": 0.050385649550014476,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 2,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 6,
+          "steps": 6
+        }
+      }
+    },
+    "R3_horizon": {
+      "cases": 2,
+      "strict_complete": 2,
+      "stage_complete": 1,
+      "stage_geometric_complete": 1,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 0.34793304249978974,
+      "p95_s": 0.3523345622499619,
+      "cpu_mean_s": 0.3479292325000074,
+      "cpu_p95_s": 0.35232685975000777,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 1,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 3,
+          "steps": 6
+        }
+      }
+    },
+    "R3_task": {
+      "cases": 2,
+      "strict_complete": 0,
+      "stage_complete": 1,
+      "stage_geometric_complete": 1,
+      "fixed_task_geometric_complete": 1,
+      "budget_exhausted": 0,
+      "mean_s": 1.0146237765002297,
+      "p95_s": 1.3106985049505966,
+      "cpu_mean_s": 1.0146023559999833,
+      "cpu_p95_s": 1.3106644722999732,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 2,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 6,
+          "steps": 6
+        }
+      }
+    },
+    "R3C_stage": {
+      "cases": 2,
+      "strict_complete": 1,
+      "stage_complete": 1,
+      "stage_geometric_complete": 1,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 1.7773129689999223,
+      "p95_s": 2.916608413300264,
+      "cpu_mean_s": 1.7772412629999792,
+      "cpu_p95_s": 2.9164815264999757,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 1,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 6,
+          "steps": 6
+        }
+      }
+    }
+  },
+  "r3b18": {
+    "R2_weighted": {
+      "cases": 18,
+      "strict_complete": 3,
+      "stage_complete": 3,
+      "stage_geometric_complete": 3,
+      "fixed_task_geometric_complete": 3,
+      "budget_exhausted": 0,
+      "mean_s": 0.05856806422207228,
+      "p95_s": 0.06685242595021919,
+      "cpu_mean_s": null,
+      "cpu_p95_s": null,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 9,
+          "steps": 36
+        },
+        "Pre-insertion": {
+          "passed": 12,
+          "steps": 36
+        },
+        "Alignment": {
+          "passed": 6,
+          "steps": 18
+        },
+        "Insertion": {
+          "passed": 12,
+          "steps": 36
+        },
+        "Retraction": {
+          "passed": 18,
+          "steps": 54
+        }
+      }
+    },
+    "R2_position_only": {
+      "cases": 18,
+      "strict_complete": 2,
+      "stage_complete": 2,
+      "stage_geometric_complete": 2,
+      "fixed_task_geometric_complete": 2,
+      "budget_exhausted": 0,
+      "mean_s": 0.047113829666715096,
+      "p95_s": 0.055393280700991455,
+      "cpu_mean_s": null,
+      "cpu_p95_s": null,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 30,
+          "steps": 36
+        },
+        "Pre-insertion": {
+          "passed": 12,
+          "steps": 36
+        },
+        "Alignment": {
+          "passed": 2,
+          "steps": 18
+        },
+        "Insertion": {
+          "passed": 4,
+          "steps": 36
+        },
+        "Retraction": {
+          "passed": 8,
+          "steps": 54
+        }
+      }
+    },
+    "R3_horizon": {
+      "cases": 18,
+      "strict_complete": 6,
+      "stage_complete": 6,
+      "stage_geometric_complete": 6,
+      "fixed_task_geometric_complete": 6,
+      "budget_exhausted": 0,
+      "mean_s": 0.4251291925556365,
+      "p95_s": 0.5775977816005706,
+      "cpu_mean_s": null,
+      "cpu_p95_s": null,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 36,
+          "steps": 36
+        },
+        "Pre-insertion": {
+          "passed": 12,
+          "steps": 36
+        },
+        "Alignment": {
+          "passed": 6,
+          "steps": 18
+        },
+        "Insertion": {
+          "passed": 12,
+          "steps": 36
+        },
+        "Retraction": {
+          "passed": 18,
+          "steps": 54
+        }
+      }
+    },
+    "R3_task": {
+      "cases": 18,
+      "strict_complete": 6,
+      "stage_complete": 6,
+      "stage_geometric_complete": 6,
+      "fixed_task_geometric_complete": 6,
+      "budget_exhausted": 8,
+      "mean_s": 6.0842171047222315,
+      "p95_s": 9.1008581713495,
+      "cpu_mean_s": null,
+      "cpu_p95_s": null,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 20,
+          "steps": 36
+        },
+        "Pre-insertion": {
+          "passed": 12,
+          "steps": 36
+        },
+        "Alignment": {
+          "passed": 6,
+          "steps": 18
+        },
+        "Insertion": {
+          "passed": 12,
+          "steps": 36
+        },
+        "Retraction": {
+          "passed": 18,
+          "steps": 54
+        }
+      }
+    },
+    "R3C_stage": {
+      "cases": 18,
+      "strict_complete": 6,
+      "stage_complete": 6,
+      "stage_geometric_complete": 6,
+      "fixed_task_geometric_complete": 6,
+      "budget_exhausted": 9,
+      "mean_s": 3.342737691555461,
+      "p95_s": 5.326411577150429,
+      "cpu_mean_s": 3.342210394277777,
+      "cpu_p95_s": 5.3246791118,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 36,
+          "steps": 36
+        },
+        "Pre-insertion": {
+          "passed": 12,
+          "steps": 36
+        },
+        "Alignment": {
+          "passed": 6,
+          "steps": 18
+        },
+        "Insertion": {
+          "passed": 12,
+          "steps": 36
+        },
+        "Retraction": {
+          "passed": 18,
+          "steps": 54
+        }
+      }
+    }
+  },
+  "real_vla": {
+    "R2_weighted": {
+      "cases": 8,
+      "strict_complete": 0,
+      "stage_complete": 0,
+      "stage_geometric_complete": 0,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 0.10152240525053458,
+      "p95_s": 0.13282759325079496,
+      "cpu_mean_s": null,
+      "cpu_p95_s": null,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "R2_position_only": {
+      "cases": 8,
+      "strict_complete": 0,
+      "stage_complete": 0,
+      "stage_geometric_complete": 0,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 0.06190292374924411,
+      "p95_s": 0.07722320015031983,
+      "cpu_mean_s": null,
+      "cpu_p95_s": null,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 14,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "R3_horizon": {
+      "cases": 8,
+      "strict_complete": 0,
+      "stage_complete": 0,
+      "stage_geometric_complete": 0,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 2,
+      "mean_s": 1.4944273936253012,
+      "p95_s": 3.0452834078503654,
+      "cpu_mean_s": null,
+      "cpu_p95_s": null,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 16,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "R3_task": {
+      "cases": 8,
+      "strict_complete": 0,
+      "stage_complete": 0,
+      "stage_geometric_complete": 0,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 3.722431176624923,
+      "p95_s": 5.101939659899835,
+      "cpu_mean_s": null,
+      "cpu_p95_s": null,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "R3C_stage": {
+      "cases": 8,
+      "strict_complete": 0,
+      "stage_complete": 0,
+      "stage_geometric_complete": 0,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 2.23012122574994,
+      "p95_s": 3.0517209543995705,
+      "cpu_mean_s": 2.2293603901249996,
+      "cpu_p95_s": 3.0504133662500004,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 16,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    }
+  },
+  "roll2": {
+    "R2_weighted": {
+      "cases": 2,
+      "strict_complete": 1,
+      "stage_complete": 0,
+      "stage_geometric_complete": 0,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 0.05366653850023795,
+      "p95_s": 0.054732597950669516,
+      "cpu_mean_s": 0.05357477649999964,
+      "cpu_p95_s": 0.054558456249981194,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 3,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 6
+        }
+      }
+    },
+    "R2_position_only": {
+      "cases": 2,
+      "strict_complete": 0,
+      "stage_complete": 1,
+      "stage_geometric_complete": 1,
+      "fixed_task_geometric_complete": 1,
+      "budget_exhausted": 0,
+      "mean_s": 0.05341282200015485,
+      "p95_s": 0.056555190000062795,
+      "cpu_mean_s": 0.05333506299999158,
+      "cpu_p95_s": 0.05640693309997857,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 3,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 1,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 3,
+          "steps": 6
+        }
+      }
+    },
+    "R3_horizon": {
+      "cases": 2,
+      "strict_complete": 2,
+      "stage_complete": 0,
+      "stage_geometric_complete": 0,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 0.4068164580003213,
+      "p95_s": 0.4587730512001144,
+      "cpu_mean_s": 0.4062733064999975,
+      "cpu_p95_s": 0.45774682694998886,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 6
+        }
+      }
+    },
+    "R3_task": {
+      "cases": 2,
+      "strict_complete": 0,
+      "stage_complete": 2,
+      "stage_geometric_complete": 2,
+      "fixed_task_geometric_complete": 2,
+      "budget_exhausted": 0,
+      "mean_s": 3.574369871000272,
+      "p95_s": 5.559291799100447,
+      "cpu_mean_s": 3.5710707249999984,
+      "cpu_p95_s": 5.55302873709999,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 2,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 6,
+          "steps": 6
+        }
+      }
+    },
+    "R3C_stage": {
+      "cases": 2,
+      "strict_complete": 0,
+      "stage_complete": 0,
+      "stage_geometric_complete": 0,
+      "fixed_task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "mean_s": 2.8186617710002793,
+      "p95_s": 3.1052233712002364,
+      "cpu_mean_s": 2.8183536329999868,
+      "cpu_p95_s": 3.1047261531000148,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 6,
+          "steps": 6
+        }
+      }
+    }
+  },
+  "tool_grid75": {
+    "R2_weighted": {
+      "cases": 75,
+      "strict_complete": 8,
+      "stage_complete": 8,
+      "stage_geometric_complete": 8,
+      "fixed_task_geometric_complete": 8,
+      "budget_exhausted": 0,
+      "mean_s": 0.06478456175998872,
+      "p95_s": 0.07199996939953053,
+      "cpu_mean_s": 0.06475918713333456,
+      "cpu_p95_s": 0.07199848459998748,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 23,
+          "steps": 150
+        },
+        "Pre-insertion": {
+          "passed": 30,
+          "steps": 150
+        },
+        "Alignment": {
+          "passed": 15,
+          "steps": 75
+        },
+        "Insertion": {
+          "passed": 30,
+          "steps": 150
+        },
+        "Retraction": {
+          "passed": 45,
+          "steps": 225
+        }
+      }
+    },
+    "R2_position_only": {
+      "cases": 75,
+      "strict_complete": 4,
+      "stage_complete": 4,
+      "stage_geometric_complete": 4,
+      "fixed_task_geometric_complete": 4,
+      "budget_exhausted": 0,
+      "mean_s": 0.05357861317332815,
+      "p95_s": 0.06058322030039562,
+      "cpu_mean_s": 0.05355833042666816,
+      "cpu_p95_s": 0.060581654299994625,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 133,
+          "steps": 150
+        },
+        "Pre-insertion": {
+          "passed": 68,
+          "steps": 150
+        },
+        "Alignment": {
+          "passed": 5,
+          "steps": 75
+        },
+        "Insertion": {
+          "passed": 8,
+          "steps": 150
+        },
+        "Retraction": {
+          "passed": 14,
+          "steps": 225
+        }
+      }
+    },
+    "R3_horizon": {
+      "cases": 75,
+      "strict_complete": 15,
+      "stage_complete": 15,
+      "stage_geometric_complete": 15,
+      "fixed_task_geometric_complete": 15,
+      "budget_exhausted": 0,
+      "mean_s": 0.4495349158799945,
+      "p95_s": 0.5823451531998216,
+      "cpu_mean_s": 0.4493678966133331,
+      "cpu_p95_s": 0.5823311988000028,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 150,
+          "steps": 150
+        },
+        "Pre-insertion": {
+          "passed": 90,
+          "steps": 150
+        },
+        "Alignment": {
+          "passed": 15,
+          "steps": 75
+        },
+        "Insertion": {
+          "passed": 30,
+          "steps": 150
+        },
+        "Retraction": {
+          "passed": 45,
+          "steps": 225
+        }
+      }
+    },
+    "R3_task": {
+      "cases": 75,
+      "strict_complete": 10,
+      "stage_complete": 15,
+      "stage_geometric_complete": 15,
+      "fixed_task_geometric_complete": 15,
+      "budget_exhausted": 36,
+      "mean_s": 7.222607101053388,
+      "p95_s": 9.408737011599623,
+      "cpu_mean_s": 7.220906388426665,
+      "cpu_p95_s": 9.408201525100026,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 132,
+          "steps": 150
+        },
+        "Pre-insertion": {
+          "passed": 90,
+          "steps": 150
+        },
+        "Alignment": {
+          "passed": 15,
+          "steps": 75
+        },
+        "Insertion": {
+          "passed": 30,
+          "steps": 150
+        },
+        "Retraction": {
+          "passed": 45,
+          "steps": 225
+        }
+      }
+    },
+    "R3C_stage": {
+      "cases": 75,
+      "strict_complete": 13,
+      "stage_complete": 13,
+      "stage_geometric_complete": 15,
+      "fixed_task_geometric_complete": 15,
+      "budget_exhausted": 29,
+      "mean_s": 4.046961691573379,
+      "p95_s": 5.238420690699968,
+      "cpu_mean_s": 4.0464344290933365,
+      "cpu_p95_s": 5.238088968300008,
+      "collision_complete": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 150,
+          "steps": 150
+        },
+        "Pre-insertion": {
+          "passed": 90,
+          "steps": 150
+        },
+        "Alignment": {
+          "passed": 15,
+          "steps": 75
+        },
+        "Insertion": {
+          "passed": 30,
+          "steps": 150
+        },
+        "Retraction": {
+          "passed": 45,
+          "steps": 225
+        }
+      }
+    }
+  }
+}

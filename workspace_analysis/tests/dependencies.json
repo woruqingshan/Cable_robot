@@ -2907,6 +2907,17 @@
     },
     "test_r3b_vendor.py::test_real_replay_requires_explicit_counterfactual_q0": {
       "level": "integration", "requires": ["model"], "artifacts": []
-    }
+    },
+    "test_r3c_stage.py::test_cached_task_metrics_match_independent_baseline": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3c_stage.py::test_free_approach_stage_acceptance_keeps_frozen_goals": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3c_stage.py::test_signed_progress_rejects_strict_pose_compatible_backwards_insertion": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3c_stage.py::test_prepared_and_uncached_residuals_and_sparse_dependencies_match": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3c_stage.py::test_invalid_schedule_and_budget_exhaustion_cannot_pass": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3c_stage.py::test_collision_gate_is_independent_of_stage_objective": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3c_stage.py::test_fixed_review_rejects_moving_mount_and_preserves_geometry": {"level": "integration", "requires": ["model"], "artifacts": []},
+    "test_r3c_stage.py::test_native_fixed_acm_keeps_all_environment_and_moving_contacts": {"level": "integration", "requires": ["model", "native"], "artifacts": []},
+    "test_r3c_stage.py::test_native_environment_interpolation_and_nonadjacent_self_counterexamples": {"level": "integration", "requires": ["native"], "artifacts": []},
+    "test_r3c_stage.py::test_native_folded_vendor_nonadjacent_collision_stays_blocking": {"level":"integration","requires":["model","native"],"artifacts":[]},
+    "test_r3c_stage.py::test_relaxation_ablation_keeps_residual_scale_fixed": {"level":"core","requires":[],"artifacts":[]}
   }
 }

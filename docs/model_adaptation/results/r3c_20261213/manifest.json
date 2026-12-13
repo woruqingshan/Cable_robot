@@ -1,0 +1,1117 @@
+{
+  "baseline_sha": "d2384d35cdb9f8a00aa952a4b98bae4179f3a7f0",
+  "redaction_policy": "Only new published evidence is redacted; original R3-B files untouched. Private hashes refer to local original files; public hashes to published bytes.",
+  "sources": [
+    {
+      "source": "c0/baseline_comparison.json",
+      "target": "c0/baseline_comparison.json",
+      "private_sha256": "3b8da2e9bfabfcb86ac8a2cc6b8b4b4f8f4b28e8bf18091eed04ab4b2068158c",
+      "public_sha256": "3b8da2e9bfabfcb86ac8a2cc6b8b4b4f8f4b28e8bf18091eed04ab4b2068158c",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c0/freeze_manifest.json",
+      "target": "c0/freeze_manifest.json",
+      "private_sha256": "1fd98b6c62b16d3c0fd4d775a84e1f68a299001b756a28b86da75451f73ab552",
+      "public_sha256": "1fd98b6c62b16d3c0fd4d775a84e1f68a299001b756a28b86da75451f73ab552",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c0/tests.log",
+      "target": "c0/tests.log",
+      "private_sha256": "b3534c17696aa6ed72a4a03f447c85d9698bf9ddf77d7026d9c4aa3fb4df9c66",
+      "public_sha256": "b3534c17696aa6ed72a4a03f447c85d9698bf9ddf77d7026d9c4aa3fb4df9c66",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c0/vendor/experiment.json",
+      "target": "c0/vendor/experiment.json.gz",
+      "private_sha256": "fa31af477cbbfb953efb135ae6dd2e81f60fb4e5896f1fcbb505e614123538ae",
+      "public_sha256": "f498223e267d2ed3efbe9007799eea88fabc9403b179e19f6a1c7276e537dfae",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c0/vendor/summary.json",
+      "target": "c0/vendor/summary.json",
+      "private_sha256": "1b584bd5bfa6fb0650b463f95b98f8b1d1ea6ad19c48b9cb402e8a44969217e4",
+      "public_sha256": "1b584bd5bfa6fb0650b463f95b98f8b1d1ea6ad19c48b9cb402e8a44969217e4",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c0/vla/experiment.json",
+      "target": "c0/vla/experiment.json.gz",
+      "private_sha256": "e30861017f055e15ec4a3ff4ad1ba6dc9e2fcb85c972e85d03160a35a0fc2d78",
+      "public_sha256": "fc765201ac3530ac9f2dedea5456815ec0bae4f4bda4f309656157d5e95c74dc",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c0/vla/summary.json",
+      "target": "c0/vla/summary.json",
+      "private_sha256": "48511f830f0e26b36f6e0ff3c01cdc75e473709076519d13d45f7d1223458059",
+      "public_sha256": "48511f830f0e26b36f6e0ff3c01cdc75e473709076519d13d45f7d1223458059",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c0/collision_task/collision.json",
+      "target": "c0/collision_task/collision.json",
+      "private_sha256": "23a168157b4838d16a132504549e0accfe1e077be0177ee346eb8a86261c1cc3",
+      "public_sha256": "23a168157b4838d16a132504549e0accfe1e077be0177ee346eb8a86261c1cc3",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c0/collision_vla/collision.json",
+      "target": "c0/collision_vla/collision.json",
+      "private_sha256": "e1860277649c8236dce93b7feccfe20a53bf22aea2c0fe4cd69c7389af836e56",
+      "public_sha256": "e1860277649c8236dce93b7feccfe20a53bf22aea2c0fe4cd69c7389af836e56",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c1/pair_table.csv",
+      "target": "collision/pair_table.csv",
+      "private_sha256": "b8cdee4cf0da4a98f9e71326d0e6b62e4df4d4e63a25e3dac28e94b3ef53dd0e",
+      "public_sha256": "b8cdee4cf0da4a98f9e71326d0e6b62e4df4d4e63a25e3dac28e94b3ef53dd0e",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c1/semantic_payload.json",
+      "target": "collision/semantic_payload.json",
+      "private_sha256": "a0d688b473e0d1c494f183a0d5a85ef48919fe1ce3d35273c376db6872e5bcc7",
+      "public_sha256": "a0d688b473e0d1c494f183a0d5a85ef48919fe1ce3d35273c376db6872e5bcc7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c1/scene.yaml",
+      "target": "collision/scene.yaml",
+      "private_sha256": "24be8adde1ee817cd9a5a676515bef46b09b5c3ec0dd345ad95dac222c012f2a",
+      "public_sha256": "24be8adde1ee817cd9a5a676515bef46b09b5c3ec0dd345ad95dac222c012f2a",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c1/pair_audit.json",
+      "target": "collision/pair_audit.json.gz",
+      "private_sha256": "cf6c32483cbce9779d6e4b46f02cb7affd20b7c104a23b38e580018aba5d82fb",
+      "public_sha256": "8934a379e25a0bb0e1a0fb25ba22a7a6dc20cf80f10623b08c6de85948f39ec5",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "analysis/metrics.csv",
+      "target": "metrics.csv",
+      "private_sha256": "1d085a4f894c03c005528e1d70254d599e9782f1563c954fb5007a9d83c84833",
+      "public_sha256": "1d085a4f894c03c005528e1d70254d599e9782f1563c954fb5007a9d83c84833",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "analysis/summary.json",
+      "target": "summary.json",
+      "private_sha256": "63c21c01813e25b346251a41231f987a947d47b555d68e0c9b81c491cf2b7b34",
+      "public_sha256": "63c21c01813e25b346251a41231f987a947d47b555d68e0c9b81c491cf2b7b34",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "analysis/ablations.json",
+      "target": "ablations.json",
+      "private_sha256": "470af418dd95332b57ac3b9a23395ef2f87b3fce9181565ce156ee5e5eb816c8",
+      "public_sha256": "470af418dd95332b57ac3b9a23395ef2f87b3fce9181565ce156ee5e5eb816c8",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "analysis/verification.json",
+      "target": "verification.json",
+      "private_sha256": "df547d3f612b443daa1ba6a37997a2a01e5339ce1050b3391700b432119b79be",
+      "public_sha256": "df547d3f612b443daa1ba6a37997a2a01e5339ce1050b3391700b432119b79be",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "analysis/experiment.json",
+      "target": "experiment.json.gz",
+      "private_sha256": "6aad83f1e97820452617ab9e99ab5eb3464df935874a6e1c1672d04f1b20701f",
+      "public_sha256": "7969e8ad2024d3d4c6957c6548efc80d54ee8e4fcdb52ae66bcfd4aba6ae8683",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/experiment.json",
+      "target": "original_experiment.json.gz",
+      "private_sha256": "539fcd13f3a165f259f7cdcf8b0ac6736ed107d7bc8508e915b7628e6c9e987e",
+      "public_sha256": "15d72761bc737baadea46cfa76d66e62afcccb9195954818fb53eab0784acbfb",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "source_snapshots/run_r3c_comparison_at_solve.py",
+      "target": "run_r3c_comparison_at_solve.py",
+      "private_sha256": "d33f7fbc8b102afe7bfd5847a253998955c26d54080ccaafdad5d1592d0e0bc3",
+      "public_sha256": "d33f7fbc8b102afe7bfd5847a253998955c26d54080ccaafdad5d1592d0e0bc3",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y+0.175_near/scene.yaml",
+      "target": "scenes/grid_d+0.080_y+0.175_near/scene.yaml",
+      "private_sha256": "aec25b3a9db3962b7bab2f85a32899f1610df33ed71844ff22c925ddee7bc86b",
+      "public_sha256": "aec25b3a9db3962b7bab2f85a32899f1610df33ed71844ff22c925ddee7bc86b",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y+0.175_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.080_y+0.175_joint3_limit/scene.yaml",
+      "private_sha256": "aec25b3a9db3962b7bab2f85a32899f1610df33ed71844ff22c925ddee7bc86b",
+      "public_sha256": "aec25b3a9db3962b7bab2f85a32899f1610df33ed71844ff22c925ddee7bc86b",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y+0.350_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.000_y+0.350_alternative/scene.yaml",
+      "private_sha256": "a685eaacaf1697142f31953714d78cc5b9028565fb2445811afb98f046ee760d",
+      "public_sha256": "a685eaacaf1697142f31953714d78cc5b9028565fb2445811afb98f046ee760d",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y+0.175_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.000_y+0.175_joint3_limit/scene.yaml",
+      "private_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "public_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y+0.000_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.080_y+0.000_joint3_limit/scene.yaml",
+      "private_sha256": "ab276e51b7cedef31ec1d2c0cc9bf5bf21640c19b807160e92e0b68d9a83f62f",
+      "public_sha256": "ab276e51b7cedef31ec1d2c0cc9bf5bf21640c19b807160e92e0b68d9a83f62f",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y+0.350_near/scene.yaml",
+      "target": "scenes/grid_d+0.000_y+0.350_near/scene.yaml",
+      "private_sha256": "a685eaacaf1697142f31953714d78cc5b9028565fb2445811afb98f046ee760d",
+      "public_sha256": "a685eaacaf1697142f31953714d78cc5b9028565fb2445811afb98f046ee760d",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y+0.175_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.040_y+0.175_alternative/scene.yaml",
+      "private_sha256": "a04b94a493e60d3da45fd277c1b0c8094e2599c1ca252ad338436600fbf6e648",
+      "public_sha256": "a04b94a493e60d3da45fd277c1b0c8094e2599c1ca252ad338436600fbf6e648",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.00_yaw+0.35_near/scene.yaml",
+      "target": "scenes/idc_d+0.00_yaw+0.35_near/scene.yaml",
+      "private_sha256": "08a407be0ed0081e73cd143f20b75574095135ebaea09a0f76ad8ed128cc1ccd",
+      "public_sha256": "08a407be0ed0081e73cd143f20b75574095135ebaea09a0f76ad8ed128cc1ccd",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/vla_dual_offline_fixture_synthetic_ready_source_faithful/scene.yaml",
+      "target": "scenes/vla_dual_offline_fixture_synthetic_ready_source_faithful/scene.yaml",
+      "private_sha256": "dfb9d896ed90c9116c076ead845699b240c32d91dbb064889090adae1248ae73",
+      "public_sha256": "dfb9d896ed90c9116c076ead845699b240c32d91dbb064889090adae1248ae73",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y-0.175_near/scene.yaml",
+      "target": "scenes/grid_d+0.040_y-0.175_near/scene.yaml",
+      "private_sha256": "ff6fa0d041f57c6328464ca7fe97bfb1a7593627d82fac0f0fa1e72e94ff916c",
+      "public_sha256": "ff6fa0d041f57c6328464ca7fe97bfb1a7593627d82fac0f0fa1e72e94ff916c",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/free_approach_y+0.175_alternative/scene.yaml",
+      "target": "scenes/free_approach_y+0.175_alternative/scene.yaml",
+      "private_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "public_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y-0.350_alternative/scene.yaml",
+      "target": "scenes/grid_d-0.020_y-0.350_alternative/scene.yaml",
+      "private_sha256": "d0b9e81cb826a2628503f62346dec5156c74ac84e1c423f0c04961d7beb50fe8",
+      "public_sha256": "d0b9e81cb826a2628503f62346dec5156c74ac84e1c423f0c04961d7beb50fe8",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y-0.350_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d-0.020_y-0.350_joint3_limit/scene.yaml",
+      "private_sha256": "d0b9e81cb826a2628503f62346dec5156c74ac84e1c423f0c04961d7beb50fe8",
+      "public_sha256": "d0b9e81cb826a2628503f62346dec5156c74ac84e1c423f0c04961d7beb50fe8",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y-0.350_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.040_y-0.350_joint3_limit/scene.yaml",
+      "private_sha256": "aab9ea4a6bb6f662bdf43aed7256899e2b2d677da3c5cd5b079712a203f2b4d3",
+      "public_sha256": "aab9ea4a6bb6f662bdf43aed7256899e2b2d677da3c5cd5b079712a203f2b4d3",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y-0.175_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.040_y-0.175_alternative/scene.yaml",
+      "private_sha256": "ff6fa0d041f57c6328464ca7fe97bfb1a7593627d82fac0f0fa1e72e94ff916c",
+      "public_sha256": "ff6fa0d041f57c6328464ca7fe97bfb1a7593627d82fac0f0fa1e72e94ff916c",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y+0.000_alternative/scene.yaml",
+      "target": "scenes/grid_d-0.040_y+0.000_alternative/scene.yaml",
+      "private_sha256": "0d9ef11c24f0d8fbd2a3ff8ce0b781c83a7a58587c2d068a0077fb4ca883758b",
+      "public_sha256": "0d9ef11c24f0d8fbd2a3ff8ce0b781c83a7a58587c2d068a0077fb4ca883758b",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y-0.350_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.000_y-0.350_joint3_limit/scene.yaml",
+      "private_sha256": "24a63d689372d3e6bc272c191344ebb38a42e141d72d9de024b71fbcac44714d",
+      "public_sha256": "24a63d689372d3e6bc272c191344ebb38a42e141d72d9de024b71fbcac44714d",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y-0.350_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.040_y-0.350_alternative/scene.yaml",
+      "private_sha256": "aab9ea4a6bb6f662bdf43aed7256899e2b2d677da3c5cd5b079712a203f2b4d3",
+      "public_sha256": "aab9ea4a6bb6f662bdf43aed7256899e2b2d677da3c5cd5b079712a203f2b4d3",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.08_yaw-0.35_joint3_limit/scene.yaml",
+      "target": "scenes/idc_d+0.08_yaw-0.35_joint3_limit/scene.yaml",
+      "private_sha256": "9d4339dd267d8f27289f4887025c15fb1e131aa91c2ea8b7e12f50866ed599a3",
+      "public_sha256": "9d4339dd267d8f27289f4887025c15fb1e131aa91c2ea8b7e12f50866ed599a3",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y+0.000_near/scene.yaml",
+      "target": "scenes/grid_d+0.000_y+0.000_near/scene.yaml",
+      "private_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "public_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y+0.000_alternative/scene.yaml",
+      "target": "scenes/grid_d-0.020_y+0.000_alternative/scene.yaml",
+      "private_sha256": "a8d30124eca174fe964b1cd7c69ef99d5a5a420fe71cad1c0215a77d1c91f7c6",
+      "public_sha256": "a8d30124eca174fe964b1cd7c69ef99d5a5a420fe71cad1c0215a77d1c91f7c6",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y-0.175_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.080_y-0.175_joint3_limit/scene.yaml",
+      "private_sha256": "9731d3b5c6d9b961a9c06970095b1701a1b82de4ac304fed0515efd7493a5a5b",
+      "public_sha256": "9731d3b5c6d9b961a9c06970095b1701a1b82de4ac304fed0515efd7493a5a5b",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y+0.350_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d-0.020_y+0.350_joint3_limit/scene.yaml",
+      "private_sha256": "28ff01a7cbc24d28325418789cc724edd921b0739df31edbc56fd02548dd9925",
+      "public_sha256": "28ff01a7cbc24d28325418789cc724edd921b0739df31edbc56fd02548dd9925",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d-0.04_yaw+0.35_joint3_limit/scene.yaml",
+      "target": "scenes/idc_d-0.04_yaw+0.35_joint3_limit/scene.yaml",
+      "private_sha256": "3cfac911e76f8ed6534c109e3a474489bbdbca6ebba3277467e30ac59fd5413e",
+      "public_sha256": "3cfac911e76f8ed6534c109e3a474489bbdbca6ebba3277467e30ac59fd5413e",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y-0.350_near/scene.yaml",
+      "target": "scenes/grid_d+0.000_y-0.350_near/scene.yaml",
+      "private_sha256": "24a63d689372d3e6bc272c191344ebb38a42e141d72d9de024b71fbcac44714d",
+      "public_sha256": "24a63d689372d3e6bc272c191344ebb38a42e141d72d9de024b71fbcac44714d",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/roll25_near_blocked/scene.yaml",
+      "target": "scenes/roll25_near_blocked/scene.yaml",
+      "private_sha256": "311862f97cfd5a1546fffd986830557bdfe2b07765f38819bc4c4f189774ec37",
+      "public_sha256": "311862f97cfd5a1546fffd986830557bdfe2b07765f38819bc4c4f189774ec37",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/roll25_near/scene.yaml",
+      "target": "scenes/roll25_near/scene.yaml",
+      "private_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "public_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/vla_duplicated_single_wrist_synthetic_ready_source_faithful/scene.yaml",
+      "target": "scenes/vla_duplicated_single_wrist_synthetic_ready_source_faithful/scene.yaml",
+      "private_sha256": "d6ff766a354597a3bb4a0f823c75908f7804f0c79bd86f86c66010f60c48ae24",
+      "public_sha256": "d6ff766a354597a3bb4a0f823c75908f7804f0c79bd86f86c66010f60c48ae24",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y+0.000_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d-0.040_y+0.000_joint3_limit/scene.yaml",
+      "private_sha256": "0d9ef11c24f0d8fbd2a3ff8ce0b781c83a7a58587c2d068a0077fb4ca883758b",
+      "public_sha256": "0d9ef11c24f0d8fbd2a3ff8ce0b781c83a7a58587c2d068a0077fb4ca883758b",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y-0.175_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.080_y-0.175_alternative/scene.yaml",
+      "private_sha256": "9731d3b5c6d9b961a9c06970095b1701a1b82de4ac304fed0515efd7493a5a5b",
+      "public_sha256": "9731d3b5c6d9b961a9c06970095b1701a1b82de4ac304fed0515efd7493a5a5b",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y+0.350_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d-0.040_y+0.350_joint3_limit/scene.yaml",
+      "private_sha256": "d6fad25d8abbdcab66a5f81e4d425395840bc2c533ffd84028cced914caea4ea",
+      "public_sha256": "d6fad25d8abbdcab66a5f81e4d425395840bc2c533ffd84028cced914caea4ea",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y+0.350_near/scene.yaml",
+      "target": "scenes/grid_d+0.080_y+0.350_near/scene.yaml",
+      "private_sha256": "467964513ebe1dabaac90d7313389146cf4768aac6647a16be68d7495eed6d79",
+      "public_sha256": "467964513ebe1dabaac90d7313389146cf4768aac6647a16be68d7495eed6d79",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y-0.175_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d-0.040_y-0.175_joint3_limit/scene.yaml",
+      "private_sha256": "8ed1df104d71bab26d1418a74d8a0e2b8443d1d93bba7b5e6434bc2a979289de",
+      "public_sha256": "8ed1df104d71bab26d1418a74d8a0e2b8443d1d93bba7b5e6434bc2a979289de",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/free_approach_y+0.175_near/scene.yaml",
+      "target": "scenes/free_approach_y+0.175_near/scene.yaml",
+      "private_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "public_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y+0.350_alternative/scene.yaml",
+      "target": "scenes/grid_d-0.040_y+0.350_alternative/scene.yaml",
+      "private_sha256": "d6fad25d8abbdcab66a5f81e4d425395840bc2c533ffd84028cced914caea4ea",
+      "public_sha256": "d6fad25d8abbdcab66a5f81e4d425395840bc2c533ffd84028cced914caea4ea",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y+0.175_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.040_y+0.175_joint3_limit/scene.yaml",
+      "private_sha256": "a04b94a493e60d3da45fd277c1b0c8094e2599c1ca252ad338436600fbf6e648",
+      "public_sha256": "a04b94a493e60d3da45fd277c1b0c8094e2599c1ca252ad338436600fbf6e648",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y-0.175_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.040_y-0.175_joint3_limit/scene.yaml",
+      "private_sha256": "ff6fa0d041f57c6328464ca7fe97bfb1a7593627d82fac0f0fa1e72e94ff916c",
+      "public_sha256": "ff6fa0d041f57c6328464ca7fe97bfb1a7593627d82fac0f0fa1e72e94ff916c",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y+0.350_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.040_y+0.350_alternative/scene.yaml",
+      "private_sha256": "96759c715ed8705e5a4e1fb733c3df9b8ee6f34496ba23911e44331173a54125",
+      "public_sha256": "96759c715ed8705e5a4e1fb733c3df9b8ee6f34496ba23911e44331173a54125",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y+0.000_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.040_y+0.000_alternative/scene.yaml",
+      "private_sha256": "eccf98759fd7cd373cb119c8562411296e330d2525e89e7fa50f2c99b5e03b0a",
+      "public_sha256": "eccf98759fd7cd373cb119c8562411296e330d2525e89e7fa50f2c99b5e03b0a",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y-0.175_near/scene.yaml",
+      "target": "scenes/grid_d-0.040_y-0.175_near/scene.yaml",
+      "private_sha256": "8ed1df104d71bab26d1418a74d8a0e2b8443d1d93bba7b5e6434bc2a979289de",
+      "public_sha256": "8ed1df104d71bab26d1418a74d8a0e2b8443d1d93bba7b5e6434bc2a979289de",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d-0.04_yaw-0.35_joint3_limit/scene.yaml",
+      "target": "scenes/idc_d-0.04_yaw-0.35_joint3_limit/scene.yaml",
+      "private_sha256": "b2da7573cec3b61f001084d646a1398055d5afe37059a184a5d60ff6b524bca7",
+      "public_sha256": "b2da7573cec3b61f001084d646a1398055d5afe37059a184a5d60ff6b524bca7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.08_yaw+0.35_near/scene.yaml",
+      "target": "scenes/idc_d+0.08_yaw+0.35_near/scene.yaml",
+      "private_sha256": "3a6007dd882659a0483ed8e39fc73d01d8274fd9e5c13245969317a0a6be89e4",
+      "public_sha256": "3a6007dd882659a0483ed8e39fc73d01d8274fd9e5c13245969317a0a6be89e4",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y+0.175_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.080_y+0.175_alternative/scene.yaml",
+      "private_sha256": "aec25b3a9db3962b7bab2f85a32899f1610df33ed71844ff22c925ddee7bc86b",
+      "public_sha256": "aec25b3a9db3962b7bab2f85a32899f1610df33ed71844ff22c925ddee7bc86b",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y+0.000_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.000_y+0.000_alternative/scene.yaml",
+      "private_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "public_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y+0.175_near/scene.yaml",
+      "target": "scenes/grid_d-0.020_y+0.175_near/scene.yaml",
+      "private_sha256": "09c6a8fe38df6070034a43691b7e28c14979e6341c562c167071c3b84a3c8995",
+      "public_sha256": "09c6a8fe38df6070034a43691b7e28c14979e6341c562c167071c3b84a3c8995",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y+0.000_near/scene.yaml",
+      "target": "scenes/grid_d+0.040_y+0.000_near/scene.yaml",
+      "private_sha256": "eccf98759fd7cd373cb119c8562411296e330d2525e89e7fa50f2c99b5e03b0a",
+      "public_sha256": "eccf98759fd7cd373cb119c8562411296e330d2525e89e7fa50f2c99b5e03b0a",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y-0.350_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.080_y-0.350_alternative/scene.yaml",
+      "private_sha256": "9e0d6dc5ac00dc06dd36a6095aef8c23105f41562a2c67f38e91fa8f7b1b08be",
+      "public_sha256": "9e0d6dc5ac00dc06dd36a6095aef8c23105f41562a2c67f38e91fa8f7b1b08be",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y-0.175_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.000_y-0.175_joint3_limit/scene.yaml",
+      "private_sha256": "cabaab1c279cb3403be8fade795e74c5688fd960b7bfebd4b227d03ee4bd53d7",
+      "public_sha256": "cabaab1c279cb3403be8fade795e74c5688fd960b7bfebd4b227d03ee4bd53d7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y-0.350_near/scene.yaml",
+      "target": "scenes/grid_d-0.040_y-0.350_near/scene.yaml",
+      "private_sha256": "cef22f8f2a976f846a81719dbc2e9e09bc54d7d6d1d3abe6b9e4bb1effc0118d",
+      "public_sha256": "cef22f8f2a976f846a81719dbc2e9e09bc54d7d6d1d3abe6b9e4bb1effc0118d",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.08_yaw+0.00_joint3_limit/scene.yaml",
+      "target": "scenes/idc_d+0.08_yaw+0.00_joint3_limit/scene.yaml",
+      "private_sha256": "70da603751f0ae4ada6dd5165650d226bd8e6bc6645460be10948bb786200c84",
+      "public_sha256": "70da603751f0ae4ada6dd5165650d226bd8e6bc6645460be10948bb786200c84",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y-0.350_near/scene.yaml",
+      "target": "scenes/grid_d-0.020_y-0.350_near/scene.yaml",
+      "private_sha256": "d0b9e81cb826a2628503f62346dec5156c74ac84e1c423f0c04961d7beb50fe8",
+      "public_sha256": "d0b9e81cb826a2628503f62346dec5156c74ac84e1c423f0c04961d7beb50fe8",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/vla_dual_offline_fixture_historical_r2d_unmatched_tool_local/scene.yaml",
+      "target": "scenes/vla_dual_offline_fixture_historical_r2d_unmatched_tool_local/scene.yaml",
+      "private_sha256": "c1a59e11219bc2d87faec4c968731050815663d6d46792b012e71824cecd309d",
+      "public_sha256": "c1a59e11219bc2d87faec4c968731050815663d6d46792b012e71824cecd309d",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y+0.350_near/scene.yaml",
+      "target": "scenes/grid_d+0.040_y+0.350_near/scene.yaml",
+      "private_sha256": "96759c715ed8705e5a4e1fb733c3df9b8ee6f34496ba23911e44331173a54125",
+      "public_sha256": "96759c715ed8705e5a4e1fb733c3df9b8ee6f34496ba23911e44331173a54125",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y+0.000_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d-0.020_y+0.000_joint3_limit/scene.yaml",
+      "private_sha256": "a8d30124eca174fe964b1cd7c69ef99d5a5a420fe71cad1c0215a77d1c91f7c6",
+      "public_sha256": "a8d30124eca174fe964b1cd7c69ef99d5a5a420fe71cad1c0215a77d1c91f7c6",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y+0.175_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d-0.020_y+0.175_joint3_limit/scene.yaml",
+      "private_sha256": "09c6a8fe38df6070034a43691b7e28c14979e6341c562c167071c3b84a3c8995",
+      "public_sha256": "09c6a8fe38df6070034a43691b7e28c14979e6341c562c167071c3b84a3c8995",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y+0.175_near/scene.yaml",
+      "target": "scenes/grid_d+0.040_y+0.175_near/scene.yaml",
+      "private_sha256": "a04b94a493e60d3da45fd277c1b0c8094e2599c1ca252ad338436600fbf6e648",
+      "public_sha256": "a04b94a493e60d3da45fd277c1b0c8094e2599c1ca252ad338436600fbf6e648",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/free_approach_y+0.000_near_blocked/scene.yaml",
+      "target": "scenes/free_approach_y+0.000_near_blocked/scene.yaml",
+      "private_sha256": "b2909ec27faf706800fe72023cb360a76bdf1bf64b37d08fd91e550042835a56",
+      "public_sha256": "b2909ec27faf706800fe72023cb360a76bdf1bf64b37d08fd91e550042835a56",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.08_yaw+0.35_joint3_limit/scene.yaml",
+      "target": "scenes/idc_d+0.08_yaw+0.35_joint3_limit/scene.yaml",
+      "private_sha256": "3a6007dd882659a0483ed8e39fc73d01d8274fd9e5c13245969317a0a6be89e4",
+      "public_sha256": "3a6007dd882659a0483ed8e39fc73d01d8274fd9e5c13245969317a0a6be89e4",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y+0.350_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.040_y+0.350_joint3_limit/scene.yaml",
+      "private_sha256": "96759c715ed8705e5a4e1fb733c3df9b8ee6f34496ba23911e44331173a54125",
+      "public_sha256": "96759c715ed8705e5a4e1fb733c3df9b8ee6f34496ba23911e44331173a54125",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y+0.000_near/scene.yaml",
+      "target": "scenes/grid_d+0.080_y+0.000_near/scene.yaml",
+      "private_sha256": "ab276e51b7cedef31ec1d2c0cc9bf5bf21640c19b807160e92e0b68d9a83f62f",
+      "public_sha256": "ab276e51b7cedef31ec1d2c0cc9bf5bf21640c19b807160e92e0b68d9a83f62f",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y-0.350_near/scene.yaml",
+      "target": "scenes/grid_d+0.040_y-0.350_near/scene.yaml",
+      "private_sha256": "aab9ea4a6bb6f662bdf43aed7256899e2b2d677da3c5cd5b079712a203f2b4d3",
+      "public_sha256": "aab9ea4a6bb6f662bdf43aed7256899e2b2d677da3c5cd5b079712a203f2b4d3",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y-0.175_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.000_y-0.175_alternative/scene.yaml",
+      "private_sha256": "cabaab1c279cb3403be8fade795e74c5688fd960b7bfebd4b227d03ee4bd53d7",
+      "public_sha256": "cabaab1c279cb3403be8fade795e74c5688fd960b7bfebd4b227d03ee4bd53d7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.08_yaw+0.00_near/scene.yaml",
+      "target": "scenes/idc_d+0.08_yaw+0.00_near/scene.yaml",
+      "private_sha256": "70da603751f0ae4ada6dd5165650d226bd8e6bc6645460be10948bb786200c84",
+      "public_sha256": "70da603751f0ae4ada6dd5165650d226bd8e6bc6645460be10948bb786200c84",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/vla_dual_offline_fixture_synthetic_ready_tool_local/scene.yaml",
+      "target": "scenes/vla_dual_offline_fixture_synthetic_ready_tool_local/scene.yaml",
+      "private_sha256": "1c0b92e17ae502203652525759d124371d717f93e36a05f5abc859007f816e1a",
+      "public_sha256": "1c0b92e17ae502203652525759d124371d717f93e36a05f5abc859007f816e1a",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.00_yaw+0.00_near/scene.yaml",
+      "target": "scenes/idc_d+0.00_yaw+0.00_near/scene.yaml",
+      "private_sha256": "24be8adde1ee817cd9a5a676515bef46b09b5c3ec0dd345ad95dac222c012f2a",
+      "public_sha256": "24be8adde1ee817cd9a5a676515bef46b09b5c3ec0dd345ad95dac222c012f2a",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.08_yaw-0.35_near/scene.yaml",
+      "target": "scenes/idc_d+0.08_yaw-0.35_near/scene.yaml",
+      "private_sha256": "9d4339dd267d8f27289f4887025c15fb1e131aa91c2ea8b7e12f50866ed599a3",
+      "public_sha256": "9d4339dd267d8f27289f4887025c15fb1e131aa91c2ea8b7e12f50866ed599a3",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/free_approach_y+0.000_alternative/scene.yaml",
+      "target": "scenes/free_approach_y+0.000_alternative/scene.yaml",
+      "private_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "public_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y+0.350_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.080_y+0.350_joint3_limit/scene.yaml",
+      "private_sha256": "467964513ebe1dabaac90d7313389146cf4768aac6647a16be68d7495eed6d79",
+      "public_sha256": "467964513ebe1dabaac90d7313389146cf4768aac6647a16be68d7495eed6d79",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.00_yaw+0.35_joint3_limit/scene.yaml",
+      "target": "scenes/idc_d+0.00_yaw+0.35_joint3_limit/scene.yaml",
+      "private_sha256": "08a407be0ed0081e73cd143f20b75574095135ebaea09a0f76ad8ed128cc1ccd",
+      "public_sha256": "08a407be0ed0081e73cd143f20b75574095135ebaea09a0f76ad8ed128cc1ccd",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y+0.350_near/scene.yaml",
+      "target": "scenes/grid_d-0.020_y+0.350_near/scene.yaml",
+      "private_sha256": "28ff01a7cbc24d28325418789cc724edd921b0739df31edbc56fd02548dd9925",
+      "public_sha256": "28ff01a7cbc24d28325418789cc724edd921b0739df31edbc56fd02548dd9925",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/free_approach_y+0.000_near/scene.yaml",
+      "target": "scenes/free_approach_y+0.000_near/scene.yaml",
+      "private_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "public_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y+0.000_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.080_y+0.000_alternative/scene.yaml",
+      "private_sha256": "ab276e51b7cedef31ec1d2c0cc9bf5bf21640c19b807160e92e0b68d9a83f62f",
+      "public_sha256": "ab276e51b7cedef31ec1d2c0cc9bf5bf21640c19b807160e92e0b68d9a83f62f",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/vla_duplicated_single_wrist_historical_r2d_unmatched_source_faithful/scene.yaml",
+      "target": "scenes/vla_duplicated_single_wrist_historical_r2d_unmatched_source_faithful/scene.yaml",
+      "private_sha256": "ff9a3ed5a9b5de5ad91998b479632b6c6e2420b2927e0530986f027ceb179615",
+      "public_sha256": "ff9a3ed5a9b5de5ad91998b479632b6c6e2420b2927e0530986f027ceb179615",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y-0.350_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.000_y-0.350_alternative/scene.yaml",
+      "private_sha256": "24a63d689372d3e6bc272c191344ebb38a42e141d72d9de024b71fbcac44714d",
+      "public_sha256": "24a63d689372d3e6bc272c191344ebb38a42e141d72d9de024b71fbcac44714d",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y+0.000_near/scene.yaml",
+      "target": "scenes/grid_d-0.020_y+0.000_near/scene.yaml",
+      "private_sha256": "a8d30124eca174fe964b1cd7c69ef99d5a5a420fe71cad1c0215a77d1c91f7c6",
+      "public_sha256": "a8d30124eca174fe964b1cd7c69ef99d5a5a420fe71cad1c0215a77d1c91f7c6",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d-0.04_yaw+0.00_near/scene.yaml",
+      "target": "scenes/idc_d-0.04_yaw+0.00_near/scene.yaml",
+      "private_sha256": "7bfbf7f1fddf2759fd6422a5e6fd690b8ae47ced2c189c755c97250cae2d4e17",
+      "public_sha256": "7bfbf7f1fddf2759fd6422a5e6fd690b8ae47ced2c189c755c97250cae2d4e17",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y+0.350_alternative/scene.yaml",
+      "target": "scenes/grid_d-0.020_y+0.350_alternative/scene.yaml",
+      "private_sha256": "28ff01a7cbc24d28325418789cc724edd921b0739df31edbc56fd02548dd9925",
+      "public_sha256": "28ff01a7cbc24d28325418789cc724edd921b0739df31edbc56fd02548dd9925",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.00_yaw-0.35_joint3_limit/scene.yaml",
+      "target": "scenes/idc_d+0.00_yaw-0.35_joint3_limit/scene.yaml",
+      "private_sha256": "f57e7e5ae487404e4452ae750698fd2a4ea08fe88cd37f01534d7c039d29713c",
+      "public_sha256": "f57e7e5ae487404e4452ae750698fd2a4ea08fe88cd37f01534d7c039d29713c",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y+0.350_near/scene.yaml",
+      "target": "scenes/grid_d-0.040_y+0.350_near/scene.yaml",
+      "private_sha256": "d6fad25d8abbdcab66a5f81e4d425395840bc2c533ffd84028cced914caea4ea",
+      "public_sha256": "d6fad25d8abbdcab66a5f81e4d425395840bc2c533ffd84028cced914caea4ea",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y+0.175_near/scene.yaml",
+      "target": "scenes/grid_d+0.000_y+0.175_near/scene.yaml",
+      "private_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "public_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/roll25_tight_limit/scene.yaml",
+      "target": "scenes/roll25_tight_limit/scene.yaml",
+      "private_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "public_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y-0.175_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d-0.020_y-0.175_joint3_limit/scene.yaml",
+      "private_sha256": "ec1be7ae8090b1b9a24fae026b61c36bf2ff416ee9415c3b0d08a90fef8215b5",
+      "public_sha256": "ec1be7ae8090b1b9a24fae026b61c36bf2ff416ee9415c3b0d08a90fef8215b5",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/vla_dual_offline_fixture_historical_r2d_unmatched_source_faithful/scene.yaml",
+      "target": "scenes/vla_dual_offline_fixture_historical_r2d_unmatched_source_faithful/scene.yaml",
+      "private_sha256": "86d37c5e4c464b1d4c68acb07bba1b6c1a8b5d362f926620a97826d6ca3ad4cc",
+      "public_sha256": "86d37c5e4c464b1d4c68acb07bba1b6c1a8b5d362f926620a97826d6ca3ad4cc",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y+0.175_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d-0.040_y+0.175_joint3_limit/scene.yaml",
+      "private_sha256": "6bad09dd9a7cd2a6028e32c9e4afbcf91b76e20398b88b1f756e5f47efb6f1ee",
+      "public_sha256": "6bad09dd9a7cd2a6028e32c9e4afbcf91b76e20398b88b1f756e5f47efb6f1ee",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d-0.04_yaw+0.35_near/scene.yaml",
+      "target": "scenes/idc_d-0.04_yaw+0.35_near/scene.yaml",
+      "private_sha256": "3cfac911e76f8ed6534c109e3a474489bbdbca6ebba3277467e30ac59fd5413e",
+      "public_sha256": "3cfac911e76f8ed6534c109e3a474489bbdbca6ebba3277467e30ac59fd5413e",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.00_yaw-0.35_near/scene.yaml",
+      "target": "scenes/idc_d+0.00_yaw-0.35_near/scene.yaml",
+      "private_sha256": "f57e7e5ae487404e4452ae750698fd2a4ea08fe88cd37f01534d7c039d29713c",
+      "public_sha256": "f57e7e5ae487404e4452ae750698fd2a4ea08fe88cd37f01534d7c039d29713c",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y-0.350_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.080_y-0.350_joint3_limit/scene.yaml",
+      "private_sha256": "9e0d6dc5ac00dc06dd36a6095aef8c23105f41562a2c67f38e91fa8f7b1b08be",
+      "public_sha256": "9e0d6dc5ac00dc06dd36a6095aef8c23105f41562a2c67f38e91fa8f7b1b08be",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y-0.350_near/scene.yaml",
+      "target": "scenes/grid_d+0.080_y-0.350_near/scene.yaml",
+      "private_sha256": "9e0d6dc5ac00dc06dd36a6095aef8c23105f41562a2c67f38e91fa8f7b1b08be",
+      "public_sha256": "9e0d6dc5ac00dc06dd36a6095aef8c23105f41562a2c67f38e91fa8f7b1b08be",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/vla_duplicated_single_wrist_historical_r2d_unmatched_tool_local/scene.yaml",
+      "target": "scenes/vla_duplicated_single_wrist_historical_r2d_unmatched_tool_local/scene.yaml",
+      "private_sha256": "49377ae1bfd2e8d0595f5a3a2bcbee2a787e79b802d40bad1155e7518038ef81",
+      "public_sha256": "49377ae1bfd2e8d0595f5a3a2bcbee2a787e79b802d40bad1155e7518038ef81",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y+0.350_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.000_y+0.350_joint3_limit/scene.yaml",
+      "private_sha256": "a685eaacaf1697142f31953714d78cc5b9028565fb2445811afb98f046ee760d",
+      "public_sha256": "a685eaacaf1697142f31953714d78cc5b9028565fb2445811afb98f046ee760d",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d-0.04_yaw-0.35_near/scene.yaml",
+      "target": "scenes/idc_d-0.04_yaw-0.35_near/scene.yaml",
+      "private_sha256": "b2da7573cec3b61f001084d646a1398055d5afe37059a184a5d60ff6b524bca7",
+      "public_sha256": "b2da7573cec3b61f001084d646a1398055d5afe37059a184a5d60ff6b524bca7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y-0.175_near/scene.yaml",
+      "target": "scenes/grid_d+0.080_y-0.175_near/scene.yaml",
+      "private_sha256": "9731d3b5c6d9b961a9c06970095b1701a1b82de4ac304fed0515efd7493a5a5b",
+      "public_sha256": "9731d3b5c6d9b961a9c06970095b1701a1b82de4ac304fed0515efd7493a5a5b",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y-0.175_near/scene.yaml",
+      "target": "scenes/grid_d-0.020_y-0.175_near/scene.yaml",
+      "private_sha256": "ec1be7ae8090b1b9a24fae026b61c36bf2ff416ee9415c3b0d08a90fef8215b5",
+      "public_sha256": "ec1be7ae8090b1b9a24fae026b61c36bf2ff416ee9415c3b0d08a90fef8215b5",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d-0.04_yaw+0.00_joint3_limit/scene.yaml",
+      "target": "scenes/idc_d-0.04_yaw+0.00_joint3_limit/scene.yaml",
+      "private_sha256": "7bfbf7f1fddf2759fd6422a5e6fd690b8ae47ced2c189c755c97250cae2d4e17",
+      "public_sha256": "7bfbf7f1fddf2759fd6422a5e6fd690b8ae47ced2c189c755c97250cae2d4e17",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y-0.175_alternative/scene.yaml",
+      "target": "scenes/grid_d-0.020_y-0.175_alternative/scene.yaml",
+      "private_sha256": "ec1be7ae8090b1b9a24fae026b61c36bf2ff416ee9415c3b0d08a90fef8215b5",
+      "public_sha256": "ec1be7ae8090b1b9a24fae026b61c36bf2ff416ee9415c3b0d08a90fef8215b5",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y+0.000_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.000_y+0.000_joint3_limit/scene.yaml",
+      "private_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "public_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/vla_duplicated_single_wrist_synthetic_ready_tool_local/scene.yaml",
+      "target": "scenes/vla_duplicated_single_wrist_synthetic_ready_tool_local/scene.yaml",
+      "private_sha256": "080242ba9d90a97b3718aeb2be78f0a3363421f2775631be85f29a27e62409ed",
+      "public_sha256": "080242ba9d90a97b3718aeb2be78f0a3363421f2775631be85f29a27e62409ed",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.040_y+0.000_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d+0.040_y+0.000_joint3_limit/scene.yaml",
+      "private_sha256": "eccf98759fd7cd373cb119c8562411296e330d2525e89e7fa50f2c99b5e03b0a",
+      "public_sha256": "eccf98759fd7cd373cb119c8562411296e330d2525e89e7fa50f2c99b5e03b0a",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/idc_d+0.00_yaw+0.00_joint3_limit/scene.yaml",
+      "target": "scenes/idc_d+0.00_yaw+0.00_joint3_limit/scene.yaml",
+      "private_sha256": "24be8adde1ee817cd9a5a676515bef46b09b5c3ec0dd345ad95dac222c012f2a",
+      "public_sha256": "24be8adde1ee817cd9a5a676515bef46b09b5c3ec0dd345ad95dac222c012f2a",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y-0.175_near/scene.yaml",
+      "target": "scenes/grid_d+0.000_y-0.175_near/scene.yaml",
+      "private_sha256": "cabaab1c279cb3403be8fade795e74c5688fd960b7bfebd4b227d03ee4bd53d7",
+      "public_sha256": "cabaab1c279cb3403be8fade795e74c5688fd960b7bfebd4b227d03ee4bd53d7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y+0.000_near/scene.yaml",
+      "target": "scenes/grid_d-0.040_y+0.000_near/scene.yaml",
+      "private_sha256": "0d9ef11c24f0d8fbd2a3ff8ce0b781c83a7a58587c2d068a0077fb4ca883758b",
+      "public_sha256": "0d9ef11c24f0d8fbd2a3ff8ce0b781c83a7a58587c2d068a0077fb4ca883758b",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y-0.350_joint3_limit/scene.yaml",
+      "target": "scenes/grid_d-0.040_y-0.350_joint3_limit/scene.yaml",
+      "private_sha256": "cef22f8f2a976f846a81719dbc2e9e09bc54d7d6d1d3abe6b9e4bb1effc0118d",
+      "public_sha256": "cef22f8f2a976f846a81719dbc2e9e09bc54d7d6d1d3abe6b9e4bb1effc0118d",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.080_y+0.350_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.080_y+0.350_alternative/scene.yaml",
+      "private_sha256": "467964513ebe1dabaac90d7313389146cf4768aac6647a16be68d7495eed6d79",
+      "public_sha256": "467964513ebe1dabaac90d7313389146cf4768aac6647a16be68d7495eed6d79",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d+0.000_y+0.175_alternative/scene.yaml",
+      "target": "scenes/grid_d+0.000_y+0.175_alternative/scene.yaml",
+      "private_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "public_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/free_approach_y+0.175_joint3_limit/scene.yaml",
+      "target": "scenes/free_approach_y+0.175_joint3_limit/scene.yaml",
+      "private_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "public_sha256": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y-0.175_alternative/scene.yaml",
+      "target": "scenes/grid_d-0.040_y-0.175_alternative/scene.yaml",
+      "private_sha256": "8ed1df104d71bab26d1418a74d8a0e2b8443d1d93bba7b5e6434bc2a979289de",
+      "public_sha256": "8ed1df104d71bab26d1418a74d8a0e2b8443d1d93bba7b5e6434bc2a979289de",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y-0.350_alternative/scene.yaml",
+      "target": "scenes/grid_d-0.040_y-0.350_alternative/scene.yaml",
+      "private_sha256": "cef22f8f2a976f846a81719dbc2e9e09bc54d7d6d1d3abe6b9e4bb1effc0118d",
+      "public_sha256": "cef22f8f2a976f846a81719dbc2e9e09bc54d7d6d1d3abe6b9e4bb1effc0118d",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/free_approach_y+0.000_joint3_limit/scene.yaml",
+      "target": "scenes/free_approach_y+0.000_joint3_limit/scene.yaml",
+      "private_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "public_sha256": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y+0.175_near/scene.yaml",
+      "target": "scenes/grid_d-0.040_y+0.175_near/scene.yaml",
+      "private_sha256": "6bad09dd9a7cd2a6028e32c9e4afbcf91b76e20398b88b1f756e5f47efb6f1ee",
+      "public_sha256": "6bad09dd9a7cd2a6028e32c9e4afbcf91b76e20398b88b1f756e5f47efb6f1ee",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.020_y+0.175_alternative/scene.yaml",
+      "target": "scenes/grid_d-0.020_y+0.175_alternative/scene.yaml",
+      "private_sha256": "09c6a8fe38df6070034a43691b7e28c14979e6341c562c167071c3b84a3c8995",
+      "public_sha256": "09c6a8fe38df6070034a43691b7e28c14979e6341c562c167071c3b84a3c8995",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c3/scenes/grid_d-0.040_y+0.175_alternative/scene.yaml",
+      "target": "scenes/grid_d-0.040_y+0.175_alternative/scene.yaml",
+      "private_sha256": "6bad09dd9a7cd2a6028e32c9e4afbcf91b76e20398b88b1f756e5f47efb6f1ee",
+      "public_sha256": "6bad09dd9a7cd2a6028e32c9e4afbcf91b76e20398b88b1f756e5f47efb6f1ee",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "profile/profile.json",
+      "target": "profile.json",
+      "private_sha256": "c34b28ec7732fb3c342ef5ef59f3b8bda59fda8597321b96de20164c9b4c13c1",
+      "public_sha256": "c34b28ec7732fb3c342ef5ef59f3b8bda59fda8597321b96de20164c9b4c13c1",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "final_tests.log",
+      "target": "final_tests.log",
+      "private_sha256": "cd635a79864f75eca61571371abdf2b5e61f0ae367d3781c718bfa1a9fccbc0b",
+      "public_sha256": "cd635a79864f75eca61571371abdf2b5e61f0ae367d3781c718bfa1a9fccbc0b",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "native_tests.log",
+      "target": "native_tests.log",
+      "private_sha256": "ab0f13ab7387232f6557b8c7d65af9fcacfe6b0bfc9a0a7444dc77fbdcebc30f",
+      "public_sha256": "ab0f13ab7387232f6557b8c7d65af9fcacfe6b0bfc9a0a7444dc77fbdcebc30f",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c4_mixed_verified/provenance.json",
+      "target": "rviz_mixed/provenance.json",
+      "private_sha256": "ab18d12f5660f1b507fa28e73447280433bed745f286889d50874cd0e0c42378",
+      "public_sha256": "ab18d12f5660f1b507fa28e73447280433bed745f286889d50874cd0e0c42378",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c4_mixed_verified/rviz_status.json",
+      "target": "rviz_mixed/rviz_status.json",
+      "private_sha256": "d683b7ee8df4190c5b95eadfc3bf004b7741895df94d6099af1435c9e337bf0e",
+      "public_sha256": "d683b7ee8df4190c5b95eadfc3bf004b7741895df94d6099af1435c9e337bf0e",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c4_vla_verified/provenance.json",
+      "target": "rviz_vla/provenance.json",
+      "private_sha256": "4d2a6c2035d9a5a175903ddf2be159e3bf9a50dc4259c7d594d2fedab0e0b9ef",
+      "public_sha256": "4d2a6c2035d9a5a175903ddf2be159e3bf9a50dc4259c7d594d2fedab0e0b9ef",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    },
+    {
+      "source": "c4_vla_verified/rviz_status.json",
+      "target": "rviz_vla/rviz_status.json",
+      "private_sha256": "43791ba3a064d0ddb5ef9d378bef1fa2e88e54cb47525463d17dbd3849439b61",
+      "public_sha256": "43791ba3a064d0ddb5ef9d378bef1fa2e88e54cb47525463d17dbd3849439b61",
+      "redaction": "environment identifiers only; numeric inputs/results unchanged"
+    }
+  ],
+  "files": {
+    "ablations.json": "470af418dd95332b57ac3b9a23395ef2f87b3fce9181565ce156ee5e5eb816c8",
+    "c0/baseline_comparison.json": "3b8da2e9bfabfcb86ac8a2cc6b8b4b4f8f4b28e8bf18091eed04ab4b2068158c",
+    "c0/collision_task/collision.json": "23a168157b4838d16a132504549e0accfe1e077be0177ee346eb8a86261c1cc3",
+    "c0/collision_vla/collision.json": "e1860277649c8236dce93b7feccfe20a53bf22aea2c0fe4cd69c7389af836e56",
+    "c0/freeze_manifest.json": "1fd98b6c62b16d3c0fd4d775a84e1f68a299001b756a28b86da75451f73ab552",
+    "c0/tests.log": "b3534c17696aa6ed72a4a03f447c85d9698bf9ddf77d7026d9c4aa3fb4df9c66",
+    "c0/vendor/experiment.json.gz": "f498223e267d2ed3efbe9007799eea88fabc9403b179e19f6a1c7276e537dfae",
+    "c0/vendor/summary.json": "1b584bd5bfa6fb0650b463f95b98f8b1d1ea6ad19c48b9cb402e8a44969217e4",
+    "c0/vla/experiment.json.gz": "fc765201ac3530ac9f2dedea5456815ec0bae4f4bda4f309656157d5e95c74dc",
+    "c0/vla/summary.json": "48511f830f0e26b36f6e0ff3c01cdc75e473709076519d13d45f7d1223458059",
+    "cache_equivalence.png": "22a5327188b440b6ce0d71d5719376a45f98704947fc800a76d33748d083749f",
+    "collision/pair_audit.json.gz": "8934a379e25a0bb0e1a0fb25ba22a7a6dc20cf80f10623b08c6de85948f39ec5",
+    "collision/pair_table.csv": "b8cdee4cf0da4a98f9e71326d0e6b62e4df4d4e63a25e3dac28e94b3ef53dd0e",
+    "collision/scene.yaml": "24be8adde1ee817cd9a5a676515bef46b09b5c3ec0dd345ad95dac222c012f2a",
+    "collision/semantic_payload.json": "a0d688b473e0d1c494f183a0d5a85ef48919fe1ce3d35273c376db6872e5bcc7",
+    "comparison.png": "7e953c109921e78e1a0d57e44118884f3c0f02ce46c2b88134e590064b58c200",
+    "experiment.json.gz": "7969e8ad2024d3d4c6957c6548efc80d54ee8e4fcdb52ae66bcfd4aba6ae8683",
+    "final_tests.log": "cd635a79864f75eca61571371abdf2b5e61f0ae367d3781c718bfa1a9fccbc0b",
+    "metrics.csv": "1d085a4f894c03c005528e1d70254d599e9782f1563c954fb5007a9d83c84833",
+    "native_tests.log": "ab0f13ab7387232f6557b8c7d65af9fcacfe6b0bfc9a0a7444dc77fbdcebc30f",
+    "original_experiment.json.gz": "15d72761bc737baadea46cfa76d66e62afcccb9195954818fb53eab0784acbfb",
+    "profile.json": "c34b28ec7732fb3c342ef5ef59f3b8bda59fda8597321b96de20164c9b4c13c1",
+    "run_r3c_comparison_at_solve.py": "d33f7fbc8b102afe7bfd5847a253998955c26d54080ccaafdad5d1592d0e0bc3",
+    "rviz_mixed/provenance.json": "ab18d12f5660f1b507fa28e73447280433bed745f286889d50874cd0e0c42378",
+    "rviz_mixed/rviz.png": "6daf8f145cc6432066c104e5a26f7d0598b2a14125bbddd3f25d9f565b36b002",
+    "rviz_mixed/rviz_status.json": "d683b7ee8df4190c5b95eadfc3bf004b7741895df94d6099af1435c9e337bf0e",
+    "rviz_vla/provenance.json": "4d2a6c2035d9a5a175903ddf2be159e3bf9a50dc4259c7d594d2fedab0e0b9ef",
+    "rviz_vla/rviz.png": "37843b27817d2b61701a92a4a49316b2cb83047d85225faaa49f75a597be8e7d",
+    "rviz_vla/rviz_status.json": "43791ba3a064d0ddb5ef9d378bef1fa2e88e54cb47525463d17dbd3849439b61",
+    "scenes/free_approach_y+0.000_alternative/scene.yaml": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+    "scenes/free_approach_y+0.000_joint3_limit/scene.yaml": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+    "scenes/free_approach_y+0.000_near/scene.yaml": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+    "scenes/free_approach_y+0.000_near_blocked/scene.yaml": "b2909ec27faf706800fe72023cb360a76bdf1bf64b37d08fd91e550042835a56",
+    "scenes/free_approach_y+0.175_alternative/scene.yaml": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+    "scenes/free_approach_y+0.175_joint3_limit/scene.yaml": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+    "scenes/free_approach_y+0.175_near/scene.yaml": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+    "scenes/grid_d+0.000_y+0.000_alternative/scene.yaml": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+    "scenes/grid_d+0.000_y+0.000_joint3_limit/scene.yaml": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+    "scenes/grid_d+0.000_y+0.000_near/scene.yaml": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+    "scenes/grid_d+0.000_y+0.175_alternative/scene.yaml": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+    "scenes/grid_d+0.000_y+0.175_joint3_limit/scene.yaml": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+    "scenes/grid_d+0.000_y+0.175_near/scene.yaml": "379f33273697c2bd119171cfd688cd72dde9f71759dae5c3b0818a7ce91c63b7",
+    "scenes/grid_d+0.000_y+0.350_alternative/scene.yaml": "a685eaacaf1697142f31953714d78cc5b9028565fb2445811afb98f046ee760d",
+    "scenes/grid_d+0.000_y+0.350_joint3_limit/scene.yaml": "a685eaacaf1697142f31953714d78cc5b9028565fb2445811afb98f046ee760d",
+    "scenes/grid_d+0.000_y+0.350_near/scene.yaml": "a685eaacaf1697142f31953714d78cc5b9028565fb2445811afb98f046ee760d",
+    "scenes/grid_d+0.000_y-0.175_alternative/scene.yaml": "cabaab1c279cb3403be8fade795e74c5688fd960b7bfebd4b227d03ee4bd53d7",
+    "scenes/grid_d+0.000_y-0.175_joint3_limit/scene.yaml": "cabaab1c279cb3403be8fade795e74c5688fd960b7bfebd4b227d03ee4bd53d7",
+    "scenes/grid_d+0.000_y-0.175_near/scene.yaml": "cabaab1c279cb3403be8fade795e74c5688fd960b7bfebd4b227d03ee4bd53d7",
+    "scenes/grid_d+0.000_y-0.350_alternative/scene.yaml": "24a63d689372d3e6bc272c191344ebb38a42e141d72d9de024b71fbcac44714d",
+    "scenes/grid_d+0.000_y-0.350_joint3_limit/scene.yaml": "24a63d689372d3e6bc272c191344ebb38a42e141d72d9de024b71fbcac44714d",
+    "scenes/grid_d+0.000_y-0.350_near/scene.yaml": "24a63d689372d3e6bc272c191344ebb38a42e141d72d9de024b71fbcac44714d",
+    "scenes/grid_d+0.040_y+0.000_alternative/scene.yaml": "eccf98759fd7cd373cb119c8562411296e330d2525e89e7fa50f2c99b5e03b0a",
+    "scenes/grid_d+0.040_y+0.000_joint3_limit/scene.yaml": "eccf98759fd7cd373cb119c8562411296e330d2525e89e7fa50f2c99b5e03b0a",
+    "scenes/grid_d+0.040_y+0.000_near/scene.yaml": "eccf98759fd7cd373cb119c8562411296e330d2525e89e7fa50f2c99b5e03b0a",
+    "scenes/grid_d+0.040_y+0.175_alternative/scene.yaml": "a04b94a493e60d3da45fd277c1b0c8094e2599c1ca252ad338436600fbf6e648",
+    "scenes/grid_d+0.040_y+0.175_joint3_limit/scene.yaml": "a04b94a493e60d3da45fd277c1b0c8094e2599c1ca252ad338436600fbf6e648",
+    "scenes/grid_d+0.040_y+0.175_near/scene.yaml": "a04b94a493e60d3da45fd277c1b0c8094e2599c1ca252ad338436600fbf6e648",
+    "scenes/grid_d+0.040_y+0.350_alternative/scene.yaml": "96759c715ed8705e5a4e1fb733c3df9b8ee6f34496ba23911e44331173a54125",
+    "scenes/grid_d+0.040_y+0.350_joint3_limit/scene.yaml": "96759c715ed8705e5a4e1fb733c3df9b8ee6f34496ba23911e44331173a54125",
+    "scenes/grid_d+0.040_y+0.350_near/scene.yaml": "96759c715ed8705e5a4e1fb733c3df9b8ee6f34496ba23911e44331173a54125",
+    "scenes/grid_d+0.040_y-0.175_alternative/scene.yaml": "ff6fa0d041f57c6328464ca7fe97bfb1a7593627d82fac0f0fa1e72e94ff916c",
+    "scenes/grid_d+0.040_y-0.175_joint3_limit/scene.yaml": "ff6fa0d041f57c6328464ca7fe97bfb1a7593627d82fac0f0fa1e72e94ff916c",
+    "scenes/grid_d+0.040_y-0.175_near/scene.yaml": "ff6fa0d041f57c6328464ca7fe97bfb1a7593627d82fac0f0fa1e72e94ff916c",
+    "scenes/grid_d+0.040_y-0.350_alternative/scene.yaml": "aab9ea4a6bb6f662bdf43aed7256899e2b2d677da3c5cd5b079712a203f2b4d3",
+    "scenes/grid_d+0.040_y-0.350_joint3_limit/scene.yaml": "aab9ea4a6bb6f662bdf43aed7256899e2b2d677da3c5cd5b079712a203f2b4d3",
+    "scenes/grid_d+0.040_y-0.350_near/scene.yaml": "aab9ea4a6bb6f662bdf43aed7256899e2b2d677da3c5cd5b079712a203f2b4d3",
+    "scenes/grid_d+0.080_y+0.000_alternative/scene.yaml": "ab276e51b7cedef31ec1d2c0cc9bf5bf21640c19b807160e92e0b68d9a83f62f",
+    "scenes/grid_d+0.080_y+0.000_joint3_limit/scene.yaml": "ab276e51b7cedef31ec1d2c0cc9bf5bf21640c19b807160e92e0b68d9a83f62f",
+    "scenes/grid_d+0.080_y+0.000_near/scene.yaml": "ab276e51b7cedef31ec1d2c0cc9bf5bf21640c19b807160e92e0b68d9a83f62f",
+    "scenes/grid_d+0.080_y+0.175_alternative/scene.yaml": "aec25b3a9db3962b7bab2f85a32899f1610df33ed71844ff22c925ddee7bc86b",
+    "scenes/grid_d+0.080_y+0.175_joint3_limit/scene.yaml": "aec25b3a9db3962b7bab2f85a32899f1610df33ed71844ff22c925ddee7bc86b",
+    "scenes/grid_d+0.080_y+0.175_near/scene.yaml": "aec25b3a9db3962b7bab2f85a32899f1610df33ed71844ff22c925ddee7bc86b",
+    "scenes/grid_d+0.080_y+0.350_alternative/scene.yaml": "467964513ebe1dabaac90d7313389146cf4768aac6647a16be68d7495eed6d79",
+    "scenes/grid_d+0.080_y+0.350_joint3_limit/scene.yaml": "467964513ebe1dabaac90d7313389146cf4768aac6647a16be68d7495eed6d79",
+    "scenes/grid_d+0.080_y+0.350_near/scene.yaml": "467964513ebe1dabaac90d7313389146cf4768aac6647a16be68d7495eed6d79",
+    "scenes/grid_d+0.080_y-0.175_alternative/scene.yaml": "9731d3b5c6d9b961a9c06970095b1701a1b82de4ac304fed0515efd7493a5a5b",
+    "scenes/grid_d+0.080_y-0.175_joint3_limit/scene.yaml": "9731d3b5c6d9b961a9c06970095b1701a1b82de4ac304fed0515efd7493a5a5b",
+    "scenes/grid_d+0.080_y-0.175_near/scene.yaml": "9731d3b5c6d9b961a9c06970095b1701a1b82de4ac304fed0515efd7493a5a5b",
+    "scenes/grid_d+0.080_y-0.350_alternative/scene.yaml": "9e0d6dc5ac00dc06dd36a6095aef8c23105f41562a2c67f38e91fa8f7b1b08be",
+    "scenes/grid_d+0.080_y-0.350_joint3_limit/scene.yaml": "9e0d6dc5ac00dc06dd36a6095aef8c23105f41562a2c67f38e91fa8f7b1b08be",
+    "scenes/grid_d+0.080_y-0.350_near/scene.yaml": "9e0d6dc5ac00dc06dd36a6095aef8c23105f41562a2c67f38e91fa8f7b1b08be",
+    "scenes/grid_d-0.020_y+0.000_alternative/scene.yaml": "a8d30124eca174fe964b1cd7c69ef99d5a5a420fe71cad1c0215a77d1c91f7c6",
+    "scenes/grid_d-0.020_y+0.000_joint3_limit/scene.yaml": "a8d30124eca174fe964b1cd7c69ef99d5a5a420fe71cad1c0215a77d1c91f7c6",
+    "scenes/grid_d-0.020_y+0.000_near/scene.yaml": "a8d30124eca174fe964b1cd7c69ef99d5a5a420fe71cad1c0215a77d1c91f7c6",
+    "scenes/grid_d-0.020_y+0.175_alternative/scene.yaml": "09c6a8fe38df6070034a43691b7e28c14979e6341c562c167071c3b84a3c8995",
+    "scenes/grid_d-0.020_y+0.175_joint3_limit/scene.yaml": "09c6a8fe38df6070034a43691b7e28c14979e6341c562c167071c3b84a3c8995",
+    "scenes/grid_d-0.020_y+0.175_near/scene.yaml": "09c6a8fe38df6070034a43691b7e28c14979e6341c562c167071c3b84a3c8995",
+    "scenes/grid_d-0.020_y+0.350_alternative/scene.yaml": "28ff01a7cbc24d28325418789cc724edd921b0739df31edbc56fd02548dd9925",
+    "scenes/grid_d-0.020_y+0.350_joint3_limit/scene.yaml": "28ff01a7cbc24d28325418789cc724edd921b0739df31edbc56fd02548dd9925",
+    "scenes/grid_d-0.020_y+0.350_near/scene.yaml": "28ff01a7cbc24d28325418789cc724edd921b0739df31edbc56fd02548dd9925",
+    "scenes/grid_d-0.020_y-0.175_alternative/scene.yaml": "ec1be7ae8090b1b9a24fae026b61c36bf2ff416ee9415c3b0d08a90fef8215b5",
+    "scenes/grid_d-0.020_y-0.175_joint3_limit/scene.yaml": "ec1be7ae8090b1b9a24fae026b61c36bf2ff416ee9415c3b0d08a90fef8215b5",
+    "scenes/grid_d-0.020_y-0.175_near/scene.yaml": "ec1be7ae8090b1b9a24fae026b61c36bf2ff416ee9415c3b0d08a90fef8215b5",
+    "scenes/grid_d-0.020_y-0.350_alternative/scene.yaml": "d0b9e81cb826a2628503f62346dec5156c74ac84e1c423f0c04961d7beb50fe8",
+    "scenes/grid_d-0.020_y-0.350_joint3_limit/scene.yaml": "d0b9e81cb826a2628503f62346dec5156c74ac84e1c423f0c04961d7beb50fe8",
+    "scenes/grid_d-0.020_y-0.350_near/scene.yaml": "d0b9e81cb826a2628503f62346dec5156c74ac84e1c423f0c04961d7beb50fe8",
+    "scenes/grid_d-0.040_y+0.000_alternative/scene.yaml": "0d9ef11c24f0d8fbd2a3ff8ce0b781c83a7a58587c2d068a0077fb4ca883758b",
+    "scenes/grid_d-0.040_y+0.000_joint3_limit/scene.yaml": "0d9ef11c24f0d8fbd2a3ff8ce0b781c83a7a58587c2d068a0077fb4ca883758b",
+    "scenes/grid_d-0.040_y+0.000_near/scene.yaml": "0d9ef11c24f0d8fbd2a3ff8ce0b781c83a7a58587c2d068a0077fb4ca883758b",
+    "scenes/grid_d-0.040_y+0.175_alternative/scene.yaml": "6bad09dd9a7cd2a6028e32c9e4afbcf91b76e20398b88b1f756e5f47efb6f1ee",
+    "scenes/grid_d-0.040_y+0.175_joint3_limit/scene.yaml": "6bad09dd9a7cd2a6028e32c9e4afbcf91b76e20398b88b1f756e5f47efb6f1ee",
+    "scenes/grid_d-0.040_y+0.175_near/scene.yaml": "6bad09dd9a7cd2a6028e32c9e4afbcf91b76e20398b88b1f756e5f47efb6f1ee",
+    "scenes/grid_d-0.040_y+0.350_alternative/scene.yaml": "d6fad25d8abbdcab66a5f81e4d425395840bc2c533ffd84028cced914caea4ea",
+    "scenes/grid_d-0.040_y+0.350_joint3_limit/scene.yaml": "d6fad25d8abbdcab66a5f81e4d425395840bc2c533ffd84028cced914caea4ea",
+    "scenes/grid_d-0.040_y+0.350_near/scene.yaml": "d6fad25d8abbdcab66a5f81e4d425395840bc2c533ffd84028cced914caea4ea",
+    "scenes/grid_d-0.040_y-0.175_alternative/scene.yaml": "8ed1df104d71bab26d1418a74d8a0e2b8443d1d93bba7b5e6434bc2a979289de",
+    "scenes/grid_d-0.040_y-0.175_joint3_limit/scene.yaml": "8ed1df104d71bab26d1418a74d8a0e2b8443d1d93bba7b5e6434bc2a979289de",
+    "scenes/grid_d-0.040_y-0.175_near/scene.yaml": "8ed1df104d71bab26d1418a74d8a0e2b8443d1d93bba7b5e6434bc2a979289de",
+    "scenes/grid_d-0.040_y-0.350_alternative/scene.yaml": "cef22f8f2a976f846a81719dbc2e9e09bc54d7d6d1d3abe6b9e4bb1effc0118d",
+    "scenes/grid_d-0.040_y-0.350_joint3_limit/scene.yaml": "cef22f8f2a976f846a81719dbc2e9e09bc54d7d6d1d3abe6b9e4bb1effc0118d",
+    "scenes/grid_d-0.040_y-0.350_near/scene.yaml": "cef22f8f2a976f846a81719dbc2e9e09bc54d7d6d1d3abe6b9e4bb1effc0118d",
+    "scenes/idc_d+0.00_yaw+0.00_joint3_limit/scene.yaml": "24be8adde1ee817cd9a5a676515bef46b09b5c3ec0dd345ad95dac222c012f2a",
+    "scenes/idc_d+0.00_yaw+0.00_near/scene.yaml": "24be8adde1ee817cd9a5a676515bef46b09b5c3ec0dd345ad95dac222c012f2a",
+    "scenes/idc_d+0.00_yaw+0.35_joint3_limit/scene.yaml": "08a407be0ed0081e73cd143f20b75574095135ebaea09a0f76ad8ed128cc1ccd",
+    "scenes/idc_d+0.00_yaw+0.35_near/scene.yaml": "08a407be0ed0081e73cd143f20b75574095135ebaea09a0f76ad8ed128cc1ccd",
+    "scenes/idc_d+0.00_yaw-0.35_joint3_limit/scene.yaml": "f57e7e5ae487404e4452ae750698fd2a4ea08fe88cd37f01534d7c039d29713c",
+    "scenes/idc_d+0.00_yaw-0.35_near/scene.yaml": "f57e7e5ae487404e4452ae750698fd2a4ea08fe88cd37f01534d7c039d29713c",
+    "scenes/idc_d+0.08_yaw+0.00_joint3_limit/scene.yaml": "70da603751f0ae4ada6dd5165650d226bd8e6bc6645460be10948bb786200c84",
+    "scenes/idc_d+0.08_yaw+0.00_near/scene.yaml": "70da603751f0ae4ada6dd5165650d226bd8e6bc6645460be10948bb786200c84",
+    "scenes/idc_d+0.08_yaw+0.35_joint3_limit/scene.yaml": "3a6007dd882659a0483ed8e39fc73d01d8274fd9e5c13245969317a0a6be89e4",
+    "scenes/idc_d+0.08_yaw+0.35_near/scene.yaml": "3a6007dd882659a0483ed8e39fc73d01d8274fd9e5c13245969317a0a6be89e4",
+    "scenes/idc_d+0.08_yaw-0.35_joint3_limit/scene.yaml": "9d4339dd267d8f27289f4887025c15fb1e131aa91c2ea8b7e12f50866ed599a3",
+    "scenes/idc_d+0.08_yaw-0.35_near/scene.yaml": "9d4339dd267d8f27289f4887025c15fb1e131aa91c2ea8b7e12f50866ed599a3",
+    "scenes/idc_d-0.04_yaw+0.00_joint3_limit/scene.yaml": "7bfbf7f1fddf2759fd6422a5e6fd690b8ae47ced2c189c755c97250cae2d4e17",
+    "scenes/idc_d-0.04_yaw+0.00_near/scene.yaml": "7bfbf7f1fddf2759fd6422a5e6fd690b8ae47ced2c189c755c97250cae2d4e17",
+    "scenes/idc_d-0.04_yaw+0.35_joint3_limit/scene.yaml": "3cfac911e76f8ed6534c109e3a474489bbdbca6ebba3277467e30ac59fd5413e",
+    "scenes/idc_d-0.04_yaw+0.35_near/scene.yaml": "3cfac911e76f8ed6534c109e3a474489bbdbca6ebba3277467e30ac59fd5413e",
+    "scenes/idc_d-0.04_yaw-0.35_joint3_limit/scene.yaml": "b2da7573cec3b61f001084d646a1398055d5afe37059a184a5d60ff6b524bca7",
+    "scenes/idc_d-0.04_yaw-0.35_near/scene.yaml": "b2da7573cec3b61f001084d646a1398055d5afe37059a184a5d60ff6b524bca7",
+    "scenes/roll25_near/scene.yaml": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+    "scenes/roll25_near_blocked/scene.yaml": "311862f97cfd5a1546fffd986830557bdfe2b07765f38819bc4c4f189774ec37",
+    "scenes/roll25_tight_limit/scene.yaml": "fe3a9b39ea3d33774a883fb7d1dd3866eb23494c2140884a7973ae820d9dec56",
+    "scenes/vla_dual_offline_fixture_historical_r2d_unmatched_source_faithful/scene.yaml": "86d37c5e4c464b1d4c68acb07bba1b6c1a8b5d362f926620a97826d6ca3ad4cc",
+    "scenes/vla_dual_offline_fixture_historical_r2d_unmatched_tool_local/scene.yaml": "c1a59e11219bc2d87faec4c968731050815663d6d46792b012e71824cecd309d",
+    "scenes/vla_dual_offline_fixture_synthetic_ready_source_faithful/scene.yaml": "dfb9d896ed90c9116c076ead845699b240c32d91dbb064889090adae1248ae73",
+    "scenes/vla_dual_offline_fixture_synthetic_ready_tool_local/scene.yaml": "1c0b92e17ae502203652525759d124371d717f93e36a05f5abc859007f816e1a",
+    "scenes/vla_duplicated_single_wrist_historical_r2d_unmatched_source_faithful/scene.yaml": "ff9a3ed5a9b5de5ad91998b479632b6c6e2420b2927e0530986f027ceb179615",
+    "scenes/vla_duplicated_single_wrist_historical_r2d_unmatched_tool_local/scene.yaml": "49377ae1bfd2e8d0595f5a3a2bcbee2a787e79b802d40bad1155e7518038ef81",
+    "scenes/vla_duplicated_single_wrist_synthetic_ready_source_faithful/scene.yaml": "d6ff766a354597a3bb4a0f823c75908f7804f0c79bd86f86c66010f60c48ae24",
+    "scenes/vla_duplicated_single_wrist_synthetic_ready_tool_local/scene.yaml": "080242ba9d90a97b3718aeb2be78f0a3363421f2775631be85f29a27e62409ed",
+    "summary.json": "63c21c01813e25b346251a41231f987a947d47b555d68e0c9b81c491cf2b7b34",
+    "verification.json": "df547d3f612b443daa1ba6a37997a2a01e5339ce1050b3391700b432119b79be",
+    "workspace_grid.png": "e3228bd18903d35f17fc511ba20623db8e98b3f021f179e05efc15676c2a80b5"
+  }
+}

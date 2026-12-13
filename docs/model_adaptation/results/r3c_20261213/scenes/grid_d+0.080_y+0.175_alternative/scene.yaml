@@ -1,0 +1,197 @@
+schema_version: 1
+scene:
+  id: r3b_synthetic_port
+  provenance:
+    kind: synthetic
+    hardware_verified: false
+  reference_frame: base_link
+  units:
+    length: m
+    angle: rad
+  coverage: partial_synthetic_fixture
+  frames:
+  - id: r3b_synthetic_port/port_frame
+    parent: base_link
+    pose:
+      position_m:
+      - 0.31207689704483327
+      - 0.0
+      - 0.3206528731052847
+      quaternion_xyzw:
+      - -0.06179292252164992
+      - 0.7044016146533405
+      - 0.06179292252164993
+      - 0.7044016146533406
+  - id: r3b_synthetic_port/port_01
+    parent: r3b_synthetic_port/port_frame
+    pose:
+      position_m:
+      - 0
+      - 0
+      - 0
+      quaternion_xyzw:
+      - 1
+      - 0
+      - 0
+      - 0
+  entities:
+  - id: cabinet
+    kind: cabinet
+    frame: r3b_synthetic_port/port_frame
+    components:
+    - cab_left
+    - cab_right
+    - cab_back
+  - id: panel
+    kind: patch_panel
+    frame: r3b_synthetic_port/port_frame
+    components:
+    - panel_top
+    - panel_bottom
+    - panel_left
+    - panel_right
+  collision_objects:
+  - id: cab_left
+    type: box
+    parent_frame: r3b_synthetic_port/port_frame
+    pose:
+      position_m:
+      - -0.16
+      - 0
+      - 0.15
+      quaternion_xyzw:
+      - 0
+      - 0
+      - 0
+      - 1
+    size_m:
+    - 0.02
+    - 0.32
+    - 0.3
+  - id: cab_right
+    type: box
+    parent_frame: r3b_synthetic_port/port_frame
+    pose:
+      position_m:
+      - 0.16
+      - 0
+      - 0.15
+      quaternion_xyzw:
+      - 0
+      - 0
+      - 0
+      - 1
+    size_m:
+    - 0.02
+    - 0.32
+    - 0.3
+  - id: cab_back
+    type: box
+    parent_frame: r3b_synthetic_port/port_frame
+    pose:
+      position_m:
+      - 0
+      - 0
+      - 0.3
+      quaternion_xyzw:
+      - 0
+      - 0
+      - 0
+      - 1
+    size_m:
+    - 0.34
+    - 0.32
+    - 0.02
+  - id: panel_top
+    type: box
+    parent_frame: r3b_synthetic_port/port_frame
+    pose:
+      position_m:
+      - 0
+      - 0.035
+      - 0
+      quaternion_xyzw:
+      - 0
+      - 0
+      - 0
+      - 1
+    size_m:
+    - 0.1
+    - 0.05
+    - 0.01
+  - id: panel_bottom
+    type: box
+    parent_frame: r3b_synthetic_port/port_frame
+    pose:
+      position_m:
+      - 0
+      - -0.035
+      - 0
+      quaternion_xyzw:
+      - 0
+      - 0
+      - 0
+      - 1
+    size_m:
+    - 0.1
+    - 0.05
+    - 0.01
+  - id: panel_left
+    type: box
+    parent_frame: r3b_synthetic_port/port_frame
+    pose:
+      position_m:
+      - -0.0325
+      - 0
+      - 0
+      quaternion_xyzw:
+      - 0
+      - 0
+      - 0
+      - 1
+    size_m:
+    - 0.035
+    - 0.02
+    - 0.01
+  - id: panel_right
+    type: box
+    parent_frame: r3b_synthetic_port/port_frame
+    pose:
+      position_m:
+      - 0.0325
+      - 0
+      - 0
+      quaternion_xyzw:
+      - 0
+      - 0
+      - 0
+      - 1
+    size_m:
+    - 0.035
+    - 0.02
+    - 0.01
+  ports:
+  - id: port_01
+    entity: panel
+    frame: r3b_synthetic_port/port_01
+    outward_axis_local:
+    - 0
+    - 0
+    - 1
+    insertion_axis_local:
+    - 0
+    - 0
+    - -1
+    key_axis_local:
+    - 1
+    - 0
+    - 0
+    task_parameters_status: unmeasured
+  clearance:
+    robot_environment_m: 0.0
+    self_m: 0.0
+    contact_epsilon_m: 1.0e-07
+  tool:
+    status: uncalibrated
+    ee_frame: end_effector_link
+    tcp_frame: null

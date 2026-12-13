@@ -1,0 +1,8 @@
+{
+  "original_experiment_sha256": "539fcd13f3a165f259f7cdcf8b0ac6736ed107d7bc8508e915b7628e6c9e987e",
+  "poses": 5630,
+  "maximum_pose_residual_difference": 0.0,
+  "maximum_r2_candidate_replay_difference": 0.0,
+  "fixed_counter_correction": "The initial diagnostic counter used per-stage tolerances; recomputed here using original fixed TaskGeometry at every step. Optimized candidates and all primary strict/stage acceptance flags are unchanged.",
+  "script_sha256": "27f48da1b0d733a8bf8d60023744df365ac05e52ba9467f0860507c155f7096c"
+}
