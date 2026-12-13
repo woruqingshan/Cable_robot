@@ -293,20 +293,20 @@
     "auxiliary_positions": {
       "r_joint": 0.0
     },
-    "source_path": "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/jetrover.xacro",
+    "source_path": "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/jetrover.xacro",
     "source_hashes": {
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/arm.urdf.xacro": "c1edcb014f9dc2dd42f0c9ad2cf53a43fe95b4e87e8f02738d06ba020f1c2ad0",
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/car_mecanum.urdf.xacro": "02919d15bd519d46f6fc323d8fc44575f06c201c23f0d35c1fd4c8b939134643",
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/common.urdf.xacro": "92d3a232986fc940fada9e9fcb44beffc120fc2f90a21cc38d647f5d649cd383",
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/connect.urdf.xacro": "9a03cd4b9896d9c5e25b0fcdc98cdac1d998af8c3c45effc0649b56f44cc17a8",
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/depth_camera.urdf.xacro": "3b1de35f0d4fa3fff5d93f2857c3602fd18eb7789a402d99f4e03e88b32d88e3",
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/gripper.urdf.xacro": "42c3bb8dca5edc6727b17f2bac24800e3e1b84529134c58e1b2d5c4c591682cf",
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/imu.urdf.xacro": "bfddaa8a1b7629ed5a40c1da763856e96866d4b928f0a341e3426e0c8bc7c683",
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/inertial_matrix.xacro": "a6e9c97cf27bdb88b19e5281dbb0bda956ed14394c772a15903abea8c112fd26",
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/jetrover.xacro": "c30b054e3d9283c43c0b91cdba004aa1210d9cd7272aceb50dc19a955021ad35",
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/lidar.urdf.xacro": "6fc7bf1ef26a5263a3f17245f0d310a047570f71d7dd6bebecaf126b2a5f6753",
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/lidar_a1.urdf.xacro": "46d73e308a156eb7d90df05a31eed656ba4423c1e346a44a39337b11278f016b",
-      "/home/siyuen/Desktop/code/cable_robot/system_source/simulations/jetrover_description/urdf/materials.xacro": "3dbbb155a81bae537ef67c20ebdaddd61112d44110acea63d6def692893daae4"
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/arm.urdf.xacro": "c1edcb014f9dc2dd42f0c9ad2cf53a43fe95b4e87e8f02738d06ba020f1c2ad0",
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/car_mecanum.urdf.xacro": "02919d15bd519d46f6fc323d8fc44575f06c201c23f0d35c1fd4c8b939134643",
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/common.urdf.xacro": "92d3a232986fc940fada9e9fcb44beffc120fc2f90a21cc38d647f5d649cd383",
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/connect.urdf.xacro": "9a03cd4b9896d9c5e25b0fcdc98cdac1d998af8c3c45effc0649b56f44cc17a8",
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/depth_camera.urdf.xacro": "3b1de35f0d4fa3fff5d93f2857c3602fd18eb7789a402d99f4e03e88b32d88e3",
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/gripper.urdf.xacro": "42c3bb8dca5edc6727b17f2bac24800e3e1b84529134c58e1b2d5c4c591682cf",
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/imu.urdf.xacro": "bfddaa8a1b7629ed5a40c1da763856e96866d4b928f0a341e3426e0c8bc7c683",
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/inertial_matrix.xacro": "a6e9c97cf27bdb88b19e5281dbb0bda956ed14394c772a15903abea8c112fd26",
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/jetrover.xacro": "c30b054e3d9283c43c0b91cdba004aa1210d9cd7272aceb50dc19a955021ad35",
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/lidar.urdf.xacro": "6fc7bf1ef26a5263a3f17245f0d310a047570f71d7dd6bebecaf126b2a5f6753",
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/lidar_a1.urdf.xacro": "46d73e308a156eb7d90df05a31eed656ba4423c1e346a44a39337b11278f016b",
+      "<VENDOR_SOURCE>/simulations/jetrover_description/urdf/materials.xacro": "3dbbb155a81bae537ef67c20ebdaddd61112d44110acea63d6def692893daae4"
     },
     "expanded_urdf_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
     "xacro_environment": {

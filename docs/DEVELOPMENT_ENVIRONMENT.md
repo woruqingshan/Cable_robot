@@ -1,15 +1,17 @@
 # DEVELOPMENT_ENVIRONMENT — 开发与部署环境入口
 
+> 公开仓库脱敏版：当前主机标识、连接入口及绝对环境路径使用占位符。完整核验记录仅在本地交付文件中；下述占位符须按本机配置替换，不是可直接执行的地址。数值输入、算法和实验结论未改变。
+
 > 更新：2026-12-13｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
 ## R3-B 本地 Ubuntu 与 AutoDL 核验（2026-12-13）
 
-当前本地研究仓库 `/home/siyuen/Desktop/code/cable_robot/cable_vla_robot`，厂商只读源 `/home/siyuen/Desktop/code/cable_robot/system_source`。Ubuntu22.04.5/x86_64、Humble、Python3.10、NumPy1.21.5/SciPy1.8.0、PyKDL/xacro2.1.1/urdf_parser_py/RViz/MoveIt可用。缺Pydantic后仅固定2.11.7及依赖到 `/home/siyuen/Documents/Codex/2026-12-13/xia/work/r3b-python`。独立ament前缀 `.../work/vendor_prefix` 通过软链读取原厂description，不编译/修改原厂代码。重开shell先sourceROS，再设置该AMENT_PREFIX_PATH和项目/Pydantic PYTHONPATH。示例与通用运行脚本见[R3-B报告](model_adaptation/10_R3B_Real_Model_Workspace_Validation.md)。
+当前本地研究仓库 `<LOCAL_REPO>`，厂商只读源 `<VENDOR_SOURCE>`。Ubuntu22.04.5/x86_64、Humble、Python3.10、NumPy1.21.5/SciPy1.8.0、PyKDL/xacro2.1.1/urdf_parser_py/RViz/MoveIt可用。缺Pydantic后仅固定2.11.7及依赖到 `<CHAT_DIR>/work/r3b-python`。独立ament前缀 `.../work/vendor_prefix` 通过软链读取原厂description，不编译/修改原厂代码。重开shell先sourceROS，再设置该AMENT_PREFIX_PATH和项目/Pydantic PYTHONPATH。示例与通用运行脚本见[R3-B报告](model_adaptation/10_R3B_Real_Model_Workspace_Validation.md)。
 
-当前AutoDL入口 `ssh -p 46118 root@connect.bjb1.seetacloud.com`，实测主机与R3-A相同，不能套用历史5090实例；Ubuntu22.04.5、Python3.12.3、nvidia-smi报告RTX4080/32760MiB，GPU占用0，无计算进程。`/root/autodl-fs -> ../../autodl-fs/data`，真实 `/autodl-fs/data`，AutoFS:fsbjbthird810312、fuse.autofs、200G/36G/165G。Base/LIBERO/SmolVLA抽样均可读；LIBERO `_METADATA`完整小JSON SHA303a4e35…与保存动作checkpoint身份一致，未全量读取权重。
+当前AutoDL入口 `ssh -p <SSH_PORT> <AUTODL_ENDPOINT>`，实测主机与R3-A相同，不能套用历史5090实例；Ubuntu22.04.5、Python3.12.3、nvidia-smi报告RTX4080/32760MiB，GPU占用0，无计算进程。`<PERSISTENT_LINK> -> ../..<PERSISTENT_MOUNT>`，真实 `<PERSISTENT_MOUNT>`，AutoFS:<REDACTED_MOUNT_ID>、fuse.autofs、200G/36G/165G。Base/LIBERO/SmolVLA抽样均可读；LIBERO `_METADATA`完整小JSON SHA303a4e35…与保存动作checkpoint身份一致，未全量读取权重。
 
-OpenPI长期目录干净c1e40ac360185778c98cf20da2820e22d2d415e7；`/root/autodl-tmp/idc-vla/venvs/pi05`缺失，不能宣称推理环境就绪；r3a-cpu仍为Python3.12.3/NumPy2.2.6/SciPy1.15.3/Pydantic2.11.7、无PyKDL。8005/8006在/proc/net/tcp与tcp6无监听（ss缺失，不为诊断重装）。本轮未启动GPU、服务或隧道，未改权重和门控。SSH/Git使用已有认证，无凭证入库。
+OpenPI长期目录干净c1e40ac360185778c98cf20da2820e22d2d415e7；`<AUTODL_PROJECT>/venvs/pi05`缺失，不能宣称推理环境就绪；r3a-cpu仍为Python3.12.3/NumPy2.2.6/SciPy1.15.3/Pydantic2.11.7、无PyKDL。8005/8006在/proc/net/tcp与tcp6无监听（ss缺失，不为诊断重装）。本轮未启动GPU、服务或隧道，未改权重和门控。SSH/Git使用已有认证，无凭证入库。
 
 本地Ignition Gazebo6.16.0/Fortress及ros-ign桥已安装；厂商simulations只有description，无已恢复的world或仿真关节控制接口。本轮未运行Gazebo。RViz运行域91且ROS_LOCALHOST_ONLY=1，研究JointState/Marker只用于模型显示。复用既有collision_backend及RViz截图二进制，运行身份/哈希见结果；无新编译overlay，无永久服务。清理使用本轮独立进程组，最终无本轮模型发布/RViz残留；重启后按需重新运行，不自动恢复。
 
@@ -21,12 +23,12 @@ B0同步基线三端ac8716f6。最终源码版本以交付commit与输出final_g
 
 有限性能实验复用现有只读反馈Monitor，独立记录源事务时间与订阅回调间隔，不能把回调到达延迟当作串口读耗时。A/B/C均保持10Hz反馈和相机配置；受控预览使用127.0.0.1:8766和固定2Hz请求，实验期间暂停原8765预览，避免重复采集/浏览器请求干扰。可复用入口deployment/local/benchmark_camera_performance.py只订阅、运行研究采集并保存指标，不启停设备或切换RRC。
 
-原始数据、cProfile、资源、完整候选槽和日志在/home/ubuntu/zsy_projects/data/experiments/dual_camera_performance_20261211/；仓库保存脱敏汇总。运行版本以各manifest源码哈希为准，不能将最终提交冒充旧实验的加载版本。新纯预览seconds=0默认仅维持实时缓存/统计与初始元信息，不再持续写PNG/NPY；record-preview-sensors显式恢复旧行为。普通有时长采集仍按原设置记录。120ms有界配对是显式可选项，默认latest和旧入口保持。[性能专项](real_operation/DUAL_CAMERA_PERFORMANCE.md)记录对照、限制和恢复方式。
+原始数据、cProfile、资源、完整候选槽和日志在<ROBOT_PROJECTS>/data/experiments/dual_camera_performance_20261211/；仓库保存脱敏汇总。运行版本以各manifest源码哈希为准，不能将最终提交冒充旧实验的加载版本。新纯预览seconds=0默认仅维持实时缓存/统计与初始元信息，不再持续写PNG/NPY；record-preview-sensors显式恢复旧行为。普通有时长采集仍按原设置记录。120ms有界配对是显式可选项，默认latest和旧入口保持。[性能专项](real_operation/DUAL_CAMERA_PERFORMANCE.md)记录对照、限制和恢复方式。
 
 
 ## 双相机本地验收后运行入口（2026-12-11）
 
-新增环境包安装于 /home/ubuntu/zsy_projects/runtime/ros2_overlay/install/environment_camera_bringup；orbbec_camera来自 /home/ubuntu/third_party/orbbec_ws/install。干净shell已验证 ROS Humble→厂商ros2_ws→Orbbec→项目overlay 的source顺序及cv_bridge/rclpy导入；新包构建后，旧终端必须重新source项目overlay并核对ros2 pkg prefix，不能仅依据磁盘安装目录判断可用性。
+新增环境包安装于 <ROBOT_PROJECTS>/runtime/ros2_overlay/install/environment_camera_bringup；orbbec_camera来自 <ROBOT_HOME>/third_party/orbbec_ws/install。干净shell已验证 ROS Humble→厂商ros2_ws→Orbbec→项目overlay 的source顺序及cv_bridge/rclpy导入；新包构建后，旧终端必须重新source项目overlay并核对ros2 pkg prefix，不能仅依据磁盘安装目录判断可用性。
 
 两个按需入口：`ros2 launch d405_bringup d405.launch.py`、`ros2 launch environment_camera_bringup environment.launch.py`。预览复用 `deployment/local/stage1_inspection.py --seconds 0 --preview-port 8765`（其余参数见[相机Runbook](../camera/README.md)）；HTTP仅绑定127.0.0.1。Mac已实测SSH本地转发127.0.0.1:8765→JetRover127.0.0.1:8765。此标准库HTTP/JPEG机制不依赖FastAPI；FastAPI属于云端模型HTTP服务。
 
@@ -34,35 +36,35 @@ B0同步基线三端ac8716f6。最终源码版本以交付commit与输出final_g
 
 Orbbec SDK序列号CH28A5300E4、固件RD2460；本次参数time_domain=device、enable_sync_host_time=true、depth_registration=true。D405 global_time_enabled=true、Sync Mode Off。这些设置未证明两设备曝光同步，本轮显式host_receive_diagnostic配对，原始source stamp保留，verified标志为false。底层SDK/驱动未修改。
 
-原始数据、进程启动日志、参数dump、设备身份JSON、指标、资源和测试日志在 /home/ubuntu/zsy_projects/data/experiments/dual_camera_20261211/；公开仓库仅保存汇总。360秒运行以文档提交c96872c为基线并记录实际未提交源码哈希，最终生命周期记录另有自己的来源哈希；Git HEAD不是所有历史进程版本。AutoDL本轮未参与部署，用户确认关机；历史22541入口一次轻量连接被关闭，不再重试，不启动GPU或模型服务。详细[审计和验收](real_operation/DUAL_CAMERA_20261211.md)。
+原始数据、进程启动日志、参数dump、设备身份JSON、指标、资源和测试日志在 <ROBOT_PROJECTS>/data/experiments/dual_camera_20261211/；公开仓库仅保存汇总。360秒运行以文档提交c96872c为基线并记录实际未提交源码哈希，最终生命周期记录另有自己的来源哈希；Git HEAD不是所有历史进程版本。AutoDL本轮未参与部署，用户确认关机；历史22541入口一次轻量连接被关闭，不再重试，不启动GPU或模型服务。详细[审计和验收](real_operation/DUAL_CAMERA_20261211.md)。
 
 
 ## 2026-12-11 JetRover 实机审计
 
-最新入口 `ssh ubuntu@100.70.140.51`；历史别名可能不解析。干净 e3b919a 已快进到正式 GitHub 9c314235。origin 保留 GitHub SSH 地址，fetch 成功；Mac 历史工作区不参与开发或同步，不套用其他设备代理。
+最新入口 `ssh ubuntu@<REDACTED_IP>`；历史别名可能不解析。干净 e3b919a 已快进到正式 GitHub 9c314235。origin 保留 GitHub SSH 地址，fetch 成功；Mac 历史工作区不参与开发或同步，不套用其他设备代理。
 
-Ubuntu22.04.4/aarch64、Python3.10.12、ROS Humble；NumPy1.26.4、SciPy1.14.1、Pydantic2.11.1、pytest8.3.2。按 ROS Humble→厂商 ros2_ws→项目 runtime/ros2_overlay 加载；Orbbec 还需 /home/ubuntu/third_party/orbbec_ws/install/setup.bash。干净shell以 ros2 pkg prefix 核验。urdf_parser_py 需 runtime/python；不要盲目重装。小车无rg，使用pathlib等已有工具；zsh历史文件损坏提示不影响SSH，本轮未修改它。
+Ubuntu22.04.4/aarch64、Python3.10.12、ROS Humble；NumPy1.26.4、SciPy1.14.1、Pydantic2.11.1、pytest8.3.2。按 ROS Humble→厂商 ros2_ws→项目 runtime/ros2_overlay 加载；Orbbec 还需 <ROBOT_HOME>/third_party/orbbec_ws/install/setup.bash。干净shell以 ros2 pkg prefix 核验。urdf_parser_py 需 runtime/python；不要盲目重装。小车无rg，使用pathlib等已有工具；zsh历史文件损坏提示不影响SSH，本轮未修改它。
 
 初始原厂 start_app_node.service active/Restart=always，原厂驱动唯一持有RRC，无研究反馈；环境相机由整车启动，D405未启动。用户已授权临时改为历史哈希核验的只读候选；原厂服务现已停止，只读候选以 transient idc-dualcam-readonly-20261211.service 启动，Restart=no，后续采集结果另记。严禁自动恢复可能init_pose的完整bringup。
 
-实际环境相机为DaBai DCW、orbbec_camera1.5.11，而非旧ascamera_listener。独立入口在厂商peripherals/launch/include/dabai_dcw.launch.py；Orbbec安装前缀 /home/ubuntu/third_party/orbbec_ws/install/orbbec_camera。D405 USB描述符序列号262723079832与SDK序列号262622274500不同，SDK身份与历史相同；不据此认定换机。D405 USB3 5000M，DaBai与RRC共享USB2祖先。
+实际环境相机为DaBai DCW、orbbec_camera1.5.11，而非旧ascamera_listener。独立入口在厂商peripherals/launch/include/dabai_dcw.launch.py；Orbbec安装前缀 <ROBOT_HOME>/third_party/orbbec_ws/install/orbbec_camera。D405 USB描述符序列号262723079832与SDK序列号262622274500不同，SDK身份与历史相同；不据此认定换机。D405 USB3 5000M，DaBai与RRC共享USB2祖先。
 
-本次 sudo fuser 在整车停止后未及时返回；中止该只读检查后，使用 /proc/<pid>/fd 的readlink只读扫描确认串口已释放，再启动候选。后续此类扫描应设置timeout，不因诊断工具卡住盲目切换驱动。原始证据在仓库外 /home/ubuntu/zsy_projects/data/experiments/dual_camera_20261211/。详见[双相机记录](real_operation/DUAL_CAMERA_20261211.md)。相机仅按需启动；不改永久开机配置。
+本次 sudo fuser 在整车停止后未及时返回；中止该只读检查后，使用 /proc/<pid>/fd 的readlink只读扫描确认串口已释放，再启动候选。后续此类扫描应设置timeout，不因诊断工具卡住盲目切换驱动。原始证据在仓库外 <ROBOT_PROJECTS>/data/experiments/dual_camera_20261211/。详见[双相机记录](real_operation/DUAL_CAMERA_20261211.md)。相机仅按需启动；不改永久开机配置。
 
 
 ## R2-D + R1.7-Live 双端环境快照（2026-12-08）
 
 正式测试冻结 Git `c30dafb6d6c20d40b242c6b6bdcf02fb41292c61`，GitHub、JetRover、AutoDL 和 LIBERO `/health.source_revision` 一致；提交交接链 `7a8a44c→3204019→199aaa8→c30dafb`，见[专项报告](model_adaptation/07_JetRover_Real_Model_R2D_and_R17_Live.md)。此处的服务、PID 和端口是当时快照，不是永久部署。
 
-JetRover `ssh ubuntu@jetrover`，仓库 `/home/ubuntu/zsy_projects/Cable_robot`；ROS2 `/opt/ros/humble/setup.bash`、厂商 `/home/ubuntu/ros2_ws/install/setup.bash`、项目相机 overlay `/home/ubuntu/zsy_projects/runtime/ros2_overlay/install/setup.bash`。本次经单独授权停止原厂 `start_app_node.service`，只读候选 `/home/ubuntu/zsy_projects/runtime/vendor_feedback_candidate_task02_readonly/install` 由临时 `idc-r2d-readonly-feedback-3204019.service` 启动；候选不注册运动订阅，唯一持有 `/dev/rrc→/dev/ttyACM0`。D405 独立临时 `idc-r17-d405-camera-3204019.service` 使用项目 `d405_bringup`，RGB `/d405/wrist/color/image_rect_raw`，六路原始报告 `/idc_vla/real/raw_feedback`、状态 `/idc_vla/real/feedback/status`。本轮记录 RGB `848×480 rgb8` / `wrist_color_optical_frame`，反馈约10 Hz。当前只读部署**不具原厂整车运动控制能力**；恢复原厂完整 bringup 可能运行 `init_pose`，不得自动恢复。
+JetRover `ssh <ROBOT_LOGIN>`，仓库 `<ROBOT_PROJECTS>/Cable_robot`；ROS2 `/opt/ros/humble/setup.bash`、厂商 `<ROBOT_VENDOR_WS>/install/setup.bash`、项目相机 overlay `<ROBOT_PROJECTS>/runtime/ros2_overlay/install/setup.bash`。本次经单独授权停止原厂 `start_app_node.service`，只读候选 `<ROBOT_PROJECTS>/runtime/vendor_feedback_candidate_task02_readonly/install` 由临时 `idc-r2d-readonly-feedback-3204019.service` 启动；候选不注册运动订阅，唯一持有 `/dev/rrc→/dev/ttyACM0`。D405 独立临时 `idc-r17-d405-camera-3204019.service` 使用项目 `d405_bringup`，RGB `/d405/wrist/color/image_rect_raw`，六路原始报告 `/idc_vla/real/raw_feedback`、状态 `/idc_vla/real/feedback/status`。本轮记录 RGB `848×480 rgb8` / `wrist_color_optical_frame`，反馈约10 Hz。当前只读部署**不具原厂整车运动控制能力**；恢复原厂完整 bringup 可能运行 `init_pose`，不得自动恢复。
 
-JetRover `/usr/bin/python3` 为 ROS2 Humble 兼容环境，含 PyKDL、xacro、SciPy；`urdf_parser_py` 来自 `/home/ubuntu/zsy_projects/runtime/python`。从仓库根目录运行只读 Shadow 客户端时，`PYTHONPATH` 需包含 `cable_robot_vla`、`vla_protocol/src`、`workspace_analysis/src`、上述 `runtime/python`。客户端入口 [`deployment/local/stage1_inspection.py`](../deployment/local/stage1_inspection.py) 使用 `--camera-id wrist_rgb --shadow-r2 --expected-policy-type pi05_libero --expected-native-space pi05_libero_osc_pose_native_v1 --expected-shape 10 7`，默认 Shadow 主机接收配对阈值20 ms；实际原始记录在 `/home/ubuntu/zsy_projects/data/experiments/r17_live_20261208/`，仓库不保存大图或完整 JSON。厂商 Xacro/IK 离线工具在 [`r2_vendor_model_probe.py`](../workspace_analysis/experiments/r2_vendor_model_probe.py)，实际厂商模型、原始和展开哈希见专项结果。只读原厂六路服务工具在 [`vendor_servo_snapshot.py`](../deployment/local/vendor_servo_snapshot.py)；它的顺序组读没有设备时间戳，不替代带原始帧的连续反馈 Topic。
+JetRover `/usr/bin/python3` 为 ROS2 Humble 兼容环境，含 PyKDL、xacro、SciPy；`urdf_parser_py` 来自 `<ROBOT_PROJECTS>/runtime/python`。从仓库根目录运行只读 Shadow 客户端时，`PYTHONPATH` 需包含 `cable_robot_vla`、`vla_protocol/src`、`workspace_analysis/src`、上述 `runtime/python`。客户端入口 [`deployment/local/stage1_inspection.py`](../deployment/local/stage1_inspection.py) 使用 `--camera-id wrist_rgb --shadow-r2 --expected-policy-type pi05_libero --expected-native-space pi05_libero_osc_pose_native_v1 --expected-shape 10 7`，默认 Shadow 主机接收配对阈值20 ms；实际原始记录在 `<ROBOT_PROJECTS>/data/experiments/r17_live_20261208/`，仓库不保存大图或完整 JSON。厂商 Xacro/IK 离线工具在 [`r2_vendor_model_probe.py`](../workspace_analysis/experiments/r2_vendor_model_probe.py)，实际厂商模型、原始和展开哈希见专项结果。只读原厂六路服务工具在 [`vendor_servo_snapshot.py`](../deployment/local/vendor_servo_snapshot.py)；它的顺序组读没有设备时间戳，不替代带原始帧的连续反馈 Topic。
 
-AutoDL `ssh -p 22541 root@connect.bjb2.seetacloud.com`，仓库 `/root/autodl-tmp/idc-vla/Cable_robot`，独立 `/root/autodl-tmp/idc-vla/venvs/pi05/bin/python`、OpenPI `c1e40ac...`、checkpoint `/root/autodl-fs/idc-vla/models/pi05_libero`，本次 GPU RTX 5090。独立配置 `/root/autodl-tmp/idc-vla/runs/r2d_r17_live_20261208/pi05_libero.yaml`（SHA256 `893cbe04...`）把 `source_revision` 固定到实验提交，服务仅绑定 `127.0.0.1:8006`；Base 环境与端口未修改。JetRover 经已核验 Host Key 的 SSH 隧道 `127.0.0.1:18006→AutoDL 127.0.0.1:8006`，仅供诊断。实验时配置文件、运行进程及 checkpoint 身份均已核对；重用前再次执行 Git、`/health`、RRC 所有者及端口检查。AutoDL 外网 shell 如需 GitHub，按实际需要加载 `/root/autodl-tmp/idc-vla/runs/bootstrap/use_proxy.sh`，不记录代理凭证。
+AutoDL `ssh -p 22541 <AUTODL_ENDPOINT>`，仓库 `<AUTODL_REPO>`，独立 `<AUTODL_PROJECT>/venvs/pi05/bin/python`、OpenPI `c1e40ac...`、checkpoint `<PERSISTENT_PROJECT>/models/pi05_libero`，本次 GPU RTX 5090。独立配置 `<AUTODL_PROJECT>/runs/r2d_r17_live_20261208/pi05_libero.yaml`（SHA256 `893cbe04...`）把 `source_revision` 固定到实验提交，服务仅绑定 `127.0.0.1:8006`；Base 环境与端口未修改。JetRover 经已核验 Host Key 的 SSH 隧道 `127.0.0.1:18006→AutoDL 127.0.0.1:8006`，仅供诊断。实验时配置文件、运行进程及 checkpoint 身份均已核对；重用前再次执行 Git、`/health`、RRC 所有者及端口检查。AutoDL 外网 shell 如需 GitHub，按实际需要加载 `<AUTODL_PROJECT>/runs/bootstrap/use_proxy.sh`，不记录代理凭证。
 
 ## R1.7 云端研究服务与双相机配置（2026-12-08）
 
-本轮只使用 AutoDL `ssh -p 22541 root@connect.bjb2.seetacloud.com`，仓库 `/root/autodl-tmp/idc-vla/Cable_robot`、固定 Python `/root/autodl-tmp/idc-vla/venvs/pi05/bin/python`、LIBERO checkpoint `/root/autodl-fs/idc-vla/models/pi05_libero`、OpenPI `c1e40ac...`。当次 `nvidia-smi` 为 RTX 5090，模型实测 `cuda:0`；检查时 8005/8006 无监听，探针短时独占回环 `127.0.0.1:8006` 并在结束后关闭。Base 8005 未启动、未覆盖。完整命令、结果及约束见 [R1.7 报告](model_adaptation/05_Pi05_LIBERO_Dual_Camera_HTTP_R17.md)；旧端口/服务快照仍只适用于各自日期。
+本轮只使用 AutoDL `ssh -p 22541 <AUTODL_ENDPOINT>`，仓库 `<AUTODL_REPO>`、固定 Python `<AUTODL_PROJECT>/venvs/pi05/bin/python`、LIBERO checkpoint `<PERSISTENT_PROJECT>/models/pi05_libero`、OpenPI `c1e40ac...`。当次 `nvidia-smi` 为 RTX 5090，模型实测 `cuda:0`；检查时 8005/8006 无监听，探针短时独占回环 `127.0.0.1:8006` 并在结束后关闭。Base 8005 未启动、未覆盖。完整命令、结果及约束见 [R1.7 报告](model_adaptation/05_Pi05_LIBERO_Dual_Camera_HTTP_R17.md)；旧端口/服务快照仍只适用于各自日期。
 
 新增服务配置 [`deployment/cloud/config/pi05_libero.research.example.yaml`](../deployment/cloud/config/pi05_libero.research.example.yaml)：`pi05_libero`、`research_inspection_enabled=true`、`camera_adapter.missing_environment_policy=duplicate_if_unusable`、`legacy_real_rgb_as_wrist=true`，仅供独立研究推理。`source_revision` 示例为 `null`，部署时应填入实际提交 SHA。ROS2 `RealObservationNode` 新参数 `wrist_camera_topic`（空时沿用 `camera_topic`）、`wrist_camera_id`（空时沿用 `camera_id`）、`environment_camera_topic`（默认空）、`environment_camera_id=environment_rgb`、`max_camera_skew_s=0.05`、`camera_time_semantics_verified=false`、`environment_sync_policy=omit_unusable`。启用环境相机须明确 `wrist_camera_id=wrist_rgb`；真实双路时钟语义经核验后才能设置 verified。现有 `max_observation_age_s=0.5`、`max_sync_skew_s=0.02` 不因双相机而放宽。小车本轮未登录或构建，硬件运行配置仍以将来的现场核验为准。
 
@@ -71,18 +73,18 @@ AutoDL `ssh -p 22541 root@connect.bjb2.seetacloud.com`，仓库 `/root/autodl-tm
 | 对象 | 当前核验或最新可追溯记录 |
 | --- | --- |
 | Git | `feat/real-operation-pipeline`；Task 02 起点 JetRover、GitHub HEAD 均为 `6488d7061b3e02a559b4cd349b8b60caf00fb9e6`，工作区干净。提交后以新 HEAD 为准。 |
-| JetRover | `ssh ubuntu@jetrover`，`/home/ubuntu/zsy_projects/Cable_robot`；2026-12-07 实测 Ubuntu 22.04.4 aarch64、Python 3.10.12。ROS2 Humble 安装于 `/opt/ros/humble`，厂商 underlay `/home/ubuntu/ros2_ws/install`。 |
-| 项目 ROS2 overlay | `/home/ubuntu/zsy_projects/runtime/ros2_overlay/install` 提供 `d405_bringup`、`handeye_calibration`；`runtime/ros2_general_motion_overlay/install` 提供研究 `cable_robot_control` CLI，均为曾编译的独立 overlay，不是当前驱动进程身份。 |
+| JetRover | `ssh <ROBOT_LOGIN>`，`<ROBOT_PROJECTS>/Cable_robot`；2026-12-07 实测 Ubuntu 22.04.4 aarch64、Python 3.10.12。ROS2 Humble 安装于 `/opt/ros/humble`，厂商 underlay `<ROBOT_VENDOR_WS>/install`。 |
+| 项目 ROS2 overlay | `<ROBOT_PROJECTS>/runtime/ros2_overlay/install` 提供 `d405_bringup`、`handeye_calibration`；`runtime/ros2_general_motion_overlay/install` 提供研究 `cable_robot_control` CLI，均为曾编译的独立 overlay，不是当前驱动进程身份。 |
 | RRC 设备与切换前快照 | `/dev/rrc→/dev/ttyACM0`，VID:PID `1a86:55d4`、序列号 `5A25000846`。2026-12-07 14:29 前：`start_app_node.service` active、`Restart=always`，厂商 `ros_robot_controller` 为唯一串口打开者；厂商节点源码 SHA256 `4d37d84c6eff0629f5f73ddca2b140cc0af555175fe3f68f8a3359123a716627`。研究服务当时未运行。不可复用当时 PID。 |
 | 历史研究驱动包 | 仓库外 `real_operation_deployments/general_motion_cf2a5ae5c63b11fe7f9e1a846fb50b3f4cb13289_continuous/` 为已软件测试且曾实机运行的研究冻结包，**当前未加载到厂商进程**；后续不作为长期部署架构，也不启动第二串口拥有者。 |
-| Task 02 厂商集成候选及临时运行快照 | 2026-12-07 在 `/home/ubuntu/zsy_projects/runtime/vendor_feedback_candidate_task02_readonly/` 构建独立 ROS2 overlay，`colcon` 只编译 `ros_robot_controller`；`candidate_manifest.json` 与 `baseline/` 保存候选及原厂文件哈希。14:29 经现场授权停止 `start_app_node.service`，启动 `idc-vendor-feedback-readonly-trial.service` 单节点，10分钟5976/5976组六路完整。再经单独现场授权停止只读 unit，于14:42启动候选 `idc-vendor-feedback-full-trial.service` 完整厂商 bringup；最后核验时后者 active、前者 inactive、`start_app_node.service` inactive，候选节点唯一持有 RRC。完整模式环境变量 `IDC_VENDOR_FEEDBACK_ENABLED=1`、`IDC_VENDOR_FEEDBACK_HZ=10`、`IDC_VENDOR_FEEDBACK_TIMEOUT_S=0.1`，**未设置**只读 trial flag。臂与夹爪控制和反馈本次实机通过但有通信异常；底盘物理移动未证实。临时 unit 与 PID 不保证重启后保持。见[集成说明](real_operation/VENDOR_FEEDBACK_INTEGRATION.md)。 |
-| D405 与标定 | D405 历史实测 RGB8/Depth 848×480、固件5.15.1.55，安装于 `link4`；当前相机节点是否运行未核验。原始 `handeye_session_002`、`_003` 与合并14张的 `handeye_session_002_003_merged` 在 `/home/ubuntu/zsy_projects/data/calibration/`。正式初版结果在合并目录 `results/solve_20261202T052218Z/`；见[手眼报告](real_operation/calibration/HANDEYE_INITIAL_RESULT_20261202.md)。 |
-| π₀.₅ 历史云端 | 最新实测为2026-11-30：AutoDL `ssh -p 29876 root@connect.bjb1.seetacloud.com`，工作目录 `/root/autodl-tmp/idc-vla/`、长期存储 `/root/autodl-fs/idc-vla/`；RTX 4090 D、Python 3.11.14、JAX 0.5.3、独立 `venvs/pi05`、openpi-RLT `c1e40ac...`、锁定 LeRobot `0cf8648...`、Orbax Base 权重。云端 `127.0.0.1:8005`、JetRover 端历史隧道 `127.0.0.1:18005`。**Task 02 当时未登录 AutoDL**；R1.5 的同日后续核验见下行，服务/隧道仍未核验。重启前先检查，不能照搬11月进程。 |
+| Task 02 厂商集成候选及临时运行快照 | 2026-12-07 在 `<ROBOT_PROJECTS>/runtime/vendor_feedback_candidate_task02_readonly/` 构建独立 ROS2 overlay，`colcon` 只编译 `ros_robot_controller`；`candidate_manifest.json` 与 `baseline/` 保存候选及原厂文件哈希。14:29 经现场授权停止 `start_app_node.service`，启动 `idc-vendor-feedback-readonly-trial.service` 单节点，10分钟5976/5976组六路完整。再经单独现场授权停止只读 unit，于14:42启动候选 `idc-vendor-feedback-full-trial.service` 完整厂商 bringup；最后核验时后者 active、前者 inactive、`start_app_node.service` inactive，候选节点唯一持有 RRC。完整模式环境变量 `IDC_VENDOR_FEEDBACK_ENABLED=1`、`IDC_VENDOR_FEEDBACK_HZ=10`、`IDC_VENDOR_FEEDBACK_TIMEOUT_S=0.1`，**未设置**只读 trial flag。臂与夹爪控制和反馈本次实机通过但有通信异常；底盘物理移动未证实。临时 unit 与 PID 不保证重启后保持。见[集成说明](real_operation/VENDOR_FEEDBACK_INTEGRATION.md)。 |
+| D405 与标定 | D405 历史实测 RGB8/Depth 848×480、固件<REDACTED_IP>，安装于 `link4`；当前相机节点是否运行未核验。原始 `handeye_session_002`、`_003` 与合并14张的 `handeye_session_002_003_merged` 在 `<ROBOT_PROJECTS>/data/calibration/`。正式初版结果在合并目录 `results/solve_20261202T052218Z/`；见[手眼报告](real_operation/calibration/HANDEYE_INITIAL_RESULT_20261202.md)。 |
+| π₀.₅ 历史云端 | 最新实测为2026-11-30：AutoDL `ssh -p 29876 <AUTODL_ENDPOINT>`，工作目录 `<AUTODL_PROJECT>/`、长期存储 `<PERSISTENT_PROJECT>/`；RTX 4090 D、Python 3.11.14、JAX 0.5.3、独立 `venvs/pi05`、openpi-RLT `c1e40ac...`、锁定 LeRobot `0cf8648...`、Orbax Base 权重。云端 `127.0.0.1:8005`、JetRover 端历史隧道 `127.0.0.1:18005`。**Task 02 当时未登录 AutoDL**；R1.5 的同日后续核验见下行，服务/隧道仍未核验。重启前先检查，不能照搬11月进程。 |
 | R1.5 AutoDL 历史快照 | 2026-12-07 已登录：固定 OpenPI checkout 与 `venvs/pi05` 可用，JAX 0.5.3 仅见 CPU、`nvidia-smi` 无设备；工作盘约 21 GiB、长期存储约 177 GiB 可用。只有长期存储 `models/pi05_base`，没有 `pi05_libero` 权重。R1.5 官方 LIBERO 统计副本仅 1,914 字节，置于工作盘 `runs/r15_assets/physical-intelligence/libero/norm_stats.json`；离线探针见[专项报告](model_adaptation/03_Pi05_LIBERO_Official_Contract_R15.md)。AutoDL 仓库 checkout 当时为干净的 `2589d5d`，低于本地/GitHub 已知 `b77309b`；未核验当前 8005 服务或 JetRover 隧道，不能把 11 月 GPU/进程快照作为现在状态。 |
-| R1.6 AutoDL 当前核验 | 2026-12-08 新 SSH 入口 `ssh -p 22541 root@connect.bjb2.seetacloud.com`。`/root/autodl-fs` 指向已挂载 `/autodl-fs/data`；LIBERO checkpoint 位于 `/root/autodl-fs/idc-vla/models/pi05_libero`，Base 位于相邻 `pi05_base`，两者未互换。RTX 5090 32 GB、驱动595.71.05、sm_120；`venvs/pi05` 为 Python3.11.14、JAX/JAXLIB/CUDA12插件0.5.3，GPU `cuda:0` 已通过 JIT 与真实 LIBERO 推理，OpenPI 仍 `c1e40ac`。AutoDL `Cable_robot` 于本轮从干净的 `2589d5d` 安全快进到 `82313f4`。工作盘约21 GiB、长期存储约165 GiB空闲。仅执行离线脚本，未检查或启动 8005 服务、隧道及小车。见[R1.6 报告](model_adaptation/04_Pi05_LIBERO_Real_GPU_R16.md)。 |
-| SmolVLA 历史环境 | 2026-11-26 实测 `venvs/vla-model` Python 3.12.3、torch 2.8.0+cu128、LeRobot 0.7.1 与 checkout `ff0acf5...`；`lerobot/smolvla_base` revision `5e8d12a...`。旧 RTX 4080 / 端口8000 / SSH 46118 仅属 Stage 1 历史部署，当前是否存在 UNKNOWN。 |
+| R1.6 AutoDL 当前核验 | 2026-12-08 新 SSH 入口 `ssh -p 22541 <AUTODL_ENDPOINT>`。`<PERSISTENT_LINK>` 指向已挂载 `<PERSISTENT_MOUNT>`；LIBERO checkpoint 位于 `<PERSISTENT_PROJECT>/models/pi05_libero`，Base 位于相邻 `pi05_base`，两者未互换。RTX 5090 32 GB、驱动595.71.05、sm_120；`venvs/pi05` 为 Python3.11.14、JAX/JAXLIB/CUDA12插件0.5.3，GPU `cuda:0` 已通过 JIT 与真实 LIBERO 推理，OpenPI 仍 `c1e40ac`。AutoDL `Cable_robot` 于本轮从干净的 `2589d5d` 安全快进到 `82313f4`。工作盘约21 GiB、长期存储约165 GiB空闲。仅执行离线脚本，未检查或启动 8005 服务、隧道及小车。见[R1.6 报告](model_adaptation/04_Pi05_LIBERO_Real_GPU_R16.md)。 |
+| SmolVLA 历史环境 | 2026-11-26 实测 `venvs/vla-model` Python 3.12.3、torch 2.8.0+cu128、LeRobot 0.7.1 与 checkout `ff0acf5...`；`lerobot/smolvla_base` revision `5e8d12a...`。旧 RTX 4080 / 端口8000 / SSH <SSH_PORT> 仅属 Stage 1 历史部署，当前是否存在 UNKNOWN。 |
 
-AutoDL 访问外网的历史代理脚本为 `/root/autodl-tmp/idc-vla/runs/bootstrap/use_proxy.sh`，每个新 shell 需按实际环境核验后 `source`；不记录凭证。真实模型服务只有在 GPU、文件清单、已运行进程与配置均重新核验后才能恢复。厂商控制器和研究读回目前不能作为两个独立进程同时打开 RRC；不使用厂商目标缓存充当真实位置。
+AutoDL 访问外网的历史代理脚本为 `<AUTODL_PROJECT>/runs/bootstrap/use_proxy.sh`，每个新 shell 需按实际环境核验后 `source`；不记录凭证。真实模型服务只有在 GPU、文件清单、已运行进程与配置均重新核验后才能恢复。厂商控制器和研究读回目前不能作为两个独立进程同时打开 RRC；不使用厂商目标缓存充当真实位置。
 
 ## 1. Git 仓库和工作方式
 
@@ -106,49 +108,49 @@ git rev-parse HEAD
 
 如果快进合并失败、工作区不干净或当前远端身份异常，先核对差异，不强行覆盖。上述 Git 命令是本轮建议操作流程，不代表本文件生成时已经执行了远端同步。
 
-## 2. 2026-11-26 AutoDL 云端历史配置（SSH 46118）
+## 2. 2026-11-26 AutoDL 云端历史配置（SSH <SSH_PORT>）
 
 ```bash
-ssh -p 46118 root@connect.bjb1.seetacloud.com
-cd /root/autodl-tmp/idc-vla/Cable_robot
+ssh -p <SSH_PORT> <AUTODL_ENDPOINT>
+cd <AUTODL_REPO>
 ```
 
 | 项目 | 已知配置 |
 |---|---|
-| 根目录 | `/root/autodl-tmp/idc-vla` |
-| 代码 | `/root/autodl-tmp/idc-vla/Cable_robot` |
-| 模型环境 | `/root/autodl-tmp/idc-vla/venvs/vla-model/bin/python` |
+| 根目录 | `<AUTODL_PROJECT>` |
+| 代码 | `<AUTODL_REPO>` |
+| 模型环境 | `<AUTODL_PROJECT>/venvs/vla-model/bin/python` |
 | 历史运行版本 | Python 3.12 / PyTorch 2.8.0+cu128 |
 | 历史 GPU | RTX 4080，Stage 1 实验记录；当前无卡模式，用户报告约2 GB内存 |
-| Stage 1 云端记录 | `/root/autodl-tmp/idc-vla/runs/stage1_20261124` |
+| Stage 1 云端记录 | `<AUTODL_PROJECT>/runs/stage1_20261124` |
 | 推理绑定 | `127.0.0.1:8000`，不可直接暴露公网 |
 
 当前不加载完整模型，不执行 GPU/CPU 完整 forward，不升级依赖。核查模型配置、统计和源码可在无卡模式完成；官方 processor 导入也可能超过内存限制，不能保证可运行。先用 `free -h`、`df -h` 和实际环境核对资源，不自动扩容、租卡或重启实例。
 
 ## 3. 网络代理与 GitHub 连通性
 
-Stage 1 已验证的 mihomo 启动路径：`/root/.local/bin/mihomo -d /root/.config/idc-vla-mihomo`。已有环境脚本：`/root/autodl-tmp/idc-vla/runs/bootstrap/use_proxy.sh`。
+Stage 1 已验证的 mihomo 启动路径：`<REMOTE_HOME>/.local/bin/mihomo -d <REMOTE_HOME>/.config/idc-vla-mihomo`。已有环境脚本：`<AUTODL_PROJECT>/runs/bootstrap/use_proxy.sh`。
 
 建议流程（先验证文件和进程，避免重复启动）：
 
 ```bash
 pgrep -x mihomo || true
 ss -ltnp
-ls -l /root/.local/bin/mihomo
-ls -ld /root/.config/idc-vla-mihomo
-ls -l /root/autodl-tmp/idc-vla/runs/bootstrap/use_proxy.sh
+ls -l <REMOTE_HOME>/.local/bin/mihomo
+ls -ld <REMOTE_HOME>/.config/idc-vla-mihomo
+ls -l <AUTODL_PROJECT>/runs/bootstrap/use_proxy.sh
 ```
 
 若确认历史代理未运行、配置目录与可执行文件仍有效，可按历史方式启动（在单独终端运行，或使用已有受管启动方式）：
 
 ```bash
-/root/.local/bin/mihomo -d /root/.config/idc-vla-mihomo
+<REMOTE_HOME>/.local/bin/mihomo -d <REMOTE_HOME>/.config/idc-vla-mihomo
 ```
 
 在需要访问 GitHub/Hugging Face 的 shell 中加载代理环境：
 
 ```bash
-source /root/autodl-tmp/idc-vla/runs/bootstrap/use_proxy.sh
+source <AUTODL_PROJECT>/runs/bootstrap/use_proxy.sh
 curl -I --max-time 15 https://github.com
 git ls-remote --heads origin feat/real-operation-pipeline
 ```
@@ -161,7 +163,7 @@ git ls-remote --heads origin feat/real-operation-pipeline
 |---|---|
 | checkpoint | `lerobot/smolvla_base` |
 | checkpoint revision | `5e8d12a6e2975b0e5e5fce7c8caf47c371d257b6` |
-| 本地目录 | `/root/autodl-tmp/idc-vla/models/smolvla_base` |
+| 本地目录 | `<AUTODL_PROJECT>/models/smolvla_base` |
 | LeRobot revision | `ff0acf5ee6434369eeeb9d26e76d1e2ddc20c0d2` |
 | VLM backbone | `HuggingFaceTB/SmolVLM2-500M-Video-Instruct` |
 | 历史 backbone revision | `4cde9d208e19519c36917aa170fffc7e381aa0ad`（历史记录，使用时核验实际 receipt/cache） |
@@ -169,11 +171,11 @@ git ls-remote --heads origin feat/real-operation-pipeline
 本模型已经下载。用户 2026-11-26 提供的目录输出显示 `model.safetensors` 约865 MiB，另有 `config.json`、`policy_preprocessor.json`、`policy_postprocessor.json`、两个640字节统计文件及 README。不要重新下载整个模型或把权重提交 GitHub。
 
 ```bash
-cd /root/autodl-tmp/idc-vla/models/smolvla_base
+cd <AUTODL_PROJECT>/models/smolvla_base
 ls -lh
 # 只读查看配置，不加载权重
 cat config.json policy_preprocessor.json policy_postprocessor.json
-/root/autodl-tmp/idc-vla/venvs/vla-model/bin/python - <<'PY'
+<AUTODL_PROJECT>/venvs/vla-model/bin/python - <<'PY'
 from pathlib import Path
 from safetensors.numpy import load_file
 for p in sorted(Path('.').glob('policy_*_processor.safetensors')):
@@ -188,7 +190,7 @@ PY
 ### 未来有 GPU 时的历史服务入口（本轮不启动）
 
 ```bash
-cd /root/autodl-tmp/idc-vla/Cable_robot
+cd <AUTODL_REPO>
 export PYTHONPATH="$PWD:$PWD/vla_protocol/src:$PWD/vla_server/src:$PWD/cable_robot_vla"
 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
   ../venvs/vla-model/bin/python -m vla_server.app \
@@ -207,29 +209,29 @@ nvidia-smi
 ## 5. 2026-11-26 JetRover 实机历史配置
 
 ```bash
-ssh ubuntu@100.70.140.51
-cd /home/ubuntu/zsy_projects/Cable_robot
+ssh ubuntu@<REDACTED_IP>
+cd <ROBOT_PROJECTS>/Cable_robot
 ```
 
 | 项目 | 已知配置 |
 |---|---|
 | 平台 | Jetson Orin NX，Ubuntu 22.04，ROS2 Humble |
-| 厂商工作空间 | `/home/ubuntu/ros2_ws` |
-| 项目路径 | `/home/ubuntu/zsy_projects/Cable_robot` |
-| 相机 | Intel RealSense D405，librealsense 2.55.1 / ROS wrapper 4.55.1 / FW 5.15.1.55 |
+| 厂商工作空间 | `<ROBOT_VENDOR_WS>` |
+| 项目路径 | `<ROBOT_PROJECTS>/Cable_robot` |
+| 相机 | Intel RealSense D405，librealsense 2.55.1 / ROS wrapper 4.55.1 / FW <REDACTED_IP> |
 | 机械臂 | 五关节 ID1–5，夹爪 ID10；ID9 不参与本轮 |
-| 舵机配置 | `/home/ubuntu/ros2_ws/src/driver/servo_controller/config/servo_controller.yaml` |
+| 舵机配置 | `<ROBOT_VENDOR_WS>/src/driver/servo_controller/config/servo_controller.yaml` |
 | RRC | STM32，历史 `/dev/rrc` → USB CDC ACM；VID:PID 1a86:55d4，序列号 5A25000846 |
 | 反馈 | 底层约20 Hz，状态发布约10 Hz；物理采样时刻未验证 |
-| 原始实验目录 | `/home/ubuntu/zsy_projects/real_operation_evidence/stage1_20261124T1834` |
+| 原始实验目录 | `<ROBOT_PROJECTS>/real_operation_evidence/stage1_20261124T1834` |
 
 以下是2026-11-26的历史启动参考。新 overlay 和目录以第9节为准：
 
 ```bash
 source /opt/ros/humble/setup.bash
-source /home/ubuntu/ros2_ws/install/setup.bash
+source <ROBOT_VENDOR_WS>/install/setup.bash
 # 旧 stage1_camera_install 已于2026-11-30确认无依赖并删除；使用第9节的新 overlay
-source /home/ubuntu/zsy_projects/runtime/ros2_overlay/install/setup.bash
+source <ROBOT_PROJECTS>/runtime/ros2_overlay/install/setup.bash
 ros2 launch d405_bringup d405.launch.py
 ```
 
@@ -244,7 +246,7 @@ ros2 launch d405_bringup d405.launch.py
 
 ### 串口独占与恢复边界
 
-实验实际运行冻结包 `73aafa9`：`/home/ubuntu/zsy_projects/real_operation_deployments/r1_f1_73aafa9ecac071206f17afb095eb938e5a56a670/run_feedback.py`。
+实验实际运行冻结包 `73aafa9`：`<ROBOT_PROJECTS>/real_operation_deployments/r1_f1_73aafa9ecac071206f17afb095eb938e5a56a670/run_feedback.py`。
 
 原厂 ROS 驱动与研究反馈程序不能同时占用 RRC。历史 `/run` 中的 Restart=no 为临时维护保护，重启即失效；原厂启动重新运行不等于代码丢失。必须核验设备身份、实际串口所有者、PID 与运动安全后按授权执行维护流程。不得复制历史 PID、擅自重启 bringup、清锁、自动重试未知事务、刷写 STM32 或修改厂商系统依赖。`DEVICE_ERROR` 与 `READ_TIMEOUT` 均有真实记录；人工断电恢复曾通过，自动恢复没有验证。重新连接设备时不能假定反馈有效或运动已授权。
 
@@ -258,8 +260,8 @@ ros2 launch d405_bringup d405.launch.py
 
 ```bash
 ssh -fN -o StrictHostKeyChecking=yes -o ExitOnForwardFailure=yes \
-  -p 46118 -L 127.0.0.1:18000:127.0.0.1:8000 \
-  root@connect.bjb1.seetacloud.com
+  -p <SSH_PORT> -L 127.0.0.1:18000:127.0.0.1:8000 \
+  <AUTODL_ENDPOINT>
 curl --noproxy '*' http://127.0.0.1:18000/health
 ```
 
@@ -283,9 +285,9 @@ curl --noproxy '*' http://127.0.0.1:18000/health
 
 ## 9. 2026-11-30 新 JetRover 环境与独立 overlay
 
-本轮通过 `ssh ubuntu@jetrover` 核验新小车；仓库 `/home/ubuntu/zsy_projects/Cable_robot` 同步至 `67ef5d19d1bd78d3577238f06d9271b174e45bb5` 作为开发起点，原工作区干净。系统 Ubuntu 22.04.4 aarch64、Python 3.10.12、ROS2 Humble；D405 USB `8086:0b5b`、序列号 `262622274500`、固件 `5.15.1.55`。`/dev/rrc→/dev/ttyACM0` 是 `1a86:55d4`、序列号 `5A25000846`。`start_app_node.service` 运行厂商 bringup；厂商 `ros_robot_controller` 是唯一串口打开者，研究反馈进程未运行。进程 PID 会变化，不照搬本轮数值。
+本轮通过 `ssh <ROBOT_LOGIN>` 核验新小车；仓库 `<ROBOT_PROJECTS>/Cable_robot` 同步至 `67ef5d19d1bd78d3577238f06d9271b174e45bb5` 作为开发起点，原工作区干净。系统 Ubuntu 22.04.4 aarch64、Python 3.10.12、ROS2 Humble；D405 USB `8086:0b5b`、序列号 `262622274500`、固件 `<REDACTED_IP>`。`/dev/rrc→/dev/ttyACM0` 是 `1a86:55d4`、序列号 `5A25000846`。`start_app_node.service` 运行厂商 bringup；厂商 `ros_robot_controller` 是唯一串口打开者，研究反馈进程未运行。进程 PID 会变化，不照搬本轮数值。
 
-Python 运行依赖：NumPy 1.26.4、OpenCV 4.10.0-dev、`cv_bridge` 可用；单独安装 `python3-pykdl 1.5.1-2build1`，将 `urdf-parser-py==0.0.4` 固定安装到 `/home/ubuntu/zsy_projects/runtime/python`。ROS apt 索引当时有签名过期/缺键问题，未绕过签名或批量升级。后续重装需核对包来源。实际展开 URDF SHA256 `47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851`；`base_link→link4` FK 使用 joint1–4，零位名义 z≈0.370129 m。D405 实际固定于 `link4`，由用户确认。
+Python 运行依赖：NumPy 1.26.4、OpenCV 4.10.0-dev、`cv_bridge` 可用；单独安装 `python3-pykdl 1.5.1-2build1`，将 `urdf-parser-py==0.0.4` 固定安装到 `<ROBOT_PROJECTS>/runtime/python`。ROS apt 索引当时有签名过期/缺键问题，未绕过签名或批量升级。后续重装需核对包来源。实际展开 URDF SHA256 `47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851`；`base_link→link4` FK 使用 joint1–4，零位名义 z≈0.370129 m。D405 实际固定于 `link4`，由用户确认。
 
 新目录：`runtime/ros2_overlay/{build,install,log}` 存放独立编译，`runtime/python` 存放独立 Python 包，`data/calibration` 存放仓库外的采集 session。四包 `cable_robot_control`、`cable_robot_vla`、`d405_bringup`、`handeye_calibration` 在独立 overlay 编译通过。详细构建、相机及采集命令见 [camera/README.md](../camera/README.md) 与[手眼标定流程](../camera/calibration/README.md)。
 
@@ -294,11 +296,11 @@ Python 运行依赖：NumPy 1.26.4、OpenCV 4.10.0-dev、`cv_bridge` 可用；�
 启动标定 collector 时：
 
 ```bash
-cd /home/ubuntu/zsy_projects/Cable_robot
+cd <ROBOT_PROJECTS>/Cable_robot
 source /opt/ros/humble/setup.bash
-source /home/ubuntu/ros2_ws/install/setup.bash
-source /home/ubuntu/zsy_projects/runtime/ros2_overlay/install/setup.bash
-export PYTHONPATH="/home/ubuntu/zsy_projects/runtime/python:$PWD/workspace_analysis/src:$PYTHONPATH"
+source <ROBOT_VENDOR_WS>/install/setup.bash
+source <ROBOT_PROJECTS>/runtime/ros2_overlay/install/setup.bash
+export PYTHONPATH="<ROBOT_PROJECTS>/runtime/python:$PWD/workspace_analysis/src:$PYTHONPATH"
 ros2 run handeye_calibration handeye_collect
 ```
 
@@ -308,23 +310,23 @@ ros2 run handeye_calibration handeye_collect
 
 第5、8、9节中的“当前厂商驱动运行／云端无卡”描述是各自日期的历史快照。本轮新状态：JetRover 的厂商反馈驱动源码并未缺失，Stage 1 已验证的研究反馈冻结包 `real_operation_deployments/r1_f1_73aafa9ecac071206f17afb095eb938e5a56a670/` 仍在，35/35 个文件哈希匹配。原厂 `ros_robot_controller` 最初独占 `/dev/rrc`，研究反馈未运行；现场用户授权后，先在 `/run/systemd/system/start_app_node.service.d/91-idc-pi05-no-restart.conf` 设置本次开机 `Restart=no` 并确认生效，再仅对当时核验的厂商驱动子进程 SIGTERM，串口释放后启动 `idc-stage1-feedback.service`（`Restart=no`）。研究进程单独持有 RRC，六路反馈有效、约20 Hz，`motion_permission=false`。上述 PID 均不可复用；下次切换必须现场重新授权并核验。厂商驱动未自动恢复；重启后 `/run` 覆盖会消失，必须重新检查所有者和系统服务。
 
-D405 由新独立 overlay 的 `ros2 launch d405_bringup d405.launch.py` 启动。JetRover 端通向 AutoDL 的独立 SSH 隧道使用 `127.0.0.1:18005 → connect.bjb1.seetacloud.com:29876 → 127.0.0.1:8005`。首次连接前，JetRover 扫描到的 Ed25519 指纹与本地已确认记录一致；随后启用 `StrictHostKeyChecking=yes`。本轮未使用旧 46118/18000/8000 链路。实验完整复现见[π₀.₅ 实时报告](real_operation/experiments/pi05_live_20261130/experiment_report.md)。
+D405 由新独立 overlay 的 `ros2 launch d405_bringup d405.launch.py` 启动。JetRover 端通向 AutoDL 的独立 SSH 隧道使用 `127.0.0.1:18005 → <AUTODL_HOST>:29876 → 127.0.0.1:8005`。首次连接前，JetRover 扫描到的 Ed25519 指纹与本地已确认记录一致；随后启用 `StrictHostKeyChecking=yes`。本轮未使用旧 <SSH_PORT>/18000/8000 链路。实验完整复现见[π₀.₅ 实时报告](real_operation/experiments/pi05_live_20261130/experiment_report.md)。
 
-AutoDL 是 Ubuntu 22.04.5、RTX 4090 D；已运行的 π₀.₅ 服务在 `127.0.0.1:8005`，GPU 占用快照约8581 MiB。实例仓库在实验结束后快进到 `b02f427`，但**服务进程实际加载时源码为 `67ef5d1`**，`/health.source_revision` 仍如实报告旧 SHA，本轮不重复加载模型。完整权重在 `/root/autodl-fs/idc-vla/models/pi05_base`，工作目录 `models/pi05_base` 是软链；Tokenizer、OpenPI checkout、`venvs/pi05`、启动配置 `/root/autodl-tmp/idc-vla/runs/pi05_server.yaml` 位于实例数据盘。固定 `uv.lock` 和 SHA256 清单另在长期文件存储。启动配置已更新为下次使用的 `b02f427` 源码标记，原始运行配置与新配置分别另存于长期存储 `runs/pi05_server_live_67ef5d1.yaml`、`runs/pi05_server_resume_b02f427.yaml`；配置变更没有影响当前进程。云端后端仍只使用诊断零 State，真实 JetRover State 只进入研究协议与日志。
+AutoDL 是 Ubuntu 22.04.5、RTX 4090 D；已运行的 π₀.₅ 服务在 `127.0.0.1:8005`，GPU 占用快照约8581 MiB。实例仓库在实验结束后快进到 `b02f427`，但**服务进程实际加载时源码为 `67ef5d1`**，`/health.source_revision` 仍如实报告旧 SHA，本轮不重复加载模型。完整权重在 `<PERSISTENT_PROJECT>/models/pi05_base`，工作目录 `models/pi05_base` 是软链；Tokenizer、OpenPI checkout、`venvs/pi05`、启动配置 `<AUTODL_PROJECT>/runs/pi05_server.yaml` 位于实例数据盘。固定 `uv.lock` 和 SHA256 清单另在长期文件存储。启动配置已更新为下次使用的 `b02f427` 源码标记，原始运行配置与新配置分别另存于长期存储 `runs/pi05_server_live_67ef5d1.yaml`、`runs/pi05_server_resume_b02f427.yaml`；配置变更没有影响当前进程。云端后端仍只使用诊断零 State，真实 JetRover State 只进入研究协议与日志。
 
 AutoDL 官方[实例数据说明](https://www.autodl.com/docs/instance_data/)指出普通关机保留实例环境与数据，但连续关机15天会释放实例并清空数据；本地系统/数据盘没有冗余承诺。关机前应确认长期存储资产和数据盘环境均在、配置可复现，并注意平台的实例释放/下架预警。**关机由用户自行操作**，本轮不释放实例。服务进程和 SSH 隧道在关机后不会保持运行；下次开机按 [PI05.md](../deployment/cloud/PI05.md) 检查资产、环境、服务和 GPU 后重建隧道。
 
 ## 11. 2026-12-01 JetRover 控制与反馈并行核验快照
 
-小车已重启；第10节的串口切换只代表上次开机。当前分支及远端均为 `2589d5d`，工作区干净。`start_app_node.service` active、`Restart=always`，其厂商 `ros_robot_controller` 子进程是 `/dev/rrc→ttyACM0` 唯一打开者；`idc-stage1-feedback.service` inactive，`/run` 的上次临时覆盖已消失。2026-12-01 现场核验时 PID 分别为父829、驱动3808，**再次操作必须重新核验，不能照搬**。研究 raw/status Topic 不存在；当前 ROS 图有 `controller_manager`、`servo_manager` 和 `/servo_controller` 等厂商控制节点/Topic。单独 overlay 位于 `/home/ubuntu/zsy_projects/runtime/ros2_overlay/install`，新终端加载其 `setup.bash` 后可解析 `handeye_calibration`。本轮没有启动采集或发送运动命令。
+小车已重启；第10节的串口切换只代表上次开机。当前分支及远端均为 `2589d5d`，工作区干净。`start_app_node.service` active、`Restart=always`，其厂商 `ros_robot_controller` 子进程是 `/dev/rrc→ttyACM0` 唯一打开者；`idc-stage1-feedback.service` inactive，`/run` 的上次临时覆盖已消失。2026-12-01 现场核验时 PID 分别为父829、驱动3808，**再次操作必须重新核验，不能照搬**。研究 raw/status Topic 不存在；当前 ROS 图有 `controller_manager`、`servo_manager` 和 `/servo_controller` 等厂商控制节点/Topic。单独 overlay 位于 `<ROBOT_PROJECTS>/runtime/ros2_overlay/install`，新终端加载其 `setup.bash` 后可解析 `handeye_calibration`。本轮没有启动采集或发送运动命令。
 
-厂商进程实际导入 `/home/ubuntu/ros2_ws/build/ros_robot_controller/ros_robot_controller/ros_robot_controller_node.py`，SHA256 `4d37d84c...`；反馈冻结包使用独立源码，节点 SHA256 `4a24e882...`。厂商运行节点没有 `readback_maintenance` 参数，不能因为反馈包已部署就假定当前进程在发布真实反馈。Teach CLI 经 `/servo_controller` 和厂商 `controller_manager` 发送目标；`/controller_manager/servo_states` 是目标缓存。研究驱动的维护模式关闭该传统运动链下游订阅，并仅接受单独审核的 A/B 指令。实际并行能力与最小兼容方案见[开发状态](DEVELOPMENT_STATUS.md)和[手眼标定操作说明](../camera/calibration/README.md)。
+厂商进程实际导入 `<ROBOT_VENDOR_WS>/build/ros_robot_controller/ros_robot_controller/ros_robot_controller_node.py`，SHA256 `4d37d84c...`；反馈冻结包使用独立源码，节点 SHA256 `4a24e882...`。厂商运行节点没有 `readback_maintenance` 参数，不能因为反馈包已部署就假定当前进程在发布真实反馈。Teach CLI 经 `/servo_controller` 和厂商 `controller_manager` 发送目标；`/controller_manager/servo_states` 是目标缓存。研究驱动的维护模式关闭该传统运动链下游订阅，并仅接受单独审核的 A/B 指令。实际并行能力与最小兼容方案见[开发状态](DEVELOPMENT_STATUS.md)和[手眼标定操作说明](../camera/calibration/README.md)。
 
 ## 12. 2026-12-01 通用运动接口开发环境
 
-本次开机新增运行快照：用户现场授权后，研究服务 `idc-general-motion-feedback-8fe7e71.service`（`Restart=no`）是 `/dev/rrc` 唯一打开者；父级 `start_app_node.service` 使用 `/run/systemd/system/start_app_node.service.d/91-idc-r1-no-restart.conf` 临时 `Restart=no`，仍 active、无重启。研究冻结包 `/home/ubuntu/zsy_projects/real_operation_deployments/general_motion_8fe7e7178bd9096c15fd02c5dcf3d50fd579a88d_first_jog/` 来自干净源码8fe7e71，40/40文件哈希通过；策略在 `runtime/motion_api/first_jog_8fe7e71.json`，Socket 位于 `runtime/motion_api/driver.sock`（ubuntu、0600）。相机服务为 `idc-stage1-d405-8fe7e71.service`，RGB/CameraInfo 已实收。当前不自动切回厂商控制模式，重启后必须重新核验所有服务和串口拥有者。
+本次开机新增运行快照：用户现场授权后，研究服务 `idc-general-motion-feedback-8fe7e71.service`（`Restart=no`）是 `/dev/rrc` 唯一打开者；父级 `start_app_node.service` 使用 `/run/systemd/system/start_app_node.service.d/91-idc-r1-no-restart.conf` 临时 `Restart=no`，仍 active、无重启。研究冻结包 `<ROBOT_PROJECTS>/real_operation_deployments/general_motion_8fe7e7178bd9096c15fd02c5dcf3d50fd579a88d_first_jog/` 来自干净源码8fe7e71，40/40文件哈希通过；策略在 `runtime/motion_api/first_jog_8fe7e71.json`，Socket 位于 `runtime/motion_api/driver.sock`（ubuntu、0600）。相机服务为 `idc-stage1-d405-8fe7e71.service`，RGB/CameraInfo 已实收。当前不自动切回厂商控制模式，重启后必须重新核验所有服务和串口拥有者。
 
-本轮只读环境核验仍见第11节；没有更换当前 RRC 打开者。通用运动候选源码先复制到 JetRover `/tmp/idc_motion_candidate_20261201/`，从该目录在隔离 ROS 域117、假串口中运行31项测试。候选版 `cable_robot_control` 增量编译使用独立 `/home/ubuntu/zsy_projects/runtime/ros2_motion_candidate/{build,install,log}`。随后同步最终提交 `5d359743`，从仓库源码完成28项定向测试，并增量编译到持久独立 `/home/ubuntu/zsy_projects/runtime/ros2_general_motion_overlay/{build,install,log}`；`ros2 pkg prefix cable_robot_control` 指向该新安装目录，`ros2 run cable_robot_control teach_research_cli --help` 成功。没有重编厂商工作空间或启动真实驱动。冻结反馈包仍需在审核实际策略后另行准备，不能把 `/tmp` 候选源码视为运行来源。新终端在既有 `runtime/ros2_overlay/install/setup.bash` 后再加载 `runtime/ros2_general_motion_overlay/install/setup.bash`。
+本轮只读环境核验仍见第11节；没有更换当前 RRC 打开者。通用运动候选源码先复制到 JetRover `/tmp/idc_motion_candidate_20261201/`，从该目录在隔离 ROS 域117、假串口中运行31项测试。候选版 `cable_robot_control` 增量编译使用独立 `<ROBOT_PROJECTS>/runtime/ros2_motion_candidate/{build,install,log}`。随后同步最终提交 `5d359743`，从仓库源码完成28项定向测试，并增量编译到持久独立 `<ROBOT_PROJECTS>/runtime/ros2_general_motion_overlay/{build,install,log}`；`ros2 pkg prefix cable_robot_control` 指向该新安装目录，`ros2 run cable_robot_control teach_research_cli --help` 成功。没有重编厂商工作空间或启动真实驱动。冻结反馈包仍需在审核实际策略后另行准备，不能把 `/tmp` 候选源码视为运行来源。新终端在既有 `runtime/ros2_overlay/install/setup.bash` 后再加载 `runtime/ros2_general_motion_overlay/install/setup.bash`。
 
 通用 Motion API 使用驱动用户独占目录中的 Unix socket，不对网络开放；`general_motion_socket_path` 与 `general_motion_limits_path` 两项配置必须同时存在才启用，原冻结反馈包缺少两项，仍默认禁止通用运动。反馈 API 是独立 ROS Topic，包括原始报告、状态与新增 `pulse_state`。准备包、启动、权限和交互命令见 [MOTION_FEEDBACK_API.md](real_operation/MOTION_FEEDBACK_API.md)。策略 JSON 与事件记录应在仓库外保存；示例数值不是物理标定或碰撞安全证明。
 

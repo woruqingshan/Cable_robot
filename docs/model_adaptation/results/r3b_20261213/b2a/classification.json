@@ -1,5 +1,7 @@
 {
   "input_classification": "REAL_VLA_ACTION_REPLAY",
   "original_experiment_sha256": "d91db77176bbdc6f87726dfc83b3a484c4e066a5ed9ef251202c87119035d8cb",
-  "physical_motion": "PHYSICAL_MOTION_NOT_RUN"
+  "physical_motion": "PHYSICAL_MOTION_NOT_RUN",
+  "private_experiment_sha256": "d91db77176bbdc6f87726dfc83b3a484c4e066a5ed9ef251202c87119035d8cb",
+  "public_experiment_sha256": "edf9d8d44fbe340971c5b0d6c0433e6ab61072b466274c2bcc16cfd81e4df24d"
 }

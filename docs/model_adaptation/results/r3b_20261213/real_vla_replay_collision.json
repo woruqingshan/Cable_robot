@@ -40,10 +40,11 @@
   "input_manifest": {
     "stage": "collision",
     "case": "vla_dual_offline_fixture_synthetic_ready_source_faithful",
-    "experiment_sha256": "d91db77176bbdc6f87726dfc83b3a484c4e066a5ed9ef251202c87119035d8cb",
+    "experiment_sha256": "edf9d8d44fbe340971c5b0d6c0433e6ab61072b466274c2bcc16cfd81e4df24d",
     "simulation_script_sha256": "1b6e9ce56d5cf7a2d4d34532a85e6ed1a2c00742d40d85f7b049b284c1a472ef",
     "model_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
-    "scene_sha256": "e13eaa62b1a098f74f6625c18a5d31a7b9710134e4ad486b23ad4255e1bdc2d3"
+    "scene_sha256": "e13eaa62b1a098f74f6625c18a5d31a7b9710134e4ad486b23ad4255e1bdc2d3",
+    "private_experiment_sha256": "d91db77176bbdc6f87726dfc83b3a484c4e066a5ed9ef251202c87119035d8cb"
   },
   "results": [
     {

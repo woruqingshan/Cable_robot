@@ -1,5 +1,7 @@
 {
   "input_classification": "SYNTHETIC_TASK_REFERENCE",
   "original_experiment_sha256": "f7a40903837b46a8a9a8248a6e93498d003bc6b98bc8cd73d67772ee5592b033",
-  "physical_motion": "PHYSICAL_MOTION_NOT_RUN"
+  "physical_motion": "PHYSICAL_MOTION_NOT_RUN",
+  "private_experiment_sha256": "f7a40903837b46a8a9a8248a6e93498d003bc6b98bc8cd73d67772ee5592b033",
+  "public_experiment_sha256": "f6763a95a2260fa4fa368e827906c5b217c213baa59ee9b78da4b9769feac3be"
 }

@@ -2,7 +2,7 @@
   "audit_date": "2026-12-13",
   "timezone": "Asia/Shanghai",
   "local": {
-    "hostname": "siyuen-ASUS",
+    "hostname": "<LOCAL_HOST>",
     "os": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
     "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
     "ros_distro": "humble",
@@ -36,18 +36,18 @@
     "ignition_gazebo": "6.16.0",
     "gz_command": false,
     "isolated_pydantic": "2.11.7",
-    "isolated_dependency_dir": "/home/siyuen/Documents/Codex/2026-12-13/xia/work/r3b-python",
+    "isolated_dependency_dir": "<CHAT_DIR>/work/r3b-python",
     "dependency_change": "Only missing Pydantic and its dependencies installed to isolated target; ROS/NumPy/SciPy unchanged",
     "initial_old_branch": "feat/smolvla-gpu-inference",
     "initial_old_head": "3e275193f95363170686439b1822a2b95a8efc88",
-    "previous_untracked_backup": "/home/siyuen/Documents/Codex/2026-12-13/xia/work/pre_r3b_untracked",
+    "previous_untracked_backup": "<CHAT_DIR>/work/pre_r3b_untracked",
     "r2e_original_zip_index_checked": "no R1.7/R2-E/20261208 entries"
   },
   "autodl": {
-    "hostname": "autodl-container-qhgr6l7cf6-20ef0485",
+    "hostname": "<AUTODL_INSTANCE>",
     "user": "root",
-    "uname": "Linux autodl-container-qhgr6l7cf6-20ef0485 5.15.0-78-generic #85-Ubuntu SMP Fri Jul 7 15:25:09 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux",
-    "cwd": "/root/autodl-tmp/idc-vla/Cable_robot",
+    "uname": "Linux <AUTODL_INSTANCE> 5.15.0-78-generic #85-Ubuntu SMP Fri Jul 7 15:25:09 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux",
+    "cwd": "<AUTODL_REPO>",
     "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
     "git_head": "ac8716f6e643e26c29d88cc2dc1753a9e999e095",
     "remote_head": "ac8716f6e643e26c29d88cc2dc1753a9e999e095",
@@ -55,16 +55,16 @@
     "mount": {
       "filesystems": [
         {
-          "target": "/autodl-fs/data",
-          "source": "AutoFS:fsbjbthird810312",
+          "target": "<PERSISTENT_MOUNT>",
+          "source": "AutoFS:<REDACTED_MOUNT_ID>",
           "fstype": "fuse.autofs",
           "options": "rw,relatime,user_id=0,group_id=0,default_permissions,allow_other"
         }
       ]
     },
-    "df": "Filesystem              Type         Size  Used Avail Use% Mounted on\nAutoFS:fsbjbthird810312 fuse.autofs  200G   36G  165G  18% /autodl-fs/data",
-    "fs_link": "../../autodl-fs/data",
-    "fs_resolved": "/autodl-fs/data",
+    "df": "Filesystem              Type         Size  Used Avail Use% Mounted on\nAutoFS:<REDACTED_MOUNT_ID> fuse.autofs  200G   36G  165G  18% <PERSISTENT_MOUNT>",
+    "fs_link": "../..<PERSISTENT_MOUNT>",
+    "fs_resolved": "<PERSISTENT_MOUNT>",
     "pi05_env_exists": false,
     "r3a_env_exists": true,
     "openpi_head": "c1e40ac360185778c98cf20da2820e22d2d415e7",

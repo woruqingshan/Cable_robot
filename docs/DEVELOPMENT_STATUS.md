@@ -136,7 +136,7 @@ JetRover 假串口与隔离 ROS2 定向测试 **70 passed**，`cable_robot_contr
 
 首次故障于 14:21:13.865409+08:00 记录，约在运动帧后35.004秒、`REPORTED` 后32.983秒。故障轮序号2708，ID1/2位置读回分别2.554/2.566 ms且CRC有效；ID3查询 TX=`aa5505020503d3`，RX=null，100.241 ms 后 `READ_TIMEOUT`。采集器转 `PAUSED_NO_QUERY`；`command_errors=0`、该轮调度迟到1.331 ms、唯一串口进程PID17344，内核日志在故障前后无USB事件。现有证据不支持将故障归因于运动队列竞争，也不足以断言 ID3 舵机、RRC 固件或USB链路哪一层丢失回复。历史20Hz静/动态正式窗口50秒、6018次查询全成功，但动态结束约1074秒后曾出现ID10 `DEVICE_ERROR`；连续读回长期可靠性此前就未验收。
 
-原始证据保留在仓库外 `/home/ubuntu/zsy_projects/real_operation_evidence/general_motion_57c6869521d6152b8b9d7f992143680e779dd4c4_manual/` 的 `general_motion_events.jsonl`、`fault_events.jsonl`、`fault_d618fb18ba5f4cbfbed124c016303f4c.json`，完整 systemd journal 可按服务 `idc-general-motion-manual-57c68695.service` 读取。100 ms 截止已明显大于历史P99和Max读回延迟，当前无证据支持盲目增大或在同一串口会话内自动重试。已最小修复：即使运动命令已 `REPORTED`，后续读回 gate 故障也立即撤销运动授权并记录原始 `READ_TIMEOUT`；保持暂停、不混用潜在迟到回复。提交 `cc76032d` 已在 JetRover 以假串口和隔离 ROS 域完成 **68 passed** 定向测试，控制包增量编译通过，新冻结包 `general_motion_cc76032d4edcbb66046c92433a179ffe76eaa9b6_read_timeout_guard` 40/40哈希匹配。新包未启动；旧服务仍为PID17344，重复运动验收仍 NOT_RUN。若需恢复读回，不能只在当前会话解除故障；必须由现场确认并批准新通信会话的建立与只读验收，且单纯重启进程不能证明控制板内部已清除迟到回复。
+原始证据保留在仓库外 `<ROBOT_PROJECTS>/real_operation_evidence/general_motion_57c6869521d6152b8b9d7f992143680e779dd4c4_manual/` 的 `general_motion_events.jsonl`、`fault_events.jsonl`、`fault_d618fb18ba5f4cbfbed124c016303f4c.json`，完整 systemd journal 可按服务 `idc-general-motion-manual-57c68695.service` 读取。100 ms 截止已明显大于历史P99和Max读回延迟，当前无证据支持盲目增大或在同一串口会话内自动重试。已最小修复：即使运动命令已 `REPORTED`，后续读回 gate 故障也立即撤销运动授权并记录原始 `READ_TIMEOUT`；保持暂停、不混用潜在迟到回复。提交 `cc76032d` 已在 JetRover 以假串口和隔离 ROS 域完成 **68 passed** 定向测试，控制包增量编译通过，新冻结包 `general_motion_cc76032d4edcbb66046c92433a179ffe76eaa9b6_read_timeout_guard` 40/40哈希匹配。新包未启动；旧服务仍为PID17344，重复运动验收仍 NOT_RUN。若需恢复读回，不能只在当前会话解除故障；必须由现场确认并批准新通信会话的建立与只读验收，且单纯重启进程不能证明控制板内部已清除迟到回复。
 
 ## 2026-12-01 增量：Stage 1 手动运动接口简化
 
@@ -160,13 +160,13 @@ JetRover 假串口与隔离 ROS2 定向测试 **70 passed**，`cable_robot_contr
 
 提交 `e4a2c14` 已同步 JetRover 并重测：30项定向 pytest PASS；`cable_robot_control` 独立 overlay 增量编译1包 PASS；干净 shell 中 `ros2 pkg prefix` 分别解析新控制包和既有手眼采集包，两个可执行入口均存在。实测缺失 Socket 时 CLI 输出 `DRIVER_NOT_RUNNING`，退出码2，不进入键盘提示。以该最终源码重新生成40文件 `/tmp/idc_general_motion_packaging_diagnostic_e4a2c14/`，清单40/40哈希匹配、Socket/限位参数均写入，仍仅供打包诊断。只读复核厂商进程独占串口，未开第二驱动或下发运动。
 
-软件准备补充：已建立仓库外 `/home/ubuntu/zsy_projects/runtime/motion_api/`（`ubuntu:ubuntu`、0700）；`driver.sock` 仍不存在，须由经现场审核后启动的唯一研究驱动创建。此前“目录不存在”是准备前快照，不再是当前状态。
+软件准备补充：已建立仓库外 `<ROBOT_PROJECTS>/runtime/motion_api/`（`ubuntu:ubuntu`、0700）；`driver.sock` 仍不存在，须由经现场审核后启动的唯一研究驱动创建。此前“目录不存在”是准备前快照，不再是当前状态。
 
 **IMPLEMENTED / MOCK_PASS / PHYSICAL_NOT_RUN：**在现有 `UnifiedFeedbackNode` 中增加默认关闭的通用位置模式，保留原始六路约20 Hz反馈、单一 RRC Board、顺序事务队列和历史哈希绑定 A→B→A 模式。Motion API 使用仅限同 UID 本机连接的私有 Unix socket、显式现场授权记录、交互确认、随机会话 token、到期/撤销与逐条校验；没有把多个厂商节点共用的 `/servo_controller` 当作授权凭据。反馈 API 继续提供原始报告和状态 Topic，并新增六路 Pulse/主机回复时间/有效性/故障摘要 Topic。`teach_research_cli` 复用 Teach 的 `SET`、Jog、STEP、DUR 解析，以真实反馈初始化 Jog，提供 P/STOP，分别报告命令接收、串口发送、稳定及异常。`handeye_collect` 保持只读，未改标定算法。
 
 命令按真实六路新鲜 Pulse 检查关节范围、单步/总位移、速度、时长和故障；发送后要求连续稳定反馈且目标偏差达标，不把串口写入当作到位。反馈中断、调度超时、异常跳变、未稳定、发送/停止失败会撤销权限并尽力通过同一事务队列发送停止帧，锁存故障，不自动恢复。示例限值仅为软件约束，**尚未核准具体现场物理安全范围**。JetRover 临时目录中的候选源码完成 31 项纯软件/模拟串口/历史 A/B/隔离 ROS 域测试，独立 `cable_robot_control` overlay 增量编译通过；测试没有打开真实串口。当前运行仍为重启后的厂商驱动，研究反馈和通用运动服务均未启动，**本轮没有实机动作或 C 标定样本**。复现及权限边界见[Motion/Feedback API](real_operation/MOTION_FEEDBACK_API.md)与[相机标定流程](../camera/calibration/README.md)。下一步需审核冻结包内实际限位并取得本次开机现场授权，再切换唯一串口拥有者，完成小幅运动、真实反馈及 C 采集验收。
 
-最终提交 `5d359743` 已在 JetRover 同步并以仓库源码重测：定向 pytest **28 passed**（显式将仓库 `vla_protocol/src` 加入 PYTHONPATH，关闭无关 ROS pytest 自动插件）。从该提交增量编译 `/home/ubuntu/zsy_projects/runtime/ros2_general_motion_overlay/`，1 包成功；`ros2 pkg prefix`、`teach_research_cli --help` 通过。只读复核仍是厂商 PID 3808 独占 `/dev/rrc`，研究反馈服务 inactive，研究 Topic 不存在。以上是软件验收，物理运动仍 NOT_RUN。
+最终提交 `5d359743` 已在 JetRover 同步并以仓库源码重测：定向 pytest **28 passed**（显式将仓库 `vla_protocol/src` 加入 PYTHONPATH，关闭无关 ROS pytest 自动插件）。从该提交增量编译 `<ROBOT_PROJECTS>/runtime/ros2_general_motion_overlay/`，1 包成功；`ros2 pkg prefix`、`teach_research_cli --help` 通过。只读复核仍是厂商 PID 3808 独占 `/dev/rrc`，研究反馈服务 inactive，研究 Topic 不存在。以上是软件验收，物理运动仍 NOT_RUN。
 
 ## 2026-12-01 增量：Teach CLI 与真实反馈并行能力核验
 

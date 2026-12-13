@@ -40,10 +40,11 @@
   "input_manifest": {
     "stage": "collision",
     "case": "idc_d+0.00_yaw+0.00_near",
-    "experiment_sha256": "f7a40903837b46a8a9a8248a6e93498d003bc6b98bc8cd73d67772ee5592b033",
+    "experiment_sha256": "f6763a95a2260fa4fa368e827906c5b217c213baa59ee9b78da4b9769feac3be",
     "simulation_script_sha256": "1b6e9ce56d5cf7a2d4d34532a85e6ed1a2c00742d40d85f7b049b284c1a472ef",
     "model_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
-    "scene_sha256": "48f3326651243adb8d9fba330bbd978a3b115a236f1fc29a021efe72e22639fd"
+    "scene_sha256": "48f3326651243adb8d9fba330bbd978a3b115a236f1fc29a021efe72e22639fd",
+    "private_experiment_sha256": "f7a40903837b46a8a9a8248a6e93498d003bc6b98bc8cd73d67772ee5592b033"
   },
   "results": [
     {

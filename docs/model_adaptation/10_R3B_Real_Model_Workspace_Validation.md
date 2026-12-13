@@ -1,5 +1,7 @@
 # R3-B — 真实厂商模型、VLA 动作重放与合成任务空间验证
 
+> 公开仓库脱敏版：当前主机标识、连接入口及绝对环境路径使用占位符。完整核验记录仅在本地交付文件中；下述占位符须按本机配置替换，不是可直接执行的地址。数值输入、算法和实验结论未改变。
+
 日期：2026-12-13（Asia/Shanghai）。开发分支：`feat/real-operation-pipeline`。
 
 本轮完成 B0、B1、B2-A/B、B3 的离线研发、数值实验、RViz 显示及 MoveIt/FCL 诊断。**真实厂商运动学通过软件验证；没有任何轨迹取得碰撞安全验收，也没有物理执行。** R2/R3-A 生产基线、云端权重和 `/v1/infer` 门控均未修改。
@@ -8,9 +10,9 @@
 
 | 端 | B0 前 | fetch / 安全同步后 |
 | --- | --- | --- |
-| 本地 `/home/siyuen/Desktop/code/cable_robot/cable_vla_robot` | `feat/smolvla-gpu-inference`，`3e275193f95363170686439b1822a2b95a8efc88`；领先旧远端 5 次提交 | 已 fetch 所有远端分支，切换跟踪正式分支，`ac8716f6e643e26c29d88cc2dc1753a9e999e095` |
+| 本地 `<LOCAL_REPO>` | `feat/smolvla-gpu-inference`，`3e275193f95363170686439b1822a2b95a8efc88`；领先旧远端 5 次提交 | 已 fetch 所有远端分支，切换跟踪正式分支，`ac8716f6e643e26c29d88cc2dc1753a9e999e095` |
 | GitHub `woruqingshan/Cable_robot` | 已知参考值不是同步依据 | 实际 fetch 确认为 `ac8716f6e643e26c29d88cc2dc1753a9e999e095` |
-| AutoDL `/root/autodl-tmp/idc-vla/Cable_robot` | 干净正式分支，`9c3142354730b88d531ae763dca880e6d5f73944` | behind 3 / ahead 0，`merge --ff-only` 后同为 `ac8716f6…` |
+| AutoDL `<AUTODL_REPO>` | 干净正式分支，`9c3142354730b88d531ae763dca880e6d5f73944` | behind 3 / ahead 0，`merge --ff-only` 后同为 `ac8716f6…` |
 
 用户后续要求直接在现有本地正式分支继续，已经照做。早期独立检查副本不参与交付。原未跟踪 `docs/develop/` 与 `workspace_analysis/results.zip` 移到本次聊天 `work/pre_r3b_untracked/`，没有提交或删除；旧分支及其提交保留。没有 hard reset、clean 或 force push。首次本地未发布提交为 `23a451e80b00a0349fe289e11bccbbf7aff78212`，增量 bundle 保留。终端HTTPS缺写入认证、SSH密钥未获GitHub接受，改用已授权GitHub连接发布字节相同的Git tree；连接创建的正式提交元数据可与本地初始提交不同。后续以正式分支提交同步，不改代码内容。最终交付提交由本报告所在 Git commit 标识，三端最终完整 SHA 写入交付回执 `outputs/final_git_state.json`，不以实验时的 HEAD 冒充交付 HEAD。
 
@@ -18,9 +20,9 @@ JetRover 实体未连接。没有启动厂商 bringup、`init_pose`、控制器�
 
 ## 2. AutoDL 身份、挂载和资产
 
-SSH `root@connect.bjb1.seetacloud.com:46118` 成功。当前主机 `autodl-container-qhgr6l7cf6-20ef0485` 与 R3-A 记录一致；不能套用 R2-D 的 RTX 5090 / 22541 环境。Ubuntu 22.04.5，内核 5.15.0-78，Python 3.12.3。`nvidia-smi` 实测 RTX 4080、驱动 580.105.08、32760 MiB、占用 0 MiB、无计算进程；这些是工具快照。
+SSH `<AUTODL_ENDPOINT>` 成功。当前主机 `<AUTODL_INSTANCE>` 与 R3-A 记录一致；不能套用 R2-D 的 RTX 5090 / 22541 环境。Ubuntu 22.04.5，内核 5.15.0-78，Python 3.12.3。`nvidia-smi` 实测 RTX 4080、驱动 580.105.08、32760 MiB、占用 0 MiB、无计算进程；这些是工具快照。
 
-`/root/autodl-fs` 为软链 `../../autodl-fs/data`，实际 `/autodl-fs/data`。`findmnt` 为 `AutoFS:fsbjbthird810312` / `fuse.autofs`，`df` 显示 200G、已用 36G、可用 165G、18%。已结合软链解析、真实挂载、文件系统及可读取的历史资产确认，未创建同名空目录。
+`<PERSISTENT_LINK>` 为软链 `../..<PERSISTENT_MOUNT>`，实际 `<PERSISTENT_MOUNT>`。`findmnt` 为 `AutoFS:<REDACTED_MOUNT_ID>` / `fuse.autofs`，`df` 显示 200G、已用 36G、可用 165G、18%。已结合软链解析、真实挂载、文件系统及可读取的历史资产确认，未创建同名空目录。
 
 | 资产 | 结果 |
 | --- | --- |
@@ -29,7 +31,7 @@ SSH `root@connect.bjb1.seetacloud.com:46118` 成功。当前主机 `autodl-conta
 | LIBERO `assets/physical-intelligence/libero/norm_stats.json` | 1,914 bytes，可读且 JSON 合法 |
 | `models/pi05_base` | 29 文件，总大小 12,441,749,581 bytes；抽样可读；小型 `_METADATA` JSON 合法 |
 | `models/smolvla_base` | 10 个非 cache 文件，总大小 914,741,027 bytes；抽样可读 |
-| 固定 OpenPI | `/root/autodl-fs/idc-vla/third_party/openpi-RLT`，干净 `c1e40ac360185778c98cf20da2820e22d2d415e7` |
+| 固定 OpenPI | `<PERSISTENT_PROJECT>/third_party/openpi-RLT`，干净 `c1e40ac360185778c98cf20da2820e22d2d415e7` |
 | `venvs/pi05` | **缺失**，未重装；不能称 VLA 推理运行环境已就绪 |
 | `venvs/r3a-cpu` | 可用：Python 3.12.3、NumPy 2.2.6、SciPy 1.15.3、Pydantic 2.11.7、pytest 8.3.5；没有 PyKDL |
 | 8005 / 8006 | `ss` 未安装，改用 `/proc/net/tcp{,6}` 检查，均无监听 |
@@ -131,10 +133,10 @@ LiDAR 无 collision geometry，插头/线缆未建模，0.02 rad 离散采样也
 本机已核实路径与命令（输出目录必须是新的，避免覆盖证据）：
 
 ```bash
-cd /home/siyuen/Desktop/code/cable_robot/cable_vla_robot
+cd <LOCAL_REPO>
 source /opt/ros/humble/setup.bash
-export AMENT_PREFIX_PATH="/home/siyuen/Documents/Codex/2026-12-13/xia/work/vendor_prefix:$AMENT_PREFIX_PATH"
-export PYTHONPATH="/home/siyuen/Documents/Codex/2026-12-13/xia/work/r3b-python:$PWD/workspace_analysis/src:$PWD/vla_protocol/src:$PYTHONPATH"
+export AMENT_PREFIX_PATH="<CHAT_DIR>/work/vendor_prefix:$AMENT_PREFIX_PATH"
+export PYTHONPATH="<CHAT_DIR>/work/r3b-python:$PWD/workspace_analysis/src:$PWD/vla_protocol/src:$PYTHONPATH"
 
 # 真实 VLA 保存动作重放，不需要 GPU/相机
 python3 workspace_analysis/experiments/replay_r3b_vla.py --output-dir /tmp/r3b_new_vla_replay
