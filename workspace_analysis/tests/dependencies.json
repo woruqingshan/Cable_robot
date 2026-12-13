@@ -2889,6 +2889,24 @@
     },
     "test_r3a_horizon.py::test_full_action_pipeline_and_independent_constraint_rejection": {
       "level": "core", "requires": [], "artifacts": []
+    },
+    "test_r3b_vendor.py::test_vendor_fk_random_independent_reference": {
+      "level": "integration", "requires": ["model"], "artifacts": []
+    },
+    "test_r3b_vendor.py::test_idc_frame_phases_and_fixed_seed_comparison": {
+      "level": "integration", "requires": ["model"], "artifacts": []
+    },
+    "test_r3b_vendor.py::test_four_solvers_zero_and_far_rejection": {
+      "level": "integration", "requires": ["model"], "artifacts": []
+    },
+    "test_r3b_vendor.py::test_position_only_does_not_imply_strict_pose_pass": {
+      "level": "integration", "requires": ["model"], "artifacts": []
+    },
+    "test_r3b_vendor.py::test_scene_port_axis_adaptation": {
+      "level": "integration", "requires": ["model"], "artifacts": []
+    },
+    "test_r3b_vendor.py::test_real_replay_requires_explicit_counterfactual_q0": {
+      "level": "integration", "requires": ["model"], "artifacts": []
     }
   }
 }

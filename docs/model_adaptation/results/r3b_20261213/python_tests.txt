@@ -1,0 +1,8 @@
+........................................................................ [ 84%]
+.............                                                            [100%]
+=============================== warnings summary ===============================
+tests/test_model_fk.py::test_official_chain_and_dynamic_limits
+  Warning: private variables, such as '_ConstructUnits__ConstructUnitsValue', will be normal attributes in 3.11
+
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+85 passed, 1 warning in 6.22s

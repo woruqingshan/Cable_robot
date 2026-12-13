@@ -1,7 +1,15 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
-> 更新：2026-12-11｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
+> 更新：2026-12-13｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+
+## 当前增量：R3-B 本地真实模型、离线 VLA 重放与碰撞诊断（2026-12-13）
+
+`REAL_VENDOR_MODEL_SOFTWARE_PASS / SOFTWARE_PASS / PHYSICAL_MOTION_NOT_RUN`：本地原仓库已拉取全部远端分支并切至正式 `feat/real-operation-pipeline`。B0 基线 GitHub/本地/AutoDL 同为 ac8716f6；AutoDL 从干净9c314235安全快进，SSH、真实 fuse.autofs 挂载和模型可读性已核验。历史 pi05 环境缺失，r3a-cpu 可用；未重装云端或启动 GPU。
+
+复用厂商 Xacro、PyKDL 与原 R2/R3-A，85项定向测试通过。12个 Xacro 源哈希与R2-D一致，历史q0 FK差约1.11e-16；本机展开URDF字节SHA不同，未将其冒称47f65164。B2-A两个真实保存VLA输出×两个明确反事实q0×两坐标模式，四种方法严格整段均0/8。B2-B独立合成任务18配置：Weighted/Position/Horizon/Task严格完整3/2/6/6；均不代表真实RJ45成功。固定任务约束会限制自由接近，姿态松弛通过须另报严格位姿失败。
+
+RViz已实际显示真实厂商模型、参考/候选路径和失败点；回放进程组清理已修复并确认无遗留。MoveIt/FCL加载简化柜/面板，检查全臂及点间0.02rad采样；原厂mesh装配重叠和夹爪面板相交仍阻塞，`COLLISION_CHECK_PASS: NOT_PASSED`。Gazebo只审计，未搭闭环；原41组数据保持`DEFERRED_DATA_UNAVAILABLE`。完整[报告与复现入口](model_adaptation/10_R3B_Real_Model_Workspace_Validation.md)、[结果](model_adaptation/results/r3b_20261213/)分别记录动作/模型/场景真实性、环境、数值与限制。R2/R3-A基线、权重、门控、厂商源码未改。
 
 ## 当前增量：双相机性能分析与可选配对优化（2026-12-11）
 

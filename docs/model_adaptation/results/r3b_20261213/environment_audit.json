@@ -1,0 +1,209 @@
+{
+  "audit_date": "2026-12-13",
+  "timezone": "Asia/Shanghai",
+  "local": {
+    "hostname": "siyuen-ASUS",
+    "os": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+    "ros_distro": "humble",
+    "git_head": "ac8716f6e643e26c29d88cc2dc1753a9e999e095",
+    "remote_head": "ac8716f6e643e26c29d88cc2dc1753a9e999e095",
+    "branch": "feat/real-operation-pipeline",
+    "origin": "https://github.com/woruqingshan/Cable_robot.git",
+    "all_remote_branches": [
+      "origin/HEAD -> origin/main",
+      "  origin/feat/fixed-trajectory",
+      "  origin/feat/real-operation-pipeline",
+      "  origin/feat/smolvla-gpu-inference",
+      "  origin/feat/vla-cloud-readiness",
+      "  origin/feat/vla-integration",
+      "  origin/feat/workspace-planning",
+      "  origin/main"
+    ],
+    "modules": {
+      "PyKDL": true,
+      "numpy": true,
+      "scipy": true,
+      "xacro": true,
+      "urdf_parser_py": true,
+      "rclpy": true
+    },
+    "numpy": "1.21.5",
+    "scipy": "1.8.0",
+    "xacro": "2.1.1",
+    "rviz2": "/opt/ros/humble/bin/rviz2",
+    "moveit2": "/opt/ros/humble",
+    "ignition_gazebo": "6.16.0",
+    "gz_command": false,
+    "isolated_pydantic": "2.11.7",
+    "isolated_dependency_dir": "/home/siyuen/Documents/Codex/2026-12-13/xia/work/r3b-python",
+    "dependency_change": "Only missing Pydantic and its dependencies installed to isolated target; ROS/NumPy/SciPy unchanged",
+    "initial_old_branch": "feat/smolvla-gpu-inference",
+    "initial_old_head": "3e275193f95363170686439b1822a2b95a8efc88",
+    "previous_untracked_backup": "/home/siyuen/Documents/Codex/2026-12-13/xia/work/pre_r3b_untracked",
+    "r2e_original_zip_index_checked": "no R1.7/R2-E/20261208 entries"
+  },
+  "autodl": {
+    "hostname": "autodl-container-qhgr6l7cf6-20ef0485",
+    "user": "root",
+    "uname": "Linux autodl-container-qhgr6l7cf6-20ef0485 5.15.0-78-generic #85-Ubuntu SMP Fri Jul 7 15:25:09 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux",
+    "cwd": "/root/autodl-tmp/idc-vla/Cable_robot",
+    "python": "3.12.3 | packaged by Anaconda, Inc. | (main, May  6 2024, 19:46:43) [GCC 11.2.0]",
+    "git_head": "ac8716f6e643e26c29d88cc2dc1753a9e999e095",
+    "remote_head": "ac8716f6e643e26c29d88cc2dc1753a9e999e095",
+    "git_status": "## feat/real-operation-pipeline...origin/feat/real-operation-pipeline",
+    "mount": {
+      "filesystems": [
+        {
+          "target": "/autodl-fs/data",
+          "source": "AutoFS:fsbjbthird810312",
+          "fstype": "fuse.autofs",
+          "options": "rw,relatime,user_id=0,group_id=0,default_permissions,allow_other"
+        }
+      ]
+    },
+    "df": "Filesystem              Type         Size  Used Avail Use% Mounted on\nAutoFS:fsbjbthird810312 fuse.autofs  200G   36G  165G  18% /autodl-fs/data",
+    "fs_link": "../../autodl-fs/data",
+    "fs_resolved": "/autodl-fs/data",
+    "pi05_env_exists": false,
+    "r3a_env_exists": true,
+    "openpi_head": "c1e40ac360185778c98cf20da2820e22d2d415e7",
+    "models": {
+      "pi05_base": {
+        "exists": true,
+        "files": 29,
+        "stat_total_bytes": 12441749581,
+        "sample_bytes_read": 88888,
+        "read_all_samples": true,
+        "full_weight_integrity": "NOT_CHECKED",
+        "metadata": {
+          "params/_METADATA": {
+            "bytes": 21402,
+            "sample_read_bytes": 4096
+          },
+          "params/manifest.ocdbt": {
+            "bytes": 117,
+            "sample_read_bytes": 117
+          },
+          "assets/droid/norm_stats.json": {
+            "bytes": 2062,
+            "sample_read_bytes": 2062,
+            "json_valid": true
+          },
+          "assets/arx_mobile/norm_stats.json": {
+            "bytes": 3677,
+            "sample_read_bytes": 3677,
+            "json_valid": true
+          },
+          "assets/arx/norm_stats.json": {
+            "bytes": 3476,
+            "sample_read_bytes": 3476,
+            "json_valid": true
+          },
+          "assets/franka/norm_stats.json": {
+            "bytes": 2081,
+            "sample_read_bytes": 2081,
+            "json_valid": true
+          },
+          "assets/fibocom_mobile/norm_stats.json": {
+            "bytes": 3951,
+            "sample_read_bytes": 3951,
+            "json_valid": true
+          },
+          "assets/trossen/norm_stats.json": {
+            "bytes": 3394,
+            "sample_read_bytes": 3394,
+            "json_valid": true
+          },
+          "assets/trossen_mobile/norm_stats.json": {
+            "bytes": 3699,
+            "sample_read_bytes": 3699,
+            "json_valid": true
+          },
+          "assets/ur5e/norm_stats.json": {
+            "bytes": 1851,
+            "sample_read_bytes": 1851,
+            "json_valid": true
+          },
+          "assets/ur5e_dual/norm_stats.json": {
+            "bytes": 3459,
+            "sample_read_bytes": 3459,
+            "json_valid": true
+          },
+          "params/ocdbt.process_0/manifest.ocdbt": {
+            "bytes": 458,
+            "sample_read_bytes": 458
+          }
+        }
+      },
+      "pi05_libero": {
+        "exists": true,
+        "files": 16,
+        "stat_total_bytes": 12439085481,
+        "sample_bytes_read": 48706,
+        "read_all_samples": true,
+        "full_weight_integrity": "NOT_CHECKED",
+        "metadata": {
+          "params/manifest.ocdbt": {
+            "bytes": 120,
+            "sample_read_bytes": 120
+          },
+          "params/_METADATA": {
+            "bytes": 23493,
+            "sample_read_bytes": 4096
+          },
+          "assets/physical-intelligence/libero/norm_stats.json": {
+            "bytes": 1914,
+            "sample_read_bytes": 1914,
+            "json_valid": true
+          },
+          "params/ocdbt.process_0/manifest.ocdbt": {
+            "bytes": 322,
+            "sample_read_bytes": 322
+          }
+        }
+      },
+      "smolvla_base": {
+        "exists": true,
+        "files": 10,
+        "stat_total_bytes": 914741027,
+        "sample_bytes_read": 24068,
+        "read_all_samples": true,
+        "full_weight_integrity": "NOT_CHECKED",
+        "metadata": {}
+      }
+    },
+    "gpu": "NVIDIA GeForce RTX 4080, 580.105.08, 32760 MiB, 0 MiB",
+    "gpu_processes": "",
+    "r3a_environment": {
+      "python": "3.12.3",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "pydantic": "2.11.7",
+      "pytest": "8.3.5",
+      "PyYAML": "6.0.2",
+      "PyKDL": false
+    },
+    "checkpoint_metadata": {
+      "pi05_base": {
+        "bytes": 21402,
+        "json_valid": true,
+        "sha256": "250d0ad0f6540a5e4bdd70442d6864cef729724f2d23e2dd2cc669563a668d70"
+      },
+      "pi05_libero": {
+        "bytes": 23493,
+        "json_valid": true,
+        "sha256": "303a4e354814928e1d29b75e310f2c1ac7e7e29b62f48395b631045ca1cffc73"
+      }
+    },
+    "listeners_checked_via_proc_net_tcp": {
+      "8005": 0,
+      "8006": 0
+    },
+    "openpi_worktree_status": "CLEAN",
+    "pi05_runtime": "MISSING_NOT_REINSTALLED"
+  },
+  "sync_baseline": "ac8716f6e643e26c29d88cc2dc1753a9e999e095",
+  "r2e_original_41": "DEFERRED_DATA_UNAVAILABLE",
+  "physical_motion": "PHYSICAL_MOTION_NOT_RUN"
+}

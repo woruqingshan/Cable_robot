@@ -1,0 +1,2 @@
+# Extra dependency absent from the local ROS Python environment.
+pydantic==2.11.7

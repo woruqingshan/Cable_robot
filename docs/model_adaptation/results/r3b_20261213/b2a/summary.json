@@ -1,0 +1,30 @@
+{
+  "R2_weighted": {
+    "cases": 8,
+    "strict_complete": 0,
+    "task_complete": 0,
+    "strict_steps": 0,
+    "mean_s": 0.10981444700030352
+  },
+  "R2_position_only": {
+    "cases": 8,
+    "strict_complete": 0,
+    "task_complete": 0,
+    "strict_steps": 0,
+    "mean_s": 0.06723455325010264
+  },
+  "R3_horizon": {
+    "cases": 8,
+    "strict_complete": 0,
+    "task_complete": 0,
+    "strict_steps": 2,
+    "mean_s": 1.615889870500098
+  },
+  "R3_task": {
+    "cases": 8,
+    "strict_complete": 0,
+    "task_complete": 0,
+    "strict_steps": 0,
+    "mean_s": 3.9524884277499837
+  }
+}

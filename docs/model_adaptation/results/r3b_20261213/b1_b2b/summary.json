@@ -1,0 +1,70 @@
+{
+  "B1": {
+    "R2_weighted": {
+      "cases": 6,
+      "strict_complete": 4,
+      "task_complete": 3,
+      "solver_budget_exhausted": 0,
+      "mean_s": 0.042045486500076855,
+      "p95_s": 0.06602744225017432
+    },
+    "R2_position_only": {
+      "cases": 6,
+      "strict_complete": 4,
+      "task_complete": 3,
+      "solver_budget_exhausted": 0,
+      "mean_s": 0.03296009616682719,
+      "p95_s": 0.06444979800039619
+    },
+    "R3_horizon": {
+      "cases": 6,
+      "strict_complete": 4,
+      "task_complete": 3,
+      "solver_budget_exhausted": 0,
+      "mean_s": 0.35621844850004436,
+      "p95_s": 0.7606794375000163
+    },
+    "R3_task": {
+      "cases": 6,
+      "strict_complete": 4,
+      "task_complete": 3,
+      "solver_budget_exhausted": 0,
+      "mean_s": 1.5963964951667247,
+      "p95_s": 2.8143935642501674
+    }
+  },
+  "B2": {
+    "R2_weighted": {
+      "cases": 18,
+      "strict_complete": 3,
+      "task_complete": 3,
+      "solver_budget_exhausted": 0,
+      "mean_s": 0.06527538083332729,
+      "p95_s": 0.07990889029981643
+    },
+    "R2_position_only": {
+      "cases": 18,
+      "strict_complete": 2,
+      "task_complete": 2,
+      "solver_budget_exhausted": 0,
+      "mean_s": 0.05218573549992319,
+      "p95_s": 0.059131550850281656
+    },
+    "R3_horizon": {
+      "cases": 18,
+      "strict_complete": 6,
+      "task_complete": 6,
+      "solver_budget_exhausted": 0,
+      "mean_s": 0.4729672272778266,
+      "p95_s": 0.6201977016501359
+    },
+    "R3_task": {
+      "cases": 18,
+      "strict_complete": 6,
+      "task_complete": 6,
+      "solver_budget_exhausted": 8,
+      "mean_s": 6.652647492722218,
+      "p95_s": 10.376645947349994
+    }
+  }
+}

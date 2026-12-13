@@ -1,7 +1,19 @@
 # DEVELOPMENT_ENVIRONMENT — 开发与部署环境入口
 
-> 更新：2026-12-11｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
+> 更新：2026-12-13｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
+
+## R3-B 本地 Ubuntu 与 AutoDL 核验（2026-12-13）
+
+当前本地研究仓库 `/home/siyuen/Desktop/code/cable_robot/cable_vla_robot`，厂商只读源 `/home/siyuen/Desktop/code/cable_robot/system_source`。Ubuntu22.04.5/x86_64、Humble、Python3.10、NumPy1.21.5/SciPy1.8.0、PyKDL/xacro2.1.1/urdf_parser_py/RViz/MoveIt可用。缺Pydantic后仅固定2.11.7及依赖到 `/home/siyuen/Documents/Codex/2026-12-13/xia/work/r3b-python`。独立ament前缀 `.../work/vendor_prefix` 通过软链读取原厂description，不编译/修改原厂代码。重开shell先sourceROS，再设置该AMENT_PREFIX_PATH和项目/Pydantic PYTHONPATH。示例与通用运行脚本见[R3-B报告](model_adaptation/10_R3B_Real_Model_Workspace_Validation.md)。
+
+当前AutoDL入口 `ssh -p 46118 root@connect.bjb1.seetacloud.com`，实测主机与R3-A相同，不能套用历史5090实例；Ubuntu22.04.5、Python3.12.3、nvidia-smi报告RTX4080/32760MiB，GPU占用0，无计算进程。`/root/autodl-fs -> ../../autodl-fs/data`，真实 `/autodl-fs/data`，AutoFS:fsbjbthird810312、fuse.autofs、200G/36G/165G。Base/LIBERO/SmolVLA抽样均可读；LIBERO `_METADATA`完整小JSON SHA303a4e35…与保存动作checkpoint身份一致，未全量读取权重。
+
+OpenPI长期目录干净c1e40ac360185778c98cf20da2820e22d2d415e7；`/root/autodl-tmp/idc-vla/venvs/pi05`缺失，不能宣称推理环境就绪；r3a-cpu仍为Python3.12.3/NumPy2.2.6/SciPy1.15.3/Pydantic2.11.7、无PyKDL。8005/8006在/proc/net/tcp与tcp6无监听（ss缺失，不为诊断重装）。本轮未启动GPU、服务或隧道，未改权重和门控。SSH/Git使用已有认证，无凭证入库。
+
+本地Ignition Gazebo6.16.0/Fortress及ros-ign桥已安装；厂商simulations只有description，无已恢复的world或仿真关节控制接口。本轮未运行Gazebo。RViz运行域91且ROS_LOCALHOST_ONLY=1，研究JointState/Marker只用于模型显示。复用既有collision_backend及RViz截图二进制，运行身份/哈希见结果；无新编译overlay，无永久服务。清理使用本轮独立进程组，最终无本轮模型发布/RViz残留；重启后按需重新运行，不自动恢复。
+
+B0同步基线三端ac8716f6。最终源码版本以交付commit与输出final_git_state.json为准；实验中记录的基线HEAD、脚本SHA与已编译二进制身份分开保存。原始41组数据及历史展开URDF未恢复，JetRover未连接。环境完整机器可读审计见[environment_audit.json](model_adaptation/results/r3b_20261213/environment_audit.json)。
 
 ## 性能实验与纯预览经验（2026-12-11）
 

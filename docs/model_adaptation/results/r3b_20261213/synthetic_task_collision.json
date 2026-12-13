@@ -1,0 +1,823 @@
+{
+  "status": "SOFTWARE_PASS",
+  "trajectory_collision_acceptance": "NOT_PASSED",
+  "scene": "SYNTHETIC",
+  "cleanup": {
+    "resources_released": true,
+    "exit_code": 0,
+    "exit_normal": true,
+    "graceful_shutdown": true,
+    "errors": [],
+    "stderr_tail": "[INFO] [1797142435.628033264] [moveit_robot_model.robot_model]: Loading robot model 'jetrover'...\n[INFO] [1797142435.628064956] [moveit_robot_model.robot_model]: No root/virtual joint specified in SRDF. Assuming fixed joint\n[WARN] [1797142435.644493924] [moveit_robot_model.robot_model]: Link lidar_link has visual geometry but no collision geometry. Collision geometry will be left empty. Fix your URDF file by explicitly specifying collision geometry.\n"
+  },
+  "scope": "nominal vendor meshes, raw ACM, r_joint=0; joint interpolation max .02rad sampled only",
+  "continuous_collision_proof": false,
+  "plug_cable_geometry": "NOT_MODELED",
+  "gazebo": "NOT_RUN",
+  "physical_motion": "PHYSICAL_MOTION_NOT_RUN",
+  "backend_identity": {
+    "backend_sha256": "f371ce85b75c4b24dc1e1d64254a70c57304d90c8ba21909b491911f89403670",
+    "backend_version": "cable_collision_backend/0.1.0",
+    "base_frame": "base_link",
+    "ee_frame": "end_effector_link",
+    "joint_order": [
+      "joint1",
+      "joint2",
+      "joint3",
+      "joint4",
+      "joint5"
+    ],
+    "policy_sha256": "90680596ea90eba52b3c216a1a1cf9b4ab4ece9919037b9e623dfd10644ea841",
+    "robot_geometry_sha256": "4858b34b1ff62f8af791809701888028637650c2372dc5f3978a1d5e606b216d",
+    "scene_sha256": "48f3326651243adb8d9fba330bbd978a3b115a236f1fc29a021efe72e22639fd",
+    "srdf_sha256": "4f9dee287925fc27dadb15b49bbee2ccc0eb288894f4d65f0fe6fa4d4cabfb3c",
+    "units": {
+      "angle": "rad",
+      "length": "m"
+    },
+    "urdf_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7"
+  },
+  "input_manifest": {
+    "stage": "collision",
+    "case": "idc_d+0.00_yaw+0.00_near",
+    "experiment_sha256": "f7a40903837b46a8a9a8248a6e93498d003bc6b98bc8cd73d67772ee5592b033",
+    "simulation_script_sha256": "1b6e9ce56d5cf7a2d4d34532a85e6ed1a2c00742d40d85f7b049b284c1a472ef",
+    "model_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
+    "scene_sha256": "48f3326651243adb8d9fba330bbd978a3b115a236f1fc29a021efe72e22639fd"
+  },
+  "results": [
+    {
+      "mode": "R2_weighted",
+      "sample_count": 52,
+      "self_collision_samples": 52,
+      "environment_collision_samples": 18,
+      "decisions": {
+        "COLLIDING": 52
+      },
+      "fk_max_abs_difference": 5.551115123125783e-17,
+      "pair_counts": {
+        "self:back_shell_black_link:back_shell_green_link": 52,
+        "self:back_shell_green_link:base_link": 52,
+        "self:back_shell_green_link:link1": 52,
+        "self:gripper_link:l_in_link": 52,
+        "self:gripper_link:link5": 52,
+        "self:gripper_link:r_in_link": 52,
+        "self:l_in_link:l_out_link": 52,
+        "self:l_link:l_out_link": 52,
+        "self:l_link:r_link": 52,
+        "self:l_out_link:r_out_link": 52,
+        "self:link1:servo_link1": 52,
+        "self:link2:link3": 52,
+        "self:link2:servo_link1": 52,
+        "self:link4:servo_link2": 52,
+        "self:r_in_link:r_out_link": 52,
+        "self:r_link:r_out_link": 52,
+        "environment:l_out_link:panel_top": 18,
+        "environment:panel_bottom:r_out_link": 18,
+        "environment:l_link:panel_top": 4,
+        "environment:panel_bottom:r_link": 4
+      },
+      "first_blocking_sample": {
+        "segment": 0,
+        "fraction": 0.0,
+        "decision": "COLLIDING",
+        "self_collision": true,
+        "environment_collision": true,
+        "pairs": [
+          {
+            "first": "back_shell_black_link",
+            "kind": "self",
+            "second": "back_shell_green_link"
+          },
+          {
+            "first": "back_shell_green_link",
+            "kind": "self",
+            "second": "base_link"
+          },
+          {
+            "first": "back_shell_green_link",
+            "kind": "self",
+            "second": "link1"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "l_in_link"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "link5"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "r_in_link"
+          },
+          {
+            "first": "l_in_link",
+            "kind": "self",
+            "second": "l_out_link"
+          },
+          {
+            "first": "l_link",
+            "kind": "self",
+            "second": "l_out_link"
+          },
+          {
+            "first": "l_link",
+            "kind": "self",
+            "second": "r_link"
+          },
+          {
+            "first": "l_out_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "link1",
+            "kind": "self",
+            "second": "servo_link1"
+          },
+          {
+            "first": "link2",
+            "kind": "self",
+            "second": "link3"
+          },
+          {
+            "first": "link2",
+            "kind": "self",
+            "second": "servo_link1"
+          },
+          {
+            "first": "link4",
+            "kind": "self",
+            "second": "servo_link2"
+          },
+          {
+            "first": "r_in_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "r_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "l_out_link",
+            "kind": "environment",
+            "second": "panel_top"
+          },
+          {
+            "first": "panel_bottom",
+            "kind": "environment",
+            "second": "r_out_link"
+          }
+        ]
+      },
+      "per_segment": [
+        {
+          "segment": 0,
+          "samples": 12,
+          "environment_collision": 2,
+          "self_collision": 12
+        },
+        {
+          "segment": 1,
+          "samples": 3,
+          "environment_collision": 0,
+          "self_collision": 3
+        },
+        {
+          "segment": 2,
+          "samples": 4,
+          "environment_collision": 0,
+          "self_collision": 4
+        },
+        {
+          "segment": 3,
+          "samples": 4,
+          "environment_collision": 0,
+          "self_collision": 4
+        },
+        {
+          "segment": 4,
+          "samples": 4,
+          "environment_collision": 2,
+          "self_collision": 4
+        },
+        {
+          "segment": 5,
+          "samples": 3,
+          "environment_collision": 3,
+          "self_collision": 3
+        },
+        {
+          "segment": 6,
+          "samples": 3,
+          "environment_collision": 3,
+          "self_collision": 3
+        },
+        {
+          "segment": 7,
+          "samples": 4,
+          "environment_collision": 4,
+          "self_collision": 4
+        },
+        {
+          "segment": 8,
+          "samples": 8,
+          "environment_collision": 4,
+          "self_collision": 8
+        },
+        {
+          "segment": 9,
+          "samples": 7,
+          "environment_collision": 0,
+          "self_collision": 7
+        }
+      ]
+    },
+    {
+      "mode": "R2_position_only",
+      "sample_count": 53,
+      "self_collision_samples": 53,
+      "environment_collision_samples": 18,
+      "decisions": {
+        "COLLIDING": 53
+      },
+      "fk_max_abs_difference": 5.551115123125783e-17,
+      "pair_counts": {
+        "self:back_shell_black_link:back_shell_green_link": 53,
+        "self:back_shell_green_link:base_link": 53,
+        "self:back_shell_green_link:link1": 53,
+        "self:gripper_link:l_in_link": 53,
+        "self:gripper_link:link5": 53,
+        "self:gripper_link:r_in_link": 53,
+        "self:l_in_link:l_out_link": 53,
+        "self:l_link:l_out_link": 53,
+        "self:l_link:r_link": 53,
+        "self:l_out_link:r_out_link": 53,
+        "self:link1:servo_link1": 53,
+        "self:link2:link3": 53,
+        "self:link2:servo_link1": 53,
+        "self:link4:servo_link2": 53,
+        "self:r_in_link:r_out_link": 53,
+        "self:r_link:r_out_link": 53,
+        "environment:l_out_link:panel_top": 18,
+        "environment:panel_bottom:r_out_link": 18,
+        "environment:l_link:panel_top": 4,
+        "environment:panel_bottom:r_link": 4
+      },
+      "first_blocking_sample": {
+        "segment": 0,
+        "fraction": 0.0,
+        "decision": "COLLIDING",
+        "self_collision": true,
+        "environment_collision": true,
+        "pairs": [
+          {
+            "first": "back_shell_black_link",
+            "kind": "self",
+            "second": "back_shell_green_link"
+          },
+          {
+            "first": "back_shell_green_link",
+            "kind": "self",
+            "second": "base_link"
+          },
+          {
+            "first": "back_shell_green_link",
+            "kind": "self",
+            "second": "link1"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "l_in_link"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "link5"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "r_in_link"
+          },
+          {
+            "first": "l_in_link",
+            "kind": "self",
+            "second": "l_out_link"
+          },
+          {
+            "first": "l_link",
+            "kind": "self",
+            "second": "l_out_link"
+          },
+          {
+            "first": "l_link",
+            "kind": "self",
+            "second": "r_link"
+          },
+          {
+            "first": "l_out_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "link1",
+            "kind": "self",
+            "second": "servo_link1"
+          },
+          {
+            "first": "link2",
+            "kind": "self",
+            "second": "link3"
+          },
+          {
+            "first": "link2",
+            "kind": "self",
+            "second": "servo_link1"
+          },
+          {
+            "first": "link4",
+            "kind": "self",
+            "second": "servo_link2"
+          },
+          {
+            "first": "r_in_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "r_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "l_out_link",
+            "kind": "environment",
+            "second": "panel_top"
+          },
+          {
+            "first": "panel_bottom",
+            "kind": "environment",
+            "second": "r_out_link"
+          }
+        ]
+      },
+      "per_segment": [
+        {
+          "segment": 0,
+          "samples": 12,
+          "environment_collision": 2,
+          "self_collision": 12
+        },
+        {
+          "segment": 1,
+          "samples": 4,
+          "environment_collision": 0,
+          "self_collision": 4
+        },
+        {
+          "segment": 2,
+          "samples": 4,
+          "environment_collision": 0,
+          "self_collision": 4
+        },
+        {
+          "segment": 3,
+          "samples": 4,
+          "environment_collision": 0,
+          "self_collision": 4
+        },
+        {
+          "segment": 4,
+          "samples": 4,
+          "environment_collision": 2,
+          "self_collision": 4
+        },
+        {
+          "segment": 5,
+          "samples": 3,
+          "environment_collision": 3,
+          "self_collision": 3
+        },
+        {
+          "segment": 6,
+          "samples": 3,
+          "environment_collision": 3,
+          "self_collision": 3
+        },
+        {
+          "segment": 7,
+          "samples": 4,
+          "environment_collision": 4,
+          "self_collision": 4
+        },
+        {
+          "segment": 8,
+          "samples": 8,
+          "environment_collision": 4,
+          "self_collision": 8
+        },
+        {
+          "segment": 9,
+          "samples": 7,
+          "environment_collision": 0,
+          "self_collision": 7
+        }
+      ]
+    },
+    {
+      "mode": "R3_horizon",
+      "sample_count": 53,
+      "self_collision_samples": 53,
+      "environment_collision_samples": 19,
+      "decisions": {
+        "COLLIDING": 53
+      },
+      "fk_max_abs_difference": 5.551115123125783e-17,
+      "pair_counts": {
+        "self:back_shell_black_link:back_shell_green_link": 53,
+        "self:back_shell_green_link:base_link": 53,
+        "self:back_shell_green_link:link1": 53,
+        "self:gripper_link:l_in_link": 53,
+        "self:gripper_link:link5": 53,
+        "self:gripper_link:r_in_link": 53,
+        "self:l_in_link:l_out_link": 53,
+        "self:l_link:l_out_link": 53,
+        "self:l_link:r_link": 53,
+        "self:l_out_link:r_out_link": 53,
+        "self:link1:servo_link1": 53,
+        "self:link2:link3": 53,
+        "self:link2:servo_link1": 53,
+        "self:link4:servo_link2": 53,
+        "self:r_in_link:r_out_link": 53,
+        "self:r_link:r_out_link": 53,
+        "environment:l_out_link:panel_top": 19,
+        "environment:panel_bottom:r_out_link": 19,
+        "environment:l_link:panel_top": 4,
+        "environment:panel_bottom:r_link": 4
+      },
+      "first_blocking_sample": {
+        "segment": 0,
+        "fraction": 0.0,
+        "decision": "COLLIDING",
+        "self_collision": true,
+        "environment_collision": true,
+        "pairs": [
+          {
+            "first": "back_shell_black_link",
+            "kind": "self",
+            "second": "back_shell_green_link"
+          },
+          {
+            "first": "back_shell_green_link",
+            "kind": "self",
+            "second": "base_link"
+          },
+          {
+            "first": "back_shell_green_link",
+            "kind": "self",
+            "second": "link1"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "l_in_link"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "link5"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "r_in_link"
+          },
+          {
+            "first": "l_in_link",
+            "kind": "self",
+            "second": "l_out_link"
+          },
+          {
+            "first": "l_link",
+            "kind": "self",
+            "second": "l_out_link"
+          },
+          {
+            "first": "l_link",
+            "kind": "self",
+            "second": "r_link"
+          },
+          {
+            "first": "l_out_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "link1",
+            "kind": "self",
+            "second": "servo_link1"
+          },
+          {
+            "first": "link2",
+            "kind": "self",
+            "second": "link3"
+          },
+          {
+            "first": "link2",
+            "kind": "self",
+            "second": "servo_link1"
+          },
+          {
+            "first": "link4",
+            "kind": "self",
+            "second": "servo_link2"
+          },
+          {
+            "first": "r_in_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "r_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "l_out_link",
+            "kind": "environment",
+            "second": "panel_top"
+          },
+          {
+            "first": "panel_bottom",
+            "kind": "environment",
+            "second": "r_out_link"
+          }
+        ]
+      },
+      "per_segment": [
+        {
+          "segment": 0,
+          "samples": 12,
+          "environment_collision": 2,
+          "self_collision": 12
+        },
+        {
+          "segment": 1,
+          "samples": 4,
+          "environment_collision": 0,
+          "self_collision": 4
+        },
+        {
+          "segment": 2,
+          "samples": 4,
+          "environment_collision": 0,
+          "self_collision": 4
+        },
+        {
+          "segment": 3,
+          "samples": 4,
+          "environment_collision": 0,
+          "self_collision": 4
+        },
+        {
+          "segment": 4,
+          "samples": 4,
+          "environment_collision": 3,
+          "self_collision": 4
+        },
+        {
+          "segment": 5,
+          "samples": 3,
+          "environment_collision": 3,
+          "self_collision": 3
+        },
+        {
+          "segment": 6,
+          "samples": 3,
+          "environment_collision": 3,
+          "self_collision": 3
+        },
+        {
+          "segment": 7,
+          "samples": 4,
+          "environment_collision": 4,
+          "self_collision": 4
+        },
+        {
+          "segment": 8,
+          "samples": 8,
+          "environment_collision": 4,
+          "self_collision": 8
+        },
+        {
+          "segment": 9,
+          "samples": 7,
+          "environment_collision": 0,
+          "self_collision": 7
+        }
+      ]
+    },
+    {
+      "mode": "R3_task",
+      "sample_count": 53,
+      "self_collision_samples": 53,
+      "environment_collision_samples": 19,
+      "decisions": {
+        "COLLIDING": 53
+      },
+      "fk_max_abs_difference": 5.551115123125783e-17,
+      "pair_counts": {
+        "self:back_shell_black_link:back_shell_green_link": 53,
+        "self:back_shell_green_link:base_link": 53,
+        "self:back_shell_green_link:link1": 53,
+        "self:gripper_link:l_in_link": 53,
+        "self:gripper_link:link5": 53,
+        "self:gripper_link:r_in_link": 53,
+        "self:l_in_link:l_out_link": 53,
+        "self:l_link:l_out_link": 53,
+        "self:l_link:r_link": 53,
+        "self:l_out_link:r_out_link": 53,
+        "self:link1:servo_link1": 53,
+        "self:link2:link3": 53,
+        "self:link2:servo_link1": 53,
+        "self:link4:servo_link2": 53,
+        "self:r_in_link:r_out_link": 53,
+        "self:r_link:r_out_link": 53,
+        "environment:l_out_link:panel_top": 19,
+        "environment:panel_bottom:r_out_link": 19,
+        "environment:l_link:panel_top": 4,
+        "environment:panel_bottom:r_link": 4
+      },
+      "first_blocking_sample": {
+        "segment": 0,
+        "fraction": 0.0,
+        "decision": "COLLIDING",
+        "self_collision": true,
+        "environment_collision": true,
+        "pairs": [
+          {
+            "first": "back_shell_black_link",
+            "kind": "self",
+            "second": "back_shell_green_link"
+          },
+          {
+            "first": "back_shell_green_link",
+            "kind": "self",
+            "second": "base_link"
+          },
+          {
+            "first": "back_shell_green_link",
+            "kind": "self",
+            "second": "link1"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "l_in_link"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "link5"
+          },
+          {
+            "first": "gripper_link",
+            "kind": "self",
+            "second": "r_in_link"
+          },
+          {
+            "first": "l_in_link",
+            "kind": "self",
+            "second": "l_out_link"
+          },
+          {
+            "first": "l_link",
+            "kind": "self",
+            "second": "l_out_link"
+          },
+          {
+            "first": "l_link",
+            "kind": "self",
+            "second": "r_link"
+          },
+          {
+            "first": "l_out_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "link1",
+            "kind": "self",
+            "second": "servo_link1"
+          },
+          {
+            "first": "link2",
+            "kind": "self",
+            "second": "link3"
+          },
+          {
+            "first": "link2",
+            "kind": "self",
+            "second": "servo_link1"
+          },
+          {
+            "first": "link4",
+            "kind": "self",
+            "second": "servo_link2"
+          },
+          {
+            "first": "r_in_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "r_link",
+            "kind": "self",
+            "second": "r_out_link"
+          },
+          {
+            "first": "l_out_link",
+            "kind": "environment",
+            "second": "panel_top"
+          },
+          {
+            "first": "panel_bottom",
+            "kind": "environment",
+            "second": "r_out_link"
+          }
+        ]
+      },
+      "per_segment": [
+        {
+          "segment": 0,
+          "samples": 12,
+          "environment_collision": 2,
+          "self_collision": 12
+        },
+        {
+          "segment": 1,
+          "samples": 4,
+          "environment_collision": 0,
+          "self_collision": 4
+        },
+        {
+          "segment": 2,
+          "samples": 4,
+          "environment_collision": 0,
+          "self_collision": 4
+        },
+        {
+          "segment": 3,
+          "samples": 4,
+          "environment_collision": 0,
+          "self_collision": 4
+        },
+        {
+          "segment": 4,
+          "samples": 4,
+          "environment_collision": 3,
+          "self_collision": 4
+        },
+        {
+          "segment": 5,
+          "samples": 3,
+          "environment_collision": 3,
+          "self_collision": 3
+        },
+        {
+          "segment": 6,
+          "samples": 3,
+          "environment_collision": 3,
+          "self_collision": 3
+        },
+        {
+          "segment": 7,
+          "samples": 4,
+          "environment_collision": 4,
+          "self_collision": 4
+        },
+        {
+          "segment": 8,
+          "samples": 8,
+          "environment_collision": 4,
+          "self_collision": 8
+        },
+        {
+          "segment": 9,
+          "samples": 7,
+          "environment_collision": 0,
+          "self_collision": 7
+        }
+      ]
+    }
+  ],
+  "full_local_trace_sha256": "2201caae510f9538c0e388462ba4f2dafdb3408877252f04b4cfea38f7be1547"
+}

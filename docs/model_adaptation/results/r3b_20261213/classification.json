@@ -1,0 +1,9 @@
+{
+  "B1": "REAL_VENDOR_MODEL_SOFTWARE_PASS",
+  "B2A": "REAL_VLA_ACTION_REPLAY",
+  "B2B": "SYNTHETIC_TASK_REFERENCE",
+  "synthetic_scene": "SYNTHETIC_SCENE_PASS_WITH_LIMITATIONS",
+  "collision_acceptance": "NOT_PASSED",
+  "original_41": "DEFERRED_DATA_UNAVAILABLE",
+  "physical_motion": "PHYSICAL_MOTION_NOT_RUN"
+}

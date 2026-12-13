@@ -1,0 +1,90 @@
+{
+  "source": "REAL_VLA_ACTION_REPLAY",
+  "action_export": "docs/model_adaptation/results/r17_r2_action_export.json",
+  "initial_states": [
+    {
+      "name": "synthetic_ready",
+      "q0_rad": [
+        0.0,
+        -0.4,
+        1.2,
+        0.7707963267948966,
+        0.0
+      ],
+      "provenance": "SYNTHETIC_Q0_COUNTERFACTUAL",
+      "matches_action_observation": false
+    },
+    {
+      "name": "historical_r2d_unmatched",
+      "q0_rad": [
+        -0.016755160819145562,
+        -1.1100294042683936,
+        2.056695990550118,
+        1.1644836769306166,
+        0.008377580409572781
+      ],
+      "provenance": "HISTORICAL_UNMATCHED_Q0_COUNTERFACTUAL",
+      "matches_action_observation": false
+    }
+  ],
+  "coordinate_modes": [
+    "source_faithful",
+    "tool_local"
+  ],
+  "T_target_base_source_base": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "T_ee_tcp": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "source_T0_rule": "FK_of_selected_counterfactual_q0",
+  "calibration_status": "synthetic_uncalibrated",
+  "task_geometry_rule": "synthetic_port_at_final_reference_pose_for_task_diagnostic_only",
+  "time_semantics": "UNKNOWN_training_interval_visualization_time_only"
+}

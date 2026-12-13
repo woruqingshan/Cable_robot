@@ -1,0 +1,19 @@
+{
+  "status": "SOFTWARE_PASS",
+  "screenshot": true,
+  "viewer_exit": 0,
+  "published_frames": 123,
+  "domain": "91",
+  "loopback_only": true,
+  "case": "idc_d+0.00_yaw+0.00_near",
+  "scope": "display only; synthetic TCP and port; no execution authority",
+  "manifest": {
+    "stage": "rviz",
+    "case": "idc_d+0.00_yaw+0.00_near",
+    "experiment_sha256": "f7a40903837b46a8a9a8248a6e93498d003bc6b98bc8cd73d67772ee5592b033",
+    "simulation_script_sha256": "79e857430f749ac5d878e91ee88faa430e1fe6b4b02d0e6f2f63238457c2021a",
+    "model_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
+    "scene_sha256": "48f3326651243adb8d9fba330bbd978a3b115a236f1fc29a021efe72e22639fd"
+  },
+  "owned_processes_remaining_after_final_replay": 0
+}
