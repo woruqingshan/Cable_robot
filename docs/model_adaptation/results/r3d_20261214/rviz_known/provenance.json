@@ -1,0 +1,22 @@
+{
+  "case": "front_free_approach_known_fk",
+  "input_source": "KNOWN_FEASIBLE_SYNTHETIC_REFERENCE",
+  "q0_provenance": "EXPLICIT_SYNTHETIC_Q0",
+  "model_sha256": "dce7b6bfa9da4ea403e63206dcf3356969dfbf6b27f9193e3cfe83f28a4dc587",
+  "reference_sha256": "55ea8b8d99df0bc30130f132ed465dcb2fdf2672fc78584fb248e71099dd26d4",
+  "methods": [
+    "R2_weighted",
+    "R3_horizon",
+    "R3C_stage",
+    "moveit_kdl_full_pose",
+    "moveit_kdl_position_only",
+    "trac_ik_full_pose",
+    "trac_ik_position_only",
+    "pink_full_pose",
+    "pink_position_only"
+  ],
+  "orientation_arrows": "TCP +Z insertion axis and +X latch at Alignment and second Insertion; colors are methods, white is reference",
+  "timing": "VISUALIZATION_ONLY_NOT_TRAINING_ACTION_INTERVAL",
+  "collision": "COLLISION_VALIDATION_DEFERRED",
+  "physical_motion": "PHYSICAL_MOTION_NOT_RUN"
+}

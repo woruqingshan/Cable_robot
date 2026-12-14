@@ -1,0 +1,1 @@
+<robot name="jetrover"><group name="r3d_arm"><chain base_link="base_link" tip_link="r3d_tcp" /></group></robot>

@@ -1,0 +1,130 @@
+{
+  "answer": {
+    "candidate_source": "NATIVE_SOLUTION",
+    "cpu_s": 0.0004589790000000052,
+    "native_code": 1,
+    "native_failure": null,
+    "native_fk": [
+      [
+        -0.00019998333595791924,
+        0.009997833445127592,
+        0.9999500004165552,
+        0.23059004366204694
+      ],
+      [
+        -0.019997666931118905,
+        0.9997500170794601,
+        -0.009999833345169946,
+        -0.0020546408623560086
+      ],
+      [
+        -0.9998000066633214,
+        -0.019998666856133874,
+        -2.7122748491592574e-13,
+        0.3186880847689695
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "ok": true,
+    "q": [
+      0.01000000001100383,
+      -0.42000000951886785,
+      1.2300000126691237,
+      0.760796323644912,
+      0.020000000162833362
+    ],
+    "success": true,
+    "wall_s": 0.00029584,
+    "round_trip_wall_s": 0.0006559630000992911,
+    "fk_verified_T_base_tcp": [
+      [
+        -0.00019998333595791924,
+        0.009997833445127592,
+        0.9999500004165552,
+        0.23059004366204694
+      ],
+      [
+        -0.019997666931118905,
+        0.9997500170794601,
+        -0.009999833345169946,
+        -0.0020546408623560086
+      ],
+      [
+        -0.9998000066633214,
+        -0.019998666856133874,
+        -2.7122748491592574e-13,
+        0.3186880847689695
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "position_error_m": 1.1610897054379673e-09,
+    "orientation_error_rad": 1.6320496371168083e-10,
+    "joint_margin_min_rad": 0.8599999873308761,
+    "native_pykdl_fk_max_difference": 0.0,
+    "source_frame": "base_link",
+    "target_frame": "r3d_tcp"
+  },
+  "identity": {
+    "solver": "trac_ik",
+    "mode": "full_pose",
+    "ready": {
+      "joint_order": [
+        "joint1",
+        "joint2",
+        "joint3",
+        "joint4",
+        "joint5"
+      ],
+      "limits": [
+        [
+          -2.09,
+          2.09
+        ],
+        [
+          -2.09,
+          2.09
+        ],
+        [
+          -2.09,
+          2.09
+        ],
+        [
+          -2.09,
+          2.09
+        ],
+        [
+          -2.09,
+          2.09
+        ]
+      ],
+      "mode": "full_pose",
+      "moveit_version": "2.5.9",
+      "offline_only": true,
+      "ok": true,
+      "solver": "trac_ik",
+      "urdf_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646"
+    },
+    "command_executable_sha256": "e7c532b88eef9db0476d015789e2c8b5df8a8a3a01080e0e45cd32466ace8308",
+    "bridge_source_model_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
+    "tcp_model_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646",
+    "srdf_sha256": "c487780630e306dd8a9618e15e5535d3197725f3a37371770f86b4463fbf23a8",
+    "loaded_libraries": {
+      "<R3D_WORK>/repro_runtime/trac_overlay/lib/libtrac_ik.so": "f6a6b6314902d161b5547b4ee21284b609765834e67de754f3371da3108122b1"
+    },
+    "timeout_s": 0.05,
+    "max_iterations": 500,
+    "native_task_constraints": "NOT_IMPLEMENTED_IN_THIS_ADAPTER",
+    "offline_only": true,
+    "collision": "COLLISION_VALIDATION_DEFERRED"
+  }
+}

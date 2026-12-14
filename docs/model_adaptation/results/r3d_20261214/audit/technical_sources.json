@@ -1,0 +1,90 @@
+{
+  "FK": {
+    "implementation": "vendor URDF + existing PyKDL ForwardKinematics",
+    "upstream": "Orocos KDL",
+    "version": "1.5.1",
+    "license": "LGPL-2.1-or-later core; Apache-2.0 vendor wrapper",
+    "action": "KEEP; independent evaluator"
+  },
+  "R2": {
+    "implementation": "existing SciPy least_squares",
+    "version": "SciPy 1.8.0",
+    "license": "BSD-3-Clause dependency",
+    "action": "FREEZE_BASELINE; not original IK algorithm"
+  },
+  "R3_Horizon": {
+    "implementation": "existing joint-bounded 50-variable least-squares trajectory objective",
+    "upstream": "SciPy least_squares; standard trajectory optimization",
+    "action": "FREEZE_RESEARCH_BASELINE; not default ordinary IK"
+  },
+  "R3_Stage": {
+    "implementation": "existing task schedule + task penalties + horizon objective",
+    "action": "KEEP_TASK_DEFINITIONS_AND_EVALUATION; freeze current optimizer as baseline"
+  },
+  "Collision": {
+    "implementation": "existing MoveIt/FCL native backend",
+    "version": "MoveIt 2.5.9",
+    "license": "BSD-3-Clause",
+    "action": "KEEP_DIAGNOSTICS; COLLISION_VALIDATION_DEFERRED"
+  },
+  "VLA_adapter": {
+    "implementation": "existing source_action.py and build_fixed_references",
+    "upstream": [
+      "robosuite v1.4.1 OSC_POSE",
+      "OpenPI fixed source c1e40ac360185778c98cf20da2820e22d2d415e7"
+    ],
+    "license": [
+      "robosuite MIT",
+      "official upstream OpenPI Apache-2.0; fixed historical framework identity unchanged, not reinstalled"
+    ],
+    "action": "KEEP; raw six pose channels plus gripper; no new scaling or execution authority"
+  },
+  "MoveIt_KDL": {
+    "repository": "https://github.com/moveit/moveit2",
+    "version": "2.5.9",
+    "tag_ref": "85dd2cf47bc97613b3e7196eb618ba6a243e8d72\trefs/tags/2.5.9",
+    "license": "BSD-3-Clause",
+    "api": "pluginlib KinematicsBase.initialize; searchPositionIK; position_only_ik parameter",
+    "used": true,
+    "proposed_default": "local front full-pose IK candidate generation with independent task checks",
+    "commit": "85dd2cf47bc97613b3e7196eb618ba6a243e8d72"
+  },
+  "TRAC_IK": {
+    "repository": "https://github.com/traclabs/trac_ik",
+    "branch": "rolling",
+    "commit": "8bb7afd440e4635601aa99a5920c0816ee5b595d",
+    "version": "2.2.0",
+    "license": "BSD-3-Clause",
+    "api": "official direct TRAC_IK library, KDL::Chain constructor and CartToJnt; Speed mode",
+    "moveit_plugin": "NOT_BUILT_OR_TESTED; existing unrelated 2.0.1 overlay excluded",
+    "used": true,
+    "nlopt_dependency": {
+      "version": "2.10.0",
+      "upstream_license": "default LGPL-2.1-or-later; optional no-Luksan MIT; local build flag unknown",
+      "source_commit": "UNKNOWN_EXISTING_LOCAL_INSTALL"
+    }
+  },
+  "Pink": {
+    "repository": "https://github.com/pink-kinematics/pink",
+    "version": "4.4.0",
+    "tag_ref": "c14d0ae62f4fb744bbe84e35f9e16f1b680b20c0\trefs/tags/v4.4.0",
+    "license": "Apache-2.0",
+    "api": "FrameTask, Configuration, solve_ik, integrate_inplace",
+    "pinocchio": "3.9.0 BSD-3-Clause",
+    "qpsolvers": "4.13.0 LGPLv3",
+    "quadprog": "0.1.13 GPLv2+",
+    "used": true,
+    "task_capability": "full pose / position only PoC; anisotropic FrameTask costs available upstream, bounded axis/latch stage constraints NOT_IMPLEMENTED",
+    "commit": "c14d0ae62f4fb744bbe84e35f9e16f1b680b20c0",
+    "pinocchio_source_commit": "ed3bb75ce96cf26e84aebd8b73785407950a0f1f"
+  },
+  "MTC": {
+    "repository": "https://github.com/moveit/moveit_task_constructor",
+    "branch": "humble",
+    "commit": "756634951326ae17ae099882f7110c6f1d0a98c0",
+    "version": "0.1.3 source and local APT candidate",
+    "license": "BSD-3-Clause",
+    "used": false,
+    "scope": "AUDIT_ONLY; ComputeIK, MoveRelative, CartesianPath, Connect, PipelinePlanner; full physical task NOT_RUN"
+  }
+}

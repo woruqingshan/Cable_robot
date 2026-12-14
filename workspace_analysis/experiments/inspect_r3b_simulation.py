@@ -132,11 +132,12 @@ def rviz(model,scene,case,rows,out,snapshot_executable,seconds=0.):
     display_tool=np.asarray(case.get("T_ee_tcp",np.eye(4)),dtype=float)
     display_tcp=lambda q:fk(q)@display_tool
     specs=list(scene_specs(scene))
-    colors=[(.9,.25,.25,1.),(.95,.75,.1,1.),(.2,.7,1.,1.),(.2,1.,.4,1.),(.8,.3,1.,1.)]
+    colors=case.get("trajectory_colors",[(.9,.25,.25,1.),(.95,.75,.1,1.),(.2,.7,1.,1.),(.2,1.,.4,1.),(.8,.3,1.,1.)])
+    legend_top=case.get("legend_top_z",.38)
     for i,row in enumerate(rows):
         positions=tuple(tuple(display_tcp(q)[:3,3]) for q in row["q_candidate_rad"])
         specs.append(MarkerSpec("r3b_paths",i,"LINE_STRIP",(0,0,0),(0,0,0,1),(.003,0,0),colors[i%len(colors)],positions))
-        specs.append(MarkerSpec("r3b_labels",i,"TEXT_VIEW_FACING",(.10,-.24,.38-i*.025),(0,0,0,1),
+        specs.append(MarkerSpec("r3b_labels",i,"TEXT_VIEW_FACING",(.10,-.24,legend_top-i*.025),(0,0,0,1),
                                 (0,0,.015),colors[i%len(colors)],text=row["mode"]))
     for j,row in enumerate(rows):
         failed=tuple(tuple(display_tcp(q)[:3,3]) for q,step in zip(row["q_candidate_rad"],row["steps"])
@@ -153,8 +154,8 @@ def rviz(model,scene,case,rows,out,snapshot_executable,seconds=0.):
     specs.append(MarkerSpec("r3b_pre_insertion",0,"SPHERE",targets[2],(0,0,0,1),(.010,.010,.010),
                            (.2,1,1,1)))
     specs.append(MarkerSpec("r3b_targets",0,"SPHERE_LIST",(0,0,0),(0,0,0,1),(.006,.006,.006),(1,1,1,1),targets))
-    specs.append(MarkerSpec("r3b_notice",0,"TEXT_VIEW_FACING",(.10,-.24,.38-.025*len(rows)-.025),(0,0,0,1),(0,0,.015),
-                           (1,.8,.4,1),text=("OFFLINE_VLA" if case.get("input_source")=="REAL_VLA_ACTION_REPLAY" else "SYNTHETIC_TASK")))
+    specs.append(MarkerSpec("r3b_notice",0,"TEXT_VIEW_FACING",(.10,-.24,legend_top-.025*len(rows)-.025),(0,0,0,1),(0,0,.015),
+                           (1,.8,.4,1),text=case.get("notice_text",("OFFLINE_VLA" if case.get("input_source")=="REAL_VLA_ACTION_REPLAY" else "SYNTHETIC_TASK"))))
     if case.get("stage_schedule"):
         previous=None
         for index,phase in enumerate(case["stage_schedule"]):
@@ -163,6 +164,15 @@ def rviz(model,scene,case,rows,out,snapshot_executable,seconds=0.):
                 specs.append(MarkerSpec("r3c_stages",index,"SPHERE",point,(0,0,0,1),(.010,)*3,(.8,.3,1.,1.)))
                 specs.append(MarkerSpec("r3c_stage_labels",index,"TEXT_VIEW_FACING",tuple(np.array(point)+[0,0,.015]),(0,0,0,1),(0,0,.009),(.9,.6,1.,1.),text=phase))
             previous=phase
+    if case.get("display_orientation_axes"):
+        for index in (4,6):
+            target=np.array(case["goals"][index])
+            poses=[(target,(1.,1.,1.,.8))]+[(display_tcp(row["q_candidate_rad"][index]),colors[j%len(colors)]) for j,row in enumerate(rows)]
+            for j,(pose,color) in enumerate(poses):
+                ends=tuple(tuple(v) for v in (pose[:3,3],pose[:3,3]+.035*pose[:3,2]))
+                specs.append(MarkerSpec("r3d_orientation_axes",index*100+j,"ARROW",(0,0,0),(0,0,0,1),(.0015,.004,.006),color,ends))
+                latch_ends=tuple(tuple(v) for v in (pose[:3,3],pose[:3,3]+.022*pose[:3,0]))
+                specs.append(MarkerSpec("r3d_latch_axes",index*100+j,"ARROW",(0,0,0),(0,0,0,1),(.001,.003,.005),color,latch_ends))
     if case.get("collision_points"):
         specs.append(MarkerSpec("r3c_collision_samples",0,"SPHERE_LIST",(0,0,0),(0,0,0,1),(.007,)*3,
             (1.,.35,.05,.8),tuple(tuple(v) for v in case["collision_points"])))

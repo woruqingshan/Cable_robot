@@ -1,0 +1,10 @@
+{
+  "status": "SOFTWARE_PASS",
+  "screenshot": true,
+  "viewer_exit": 0,
+  "published_frames": 108,
+  "domain": "98",
+  "loopback_only": true,
+  "case": "vla_dual_offline_fixture_synthetic_ready_source_faithful",
+  "scope": "display only; synthetic TCP and port; no execution authority"
+}

@@ -2,8 +2,22 @@
 
 > 公开仓库脱敏版：当前主机标识、连接入口及绝对环境路径使用占位符。完整核验记录仅在本地交付文件中；下述占位符须按本机配置替换，不是可直接执行的地址。数值输入、算法和实验结论未改变。
 
-> 更新：2026-12-13｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
+> 更新：2026-12-14｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
+
+## R3-D v2 本地隔离 IK 运行环境（2026-12-14）
+
+本机Ubuntu22.04/Humble、PyKDL、系统NumPy1.21.5/SciPy1.8.0及原R3-B独立Pydantic/厂商resource prefix继续复用，未升级系统包。MoveIt core/kinematics均2.5.9，KDL插件已安装；本机APT缓存没有TRAC候选，MTC core候选0.1.3未安装。JetRover无现成专用MoveIt配置，本轮生成仅r3d_arm链的研究SRDF，以原joint1–5及URDF限位加载；只调用IK，不启动move_group或控制器。
+
+登录shell会自动source `<EXISTING_ROS_WORKSPACE>/install`，其中TRAC-IK2.0.1曾污染头文件/运行库选择；未改/删除它。本轮从官方rolling固定8bb7afd440e4635601aa99a5920c0816ee5b595d构建2.2.0，源码 `<CHAT_DIR>/work/r3d/upstream/trac_ik`，独立库前缀 `.../trac_overlay`，桥接二进制 `.../final_bridge_build/r3d_ik_bridge`。显式trac_ik_lib_DIR、受控AMENT_PREFIX_PATH/LD_LIBRARY_PATH及实际进程maps/SHA核对防止混用；官方MoveIt TRAC插件本轮未构建，使用官方直接API。既有NLopt2.10.0在/usr/local，未重装。
+
+Pink在 `<CHAT_DIR>/work/r3d/pink_venv`：pin-pink4.4.0、pin/libpinocchio3.9.0、NumPy2.2.6/SciPy1.15.3、qpsolvers4.13.0、quadprog0.1.13。初次宽松依赖选了URDFDOM6/TinyXML2 11，与Pin3.9所需soname不符；仅venv固定cmeel-urdfdom4.0.1及cmeel-tinyxml2 10.0.0后FK/积分通过。worker清空父PYTHONPATH并使用自身cmeel运行库，不把新NumPy注入系统ROS。完整固定依赖和API/许可证（含qpsolvers LGPLv3、quadprog GPLv2+）见 `requirements-r3d-pink.lock`、`r3d_technical_sources.json` 和R3-D审计证据。
+
+所有新实验在 `<CHAT_DIR>/work/r3d/`，公开脱敏JSON/gzip/CSV、上游/源码/模型/二进制SHA、图像和测试在 `docs/model_adaptation/results/r3d_20261214/`。标准126条与诊断24条分开。BLAS/OMP单线程、native CPU含TRAC线程，启动成本不计，不能以单次数值宣称控制周期。Pink的0.05s dt仅数值积分，训练动作间隔仍未知。
+
+RViz隔离域97/98且ROS_LOCALHOST_ONLY=1，研究JointState/Marker及RSP仅显示，未发送JointTrajectory；两组截图及所属进程组退出核验通过。IK桥使用隔离域96、stdio和禁用参数服务的本地节点，子进程退出即释放；最终无本轮IK/Pink/RViz残留。未启用永久服务、云端GPU或实机；重启后重新source ROS、厂商资源前缀/项目Python路径及独立runtime，再按[R3-D报告](model_adaptation/12_R3D_OpenSource_Retargeting_Validation.md)使用新输出目录。恢复旧基线只需停止引用新runtime，无系统包回滚或驱动切换。
+
+实际构建入口 `build_r3d_ik.sh VERIFIED_SOURCE FRESH_RUNTIME` 已在第二个独立 `.../repro_runtime` 完整构建通过；不是未验证配方。全回归需显式R3D_BACKEND、R3D_TRAC_PREFIX、R3D_PINK_PYTHON及原C1_BACKEND，缺运行时会BLOCKED。当前本地用户负责push；不再重复尝试代理HTTPS认证或改用不同作者的API提交。
 
 ## R3-C 实际复用环境与复现（2026-12-13）
 

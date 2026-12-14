@@ -1,0 +1,1088 @@
+{
+  "known_feasible": {
+    "R2_weighted": {
+      "cases": 4,
+      "solver_accepted": 4,
+      "strict_complete": 4,
+      "task_complete": 4,
+      "position_only_complete": 4,
+      "strict_geometric_complete": 4,
+      "task_geometric_complete": 4,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.049080275250000305,
+      "cpu_p95_s": 0.05137234710000098,
+      "wall_mean_s": 0.04909136049991503,
+      "wall_p95_s": 0.05139907059972302,
+      "position_max_mm": 1.9533803941256629,
+      "orientation_max_rad": 0.011020120947178118,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Pre-insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Alignment": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Retraction": {
+          "passed": 12,
+          "steps": 12
+        }
+      }
+    },
+    "R3_horizon": {
+      "cases": 4,
+      "solver_accepted": 4,
+      "strict_complete": 4,
+      "task_complete": 4,
+      "position_only_complete": 4,
+      "strict_geometric_complete": 4,
+      "task_geometric_complete": 4,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.3344724052500001,
+      "cpu_p95_s": 0.35440460784999983,
+      "wall_mean_s": 0.33448458125008074,
+      "wall_p95_s": 0.3544246408002209,
+      "position_max_mm": 0.03915611936299067,
+      "orientation_max_rad": 0.014013801843833726,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Pre-insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Alignment": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Retraction": {
+          "passed": 12,
+          "steps": 12
+        }
+      }
+    },
+    "R3C_stage": {
+      "cases": 4,
+      "solver_accepted": 4,
+      "strict_complete": 4,
+      "task_complete": 4,
+      "position_only_complete": 4,
+      "strict_geometric_complete": 4,
+      "task_geometric_complete": 4,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 2.382926056,
+      "cpu_p95_s": 4.507767986349999,
+      "wall_mean_s": 2.383042929999988,
+      "wall_p95_s": 4.507942332149787,
+      "position_max_mm": 0.03915409245017822,
+      "orientation_max_rad": 0.014023318651339775,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Pre-insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Alignment": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Retraction": {
+          "passed": 12,
+          "steps": 12
+        }
+      }
+    },
+    "moveit_kdl_full_pose": {
+      "cases": 4,
+      "solver_accepted": 4,
+      "strict_complete": 4,
+      "task_complete": 4,
+      "position_only_complete": 4,
+      "strict_geometric_complete": 4,
+      "task_geometric_complete": 4,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.0005023400000000022,
+      "cpu_p95_s": 0.000548130250000001,
+      "wall_mean_s": 0.0005079,
+      "wall_p95_s": 0.0005548441,
+      "position_max_mm": 0.004246137104403032,
+      "orientation_max_rad": 1.8655755537690673e-07,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Pre-insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Alignment": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Retraction": {
+          "passed": 12,
+          "steps": 12
+        }
+      }
+    },
+    "moveit_kdl_position_only": {
+      "cases": 4,
+      "solver_accepted": 4,
+      "strict_complete": 4,
+      "task_complete": 4,
+      "position_only_complete": 4,
+      "strict_geometric_complete": 4,
+      "task_geometric_complete": 4,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.0007060969999999923,
+      "cpu_p95_s": 0.001349652749999988,
+      "wall_mean_s": 0.0007129849999999999,
+      "wall_p95_s": 0.0013640183499999997,
+      "position_max_mm": 0.008666749952573804,
+      "orientation_max_rad": 0.0648891369959246,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Pre-insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Alignment": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Retraction": {
+          "passed": 12,
+          "steps": 12
+        }
+      }
+    },
+    "trac_ik_full_pose": {
+      "cases": 4,
+      "solver_accepted": 4,
+      "strict_complete": 4,
+      "task_complete": 4,
+      "position_only_complete": 4,
+      "strict_geometric_complete": 4,
+      "task_geometric_complete": 4,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.004082418500000004,
+      "cpu_p95_s": 0.005541407900000023,
+      "wall_mean_s": 0.002877136,
+      "wall_p95_s": 0.0037289416999999993,
+      "position_max_mm": 0.010446734273507962,
+      "orientation_max_rad": 1.8655755532316189e-07,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Pre-insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Alignment": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Retraction": {
+          "passed": 12,
+          "steps": 12
+        }
+      }
+    },
+    "trac_ik_position_only": {
+      "cases": 4,
+      "solver_accepted": 4,
+      "strict_complete": 4,
+      "task_complete": 4,
+      "position_only_complete": 4,
+      "strict_geometric_complete": 4,
+      "task_geometric_complete": 4,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.003276115000000003,
+      "cpu_p95_s": 0.003564104149999994,
+      "wall_mean_s": 0.0022148695,
+      "wall_p95_s": 0.0025679130000000002,
+      "position_max_mm": 0.0104467310775025,
+      "orientation_max_rad": 0.0030233438459837045,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Pre-insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Alignment": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Retraction": {
+          "passed": 12,
+          "steps": 12
+        }
+      }
+    },
+    "pink_full_pose": {
+      "cases": 4,
+      "solver_accepted": 4,
+      "strict_complete": 4,
+      "task_complete": 4,
+      "position_only_complete": 4,
+      "strict_geometric_complete": 4,
+      "task_geometric_complete": 4,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.015660478000000005,
+      "cpu_p95_s": 0.02282094110000004,
+      "wall_mean_s": 0.015669985499812356,
+      "wall_p95_s": 0.022834640249698165,
+      "position_max_mm": 0.009930439190941507,
+      "orientation_max_rad": 9.329320731111e-06,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Pre-insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Alignment": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Retraction": {
+          "passed": 12,
+          "steps": 12
+        }
+      }
+    },
+    "pink_position_only": {
+      "cases": 4,
+      "solver_accepted": 4,
+      "strict_complete": 4,
+      "task_complete": 4,
+      "position_only_complete": 4,
+      "strict_geometric_complete": 4,
+      "task_geometric_complete": 4,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.01701507449999999,
+      "cpu_p95_s": 0.022767787349999992,
+      "wall_mean_s": 0.017027041000460486,
+      "wall_p95_s": 0.022784005000698927,
+      "position_max_mm": 0.009950813306163247,
+      "orientation_max_rad": 0.06528018925700017,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Pre-insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Alignment": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Insertion": {
+          "passed": 8,
+          "steps": 8
+        },
+        "Retraction": {
+          "passed": 12,
+          "steps": 12
+        }
+      }
+    }
+  },
+  "local_perturbation": {
+    "R2_weighted": {
+      "cases": 2,
+      "solver_accepted": 1,
+      "strict_complete": 1,
+      "task_complete": 0,
+      "position_only_complete": 1,
+      "strict_geometric_complete": 1,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.054923864500000974,
+      "cpu_p95_s": 0.0585582521500001,
+      "wall_mean_s": 0.054931459000044924,
+      "wall_p95_s": 0.058564945300054204,
+      "position_max_mm": 15.11698609887547,
+      "orientation_max_rad": 0.12778953153110043,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 6
+        }
+      }
+    },
+    "R3_horizon": {
+      "cases": 2,
+      "solver_accepted": 2,
+      "strict_complete": 1,
+      "task_complete": 0,
+      "position_only_complete": 2,
+      "strict_geometric_complete": 1,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.3369843279999998,
+      "cpu_p95_s": 0.35341304859999917,
+      "wall_mean_s": 0.33699005650009894,
+      "wall_p95_s": 0.3534228617503004,
+      "position_max_mm": 0.16964673880794406,
+      "orientation_max_rad": 0.2155793883043713,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 6
+        }
+      }
+    },
+    "R3C_stage": {
+      "cases": 2,
+      "solver_accepted": 2,
+      "strict_complete": 0,
+      "task_complete": 0,
+      "position_only_complete": 2,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 2.836469012000001,
+      "cpu_p95_s": 3.5340443492000007,
+      "wall_mean_s": 2.8384860830001344,
+      "wall_p95_s": 3.537777189200096,
+      "position_max_mm": 1.7372395256240705,
+      "orientation_max_rad": 0.21555441439930242,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 3,
+          "steps": 6
+        }
+      }
+    },
+    "moveit_kdl_full_pose": {
+      "cases": 2,
+      "solver_accepted": 1,
+      "strict_complete": 1,
+      "task_complete": 0,
+      "position_only_complete": 1,
+      "strict_geometric_complete": 1,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.25706767199999997,
+      "cpu_p95_s": 0.4879248063,
+      "wall_mean_s": 0.2570220395,
+      "wall_p95_s": 0.48783141755,
+      "position_max_mm": 40.0,
+      "orientation_max_rad": 0.175,
+      "native_failure_steps": 10,
+      "phase_checks": {
+        "Approach": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 6
+        }
+      }
+    },
+    "moveit_kdl_position_only": {
+      "cases": 2,
+      "solver_accepted": 2,
+      "strict_complete": 0,
+      "task_complete": 1,
+      "position_only_complete": 2,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 1,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.0004986114999999888,
+      "cpu_p95_s": 0.0005494475500000033,
+      "wall_mean_s": 0.000502566,
+      "wall_p95_s": 0.0005536643999999999,
+      "position_max_mm": 0.004411048228907222,
+      "orientation_max_rad": 0.2501713053655887,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 1,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 3,
+          "steps": 6
+        }
+      }
+    },
+    "trac_ik_full_pose": {
+      "cases": 2,
+      "solver_accepted": 1,
+      "strict_complete": 1,
+      "task_complete": 0,
+      "position_only_complete": 1,
+      "strict_geometric_complete": 1,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.502288675,
+      "cpu_p95_s": 0.9508055137,
+      "wall_mean_s": 0.25227462950000007,
+      "wall_p95_s": 0.47685024485000005,
+      "position_max_mm": 40.0,
+      "orientation_max_rad": 0.175,
+      "native_failure_steps": 10,
+      "phase_checks": {
+        "Approach": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 6
+        }
+      }
+    },
+    "trac_ik_position_only": {
+      "cases": 2,
+      "solver_accepted": 2,
+      "strict_complete": 1,
+      "task_complete": 0,
+      "position_only_complete": 2,
+      "strict_geometric_complete": 1,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.005781899500000003,
+      "cpu_p95_s": 0.0073375715500000075,
+      "wall_mean_s": 0.003919125000000001,
+      "wall_p95_s": 0.005012204700000001,
+      "position_max_mm": 0.010447021295890447,
+      "orientation_max_rad": 0.21657217666312092,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 6
+        }
+      }
+    },
+    "pink_full_pose": {
+      "cases": 2,
+      "solver_accepted": 1,
+      "strict_complete": 1,
+      "task_complete": 0,
+      "position_only_complete": 1,
+      "strict_geometric_complete": 1,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.04303301600000001,
+      "cpu_p95_s": 0.07064976979999996,
+      "wall_mean_s": 0.04304217449976022,
+      "wall_p95_s": 0.07065415965059856,
+      "position_max_mm": 2.956802339162441,
+      "orientation_max_rad": 0.19890805285090626,
+      "native_failure_steps": 10,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 6
+        }
+      }
+    },
+    "pink_position_only": {
+      "cases": 2,
+      "solver_accepted": 2,
+      "strict_complete": 0,
+      "task_complete": 1,
+      "position_only_complete": 2,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 1,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.01239235500000005,
+      "cpu_p95_s": 0.013472248800000012,
+      "wall_mean_s": 0.012394629500704468,
+      "wall_p95_s": 0.013474151151194746,
+      "position_max_mm": 0.00992699840742152,
+      "orientation_max_rad": 0.2501637013577579,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Pre-insertion": {
+          "passed": 4,
+          "steps": 4
+        },
+        "Alignment": {
+          "passed": 1,
+          "steps": 2
+        },
+        "Insertion": {
+          "passed": 2,
+          "steps": 4
+        },
+        "Retraction": {
+          "passed": 3,
+          "steps": 6
+        }
+      }
+    }
+  },
+  "saved_vla": {
+    "R2_weighted": {
+      "cases": 8,
+      "solver_accepted": 0,
+      "strict_complete": 0,
+      "task_complete": 0,
+      "position_only_complete": 0,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.12416567825000024,
+      "cpu_p95_s": 0.16652115660000052,
+      "wall_mean_s": 0.12417088924996733,
+      "wall_p95_s": 0.16652592530006133,
+      "position_max_mm": 92.5971088431137,
+      "orientation_max_rad": 1.287389556384319,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "R3_horizon": {
+      "cases": 8,
+      "solver_accepted": 8,
+      "strict_complete": 0,
+      "task_complete": 0,
+      "position_only_complete": 8,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 1.0233416519999992,
+      "cpu_p95_s": 1.7080832907999988,
+      "wall_mean_s": 1.02339773212492,
+      "wall_p95_s": 1.7081419665500106,
+      "position_max_mm": 1.0503214992859355,
+      "orientation_max_rad": 1.4485797780387863,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 16,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "R3C_stage": {
+      "cases": 8,
+      "solver_accepted": 8,
+      "strict_complete": 0,
+      "task_complete": 0,
+      "position_only_complete": 0,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 1.2221998682499997,
+      "cpu_p95_s": 1.5277634641999982,
+      "wall_mean_s": 1.2222585198751403,
+      "wall_p95_s": 1.527851119400202,
+      "position_max_mm": 281.2331948583663,
+      "orientation_max_rad": 1.1435734896110177,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 16,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "moveit_kdl_full_pose": {
+      "cases": 8,
+      "solver_accepted": 0,
+      "strict_complete": 0,
+      "task_complete": 0,
+      "position_only_complete": 0,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.5128728073750002,
+      "cpu_p95_s": 0.5143944595999997,
+      "wall_mean_s": 0.512810257125,
+      "wall_p95_s": 0.51439344045,
+      "position_max_mm": 451.62533127600443,
+      "orientation_max_rad": 0.48882664494169287,
+      "native_failure_steps": 80,
+      "phase_checks": {
+        "Approach": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "moveit_kdl_position_only": {
+      "cases": 8,
+      "solver_accepted": 8,
+      "strict_complete": 0,
+      "task_complete": 0,
+      "position_only_complete": 8,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.0005354665000000085,
+      "cpu_p95_s": 0.0005984913000000369,
+      "wall_mean_s": 0.0005397103749999999,
+      "wall_p95_s": 0.0006024077,
+      "position_max_mm": 0.007297843518122138,
+      "orientation_max_rad": 1.571322199962794,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 16,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "trac_ik_full_pose": {
+      "cases": 8,
+      "solver_accepted": 0,
+      "strict_complete": 0,
+      "task_complete": 0,
+      "position_only_complete": 0,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 1.0004743941249998,
+      "cpu_p95_s": 1.0006076929500016,
+      "wall_mean_s": 0.5018148524999999,
+      "wall_p95_s": 0.50202926045,
+      "position_max_mm": 451.62533127600443,
+      "orientation_max_rad": 0.48882664494169287,
+      "native_failure_steps": 80,
+      "phase_checks": {
+        "Approach": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "trac_ik_position_only": {
+      "cases": 8,
+      "solver_accepted": 8,
+      "strict_complete": 0,
+      "task_complete": 0,
+      "position_only_complete": 8,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.006827093625000001,
+      "cpu_p95_s": 0.007606538449999997,
+      "wall_mean_s": 0.004534702625,
+      "wall_p95_s": 0.005078175599999999,
+      "position_max_mm": 0.012662051133258377,
+      "orientation_max_rad": 1.5821322573051486,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 16,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "pink_full_pose": {
+      "cases": 8,
+      "solver_accepted": 0,
+      "strict_complete": 0,
+      "task_complete": 0,
+      "position_only_complete": 0,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.07609879574999995,
+      "cpu_p95_s": 0.08460774905000001,
+      "wall_mean_s": 0.07612239550030608,
+      "wall_p95_s": 0.08464845760049684,
+      "position_max_mm": 12.869581679866108,
+      "orientation_max_rad": 1.4364840282135756,
+      "native_failure_steps": 80,
+      "phase_checks": {
+        "Approach": {
+          "passed": 12,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    },
+    "pink_position_only": {
+      "cases": 8,
+      "solver_accepted": 8,
+      "strict_complete": 0,
+      "task_complete": 0,
+      "position_only_complete": 8,
+      "strict_geometric_complete": 0,
+      "task_geometric_complete": 0,
+      "budget_exhausted": 0,
+      "budget_exposure": "baseline R3 only; native per-target codes/driver statuses retained separately",
+      "cpu_mean_s": 0.01626498212500002,
+      "cpu_p95_s": 0.023793754599999942,
+      "wall_mean_s": 0.016275488000189853,
+      "wall_p95_s": 0.023814253850332534,
+      "position_max_mm": 0.009967490588763096,
+      "orientation_max_rad": 1.5396115565362911,
+      "native_failure_steps": 0,
+      "phase_checks": {
+        "Approach": {
+          "passed": 16,
+          "steps": 16
+        },
+        "Pre-insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Alignment": {
+          "passed": 0,
+          "steps": 8
+        },
+        "Insertion": {
+          "passed": 0,
+          "steps": 16
+        },
+        "Retraction": {
+          "passed": 0,
+          "steps": 24
+        }
+      }
+    }
+  }
+}

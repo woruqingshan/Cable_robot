@@ -1,0 +1,832 @@
+[
+  {
+    "solver": "moveit_kdl",
+    "mode": "full_pose",
+    "answer": {
+      "candidate_source": "NATIVE_SOLUTION",
+      "cpu_s": 7.429700000000095e-05,
+      "native_code": 1,
+      "native_failure": null,
+      "native_fk": [
+        [
+          -0.0001999833359583632,
+          0.00999783344512758,
+          0.9999500004165552,
+          0.23059004366204694
+        ],
+        [
+          -0.019997666931118905,
+          0.9997500170794601,
+          -0.009999833345169941,
+          -0.0020546408623560073
+        ],
+        [
+          -0.9998000066633214,
+          -0.019998666856133877,
+          -2.7161606297454455e-13,
+          0.3186880847689694
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ok": true,
+      "q": [
+        0.010000000011003827,
+        -0.42000000951886785,
+        1.2300000126691237,
+        0.7607963236449123,
+        0.020000000162833365
+      ],
+      "success": true,
+      "wall_s": 7.5544e-05,
+      "round_trip_wall_s": 0.00027058699970439193,
+      "fk_verified_T_base_tcp": [
+        [
+          -0.0001999833359583632,
+          0.00999783344512758,
+          0.9999500004165552,
+          0.23059004366204694
+        ],
+        [
+          -0.019997666931118905,
+          0.9997500170794601,
+          -0.009999833345169941,
+          -0.0020546408623560073
+        ],
+        [
+          -0.9998000066633214,
+          -0.019998666856133877,
+          -2.7161606297454455e-13,
+          0.3186880847689694
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "position_error_m": 1.1610897435833324e-09,
+      "orientation_error_rad": 1.632049680580332e-10,
+      "joint_margin_min_rad": 0.8599999873308761,
+      "native_pykdl_fk_max_difference": 0.0,
+      "source_frame": "base_link",
+      "target_frame": "r3d_tcp"
+    },
+    "identity": {
+      "solver": "moveit_kdl",
+      "mode": "full_pose",
+      "ready": {
+        "joint_order": [
+          "joint1",
+          "joint2",
+          "joint3",
+          "joint4",
+          "joint5"
+        ],
+        "limits": [
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ]
+        ],
+        "mode": "full_pose",
+        "offline_only": true,
+        "ok": true,
+        "solver": "moveit_kdl",
+        "urdf_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646"
+      },
+      "command_executable_sha256": "6276083589f80fce112f4186b76c97e03c6bbcb8e459a683c8797c10d24e77eb",
+      "bridge_source_model_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
+      "tcp_model_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646",
+      "srdf_sha256": "c487780630e306dd8a9618e15e5535d3197725f3a37371770f86b4463fbf23a8",
+      "loaded_libraries": {
+        "/opt/ros/humble/lib/libmoveit_kdl_kinematics_plugin.so": "9e69cf692f9991385d24666d2d9f0e00d2061bd5107f1ac0ef06d72f030f17a7",
+        "<R3D_WORK>/trac_overlay/lib/libtrac_ik.so": "f6a6b6314902d161b5547b4ee21284b609765834e67de754f3371da3108122b1"
+      },
+      "timeout_s": 0.05,
+      "max_iterations": 500,
+      "native_task_constraints": "NOT_IMPLEMENTED_IN_THIS_ADAPTER",
+      "offline_only": true,
+      "collision": "COLLISION_VALIDATION_DEFERRED"
+    }
+  },
+  {
+    "solver": "moveit_kdl",
+    "mode": "position_only",
+    "answer": {
+      "candidate_source": "NATIVE_SOLUTION",
+      "cpu_s": 8.483000000000102e-05,
+      "native_code": 1,
+      "native_failure": null,
+      "native_fk": [
+        [
+          -0.010021243447779105,
+          0.009999838903759856,
+          0.9998997839291992,
+          0.23059004397178748
+        ],
+        [
+          0.00010021583084851571,
+          0.9999500003609675,
+          -0.009999336722422966,
+          -0.002054642007677368
+        ],
+        [
+          -0.9999497810573027,
+          -8.659141890288276e-19,
+          -0.0100217445313881,
+          0.3186880849017747
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ok": true,
+      "q": [
+        0.010000005569871682,
+        -0.4105353284916227,
+        1.2081506726822884,
+        0.7832028948994605,
+        8.659576765077625e-19
+      ],
+      "success": true,
+      "wall_s": 8.6162e-05,
+      "round_trip_wall_s": 0.00043603799986158265,
+      "fk_verified_T_base_tcp": [
+        [
+          -0.010021243447779105,
+          0.009999838903759856,
+          0.9998997839291992,
+          0.23059004397178748
+        ],
+        [
+          0.00010021583084851571,
+          0.9999500003609675,
+          -0.009999336722422966,
+          -0.002054642007677368
+        ],
+        [
+          -0.9999497810573027,
+          -8.659141890288276e-19,
+          -0.0100217445313881,
+          0.3186880849017747
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "position_error_m": 1.4229601079206453e-09,
+      "orientation_error_rad": 0.02237041303115036,
+      "joint_margin_min_rad": 0.8818493273177115,
+      "native_pykdl_fk_max_difference": 0.0,
+      "source_frame": "base_link",
+      "target_frame": "r3d_tcp"
+    },
+    "identity": {
+      "solver": "moveit_kdl",
+      "mode": "position_only",
+      "ready": {
+        "joint_order": [
+          "joint1",
+          "joint2",
+          "joint3",
+          "joint4",
+          "joint5"
+        ],
+        "limits": [
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ]
+        ],
+        "mode": "position_only",
+        "offline_only": true,
+        "ok": true,
+        "solver": "moveit_kdl",
+        "urdf_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646"
+      },
+      "command_executable_sha256": "6276083589f80fce112f4186b76c97e03c6bbcb8e459a683c8797c10d24e77eb",
+      "bridge_source_model_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
+      "tcp_model_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646",
+      "srdf_sha256": "c487780630e306dd8a9618e15e5535d3197725f3a37371770f86b4463fbf23a8",
+      "loaded_libraries": {
+        "/opt/ros/humble/lib/libmoveit_kdl_kinematics_plugin.so": "9e69cf692f9991385d24666d2d9f0e00d2061bd5107f1ac0ef06d72f030f17a7",
+        "<R3D_WORK>/trac_overlay/lib/libtrac_ik.so": "f6a6b6314902d161b5547b4ee21284b609765834e67de754f3371da3108122b1"
+      },
+      "timeout_s": 0.05,
+      "max_iterations": 500,
+      "native_task_constraints": "NOT_IMPLEMENTED_IN_THIS_ADAPTER",
+      "offline_only": true,
+      "collision": "COLLISION_VALIDATION_DEFERRED"
+    }
+  },
+  {
+    "solver": "trac_ik",
+    "mode": "full_pose",
+    "answer": {
+      "candidate_source": "NATIVE_SOLUTION",
+      "cpu_s": 0.0007867940000000004,
+      "native_code": 1,
+      "native_failure": null,
+      "native_fk": [
+        [
+          -0.00019998333595791924,
+          0.009997833445127592,
+          0.9999500004165552,
+          0.23059004366204694
+        ],
+        [
+          -0.019997666931118905,
+          0.9997500170794601,
+          -0.009999833345169946,
+          -0.0020546408623560086
+        ],
+        [
+          -0.9998000066633214,
+          -0.019998666856133874,
+          -2.7122748491592574e-13,
+          0.3186880847689695
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ok": true,
+      "q": [
+        0.01000000001100383,
+        -0.42000000951886785,
+        1.2300000126691237,
+        0.760796323644912,
+        0.020000000162833362
+      ],
+      "success": true,
+      "wall_s": 0.002512239,
+      "round_trip_wall_s": 0.0028934849997312995,
+      "fk_verified_T_base_tcp": [
+        [
+          -0.00019998333595791924,
+          0.009997833445127592,
+          0.9999500004165552,
+          0.23059004366204694
+        ],
+        [
+          -0.019997666931118905,
+          0.9997500170794601,
+          -0.009999833345169946,
+          -0.0020546408623560086
+        ],
+        [
+          -0.9998000066633214,
+          -0.019998666856133874,
+          -2.7122748491592574e-13,
+          0.3186880847689695
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "position_error_m": 1.1610897054379673e-09,
+      "orientation_error_rad": 1.6320496371168083e-10,
+      "joint_margin_min_rad": 0.8599999873308761,
+      "native_pykdl_fk_max_difference": 0.0,
+      "source_frame": "base_link",
+      "target_frame": "r3d_tcp"
+    },
+    "identity": {
+      "solver": "trac_ik",
+      "mode": "full_pose",
+      "ready": {
+        "joint_order": [
+          "joint1",
+          "joint2",
+          "joint3",
+          "joint4",
+          "joint5"
+        ],
+        "limits": [
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ]
+        ],
+        "mode": "full_pose",
+        "offline_only": true,
+        "ok": true,
+        "solver": "trac_ik",
+        "urdf_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646"
+      },
+      "command_executable_sha256": "6276083589f80fce112f4186b76c97e03c6bbcb8e459a683c8797c10d24e77eb",
+      "bridge_source_model_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
+      "tcp_model_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646",
+      "srdf_sha256": "c487780630e306dd8a9618e15e5535d3197725f3a37371770f86b4463fbf23a8",
+      "loaded_libraries": {
+        "<R3D_WORK>/trac_overlay/lib/libtrac_ik.so": "f6a6b6314902d161b5547b4ee21284b609765834e67de754f3371da3108122b1"
+      },
+      "timeout_s": 0.05,
+      "max_iterations": 500,
+      "native_task_constraints": "NOT_IMPLEMENTED_IN_THIS_ADAPTER",
+      "offline_only": true,
+      "collision": "COLLISION_VALIDATION_DEFERRED"
+    }
+  },
+  {
+    "solver": "trac_ik",
+    "mode": "position_only",
+    "answer": {
+      "candidate_source": "NATIVE_SOLUTION",
+      "cpu_s": 0.001081197000000006,
+      "native_code": 1,
+      "native_failure": null,
+      "native_fk": [
+        [
+          -0.00019998333595791924,
+          0.009997833445127592,
+          0.9999500004165552,
+          0.23059004366204694
+        ],
+        [
+          -0.019997666931118905,
+          0.9997500170794601,
+          -0.009999833345169946,
+          -0.0020546408623560086
+        ],
+        [
+          -0.9998000066633214,
+          -0.019998666856133874,
+          -2.7122748491592574e-13,
+          0.3186880847689695
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "ok": true,
+      "q": [
+        0.01000000001100383,
+        -0.42000000951886785,
+        1.2300000126691237,
+        0.760796323644912,
+        0.020000000162833362
+      ],
+      "success": true,
+      "wall_s": 0.000731064,
+      "round_trip_wall_s": 0.0010703279999688675,
+      "fk_verified_T_base_tcp": [
+        [
+          -0.00019998333595791924,
+          0.009997833445127592,
+          0.9999500004165552,
+          0.23059004366204694
+        ],
+        [
+          -0.019997666931118905,
+          0.9997500170794601,
+          -0.009999833345169946,
+          -0.0020546408623560086
+        ],
+        [
+          -0.9998000066633214,
+          -0.019998666856133874,
+          -2.7122748491592574e-13,
+          0.3186880847689695
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "position_error_m": 1.1610897054379673e-09,
+      "orientation_error_rad": 1.6320496371168083e-10,
+      "joint_margin_min_rad": 0.8599999873308761,
+      "native_pykdl_fk_max_difference": 0.0,
+      "source_frame": "base_link",
+      "target_frame": "r3d_tcp"
+    },
+    "identity": {
+      "solver": "trac_ik",
+      "mode": "position_only",
+      "ready": {
+        "joint_order": [
+          "joint1",
+          "joint2",
+          "joint3",
+          "joint4",
+          "joint5"
+        ],
+        "limits": [
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ]
+        ],
+        "mode": "position_only",
+        "offline_only": true,
+        "ok": true,
+        "solver": "trac_ik",
+        "urdf_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646"
+      },
+      "command_executable_sha256": "6276083589f80fce112f4186b76c97e03c6bbcb8e459a683c8797c10d24e77eb",
+      "bridge_source_model_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
+      "tcp_model_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646",
+      "srdf_sha256": "c487780630e306dd8a9618e15e5535d3197725f3a37371770f86b4463fbf23a8",
+      "loaded_libraries": {
+        "<R3D_WORK>/trac_overlay/lib/libtrac_ik.so": "f6a6b6314902d161b5547b4ee21284b609765834e67de754f3371da3108122b1"
+      },
+      "timeout_s": 0.05,
+      "max_iterations": 500,
+      "native_task_constraints": "NOT_IMPLEMENTED_IN_THIS_ADAPTER",
+      "offline_only": true,
+      "collision": "COLLISION_VALIDATION_DEFERRED"
+    }
+  },
+  {
+    "solver": "pink",
+    "mode": "full_pose",
+    "answer": {
+      "ok": true,
+      "q": [
+        0.00999749836464703,
+        -0.41999519020534215,
+        1.2299928759716994,
+        0.7607986902494454,
+        0.01999511710551855
+      ],
+      "success": true,
+      "native_code": null,
+      "native_failure": null,
+      "driver_status": "DRIVER_GEOMETRIC_CONVERGENCE",
+      "native_qp_status": "velocity returned or exception; public solve_ik does not expose QP result code",
+      "candidate_source": "PINK_INTEGRATED_CONFIGURATION",
+      "iterations": 12,
+      "wall_s": 0.002678658999684558,
+      "cpu_s": 0.0026776179999999927,
+      "native_fk": [
+        [
+          -0.00019993370941982512,
+          0.009995332416217412,
+          0.9999500254294719,
+          0.23059041144491593
+        ],
+        [
+          -0.019992785102372863,
+          0.999750139735051,
+          -0.009997331823863122,
+          -0.0020541305066496215
+        ],
+        [
+          -0.9998001043060369,
+          -0.01999378477515956,
+          -4.9220905906643964e-08,
+          0.31868854825747117
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "round_trip_wall_s": 0.003599894999751996,
+      "fk_verified_T_base_tcp": [
+        [
+          -0.00019993370941982512,
+          0.009995332416217412,
+          0.9999500254294719,
+          0.23059041144491593
+        ],
+        [
+          -0.019992785102372863,
+          0.999750139735051,
+          -0.009997331823863122,
+          -0.0020541305066496215
+        ],
+        [
+          -0.9998001043060369,
+          -0.01999378477515956,
+          -4.9220905906643964e-08,
+          0.3186885482574712
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "position_error_m": 7.805103499725182e-07,
+      "orientation_error_rad": 5.4866437876528056e-06,
+      "joint_margin_min_rad": 0.8600071240283005,
+      "native_pykdl_fk_max_difference": 5.551115123125783e-17,
+      "source_frame": "base_link",
+      "target_frame": "r3d_tcp"
+    },
+    "identity": {
+      "solver": "pink",
+      "mode": "full_pose",
+      "ready": {
+        "ok": true,
+        "urdf_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646",
+        "joint_order": [
+          "joint1",
+          "joint2",
+          "joint3",
+          "joint4",
+          "joint5"
+        ],
+        "limits": [
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ]
+        ],
+        "solver": "pink",
+        "mode": "full_pose",
+        "versions": {
+          "pin-pink": "4.4.0",
+          "pin": "3.9.0",
+          "qpsolvers": "4.13.0",
+          "quadprog": "0.1.13",
+          "numpy": "2.2.6",
+          "scipy": "1.15.3",
+          "cmeel-urdfdom": "4.0.1",
+          "cmeel-tinyxml2": "10.0.0"
+        },
+        "reduction": "full URDF fixed base; off-arm joints locked at neutral; all five original arm joints retained",
+        "dt": 0.05,
+        "dt_semantics": "NUMERICAL_INTEGRATION_ONLY_NOT_TRAINING_ACTION_INTERVAL",
+        "position_cost": 200.0,
+        "orientation_cost": 10.0,
+        "gain": 0.5,
+        "lm_damping": 1e-06,
+        "maximum_integrations": 80,
+        "qp_solver": "quadprog",
+        "native_whole_pose_termination": "NOT_PROVIDED_BY_DIFFERENTIAL_API",
+        "offline_only": true
+      },
+      "command_executable_sha256": "badbe6a9bedb0a7c3ac0effa50119a7b55c20437fb921c67f871052f5d6467b9",
+      "bridge_source_model_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
+      "tcp_model_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646",
+      "srdf_sha256": "c487780630e306dd8a9618e15e5535d3197725f3a37371770f86b4463fbf23a8",
+      "loaded_libraries": {},
+      "timeout_s": 0.05,
+      "max_iterations": 500,
+      "native_task_constraints": "NOT_IMPLEMENTED_IN_THIS_ADAPTER",
+      "offline_only": true,
+      "collision": "COLLISION_VALIDATION_DEFERRED"
+    }
+  },
+  {
+    "solver": "pink",
+    "mode": "position_only",
+    "answer": {
+      "ok": true,
+      "q": [
+        0.009980329482486392,
+        -0.4105040176904127,
+        1.2081103209203603,
+        0.783203780805599,
+        -1.9976844690546865e-05
+      ],
+      "success": true,
+      "native_code": null,
+      "native_failure": null,
+      "driver_status": "DRIVER_GEOMETRIC_CONVERGENCE",
+      "native_qp_status": "velocity returned or exception; public solve_ik does not expose QP result code",
+      "candidate_source": "PINK_INTEGRATED_CONFIGURATION",
+      "iterations": 9,
+      "wall_s": 0.0014961340002628276,
+      "cpu_s": 0.0014953629999999996,
+      "native_fk": [
+        [
+          -0.010012891804266412,
+          0.009980363826213309,
+          0.9999000621740217,
+          0.2305929957450834
+        ],
+        [
+          0.00011991311703177407,
+          0.9999501947291486,
+          -0.009979663420289215,
+          -0.0020506284702753235
+        ],
+        [
+          -0.9999498625523984,
+          1.997584310520023e-05,
+          -0.01001358988601364,
+          0.31869188092808465
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "round_trip_wall_s": 0.0018756219997158041,
+      "fk_verified_T_base_tcp": [
+        [
+          -0.010012891804266412,
+          0.009980363826213309,
+          0.9999000621740217,
+          0.2305929957450834
+        ],
+        [
+          0.00011991311703177407,
+          0.9999501947291486,
+          -0.009979663420289215,
+          -0.0020506284702753235
+        ],
+        [
+          -0.9999498625523984,
+          1.997584310520023e-05,
+          -0.01001358988601364,
+          0.31869188092808465
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "position_error_m": 6.2621020313477214e-06,
+      "orientation_error_rad": 0.022384546034693205,
+      "joint_margin_min_rad": 0.8818896790796396,
+      "native_pykdl_fk_max_difference": 0.0,
+      "source_frame": "base_link",
+      "target_frame": "r3d_tcp"
+    },
+    "identity": {
+      "solver": "pink",
+      "mode": "position_only",
+      "ready": {
+        "ok": true,
+        "urdf_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646",
+        "joint_order": [
+          "joint1",
+          "joint2",
+          "joint3",
+          "joint4",
+          "joint5"
+        ],
+        "limits": [
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ],
+          [
+            -2.09,
+            2.09
+          ]
+        ],
+        "solver": "pink",
+        "mode": "position_only",
+        "versions": {
+          "pin-pink": "4.4.0",
+          "pin": "3.9.0",
+          "qpsolvers": "4.13.0",
+          "quadprog": "0.1.13",
+          "numpy": "2.2.6",
+          "scipy": "1.15.3",
+          "cmeel-urdfdom": "4.0.1",
+          "cmeel-tinyxml2": "10.0.0"
+        },
+        "reduction": "full URDF fixed base; off-arm joints locked at neutral; all five original arm joints retained",
+        "dt": 0.05,
+        "dt_semantics": "NUMERICAL_INTEGRATION_ONLY_NOT_TRAINING_ACTION_INTERVAL",
+        "position_cost": 200.0,
+        "orientation_cost": 0.0,
+        "gain": 0.5,
+        "lm_damping": 1e-06,
+        "maximum_integrations": 80,
+        "qp_solver": "quadprog",
+        "native_whole_pose_termination": "NOT_PROVIDED_BY_DIFFERENTIAL_API",
+        "offline_only": true
+      },
+      "command_executable_sha256": "badbe6a9bedb0a7c3ac0effa50119a7b55c20437fb921c67f871052f5d6467b9",
+      "bridge_source_model_sha256": "784cff668599bbbcf68b267420ad5a103eeb9d38f10f349c9f89c2409c931ae7",
+      "tcp_model_sha256": "93edc7c51504c2e68702e33f36ecf28eddac1d0946844414095dfde05243a646",
+      "srdf_sha256": "c487780630e306dd8a9618e15e5535d3197725f3a37371770f86b4463fbf23a8",
+      "loaded_libraries": {},
+      "timeout_s": 0.05,
+      "max_iterations": 500,
+      "native_task_constraints": "NOT_IMPLEMENTED_IN_THIS_ADAPTER",
+      "offline_only": true,
+      "collision": "COLLISION_VALIDATION_DEFERRED"
+    }
+  }
+]

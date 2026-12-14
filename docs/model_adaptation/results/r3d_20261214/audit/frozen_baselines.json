@@ -1,0 +1,15 @@
+{
+  "baseline": "70355d23337f02da3ba4751cf3c62f683c0f777f",
+  "unchanged_sources": {
+    "workspace_analysis/src/workspace_analysis/robot/model.py": "eb500e87a49b961fea46ae81f17c76bd7d6d4fd4fd09f44194704ab4205dd019",
+    "workspace_analysis/src/workspace_analysis/robot/fk.py": "8c39c0753c4270d6898582ac599e321606811a37b8003f9c4b4b568b716c4277",
+    "workspace_analysis/src/workspace_analysis/retargeting/source_action.py": "1da717783bb884c2b99a524d2b6f0c71f40e116343561a60b02eec18f95051f5",
+    "workspace_analysis/src/workspace_analysis/retargeting/reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29",
+    "workspace_analysis/src/workspace_analysis/retargeting/horizon_ik.py": "89d2140e66f755747e16cbeabde2f039715ce9cb50e405e700dde56fab3a51cf",
+    "workspace_analysis/src/workspace_analysis/retargeting/stage_ik.py": "af24927ca1f6dc84c4204438477d714ada810ffe1ed34ccd0a923b9209ce3810",
+    "workspace_analysis/src/workspace_analysis/retargeting/stage_constraints.py": "bfaf1826f4308d4beb5a70e09c80b6f0e601253de31cd0d8f5ded34d15cc8ec2",
+    "workspace_analysis/src/workspace_analysis/retargeting/task_constraints.py": "6537e812fe4c7c46bc9ef268580f3f0c13e2d7a11c523f0e409198106eccea77",
+    "workspace_analysis/config/r3c_stages.json": "ddad70de8331621bd426dc523f56a1e64bd51c156ccb94d6d0c91f020d488a84",
+    "workspace_analysis/config/r3b_replay.json": "ec12cb0a8fd8374fc50e67d51354a400702b651e0d45674269ae7d82ad9a153f"
+  }
+}

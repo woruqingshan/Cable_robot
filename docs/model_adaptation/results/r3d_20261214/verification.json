@@ -1,0 +1,116 @@
+{
+  "experiment_sha256": "def344bc9067b212af5d89d7ebb16171fa6711758f7532131fa14d033eefb74a",
+  "independently_rechecked_poses": 1500,
+  "maximum_stored_pose_residual_difference": 0.0,
+  "maximum_native_pykdl_fk_difference": 2.220446049250313e-16,
+  "verified_witness_poses": 40,
+  "genuine_action_values_preserved": true,
+  "planar_invariant_64_fk_max_cross_m": 2.7755575615628914e-17,
+  "feasibility_bounds": {
+    "front_axial_known_fk": {
+      "status": "NECESSARY_BOUND_DOES_NOT_EXCLUDE",
+      "model_sha256": "dce7b6bfa9da4ea403e63206dcf3356969dfbf6b27f9193e3cfe83f28a4dc587",
+      "shoulder_base_m": [
+        0.0251328065010765,
+        0.0,
+        0.0774026880954513
+      ],
+      "target_radial_distance_m": 0.20694394423417156,
+      "horizontal_axis_vs_position_plane_rad": 0.0,
+      "position_budget_m": 0.005,
+      "max_plane_change_rad": 0.024163483562014382,
+      "axis_error_lower_bound_rad": 0.0,
+      "axis_acceptance_rad": 0.1,
+      "formula": "lower=max(0, asin(abs(sin(axis_azimuth-position_azimuth)))-asin(position_budget/radius))",
+      "proof_scope": "All arm translations after joint1 are axial; joints2-4 rotate about Y; joint5 is Z-roll; axial tool preserves the vertical radial plane. Position within 5mm can change that plane azimuth by at most asin(5mm/r). No collision or physical calibration claim."
+    },
+    "front_local_yaw_known_fk": {
+      "status": "NECESSARY_BOUND_DOES_NOT_EXCLUDE",
+      "model_sha256": "dce7b6bfa9da4ea403e63206dcf3356969dfbf6b27f9193e3cfe83f28a4dc587",
+      "shoulder_base_m": [
+        0.0251328065010765,
+        0.0,
+        0.0774026880954513
+      ],
+      "target_radial_distance_m": 0.20694394423417142,
+      "horizontal_axis_vs_position_plane_rad": 3.114199056269973e-08,
+      "position_budget_m": 0.005,
+      "max_plane_change_rad": 0.0241634835620144,
+      "axis_error_lower_bound_rad": 0.0,
+      "axis_acceptance_rad": 0.1,
+      "formula": "lower=max(0, asin(abs(sin(axis_azimuth-position_azimuth)))-asin(position_budget/radius))",
+      "proof_scope": "All arm translations after joint1 are axial; joints2-4 rotate about Y; joint5 is Z-roll; axial tool preserves the vertical radial plane. Position within 5mm can change that plane azimuth by at most asin(5mm/r). No collision or physical calibration claim."
+    },
+    "front_axial_known_fk_alternative_q0": {
+      "status": "NECESSARY_BOUND_DOES_NOT_EXCLUDE",
+      "model_sha256": "dce7b6bfa9da4ea403e63206dcf3356969dfbf6b27f9193e3cfe83f28a4dc587",
+      "shoulder_base_m": [
+        0.0251328065010765,
+        0.0,
+        0.0774026880954513
+      ],
+      "target_radial_distance_m": 0.20694394423417156,
+      "horizontal_axis_vs_position_plane_rad": 0.0,
+      "position_budget_m": 0.005,
+      "max_plane_change_rad": 0.024163483562014382,
+      "axis_error_lower_bound_rad": 0.0,
+      "axis_acceptance_rad": 0.1,
+      "formula": "lower=max(0, asin(abs(sin(axis_azimuth-position_azimuth)))-asin(position_budget/radius))",
+      "proof_scope": "All arm translations after joint1 are axial; joints2-4 rotate about Y; joint5 is Z-roll; axial tool preserves the vertical radial plane. Position within 5mm can change that plane azimuth by at most asin(5mm/r). No collision or physical calibration claim."
+    },
+    "front_free_approach_known_fk": {
+      "status": "NECESSARY_BOUND_DOES_NOT_EXCLUDE",
+      "model_sha256": "dce7b6bfa9da4ea403e63206dcf3356969dfbf6b27f9193e3cfe83f28a4dc587",
+      "shoulder_base_m": [
+        0.0251328065010765,
+        0.0,
+        0.0774026880954513
+      ],
+      "target_radial_distance_m": 0.20694394423417156,
+      "horizontal_axis_vs_position_plane_rad": 0.0,
+      "position_budget_m": 0.005,
+      "max_plane_change_rad": 0.024163483562014382,
+      "axis_error_lower_bound_rad": 0.0,
+      "axis_acceptance_rad": 0.1,
+      "formula": "lower=max(0, asin(abs(sin(axis_azimuth-position_azimuth)))-asin(position_budget/radius))",
+      "proof_scope": "All arm translations after joint1 are axial; joints2-4 rotate about Y; joint5 is Z-roll; axial tool preserves the vertical radial plane. Position within 5mm can change that plane azimuth by at most asin(5mm/r). No collision or physical calibration claim."
+    },
+    "front_axis_perturbation": {
+      "status": "PROVEN_INCOMPATIBLE_ALIGNMENT_IN_NOMINAL_MODEL",
+      "model_sha256": "dce7b6bfa9da4ea403e63206dcf3356969dfbf6b27f9193e3cfe83f28a4dc587",
+      "shoulder_base_m": [
+        0.0251328065010765,
+        0.0,
+        0.0774026880954513
+      ],
+      "target_radial_distance_m": 0.2069440905437568,
+      "horizontal_axis_vs_position_plane_rad": 0.175,
+      "position_budget_m": 0.005,
+      "max_plane_change_rad": 0.024163466475092623,
+      "axis_error_lower_bound_rad": 0.15083653352490736,
+      "axis_acceptance_rad": 0.1,
+      "formula": "lower=max(0, asin(abs(sin(axis_azimuth-position_azimuth)))-asin(position_budget/radius))",
+      "proof_scope": "All arm translations after joint1 are axial; joints2-4 rotate about Y; joint5 is Z-roll; axial tool preserves the vertical radial plane. Position within 5mm can change that plane azimuth by at most asin(5mm/r). No collision or physical calibration claim."
+    },
+    "front_roll_constraint_conflict": {
+      "status": "NECESSARY_BOUND_DOES_NOT_EXCLUDE",
+      "model_sha256": "dce7b6bfa9da4ea403e63206dcf3356969dfbf6b27f9193e3cfe83f28a4dc587",
+      "shoulder_base_m": [
+        0.0251328065010765,
+        0.0,
+        0.0774026880954513
+      ],
+      "target_radial_distance_m": 0.2069440905437568,
+      "horizontal_axis_vs_position_plane_rad": 0.0,
+      "position_budget_m": 0.005,
+      "max_plane_change_rad": 0.024163466475092623,
+      "axis_error_lower_bound_rad": 0.0,
+      "axis_acceptance_rad": 0.1,
+      "formula": "lower=max(0, asin(abs(sin(axis_azimuth-position_azimuth)))-asin(position_budget/radius))",
+      "proof_scope": "All arm translations after joint1 are axial; joints2-4 rotate about Y; joint5 is Z-roll; axial tool preserves the vertical radial plane. Position within 5mm can change that plane azimuth by at most asin(5mm/r). No collision or physical calibration claim."
+    }
+  },
+  "interpretation": "Native NO_IK_SOLUTION alone is not proof; only the guarded geometric bound establishes this one nominal-model incompatibility.",
+  "collision": "COLLISION_VALIDATION_DEFERRED",
+  "physical_motion": "PHYSICAL_MOTION_NOT_RUN"
+}

@@ -1,7 +1,21 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
-> 更新：2026-12-13｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
+> 更新：2026-12-14｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
+
+## 当前增量：R3-D v2 开源优先 IK 与动作适配验证（2026-12-14）
+
+起点本地及fresh-fetch GitHub均为干净70355d23337f02da3ba4751cf3c62f683c0f777f。按用户最新约定仅本地commit，push由用户执行；AutoDL/JetRover不参与本轮，不宣称它们已同步。
+
+`SOFTWARE_PASS / REAL_VENDOR_MODEL_SOFTWARE_PASS / PHYSICAL_MOTION_NOT_RUN`：实际接入官方MoveIt KDL2.5.9插件、独立编译TRAC-IK2.2.0官方API、隔离Pink4.4.0/Pinocchio3.9.0差分IK。109项定向回归通过（旧96+新13），独立复核1500位姿，原生/PyKDL最大矩阵差2.22e-16；源码/模型/原始动作哈希保留。
+
+小范围正前方场景：4个FK见证正控制、2个局部扰动、8个真实保存动作配置×9方法=126标准记录，另24多seed/预算诊断单列。所有方法正控制严格/任务4/4。KDL Full十步native CPU均值约0.500ms，含IPC/每步FK的adapter wall约7.49ms；R3 Horizon API CPU约334ms、Stage约2383ms。统计仅4例、调用边界不同，不是普遍速度排名或实时保证。建议未来普通Full-Pose IK优先MoveIt KDL；本轮未替换原默认链路，原R2/R3数值实现继续冻结。
+
+几何归因：在当前轴向合成TCP及模型结构下，固定位置yaw偏转0.175rad的Alignment要求即使允许5mm位置误差，轴误差下界仍约0.15084rad>0.10，名义模型下不兼容。位置与朝向一起由FK构造的局部非零yaw则可行；不能泛称只有yaw=0能操作。真实保存VLA严格/任务仍0/8，多个Position-only方法位置8/8，q0/Source EE状态和真实坐标标定缺失，不能评价为真实RJ45或VLA理解成功。
+
+`COLLISION_VALIDATION_DEFERRED`：保留原MoveIt/FCL诊断与未决装配重叠，不豁免新pair。工具/port仍SYNTHETIC_UNCALIBRATED；实体执行、Gazebo闭环、GPU推理未运行。两组九方法RViz实际回放及进程清理通过。TRAC原有2.0.1 overlay不改，Pink依赖冲突仅在独立venv修复；MTC Humble只审计。来源/License/API统一记录，常规IK/最小二乘/正则和stage编排不称为原创算法。
+
+详见[R3-D报告、选型与复现](model_adaptation/12_R3D_OpenSource_Retargeting_Validation.md)、[原始数值/图像与双哈希](model_adaptation/results/r3d_20261214/manifest.json)。下一步保留VLA合同/帧适配、任务必要约束和独立验收，基础IK优先上游；标定与碰撞可信前不推进实体RJ45验收。
 
 ## 当前增量：R3-C 碰撞子集审核与阶段条件化重定向（2026-12-13）
 

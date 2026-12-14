@@ -2918,6 +2918,15 @@
     "test_r3c_stage.py::test_native_fixed_acm_keeps_all_environment_and_moving_contacts": {"level": "integration", "requires": ["model", "native"], "artifacts": []},
     "test_r3c_stage.py::test_native_environment_interpolation_and_nonadjacent_self_counterexamples": {"level": "integration", "requires": ["native"], "artifacts": []},
     "test_r3c_stage.py::test_native_folded_vendor_nonadjacent_collision_stays_blocking": {"level":"integration","requires":["model","native"],"artifacts":[]},
-    "test_r3c_stage.py::test_relaxation_ablation_keeps_residual_scale_fixed": {"level":"core","requires":[],"artifacts":[]}
+    "test_r3c_stage.py::test_relaxation_ablation_keeps_residual_scale_fixed": {"level":"core","requires":[],"artifacts":[]},
+    "test_r3d_upstream.py::test_request_identity_frames_limits_and_counterfactual_provenance": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3d_upstream.py::test_unsupported_native_task_mode_is_rejected_before_process_start": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3d_upstream.py::test_native_failure_does_not_become_geometric_success": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3d_upstream.py::test_position_only_success_does_not_imply_task_or_pose_success": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3d_upstream.py::test_independent_fk_mismatch_fails_closed": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3d_upstream.py::test_tcp_attachment_does_not_mutate_original_urdf": {"level": "core", "requires": [], "artifacts": []},
+    "test_r3d_upstream.py::test_actual_upstream_known_fk_and_nonidentity_tcp": {"level": "integration", "requires": ["model"], "artifacts": []},
+    "test_r3d_upstream.py::test_actual_native_position_only_and_bad_input_recovery": {"level": "integration", "requires": ["model"], "artifacts": []},
+    "test_r3d_upstream.py::test_guarded_planar_bound_identifies_one_nominal_incompatibility": {"level": "integration", "requires": ["model"], "artifacts": []}
   }
 }
