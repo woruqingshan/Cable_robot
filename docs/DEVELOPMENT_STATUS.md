@@ -2,6 +2,12 @@
 
 ## Current Snapshot
 
+- 2026-12-15 · `feat/real-operation-pipeline` · Phase 1.1 · **PASS_WITH_LIMITATIONS**。[代码与报告](real_operation/PHASE1_LONG_TRAJECTORY_20261215.md) · [实测版本及数据摘要](real_operation/experiments/phase1_long_20261215/summary.json) · [分支提交](https://github.com/woruqingshan/Cable_robot/commits/feat/real-operation-pipeline)。实验基线 f37ad4c 加摘要中的工作树。定向回归 25 通过。
+- 增强厂商驱动下 T2 往返 4/4 段、T3 原始 π₀.₅-LIBERO 样本 40 全 10/10 步真机完成。名义 FK 稳定点累计 55.70 / 89.49 mm。14 段均从实测状态重算并经离线复核。五轴关节达标 3/4、3/10，当步名义位姿达标 4/4、4/10。
+- T3 前六步有稳定残差，最终相对同起点理想 R2 目标偏差 39.56 mm、0.1978 rad。优先检查 J3 跟踪、累计偏差与偶发无效读数。碰撞、物理 TCP 和真实 RJ45 均未验收。增强服务是本次开机临时状态，下次重新核验。旧预演不授予运动权限。
+
+## 历史快照 · Phase 1 初次动作测试（2026-12-15）
+
 - 2026-12-15 · `feat/real-operation-pipeline` · Phase 1 动作适配真机验证。已核验发布的[实验与代码 72c915ca30cae72cbf4c6c931a6fcd90053f9974](https://github.com/woruqingshan/Cable_robot/commit/72c915ca30cae72cbf4c6c931a6fcd90053f9974) · [分支最新提交](https://github.com/woruqingshan/Cable_robot/commits/feat/real-operation-pipeline)。实测基线 `5efe675ac4e571a085e1cf0c644dc2c9d13db116` 加本轮车端源码，实际加载文件 SHA256 见[摘要](real_operation/experiments/phase1_20261215/summary.json)。原厂驱动未替换。
 - 已恢复历史 41 组，严格重放 6/41。六条筛选样本在本次初态下原 R2 浮点 6/6、量化 5/6，冻结参考 Horizon 2/6。完成关节映射与批次反馈门控，18 项定向测试通过。
 - T2-A 实测 ID1 由 503 到 510，目标 516，超过 4 Pulse 到位阈值，超时请求停止。T2-B、T3 仅预演，实体 NOT_RUN。下一步现场复核偏差和方向，在重新确认的包络内恢复跟踪验证，再执行多点 IK 及真实 VLA 短前缀。

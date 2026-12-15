@@ -81,38 +81,77 @@ def test_single_segment_stops_on_read_failure(rig):
     assert calls==[{1:514},"stop"]
 
 
-def test_batch_envelope_and_ik_roundtrip(rig):
-    from deployment.local.phase1_batch import Batch, profile
-    env=profile()
-    start=np.array(env["initial_pulse"])
-    batch=Batch(*rig,env,start,None)
-    first=batch.prepare("T2-A",start)[0]
-    p=np.r_[first["pulse"],start[5]]
-    rows=batch.prepare("T2-B",p)
-    assert len(rows)==3 and rows[0]["pulse"][0]<p[0]
-    assert all(r["rounded_error"][0]<=.005 and r["rounded_error"][1]<=.1 for r in rows)
-    with pytest.raises(ValueError):
-        batch.validate(np.array([502,764,7,219,498,505]))
-    with pytest.raises(ValueError):
-        batch.validate(np.array([502,738,56,228,498,505]))
+from deployment.local.phase1_trajectory import Trajectory, classify, review_path
+
+
+def test_long_fk_ik_and_workspace(rig):
+    tr=Trajectory(*rig,22)
+    start=np.array([510,764,14,219,498,505])
+    witness=tr.a.decode([start[:5]+[x,0,0,0,0] for x in [38,76,38,0]])
+    trial=tr.preview(start,witness=witness)
+    assert trial["strict_quantized_prefix"]==4 and trial["travel_pulse"][0]>140
+    assert .05<trial["length_m"]<.1 and trial["net_m"]<.005
+    region=dict(arm_pulse=[[465,610],[675,855],[6,180],[100,250],[460,560]],
+                xyz_mm=[[30,170],[-35,65],[140,280]])
+    for r in trial["steps"]:
+        review_path(tr,np.array(r["start"]),r["pulse"],region)
+    region["arm_pulse"][0][1]=520
+    with pytest.raises(ValueError,match="outside reviewed joints"):
+        review_path(tr,start,trial["steps"][0]["pulse"],region)
+
+
+@pytest.mark.parametrize("end,err,status",[
+    (515,.002,"JOINT_REACHED"),(510,.002663,"TASK_SPACE_ACCEPTED"),
+    (510,.007,"STABLE_WITH_RESIDUAL"),(503,.004,"FAILED"),(511,.013,"FAILED")])
+def test_measured_verdict(end,err,status):
+    start=np.array([503,764,14,219,498,505])
+    p=start.copy()
+    p[0]=end
+    result=classify(start[:5]+[13,0,0,0,0],p,start,[err,.02548])
+    assert result["state"]==status
+    assert result["joint_reached"]==(status=="JOINT_REACHED")
 
 
 def test_batch_stop_and_gate(rig):
-    from deployment.local.phase1_batch import Batch, profile
-    env=profile()
-    start=np.array(env["initial_pulse"])
-    batch=Batch(*rig,env,start,None)
-    row=batch.prepare("T2-A",start)[0]
+    tr=Trajectory(*rig,22)
+    start=np.array([510,764,14,219,498,505])
+    row=tr.solve(start,tr.fk(start+[38,0,0,0,0,0]))
     calls=[]
     arm=SimpleNamespace(move_joint=lambda p,d:calls.append(p),stop_arm=lambda:calls.append("stop"))
     def run():
-        return execute_segment(arm,rig[0],row,batch.bounds,start,time.monotonic_ns(),
+        return execute_segment(arm,rig[0],row,np.array([[0,1000]]*5),start,time.monotonic_ns(),
             lambda prev:(start-[5,0,0,0,0,0],time.monotonic_ns()),lambda:None,
-            lambda *x,**kw:None,envelope=env,validate_actual=batch.validate)
+            lambda *x,**kw:None,rate=22,validate_actual=lambda p:None,assess=lambda p:None)
     with pytest.raises(ValueError,match="reverse motion"):
         run()
-    assert calls==[{1:516},"stop"]
-    row["duration_s"]=2
-    with pytest.raises(ValueError,match="speed"):
+    assert len(calls)==2 and calls[-1]=="stop" and 10 not in calls[0]
+    row["duration_s"]=.1
+    with pytest.raises(ValueError,match="timing"):
         run()
     assert len(calls)==2
+
+
+def test_driver_identity_pairs():
+    from deployment.local.phase1_supervised import driver_profile, STOCK, ENHANCED
+    entry="lib/ros_robot_controller/ros_robot_controller"
+    env=dict(IDC_VENDOR_FEEDBACK_ENABLED="1",IDC_VENDOR_FEEDBACK_HZ="10",
+             IDC_VENDOR_FEEDBACK_TIMEOUT_S="0.1")
+    full="idc-vendor-feedback-full-20261208.service"
+    assert driver_profile(full,ENHANCED/entry,env)[0]==ENHANCED
+    assert driver_profile("start_app_node.service",STOCK/entry,{})[0]==STOCK
+    for unit,root,settings in [(full,STOCK,env),("start_app_node.service",ENHANCED,env),
+                               (full,ENHANCED,{}),("other.service",ENHANCED,env),
+                               (full,ENHANCED,dict(env,IDC_VENDOR_FEEDBACK_READ_ONLY_TRIAL="1"))]:
+        with pytest.raises(ValueError):
+            driver_profile(unit,root/entry,settings)
+
+
+def test_reanchor_uses_measured_fk(rig):
+    from workspace_analysis.retargeting.source_action import interpret_step
+    tr=Trajectory(*rig,22)
+    delta=interpret_step([.01,.01,.02,.01,0,0,1])
+    planned=np.array([540,764,14,219,498,505])
+    actual=planned-[6,0,0,0,0,0]
+    g=tr.vla_goal(actual,delta,None)
+    np.testing.assert_allclose(g[:3,3],tr.fk(actual)[:3,3]+delta.translation_source_base_m)
+    assert not np.allclose(g,tr.vla_goal(planned,delta,None))

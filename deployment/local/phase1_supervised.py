@@ -35,14 +35,53 @@ def digest(obj):
     return sha256(json.dumps(obj,sort_keys=True,allow_nan=False).encode()).hexdigest()
 
 
+STOCK = Path("/home/ubuntu/ros2_ws/install/ros_robot_controller")
+ENHANCED = Path("/home/ubuntu/zsy_projects/runtime/vendor_feedback_candidate_task02_readonly/install/ros_robot_controller")
+ENHANCED_HASHES = {
+    "ros_robot_controller_node.py": "9cc19d0e640fabdcc92b63a559a01f119d949b2a687f2eafeacc0c0cc088412a",
+    "ros_robot_controller_sdk.py": "38bf1cc16f504a5e26d0ec0207acf11781c238a82a0f27987f30f6b30aab1810",
+    "vendor_feedback.py": "e1daef9a9ea7cdd49a2847822ddc82936127c5bd0e8c50cb9870e34b538fa175",
+}
+
+
+def driver_profile(unit, entry, env):
+    if unit == "start_app_node.service":
+        root = STOCK
+        hashes = {"ros_robot_controller_node.py": DRIVER,
+                  "ros_robot_controller_sdk.py": "c4dd48f3176a5dce1e8331846691ce995c0b3c2f79341cfc6c9e89dce1418a89"}
+    else:
+        require(unit.startswith("idc-vendor-feedback-full-") and unit.endswith(".service"),
+                "unexpected RRC service")
+        root, hashes = ENHANCED, ENHANCED_HASHES
+        require(env.get("IDC_VENDOR_FEEDBACK_ENABLED") == "1" and
+                env.get("IDC_VENDOR_FEEDBACK_READ_ONLY_TRIAL", "0") == "0" and
+                float(env.get("IDC_VENDOR_FEEDBACK_HZ", 0)) == 10 and
+                float(env.get("IDC_VENDOR_FEEDBACK_TIMEOUT_S", 0)) == .1,
+                "unexpected feedback mode")
+    require(Path(entry) == root/"lib/ros_robot_controller/ros_robot_controller", "unexpected RRC entry")
+    return root, hashes
+
+
 def owner():
+    from ros_robot_controller import ros_robot_controller_node
     pid, = subprocess.check_output(["sudo","-n","fuser","/dev/rrc"],timeout=2,
                                    stderr=subprocess.DEVNULL,text=True).split()
     proc = Path("/proc") / str(int(pid))
-    require("start_app_node.service" in (proc/"cgroup").read_text()
-            and b"/ros_robot_controller/lib/ros_robot_controller/ros_robot_controller\x00"
-            in (proc/"cmdline").read_bytes(), "unexpected RRC owner")
-    return [pid, (proc/"stat").read_text().split()[21], os.path.realpath("/dev/rrc")]
+    unit, = {line.split("/")[-1] for line in (proc/"cgroup").read_text().splitlines()
+             if line.endswith(".service")}
+    entry = (proc/"cmdline").read_bytes().split(b"\0")[1].decode()
+    env = dict(item.split("=",1) for item in (proc/"environ").read_text().split("\0")
+               if item.startswith(("IDC_VENDOR_", "PYTHONPATH=")))
+    root, hashes = driver_profile(unit, entry, env)
+    folders = [Path(d)/"ros_robot_controller" for d in env["PYTHONPATH"].split(":") if d]
+    package = next((d for d in folders if (d/"ros_robot_controller_node.py").is_file()), None)
+    require(package is not None and package.resolve() == Path(ros_robot_controller_node.__file__).resolve().parent,
+            "driver overlay mismatch")
+    if root == ENHANCED:
+        require(root in package.resolve().parents, "unexpected enhanced overlay")
+    require(all(sha256((package/name).read_bytes()).hexdigest()==value for name,value in hashes.items()),
+            "driver identity mismatch")
+    return [pid, (proc/"stat").read_text().split()[21], os.path.realpath("/dev/rrc"), unit, hashes]
 
 
 def position(sample, now, previous=0):
@@ -134,46 +173,50 @@ def collect(node,client,log):
     return rows[-1],last
 
 
-def active_graph(node):
+def active_graph(node, *, observe_bus=False):
     for topic,name in [(TOPIC,"controller_manager"),(BUS+"set_state","ros_robot_controller"),
                        (BUS+"set_position","ros_robot_controller")]:
         subs=node.get_subscriptions_info_by_topic(topic)
         names=sorted((s.node_namespace,s.node_name) for s in subs)
         expected=[("/",name)]
-        if topic==TOPIC:
+        if topic==TOPIC or (observe_bus and topic==BUS+'set_position'):
             expected.append((node.get_namespace(),node.get_name()))
         require(names==sorted(expected),f"unexpected subscription: {topic} {names}")
     require([x.node_name for x in node.get_publishers_info_by_topic(BUS+"set_position")]==["servo_manager"],
             "unexpected bus publisher")
 
 
-def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, check, log, *, envelope=None, validate_actual=None):
+def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, check, log, *, validate_actual=None, assess=None, rate=None):
     target=adapter.encode([plan_data["target_rad"]],names=NAMES,units="absolute_rad",
         model_sha=plan_data["urdf"],local=bounds)[0]
     require(target.tolist()==plan_data["pulse"],"target mismatch")
     expected=np.array(plan_data["start"])
     require(np.max(abs(start-expected))<=2,"start changed; repeat dry-run")
     delta=target-start[:5]
-    if envelope is None:
-        require(np.max(abs(delta))<=12 and sum(abs(delta))<=24,"step bound")
-    else:
-        require(max(abs(delta))<=envelope["max_step"] and sum(abs(delta))<=envelope["max_total"],"step bound")
-        require(validate_actual is not None,"feedback guard missing")
-        validate_actual(start)
-        lo,hi=envelope["duration_s"]
-        require(lo<=plan_data["duration_s"]<=hi and
-                max(abs(delta))<=plan_data["duration_s"]*envelope["rate"]+1e-8,"batch speed")
-
-    changed={i+1:int(v) for i,v in enumerate(target) if v!=expected[i]}
-    require(changed and all(1<=i<=5 for i in changed),"arm only")
     duration=plan_data["duration_s"]
+    require(np.isfinite(duration) and .02<=duration<=30,"vendor duration")
+    if assess is not None:
+        require(validate_actual is not None and rate and np.isfinite(rate)
+                and max(abs(delta))<=duration*rate+1e-8,"invalid runtime timing or workspace")
+        validate_actual(start)
+    changed={i+1:int(v) for i,v in enumerate(target) if v!=expected[i]}
+    require(all(1<=i<=5 for i in changed),"arm only")
+    if not changed:
+        require(assess is not None,"unchanged historical target")
+        check()
+        require(0<=time.monotonic_ns()-previous<=300_000_000,"stale start")
+        verdict=assess(start)
+        require(verdict["state"]!="FAILED","invalid stationary target")
+        log("stationary",actual=start.tolist(),**verdict)
+        return start,previous
     check()
     require(0<=time.monotonic_ns()-previous<=300_000_000,"stale start")
     log("dispatch_intent",command=changed,duration=duration,measured_start=start.tolist())
     try:
+        before=time.monotonic_ns()
         arm.move_joint(changed,duration)
         sent=time.monotonic_ns()
-        log("published",sent_ns=sent)
+        log("published",sent_ns=sent,before_ns=before)
         settled=[]
         while time.monotonic_ns()-sent < (duration+2)*1e9:
             check()
@@ -194,7 +237,13 @@ def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, chec
             require(end-sent < (duration+2)*1e9,"timeout")
             if end-sent >= duration*1e9:
                 settled.append(p)
-                if arrived(settled,target,start):
+                if assess is not None:
+                    if len(settled)>=4 and stable(settled):
+                        verdict=assess(p)
+                        log("settled",actual=p.tolist(),**verdict)
+                        require(verdict["state"]!="FAILED","tracking deviation or no response")
+                        return p,end
+                elif arrived(settled,target,start):
                     log("reached",actual=p.tolist(),settled_samples=len(settled))
                     return p,end
             time.sleep(.08)
@@ -209,7 +258,6 @@ def main():
     import rclpy
     from rclpy.signals import SignalHandlerOptions
     from ros_robot_controller_msgs.srv import GetBusServoState
-    from ros_robot_controller import ros_robot_controller_node
     from servo_controller_msgs.msg import ServosPosition
     parser=argparse.ArgumentParser()
     parser.add_argument("--test",required=True,choices=["T2-A","T2-B","T3"])
@@ -227,7 +275,6 @@ def main():
     model=load_model("workspace_analysis/config/workspace.yaml")
     adapter=ArmMap(model,CONFIG_FILE,json.loads((args.data/"limits.json").read_text()))
     ik=ReferencePoseIK(model)
-    require(sha256(Path(ros_robot_controller_node.__file__).read_bytes()).hexdigest()==DRIVER,"driver identity")
     action=None
     if args.test=="T3":
         from deployment.local.phase1_replay import recover

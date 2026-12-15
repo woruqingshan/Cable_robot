@@ -5,6 +5,14 @@
 > 更新：2026-12-14｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
+## Phase 1.1 车端环境（2026-12-15）
+
+已有 Humble、原厂工作空间及下节 Python 路径，另加入 vla_server/src。用[增强反馈候选](real_operation/VENDOR_FEEDBACK_INTEGRATION.md)时还须在原厂环境之后加载候选 install/local_setup.bash，匹配实际 RRC 的 Python 模块。沿用已安装的三文件候选，未重建。临时完整 unit 使用 idc-vendor-feedback-full- 前缀、Restart=no、--collect、增强反馈 10 Hz、超时 0.1 s。启动包含 init_pose，须独立现场批准。切换先停当前服务、确认串口空闲，禁止双驱动。结束或回滚时仅停止经核验的实际临时服务，重查串口，恢复完整原厂启动前重新确认。重启后核验 USB、启动会话、实际进程、订阅者、反馈有效性与设备限位。
+
+P1、LONG 分别指车端实验根目录下 phase1_20261215、phase1_long_20261215。HIST_RUN 指 12 月 8 日 R1.7-Live 原始 run。仓库根下用 `python3 -m deployment.local.phase1_batch --data "$P1" --out "<新预演目录>" --request "<运行请求文件>"` 仅预演。请求字段见[本批摘要](real_operation/experiments/phase1_long_20261215/summary.json)的 request。经现场审核后同一入口使用全新输出目录和 --review 指向当前 plan.json，核对批次摘要并交互确认。撤销可用 Ctrl-C 或创建 $P1/STOP，软件停止依赖控制链路。不得沿用历史授权或自动回位。
+
+若完整服务 active 但无 Topic，先核验 RRC 子进程和内核 USB 日志。DTR Errno 110 在创建反馈线程前发生，和执行器身份检查分开诊断。本次现场关机充电重启后恢复，根因未定。反馈偶发无效时保留失败证据，禁止以缓存代替。[报告与复核](real_operation/PHASE1_LONG_TRAJECTORY_20261215.md)。
+
 ## Phase 1 车端复现（2026-12-15）
 
 使用现有 Humble、原厂 ros2_ws 和项目 Python 路径，另将 workspace_analysis/experiments 加入 PYTHONPATH。运行目录为车端仓库根，HIST_RUN 指向原始 R1.7-Live 数据。只读预演、真实反馈来源、STOP 和实测版本见[本轮报告](real_operation/PHASE1_ACTION_EXECUTION_20261215.md)。原厂 get_state 服务首次发现可能较慢，先预热并逐路检查设备限位。位置订阅者含本程序自身监听器，核对节点身份和数量，STOP 订阅者为原厂 RRC。执行器未常驻，无新开机配置。重启后重新核验 RRC 唯一持有者及 init_pose 风险，旧预演或批准不能复用。

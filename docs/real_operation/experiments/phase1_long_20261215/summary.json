@@ -1,0 +1,188 @@
+{
+  "git": "f37ad4c4299bbe95929795d1a7eaec6b01f9b636",
+  "source": {
+    "phase1_replay.py": "3a26cb3cc10818ae0be72f450358c1aed59cd8c107b54e9626cf04cf586e4c67",
+    "phase1_batch.py": "5e62ae9f4184ba462cfbb6dafd60d6463569b1400492b259948fd8f75b0731d6",
+    "phase1_supervised.py": "f8838941d2dc6cd520d4ee4fe6de33f18adc32cb1bddd3dd64a52812b6857baf",
+    "phase1_adapter.py": "74ccb46d4f64cb8b75fab12d1f95920589a89cd262c8d81fc2c32555d9b75a62",
+    "phase1_trajectory.py": "1cbcbcacedad7676bd4b074de1100bdd862e834a5b662dda773063bf939587d5"
+  },
+  "actions": "f5cf97ef624b8c567ad662dbfb71e4e0f3634ab674cd5ea5596401e70425e580",
+  "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+  "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+  "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+  "driver": {
+    "ros_robot_controller_node.py": "9cc19d0e640fabdcc92b63a559a01f119d949b2a687f2eafeacc0c0cc088412a",
+    "ros_robot_controller_sdk.py": "38bf1cc16f504a5e26d0ec0207acf11781c238a82a0f27987f30f6b30aab1810",
+    "vendor_feedback.py": "e1daef9a9ea7cdd49a2847822ddc82936127c5bd0e8c50cb9870e34b538fa175"
+  },
+  "plan_sha": "84b60e935cccabe625517640631629b172598c36bc421447be221d3bc57f7889",
+  "events_sha": "e6d7455b49b5b26e09f1ecd2771426ad6992ecd2bf862418391fc22af1bddd40",
+  "preview_initial": [
+    503,
+    764,
+    13,
+    219,
+    498,
+    505
+  ],
+  "request": {
+    "rate": 22,
+    "offsets": [
+      38,
+      76,
+      38,
+      0
+    ],
+    "sequence": 40,
+    "region": {
+      "arm_pulse": [
+        [
+          465,
+          610
+        ],
+        [
+          675,
+          855
+        ],
+        [
+          6,
+          180
+        ],
+        [
+          100,
+          250
+        ],
+        [
+          460,
+          560
+        ]
+      ],
+      "xyz_mm": [
+        [
+          30,
+          170
+        ],
+        [
+          -35,
+          65
+        ],
+        [
+          140,
+          280
+        ]
+      ]
+    }
+  },
+  "stages": {
+    "T2": {
+      "completed": 4,
+      "joint": 3,
+      "task": 4,
+      "tracking_frames": 75,
+      "elapsed_s": 8.538000564,
+      "length_m": 0.05570470935065852,
+      "net_m": 0.001965995919604515,
+      "echo_ms_min_median_max": [
+        2.274551,
+        2.388503,
+        2.857972
+      ],
+      "forwarded_ms_min_median_max": [
+        2.791701,
+        2.9808525,
+        3.571826
+      ],
+      "cache_ms_min_median_max": [
+        9.347132,
+        15.9908645,
+        18.258296
+      ],
+      "response_ms_min_median_max": [
+        31.389028,
+        536.9234225,
+        706.168868
+      ],
+      "publish_duration_ms_min_median_max": [
+        0.456862,
+        0.4606705,
+        0.574173
+      ],
+      "max_error_m_rad": [
+        0.004016239219500683,
+        0.035977836485410676
+      ],
+      "mean_error_m_rad": [
+        0.0025419781064804194,
+        0.024382164586105353
+      ],
+      "first_non_joint_step": 2,
+      "first_non_task_step": null,
+      "first_aborted_step": null,
+      "actual_start_to_end_mm": [
+        -0.009179640107104259,
+        1.7379728796613318,
+        -0.9189700537399481
+      ]
+    },
+    "T3": {
+      "completed": 10,
+      "joint": 3,
+      "task": 4,
+      "tracking_frames": 136,
+      "elapsed_s": 15.606293073000003,
+      "length_m": 0.08948714430753185,
+      "net_m": 0.06757983874294189,
+      "echo_ms_min_median_max": [
+        2.387063,
+        2.779845,
+        4.428718
+      ],
+      "forwarded_ms_min_median_max": [
+        2.979764,
+        3.990512,
+        5.002412
+      ],
+      "cache_ms_min_median_max": [
+        4.744301,
+        11.9947525,
+        23.495491
+      ],
+      "response_ms_min_median_max": [
+        136.61607,
+        427.80142049999995,
+        707.971549
+      ],
+      "publish_duration_ms_min_median_max": [
+        0.453566,
+        0.515934,
+        0.875261
+      ],
+      "max_error_m_rad": [
+        0.006861072597519494,
+        0.029809273274964892
+      ],
+      "mean_error_m_rad": [
+        0.005085073487103532,
+        0.017060980027538076
+      ],
+      "reanchored_transitions": 9,
+      "final_vs_ideal_goal_m_rad": [
+        0.03955656715086591,
+        0.1977938216085301
+      ],
+      "first_non_joint_step": 1,
+      "first_non_task_step": 1,
+      "first_aborted_step": null,
+      "actual_start_to_end_mm": [
+        -60.145761921439444,
+        -2.268516596748713,
+        30.730697353978652
+      ]
+    }
+  },
+  "read_count": 238,
+  "max_transaction_ms": 51.817108,
+  "first_publish_unix_ns": 1797322121632294327,
+  "elapsed_s": 25.470591649000003
+}
