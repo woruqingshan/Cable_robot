@@ -2,6 +2,12 @@
 
 ## Current Snapshot
 
+- 2026-12-15 · Phase 1.2 · [报告与图表](real_operation/PHASE12_TRAJECTORY_TRACKING_20261215.md) · [实测摘要和文件身份](real_operation/experiments/phase12_20261215/A/summary.json) · [漂移对照](real_operation/experiments/phase12_20261215/global.json)。分支 `feat/real-operation-pipeline`，实测基线 ceed66f 加工作树。31 项定向测试通过。
+- A 真机六点外伸 6/6，名义 FK 累计 97.32 mm，净位移 94.32 mm，耗时 11.09 s，位姿 5/6、关节 2/6。现场确认可见，有分段停顿。未回位、未提速。A 完成后真实反馈中断，未重启驱动。B 按用户要求暂缓，禁止把末次姿态当实时读数。
+- C 已复核。样本 40 的全局终点偏差 39.56 mm，局部目标已偏移 36.70 mm，当步误差 3.92 mm。D 仅离线，历史种子 10/10 可求解，A 末次构型第 3 步超审核区、第 9 步 IK 超位置容差。下一步先恢复稳定反馈，再做同起点 J3 时间、方向和幅度对照，独立审批固定参考实测。
+
+## 历史快照 · Phase 1.1（2026-12-15）
+
 - 2026-12-15 · `feat/real-operation-pipeline` · Phase 1.1 · **PASS_WITH_LIMITATIONS**。[代码与报告](real_operation/PHASE1_LONG_TRAJECTORY_20261215.md) · [实测版本及数据摘要](real_operation/experiments/phase1_long_20261215/summary.json) · [分支提交](https://github.com/woruqingshan/Cable_robot/commits/feat/real-operation-pipeline)。实验基线 f37ad4c 加摘要中的工作树。定向回归 25 通过。
 - 增强厂商驱动下 T2 往返 4/4 段、T3 原始 π₀.₅-LIBERO 样本 40 全 10/10 步真机完成。名义 FK 稳定点累计 55.70 / 89.49 mm。14 段均从实测状态重算并经离线复核。五轴关节达标 3/4、3/10，当步名义位姿达标 4/4、4/10。
 - T3 前六步有稳定残差，最终相对同起点理想 R2 目标偏差 39.56 mm、0.1978 rad。优先检查 J3 跟踪、累计偏差与偶发无效读数。碰撞、物理 TCP 和真实 RJ45 均未验收。增强服务是本次开机临时状态，下次重新核验。旧预演不授予运动权限。

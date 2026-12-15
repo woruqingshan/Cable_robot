@@ -11,6 +11,7 @@ import time
 import numpy as np
 from deployment.local.phase1_adapter import ArmMap, URDF, CONFIG
 from deployment.local.phase1_replay import recover
+from deployment.local.phase12_tracking import sample40, plan12, measured_row
 from deployment.local.phase1_supervised import (CONFIG_FILE, TOPIC, BUS, active_graph,
     collect, digest, execute_segment, owner, require, sample)
 from deployment.local.phase1_trajectory import Trajectory, pose_error, classify, review_path
@@ -21,6 +22,8 @@ from workspace_analysis.retargeting.source_action import interpret_chunk
 
 
 def preview(tr,start,req,actions):
+    if 'kind' in req:
+        return plan12(tr,start,req,actions)
     paths={}
     simulated=start.copy()
     if req.get("offsets"):
@@ -79,14 +82,17 @@ def main():
     model=load_model("workspace_analysis/config/workspace.yaml")
     adapter=ArmMap(model,CONFIG_FILE,json.loads((args.data/"limits.json").read_text()))
     ik=ReferencePoseIK(model)
-    actions={r["sequence"]:r["action"] for r in recover(Path(os.environ["HIST_RUN"]),args.data/"baseline.json")}
+    plan=json.loads(args.review.read_text()) if args.review else None
+    req=plan["request"] if plan else json.loads(args.request.read_text())
+    if "kind" in req:
+        actions={40:sample40(os.environ["HIST_RUN"])} if req["kind"]=="global" else {}
+    else:
+        actions={r["sequence"]:r["action"] for r in recover(Path(os.environ["HIST_RUN"]),args.data/"baseline.json")}
     identity=dict(owner=owner(),boot=Path("/proc/sys/kernel/random/boot_id").read_text().strip(),
                   git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                   source={p.name:sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("phase1*.py")},
                   actions=digest(actions),urdf=URDF,config=CONFIG,limits=sha256((args.data/"limits.json").read_bytes()).hexdigest())
     log("identity",**identity)
-    plan=json.loads(args.review.read_text()) if args.review else None
-    req=plan["request"] if plan else json.loads(args.request.read_text())
     tr=Trajectory(adapter,ik,req["rate"])
     region=req["region"]
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
@@ -120,6 +126,12 @@ def main():
         signal.signal(sig,cancel)
     try:
         require(client.wait_for_service(timeout_sec=4),"no vendor readback")
+        # Wait for DDS discovery before the first read, never during motion.
+        deadline=time.monotonic()+4
+        while time.monotonic()<deadline:
+            if any(x.node_name=="controller_manager" for x in node.get_subscriptions_info_by_topic(TOPIC)):
+                break
+            rclpy.spin_once(node,timeout_sec=.05)
         start,last=collect(node,client,log)
         active_graph(node,observe_bus=True)
         require(not observed and not forwarded,"other commands")
@@ -159,13 +171,17 @@ def main():
                 check()
                 require(max(abs(actual-last_end))<=3,"unexpected state drift")
                 validate(actual)
-                if stage=="T2":
-                    goal=ik.tcp(np.array(template["witness_rad"]))
+                if "kind" in req:
+                    row=measured_row(tr,actual,stage,template,actions,i)
+                    goal=np.array(row["goal"])
                 else:
-                    require(template["native"]==actions[req["sequence"]]["values"][i],"native step mismatch")
-                    goal=tr.vla_goal(actual,chunk.deltas[i],prior)
-                    prior=goal[:3,:3]
-                row=tr.solve(actual,goal)
+                    if stage=="T2":
+                        goal=ik.tcp(np.array(template["witness_rad"]))
+                    else:
+                        require(template["native"]==actions[req["sequence"]]["values"][i],"native step mismatch")
+                        goal=tr.vla_goal(actual,chunk.deltas[i],prior)
+                        prior=goal[:3,:3]
+                    row=tr.solve(actual,goal)
                 target=np.array(row["pulse"])
                 review_path(tr,actual,target,region)
                 changed=[(j+1,float(v)) for j,v in enumerate(target) if v!=actual[j]]

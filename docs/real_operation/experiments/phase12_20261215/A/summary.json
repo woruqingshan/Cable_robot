@@ -1,0 +1,102 @@
+{
+  "source": {
+    "phase12_tracking.py": "56556528eb32947914f2a392fa41d489581be75f07a97b83ace261aaeec379ca",
+    "phase1_replay.py": "3a26cb3cc10818ae0be72f450358c1aed59cd8c107b54e9626cf04cf586e4c67",
+    "phase1_batch.py": "cf8452ef5edecaa1652b0ad1fd83c4d5d30626656680db56ac2470816ce66806",
+    "phase1_supervised.py": "f8838941d2dc6cd520d4ee4fe6de33f18adc32cb1bddd3dd64a52812b6857baf",
+    "phase1_adapter.py": "74ccb46d4f64cb8b75fab12d1f95920589a89cd262c8d81fc2c32555d9b75a62",
+    "phase1_trajectory.py": "52671c36b6994095b72cacff3484b616bb0b34f266e443978515a978b23f367a"
+  },
+  "git": "ceed66f6b1a93205d4320ffabac64fb17a2402cb",
+  "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+  "driver": {
+    "ros_robot_controller_node.py": "9cc19d0e640fabdcc92b63a559a01f119d949b2a687f2eafeacc0c0cc088412a",
+    "ros_robot_controller_sdk.py": "38bf1cc16f504a5e26d0ec0207acf11781c238a82a0f27987f30f6b30aab1810",
+    "vendor_feedback.py": "e1daef9a9ea7cdd49a2847822ddc82936127c5bd0e8c50cb9870e34b538fa175"
+  },
+  "plan_sha": "fd613fa0d1e4881b030ddd6f1ea7f3ad7419b83e4fb3f977829858ce3d3bf61f",
+  "events_sha": "ce2599caf33ba30668776e8132b76c13d5dea29bb6b6152317c27efd22b3b6a6",
+  "request": {
+    "kind": "witness",
+    "destination": [
+      587,
+      682,
+      83,
+      242,
+      502
+    ],
+    "points": 6,
+    "rate": 22,
+    "region": {
+      "arm_pulse": [
+        [
+          485,
+          610
+        ],
+        [
+          655,
+          855
+        ],
+        [
+          35,
+          135
+        ],
+        [
+          100,
+          270
+        ],
+        [
+          475,
+          530
+        ]
+      ],
+      "xyz_mm": [
+        [
+          45,
+          175
+        ],
+        [
+          -15,
+          70
+        ],
+        [
+          155,
+          265
+        ]
+      ]
+    }
+  },
+  "points": 6,
+  "reads": 112,
+  "frames": 97,
+  "task": 5,
+  "joint": 2,
+  "elapsed_s": 11.092247042,
+  "planned_s": 7.227272727272727,
+  "peak_300ms_pulse_s": [
+    24.202178805987444,
+    30.16494664495536,
+    5.910296090999315,
+    32.87802165196462,
+    0.0
+  ],
+  "settle_overhead_s": 3.311747484727274,
+  "between_s": 0.5532268299999998,
+  "peak_pulse_s": [
+    44.56696318582551,
+    45.857552885245795,
+    44.05004190480486,
+    88.10008380960971,
+    0.0
+  ],
+  "mean_waypoint_pulse_s": [
+    6.400867176070238,
+    13.432805763865712,
+    0.27045917645367207,
+    10.277448705239538,
+    0.0
+  ],
+  "max_excursion_m": 0.09498304313210132,
+  "length_m": 0.09732288038432126,
+  "net_m": 0.09432216235345348
+}
