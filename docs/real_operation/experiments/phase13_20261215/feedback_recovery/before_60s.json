@@ -1,0 +1,68 @@
+{
+  "git": "c26c818d3d1c91c0a60792826b4c5e01afd1ea8f",
+  "hashes": {
+    "ros_robot_controller_node.py": "9cc19d0e640fabdcc92b63a559a01f119d949b2a687f2eafeacc0c0cc088412a",
+    "ros_robot_controller_sdk.py": "38bf1cc16f504a5e26d0ec0207acf11781c238a82a0f27987f30f6b30aab1810",
+    "vendor_feedback.py": "e1daef9a9ea7cdd49a2847822ddc82936127c5bd0e8c50cb9870e34b538fa175"
+  },
+  "owner_unchanged": true,
+  "elapsed_s": 60.01771445200029,
+  "raw_reports": 86,
+  "raw_complete": 0,
+  "raw_errors": {
+    "1:SEND_FAILED": 86,
+    "2:SEND_FAILED": 84,
+    "3:SEND_FAILED": 82,
+    "4:SEND_FAILED": 83,
+    "5:SEND_FAILED": 81,
+    "10:SEND_FAILED": 82,
+    "3:READ_LOCK_TIMEOUT": 4,
+    "5:READ_LOCK_TIMEOUT": 5,
+    "10:READ_LOCK_TIMEOUT": 4,
+    "2:READ_LOCK_TIMEOUT": 2,
+    "4:READ_LOCK_TIMEOUT": 3
+  },
+  "first_error_types": {
+    "SerialTimeoutException": 20
+  },
+  "sequence_errors": 0,
+  "worker_receiver_errors": {},
+  "seq_first_last": [
+    231209153719,
+    231209153804
+  ],
+  "reports": 86,
+  "valid": 0,
+  "max_valid_gap_ms": 60017.714452,
+  "valid_fraction": 0.0,
+  "pulse_ranges": [],
+  "last_valid": null,
+  "counts": {},
+  "service": [
+    {
+      "t_s": 2.4669980230000874,
+      "error": "VENDOR_SERVICE_TIMEOUT"
+    },
+    {
+      "t_s": 12.486516080000001,
+      "error": "VENDOR_SERVICE_TIMEOUT"
+    },
+    {
+      "t_s": 22.497192738000194,
+      "error": "VENDOR_SERVICE_TIMEOUT"
+    },
+    {
+      "t_s": 32.49918369199986,
+      "error": "VENDOR_SERVICE_TIMEOUT"
+    },
+    {
+      "t_s": 42.45721964600034,
+      "error": "VENDOR_SERVICE_TIMEOUT"
+    },
+    {
+      "t_s": 52.45736708700042,
+      "error": "VENDOR_SERVICE_TIMEOUT"
+    }
+  ],
+  "timestamps_increase": false
+}

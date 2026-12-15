@@ -2,6 +2,12 @@
 
 ## Current Snapshot
 
+- 2026-12-15 · Phase 1.3 · [诊断报告](real_operation/PHASE13_FEEDBACK_AND_TRACKING_20261215.md) · [反馈窗口](real_operation/experiments/phase13_20261215/feedback_recovery/before_60s.json) · [历史时序](real_operation/experiments/phase13_20261215/timing_analysis/timing.png)。分支 `feat/real-operation-pipeline`，基线 c26c818。定向回归 42 项通过。
+- P0 BLOCKED。60 秒窗口 0/86 组有效、6 次服务超时。现场批准仅重启增强 RRC，旧进程退出后单节点启动在 DTR 返回 Errno 110。复核时整车其他节点仍在，RRC 无持有者，无当前姿态。没有重启完整 bringup。下一步需现场确认定向恢复 USB 与驱动，之后重新做 60 秒验收。
+- P1–P3 未执行，未添加补偿。P4 仅复核历史日志。A / Local 段间间隔合计 0.553 / 1.046 s，多数段到期后仍在运动。先解决反馈，再做单变量 J3 与同起点 Global 验证。
+
+## 历史快照 · Phase 1.2（2026-12-15）
+
 - 2026-12-15 · Phase 1.2 · [报告与图表](real_operation/PHASE12_TRAJECTORY_TRACKING_20261215.md) · [实测摘要和文件身份](real_operation/experiments/phase12_20261215/A/summary.json) · [漂移对照](real_operation/experiments/phase12_20261215/global.json)。分支 `feat/real-operation-pipeline`，实测基线 ceed66f 加工作树。31 项定向测试通过。
 - A 真机六点外伸 6/6，名义 FK 累计 97.32 mm，净位移 94.32 mm，耗时 11.09 s，位姿 5/6、关节 2/6。现场确认可见，有分段停顿。未回位、未提速。A 完成后真实反馈中断，未重启驱动。B 按用户要求暂缓，禁止把末次姿态当实时读数。
 - C 已复核。样本 40 的全局终点偏差 39.56 mm，局部目标已偏移 36.70 mm，当步误差 3.92 mm。D 仅离线，历史种子 10/10 可求解，A 末次构型第 3 步超审核区、第 9 步 IK 超位置容差。下一步先恢复稳定反馈，再做同起点 J3 时间、方向和幅度对照，独立审批固定参考实测。

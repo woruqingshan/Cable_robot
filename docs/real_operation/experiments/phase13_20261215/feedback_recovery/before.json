@@ -1,0 +1,45 @@
+{
+  "git": "c26c818d3d1c91c0a60792826b4c5e01afd1ea8f",
+  "hashes": {
+    "ros_robot_controller_node.py": "9cc19d0e640fabdcc92b63a559a01f119d949b2a687f2eafeacc0c0cc088412a",
+    "ros_robot_controller_sdk.py": "38bf1cc16f504a5e26d0ec0207acf11781c238a82a0f27987f30f6b30aab1810",
+    "vendor_feedback.py": "e1daef9a9ea7cdd49a2847822ddc82936127c5bd0e8c50cb9870e34b538fa175"
+  },
+  "owner_unchanged": true,
+  "elapsed_s": 8.03421085699938,
+  "raw_reports": 12,
+  "raw_complete": 0,
+  "raw_errors": {
+    "1:SEND_FAILED": 12,
+    "2:SEND_FAILED": 12,
+    "3:SEND_FAILED": 10,
+    "4:SEND_FAILED": 12,
+    "5:SEND_FAILED": 12,
+    "10:SEND_FAILED": 11,
+    "3:READ_LOCK_TIMEOUT": 2,
+    "10:READ_LOCK_TIMEOUT": 1
+  },
+  "first_error_types": {
+    "SerialTimeoutException": 20
+  },
+  "sequence_errors": 0,
+  "worker_receiver_errors": {},
+  "seq_first_last": [
+    231209153551,
+    231209153562
+  ],
+  "reports": 12,
+  "valid": 0,
+  "max_valid_gap_ms": 8034.210856,
+  "valid_fraction": 0.0,
+  "pulse_ranges": [],
+  "last_valid": null,
+  "counts": {},
+  "service": [
+    {
+      "t_s": 2.4969705149997026,
+      "error": "VENDOR_SERVICE_TIMEOUT"
+    }
+  ],
+  "timestamps_increase": false
+}
