@@ -1,0 +1,211 @@
+{
+  "experiment_id": "phase1_20261215",
+  "date": "2026-12-15",
+  "baseline": "5efe675ac4e571a085e1cf0c644dc2c9d13db116",
+  "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+  "configuration": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+  "model_config": "0028f14160dc6bbf1dec0671c681961ebc46eedc0e0e7bd0c3d45c0ca5800b78",
+  "historical_manifest": "4710f5dbd39adeaa9966c699e6230cd043e3b984b94652e552a63a79ce4514e2",
+  "historical_distribution": {
+    "source_faithful": {
+      "0": 32,
+      "5": 2,
+      "None": 6,
+      "7": 1
+    },
+    "tool_local": {
+      "0": 32,
+      "5": 2,
+      "None": 6,
+      "7": 1
+    }
+  },
+  "history_sha": "8b6f69fa9100c3dae962cade88824b4d95e38f03c1632abb7bdb1ed3d2e8fef2",
+  "current_start": [
+    502,
+    764,
+    14,
+    219,
+    498,
+    505
+  ],
+  "nominal_q0_rad": [
+    -0.008377580409572781,
+    -1.105840614063607,
+    2.035752039526186,
+    1.1770500475449757,
+    0.008377580409572781
+  ],
+  "current_snapshot_sha": "911bd20cf06ee6d54fc335a40d6e95e4435e3a21bac5be8672834ed488e9ba29",
+  "profiles": [
+    {
+      "id": "phase1_20261215_lab_batch1",
+      "initial_pulse": [
+        502,
+        764,
+        14,
+        219,
+        498,
+        505
+      ],
+      "start_tolerance": 2,
+      "bounds": [
+        [
+          488,
+          523
+        ],
+        [
+          738,
+          772
+        ],
+        [
+          8,
+          56
+        ],
+        [
+          199,
+          228
+        ],
+        [
+          490,
+          508
+        ]
+      ],
+      "radius_m": 0.025,
+      "max_step": 22,
+      "max_total": 44,
+      "rate": 5,
+      "duration_s": [
+        2,
+        4.4
+      ],
+      "max_segments": 7,
+      "t2a": 14,
+      "t2b": [
+        -11,
+        -22,
+        -10
+      ],
+      "t3_sequence": 29,
+      "t3_prefix": [
+        2,
+        3
+      ],
+      "source": "original_source_faithful",
+      "position_m": 0.005,
+      "orientation_rad": 0.1
+    }
+  ],
+  "source_hashes": {
+    "phase1_replay.py": "3a26cb3cc10818ae0be72f450358c1aed59cd8c107b54e9626cf04cf586e4c67",
+    "phase1_batch.py": "b59a45cb7be6341ed9f3bb625bd8ffcfb38c15b30e8a3914a531071fb6a1f9d1",
+    "phase1_supervised.py": "a0b6caf6e6b99851acfa219fc5ad90850a7f87b5b64c21b7585673970341d00d",
+    "phase1_adapter.py": "74ccb46d4f64cb8b75fab12d1f95920589a89cd262c8d81fc2c32555d9b75a62"
+  },
+  "physical_tcp_calibrated": false,
+  "collision_validation": "DEFERRED",
+  "test_scope": "stationary base, free-space arm only; gripper read-only",
+  "device_limits": [
+    [
+      0,
+      1000
+    ],
+    [
+      0,
+      1000
+    ],
+    [
+      0,
+      1000
+    ],
+    [
+      0,
+      1000
+    ],
+    [
+      0,
+      1000
+    ]
+  ],
+  "thresholds": {
+    "position_m": 0.005,
+    "orientation_rad": 0.1,
+    "arrival_pulse": 4,
+    "stable_span_pulse": 2,
+    "settled_samples": 3,
+    "max_feedback_gap_s": 0.5
+  },
+  "first_dry_run_failure": "listener counted as controller; no dispatch",
+  "startup_rejection": "batch_live1 counted one position subscriber, graph proved controller + own monitor; zero dispatch",
+  "runs": [
+    {
+      "run": "batch_live2",
+      "events_sha256": "f40c41f6df9fdfcbdcd19f710df02a4a115765d4577c21d687bca56d956380ee",
+      "code": {
+        "phase1_replay.py": "3a26cb3cc10818ae0be72f450358c1aed59cd8c107b54e9626cf04cf586e4c67",
+        "phase1_batch.py": "b59a45cb7be6341ed9f3bb625bd8ffcfb38c15b30e8a3914a531071fb6a1f9d1",
+        "phase1_supervised.py": "a0b6caf6e6b99851acfa219fc5ad90850a7f87b5b64c21b7585673970341d00d",
+        "phase1_adapter.py": "74ccb46d4f64cb8b75fab12d1f95920589a89cd262c8d81fc2c32555d9b75a62"
+      },
+      "envelope": {
+        "id": "phase1_20261215_lab_batch1",
+        "initial_pulse": [
+          502,
+          764,
+          14,
+          219,
+          498,
+          505
+        ],
+        "start_tolerance": 2,
+        "bounds": [
+          [
+            488,
+            523
+          ],
+          [
+            738,
+            772
+          ],
+          [
+            8,
+            56
+          ],
+          [
+            199,
+            228
+          ],
+          [
+            490,
+            508
+          ]
+        ],
+        "radius_m": 0.025,
+        "max_step": 22,
+        "max_total": 44,
+        "rate": 5,
+        "duration_s": [
+          2,
+          4.4
+        ],
+        "max_segments": 7,
+        "t2a": 14,
+        "t2b": [
+          -11,
+          -22,
+          -10
+        ],
+        "t3_sequence": 29,
+        "t3_prefix": [
+          2,
+          3
+        ],
+        "source": "original_source_faithful",
+        "position_m": 0.005,
+        "orientation_rad": 0.1
+      },
+      "physical_stop": "power disconnect available",
+      "terminal": "failure"
+    }
+  ]
+}

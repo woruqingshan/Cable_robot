@@ -1,0 +1,57 @@
+{
+  "id": "phase1_20261215_lab_batch1",
+  "initial_pulse": [
+    502,
+    764,
+    14,
+    219,
+    498,
+    505
+  ],
+  "start_tolerance": 2,
+  "bounds": [
+    [
+      488,
+      523
+    ],
+    [
+      738,
+      772
+    ],
+    [
+      8,
+      56
+    ],
+    [
+      199,
+      228
+    ],
+    [
+      490,
+      508
+    ]
+  ],
+  "radius_m": 0.025,
+  "max_step": 22,
+  "max_total": 44,
+  "rate": 5,
+  "duration_s": [
+    2,
+    4.4
+  ],
+  "max_segments": 7,
+  "t2a": 14,
+  "t2b": [
+    -11,
+    -22,
+    -10
+  ],
+  "t3_sequence": 29,
+  "t3_prefix": [
+    2,
+    3
+  ],
+  "source": "original_source_faithful",
+  "position_m": 0.005,
+  "orientation_rad": 0.1
+}

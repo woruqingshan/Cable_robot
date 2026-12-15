@@ -1,5 +1,13 @@
 # DEVELOPMENT_STATUS — 当前开发状态与文档索引
 
+## Current Snapshot
+
+- 2026-12-15 · `feat/real-operation-pipeline` · Phase 1 动作适配真机验证。[已发布分支 HEAD](https://github.com/woruqingshan/Cable_robot/commits/feat/real-operation-pipeline) 随提交更新。实测基线 `5efe675ac4e571a085e1cf0c644dc2c9d13db116` 加本轮车端源码，实际加载文件 SHA256 见[摘要](real_operation/experiments/phase1_20261215/summary.json)。原厂驱动未替换。
+- 已恢复历史 41 组，严格重放 6/41。六条筛选样本在本次初态下原 R2 浮点 6/6、量化 5/6，冻结参考 Horizon 2/6。完成关节映射与批次反馈门控，18 项定向测试通过。
+- T2-A 实测 ID1 由 503 到 510，目标 516，超过 4 Pulse 到位阈值，超时请求停止。T2-B、T3 仅预演，实体 NOT_RUN。下一步现场复核偏差和方向，在重新确认的包络内恢复跟踪验证，再执行多点 IK 及真实 VLA 短前缀。
+- [Phase 1 报告](real_operation/PHASE1_ACTION_EXECUTION_20261215.md) · [T2 反馈](real_operation/experiments/phase1_20261215/t2_results.json) · [T3 动作与预演](real_operation/experiments/phase1_20261215/t3_results.json)。以下内容保留历史时点的工作方式与结论，当前交付约定见 [AGENTS.md](../AGENTS.md)。
+
+
 > 更新：2026-12-14｜仓库 `woruqingshan/Cable_robot`｜工作分支 `feat/real-operation-pipeline`。
 > Task 02 开发起点 HEAD：`6488d7061b3e02a559b4cd349b8b60caf00fb9e6`；此前通用接口开发起点 `604fce1b` 与环境整理起点 `67ef5d1` 保留在历史记录。研究目标见 [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md)，环境见 [DEVELOPMENT_ENVIRONMENT.md](DEVELOPMENT_ENVIRONMENT.md)。
 

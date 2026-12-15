@@ -5,6 +5,10 @@
 > 更新：2026-12-14｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
+## Phase 1 车端复现（2026-12-15）
+
+使用现有 Humble、原厂 ros2_ws 和项目 Python 路径，另将 workspace_analysis/experiments 加入 PYTHONPATH。运行目录为车端仓库根，HIST_RUN 指向原始 R1.7-Live 数据。只读预演、真实反馈来源、STOP 和实测版本见[本轮报告](real_operation/PHASE1_ACTION_EXECUTION_20261215.md)。原厂 get_state 服务首次发现可能较慢，先预热并逐路检查设备限位。位置订阅者含本程序自身监听器，核对节点身份和数量，STOP 订阅者为原厂 RRC。执行器未常驻，无新开机配置。重启后重新核验 RRC 唯一持有者及 init_pose 风险，旧预演或批准不能复用。
+
 ## R3-D v2 本地隔离 IK 运行环境（2026-12-14）
 
 本机Ubuntu22.04/Humble、PyKDL、系统NumPy1.21.5/SciPy1.8.0及原R3-B独立Pydantic/厂商resource prefix继续复用，未升级系统包。MoveIt core/kinematics均2.5.9，KDL插件已安装；本机APT缓存没有TRAC候选，MTC core候选0.1.3未安装。JetRover无现成专用MoveIt配置，本轮生成仅r3d_arm链的研究SRDF，以原joint1–5及URDF限位加载；只调用IK，不启动move_group或控制器。
