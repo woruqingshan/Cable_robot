@@ -2,6 +2,12 @@
 
 ## Current Snapshot
 
+- 2026-12-17 · Phase 1.5 · [批量报告](real_operation/PHASE15_FEEDBACK_AND_STEP_SIZE_20261217.md) · [实测曲线](real_operation/experiments/phase15_20261217/full_suite/figures/tracking.png)。合成 72 条，40 条通过路径，26 条现场审核。本轮完成 +Y 10 mm 去程，名义 FK 沿向 7.718 mm、77.18%，终点残差 2.381 mm，J1 欠 5 Pulse。历史 5 mm 未重做。真实 TCP 未测量。
+- 恢复段 J1 从 530 指向 514，第二组回读 534 触发反向保护，已请求停止，未继续回位或测试。另 25 条获审去程 NOT_RUN。614 组被动复核 J1 530–531，增强控制态和 ServoManager 保持运行。疑似瞬态异常，物理原因仍未确认，先核实方向与停止后连续反馈，再重新现场审核。不可续用原批次。
+- 固定参考 VLA 41 组仅 38 号通过十步机械臂路径，夹爪语义阻止重采样及实体对照。步长排名和多方向实体结论未建立。回归 113 项通过。
+
+## 历史快照 · Phase 1.5 单段（2026-12-17）
+
 - 2026-12-17 · Phase 1.5 · [增强控制态单段报告](real_operation/PHASE15_FEEDBACK_AND_STEP_SIZE_20261217.md) · [实测图](real_operation/experiments/phase15_20261217/pilot/tracking.png)。PASS_WITH_LIMITATIONS。静止首轮 J4 偏离 6 Pulse 拒绝，独立复核 1202 组含 9 次孤立偏离通过。运动继续检查原始反馈。98 项测试通过。
 - 现场批准后仅执行一次 +Y 5 mm / 2 秒位置优先合成轨迹。J1 目标 516，验收 511，关节跟踪未通过。重规划起点名义 FK 沿 +Y 2.58 mm，方向偏差 1.92°，完成 51.64%。未独立测量 TCP。未回位。结束时临时增强 RRC 控制态和原厂 ServoManager 在运行，整车服务 inactive。重启后须重新核验。
 - 下一步单独审核 10 mm，对照同主动时间下的分段效果。未验证多段可靠性、完整姿态适配或在线 VLA。

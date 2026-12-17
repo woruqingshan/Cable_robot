@@ -90,6 +90,8 @@ class Stream:
                         for old in [n for n in buf if n<k]:
                             del buf[old]
                 row = pair(self.raw.pop(k),self.state.pop(k),now,self.last)
+                if getattr(self, "audit", None):
+                    self.audit(row)
                 self.last = row[0],row[2]
                 return row
             rclpy.spin_once(self.node,timeout_sec=.02)

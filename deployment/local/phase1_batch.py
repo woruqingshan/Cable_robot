@@ -25,6 +25,9 @@ from workspace_analysis.retargeting.source_action import interpret_chunk
 
 
 def preview(tr,start,req,actions):
+    if "suite" in req:
+        from deployment.local.phase15_suite import preview_suite
+        return preview_suite(tr,start,req)
     if req.get("kind")=="taskspace":
         return preview14(tr,start,req)
     if 'kind' in req:
@@ -99,11 +102,18 @@ def main():
                   actions=digest(actions),urdf=URDF,config=CONFIG,limits=sha256((args.data/"limits.json").read_bytes()).hexdigest())
     taskspace = req.get("kind")=="taskspace"
     enhanced = taskspace and identity["owner"][3].startswith("idc-vendor-feedback-full-")
+    suite = "suite" in req
+    if suite:
+        from deployment.local.phase15_suite import (controller, guard_controller, catalog, recovery,
+            paired, check_review, monitored_plan, validate_tube, verify_runtime)
+        require(enhanced and set(req)=={"suite","region","kind","rate"}, "enhanced suite only")
+        identity["controller"] = controller()
+        specs = catalog()
     verify = verify_enhanced if enhanced else verify_window
     if taskspace:
         health_file = max(args.data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
         health = json.loads(health_file.read_text())
-        if args.review:
+        if args.review or suite:
             verify(health,identity["owner"],time.monotonic_ns())
         identity["health"] = digest(health)
         from servo_controller import servo_controller, controller_manager
@@ -145,11 +155,23 @@ def main():
 
     def collect_start():
         if enhanced:
+            if suite:
+                from deployment.local.phase15_suite import collect_suite_start
+                def stationary_check():
+                    require(not (args.data/"STOP").exists(), "STOP")
+                    require(observed==expected[:len(observed)] and forwarded==expected[:len(forwarded)],
+                            "external command")
+                    guard_controller(identity["controller"])
+                return collect_suite_start(stream, log, stationary_check)
             return stream.collect(log)
         return collect(node,client,log)
 
     def check():
         require(not (args.data/"STOP").exists(),"STOP")
+        if suite and plan:
+            require(0<=time.monotonic_ns()-plan["prepared_ns"]<900e9 and
+                    0<=time.monotonic_ns()-health["end_ns"]<900e9, "expired suite")
+            guard_controller(identity["controller"])
         require(observed==expected[:len(observed)] and forwarded==expected[:len(forwarded)],"external command")
         require(arm.servo_position_pub.get_subscription_count()==2 and
                 arm.bus_state_pub.get_subscription_count()==1,"position or stop path missing")
@@ -168,7 +190,10 @@ def main():
         if enhanced:
             stream = Stream(node)
             stream.next(timeout=5)
-        start,last=collect_start()
+        # A review prompt invalidates pre-prompt pulses. The suite obtains
+        # a fresh five-frame anchor after approval and again before dispatch.
+        if not (suite and args.review):
+            start,last=collect_start()
         active_graph(node,observe_bus=True)
         require(not observed and not forwarded,"other commands")
         if not args.review:
@@ -182,7 +207,7 @@ def main():
             return
         require(plan["identity"]==identity,"review identity mismatch")
         if taskspace:
-            rebuilt,_ = preview14(tr,np.array(plan["initial"]),req)
+            rebuilt,_ = preview(tr,np.array(plan["initial"]),req,actions)
             require(rebuilt==plan["paths"], "changed plan")
         require(0<=time.monotonic_ns()-plan["prepared_ns"]<900e9,"expired plan")
         if enhanced:
@@ -192,7 +217,13 @@ def main():
         require(0<=time.monotonic_ns()-plan["prepared_ns"]<900e9,"expired plan")
         if enhanced:
             stream = Stream(node)
+            if suite:
+                stream.audit = lambda row: log("matched_feedback",raw=row)
             stream.next(timeout=5)
+        if suite:
+            # Permission is single use, even on cancellation or an interrupted run.
+            with (args.data/("consumed-"+digest(plan))).open("x") as marker:
+                marker.write(args.out.name)
         from cable_robot_control.arm_interface import ArmInterface
         from cable_robot_control.safety import ArmLimits
         arm=ArmInterface(node,ArmLimits([1,2,3,4,5],10),topic_timeout_sec=.12)
@@ -206,6 +237,10 @@ def main():
             require(owner()==identity["owner"],"RRC changed")
             active_graph(node,observe_bus=True)
             prior=None
+            if suite:
+                recovering = stage.startswith("return/")
+                verify_runtime(identity, plan, args.review)
+                log("case_begin",stage=stage)
             if stage=="T3":
                 chunk=interpret_chunk(actions[req["sequence"]])
             if taskspace:
@@ -215,8 +250,19 @@ def main():
                         "health window changed")
                 anchor,last = collect_start()
                 require(max(abs(anchor-last_end))<=3, "changed start")
-                spec = req["cases"][index]
-                trial = replan(tr,anchor,spec,region,path)
+                if suite:
+                    if recovering:
+                        seconds = specs[stage.split("/",1)[1]]["total_s"]
+                        build = lambda: recovery(tr, anchor, initial, region, seconds)
+                    else:
+                        require(paired(anchor, initial, tr), "untrusted common start")
+                        build = lambda: replan(tr,anchor,specs[stage],region,path)
+                    trial = monitored_plan(build, stream, check)
+                    check_review(tr,trial["rows"],path)
+                    spec = trial["spec"]
+                else:
+                    spec = req["cases"][index]
+                    trial = replan(tr,anchor,spec,region,path)
                 path = trial["rows"]
                 origin = tr.fk(anchor)
                 log("replanned",stage=stage,trial=trial)
@@ -237,6 +283,9 @@ def main():
                         require(max(abs(actual-anchor))<=2,"changed origin")
                     goal=np.array(template["goal"])
                     duration=max(template["duration_s"],max(abs(actual[:5]-template["pulse"]))/tr.rate)
+                    if suite:
+                        require(duration<=template["duration_s"]+1e-9, "suite speed")
+                        validate_tube(tr, actual, template, plan["paths"][stage][i])
                     if "total_s" in spec:
                         require(duration<=template["duration_s"]+1e-9, "matched time would require speedup")
                         from deployment.local.phase15_steps import check_segment
@@ -273,6 +322,10 @@ def main():
             if taskspace:
                 result=assess(end)
                 log("stroke_end",stage=stage,**result)
+                if suite:
+                    if recovering:
+                        require(paired(end, initial, tr), "recovery outside paired start")
+                    log("case_end",stage=stage,actual=end.tolist())
                 require(result["position_pass"] and
                         (spec["mode"]=="position_only" or result["full_pose_pass"]),
                         "endpoint outside tolerance; reassess before next stroke")
