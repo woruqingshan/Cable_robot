@@ -1,4 +1,4 @@
-"""Review a runtime trajectory once. Re-solve each step from measured feedback."""
+"""Review a runtime trajectory once. Phase 1.4 re-plans each stroke from feedback."""
 import argparse
 from hashlib import sha256
 import json
@@ -11,6 +11,8 @@ import time
 import numpy as np
 from deployment.local.phase1_adapter import ArmMap, URDF, CONFIG
 from deployment.local.phase1_replay import recover
+from deployment.local.phase14_static import verify_window
+from deployment.local.phase14_taskspace import preview14, replan, assess14
 from deployment.local.phase12_tracking import sample40, plan12, measured_row
 from deployment.local.phase1_supervised import (CONFIG_FILE, TOPIC, BUS, active_graph,
     collect, digest, execute_segment, owner, require, sample)
@@ -22,6 +24,8 @@ from workspace_analysis.retargeting.source_action import interpret_chunk
 
 
 def preview(tr,start,req,actions):
+    if req.get("kind")=="taskspace":
+        return preview14(tr,start,req)
     if 'kind' in req:
         return plan12(tr,start,req,actions)
     paths={}
@@ -92,6 +96,20 @@ def main():
                   git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                   source={p.name:sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("phase1*.py")},
                   actions=digest(actions),urdf=URDF,config=CONFIG,limits=sha256((args.data/"limits.json").read_bytes()).hexdigest())
+    taskspace = req.get("kind")=="taskspace"
+    if taskspace:
+        health_file = max(args.data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
+        health = json.loads(health_file.read_text())
+        if args.review:
+            verify_window(health,identity["owner"],time.monotonic_ns())
+        identity["health"] = digest(health)
+        from servo_controller import servo_controller, controller_manager
+        from cable_robot_control import arm_interface
+        from workspace_analysis.retargeting import reference_ik
+        from deployment.local import vendor_servo_snapshot
+        for module in (servo_controller,controller_manager,arm_interface,reference_ik,vendor_servo_snapshot):
+            path = Path(module.__file__)
+            identity["source"][path.name] = sha256(path.read_bytes()).hexdigest()
     log("identity",**identity)
     tr=Trajectory(adapter,ik,req["rate"])
     region=req["region"]
@@ -145,6 +163,9 @@ def main():
             print("DRY_RUN",digest(plan),start,flush=True)
             return
         require(plan["identity"]==identity,"review identity mismatch")
+        if taskspace:
+            rebuilt,_ = preview14(tr,np.array(plan["initial"]),req)
+            require(rebuilt==plan["paths"], "changed plan")
         require(0<=time.monotonic_ns()-plan["prepared_ns"]<900e9,"expired plan")
         require(input("Type APPROVE plus batch SHA or STOP: ").strip()=="APPROVE "+digest(plan),"revoked")
         require(0<=time.monotonic_ns()-plan["prepared_ns"]<900e9,"expired plan")
@@ -157,21 +178,43 @@ def main():
         def validate(p):
             review_path(tr,p,p[:5],region)
             require(abs(p[5]-initial[5])<=4,"gripper drift")
-        for stage,path in plan["paths"].items():
+        for index,(stage,path) in enumerate(plan["paths"].items()):
             require(owner()==identity["owner"],"RRC changed")
             active_graph(node,observe_bus=True)
             prior=None
             if stage=="T3":
                 chunk=interpret_chunk(actions[req["sequence"]])
+            if taskspace:
+                verify_window(health,identity["owner"],time.monotonic_ns())
+                require(health_file==max(args.data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
+                        and digest(json.loads(health_file.read_text()))==identity["health"],
+                        "health window changed")
+                anchor,last = collect(node,client,log)
+                require(max(abs(anchor-last_end))<=3, "changed start")
+                spec = req["cases"][index]
+                trial = replan(tr,anchor,spec,region,path)
+                path = trial["rows"]
+                origin = tr.fk(anchor)
+                log("replanned",stage=stage,trial=trial)
             for i,template in enumerate(path):
                 if i==0:
                     actual,last=collect(node,client,log)
                 else:
                     actual,last=sample(node,client,last,log)
                 check()
+                if taskspace and max(abs(actual-last_end))>3:
+                    log("state_drift",previous=last_end.tolist(),actual=actual.tolist())
                 require(max(abs(actual-last_end))<=3,"unexpected state drift")
                 validate(actual)
-                if "kind" in req:
+                if taskspace:
+                    require(owner()==identity["owner"], "RRC changed")
+                    active_graph(node,observe_bus=True)
+                    if i==0:
+                        require(max(abs(actual-anchor))<=2,"changed origin")
+                    goal=np.array(template["goal"])
+                    duration=max(template["duration_s"],max(abs(actual[:5]-template["pulse"]))/tr.rate)
+                    row=dict(template,start=actual.tolist(),duration_s=duration)
+                elif "kind" in req:
                     row=measured_row(tr,actual,stage,template,actions,i)
                     goal=np.array(row["goal"])
                 else:
@@ -189,6 +232,8 @@ def main():
                     expected.append(("pulse",changed))
                 log("validated",stage=stage,index=i,plan=row,feedback_end_ns=last)
                 def assess(p):
+                    if taskspace:
+                        return assess14(p,origin,row,goal,tr,actual,spec["mode"]=="position_only")
                     return classify(target,p,actual,pose_error(goal,tr.fk(p)))
                 end,last=execute_segment(arm,adapter,row,np.array(region["arm_pulse"]),actual,last,
                     lambda prev:sample(node,client,prev,log),check,log,rate=tr.rate,
@@ -197,6 +242,12 @@ def main():
                 log("accepted_segment",stage=stage,index=i,actual=end.tolist(),measured_fk=tr.fk(end).tolist(),
                     measured_rad=tr.q(end).tolist(),**assess(end))
                 last_end=end
+            if taskspace:
+                result=assess(end)
+                log("stroke_end",stage=stage,**result)
+                require(result["position_pass"] and
+                        (spec["mode"]=="position_only" or result["full_pose_pass"]),
+                        "endpoint outside tolerance; reassess before next stroke")
         log("complete",commands=len(expected))
     except BaseException as exc:
         log("failure",detail=repr(exc))

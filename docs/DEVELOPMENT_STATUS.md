@@ -2,6 +2,12 @@
 
 ## Current Snapshot
 
+- 2026-12-17 · Phase 1.4 · [方向与耦合报告](real_operation/PHASE14_ACTION_SPACE_VALIDATION_20261217.md) · [真机记录](real_operation/experiments/phase14_20261217/runs.json) · [收尾状态](real_operation/experiments/phase14_20261217/closeout.json)。基线 f129d52a，57 项定向回归通过。
+- SOFTWARE_PASS，真机 BLOCKED。初态 20 mm 仅位置 25/26，保姿 5/26。+Y 20 mm 配合绕基座 Z 轴 −10°、0°、+5°、+10° 分别通过 2、4、7、10 步，暂停后再现。A 实际 4 条均保护中断，13 条位置命令转发可核对，+Y 前五步名义有效位移 7.87 mm。C、D 实体 NOT_RUN，未验收在线控制。
+- 原厂 start_app_node.service 保持运行，未切换或回位。三次静态窗口读数完整，首末窗口 J1、J4 分别出现 7、6 次超 3 Pulse 跳变。收尾 [503,761,15,216,501,505] 仅为历史记录。先交叉核验静止性和原始反馈，再现场审核新计划。不得根据静态读取成功率解除运动阻断。
+
+## 历史快照 · Phase 1.3（2026-12-15）
+
 - 2026-12-15 · Phase 1.3 · [诊断报告](real_operation/PHASE13_FEEDBACK_AND_TRACKING_20261215.md) · [反馈窗口](real_operation/experiments/phase13_20261215/feedback_recovery/before_60s.json) · [历史时序](real_operation/experiments/phase13_20261215/timing_analysis/timing.png)。分支 `feat/real-operation-pipeline`，基线 c26c818。定向回归 42 项通过。
 - P0 BLOCKED。60 秒窗口 0/86 组有效、6 次服务超时。现场批准仅重启增强 RRC，旧进程退出后单节点启动在 DTR 返回 Errno 110。复核时整车其他节点仍在，RRC 无持有者，无当前姿态。没有重启完整 bringup。下一步需现场确认定向恢复 USB 与驱动，之后重新做 60 秒验收。
 - P1–P3 未执行，未添加补偿。P4 仅复核历史日志。A / Local 段间间隔合计 0.553 / 1.046 s，多数段到期后仍在运动。先解决反馈，再做单变量 J3 与同起点 Global 验证。
