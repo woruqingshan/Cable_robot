@@ -5,6 +5,15 @@
 > 更新：2026-12-14｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
+## Phase 1.5 独立控制节点（2026-12-17）
+
+本次两个临时 systemd 单元均使用 ubuntu、--collect、Restart=no。每个进程依次加载 Humble、原厂 ros2_ws/install/setup.bash、runtime/vendor_feedback_candidate_task02_readonly/install/local_setup.bash。目录名不能说明实际控制权限。
+
+1. 获得现场切换确认后核实原厂整车 inactive、旧只读进程及单元身份一致，无外部控制源。仅停止已识别的旧只读单元，确认进程消失、串口字符设备在且 sudo fuser /dev/rrc 返回空闲。设备错误、占用或身份不明时停止切换。
+2. 临时 idc-vendor-feedback-full-p15- 前缀单元仅运行 ros2 run ros_robot_controller ros_robot_controller，环境 IDC_VENDOR_FEEDBACK_ENABLED=1、IDC_VENDOR_FEEDBACK_READ_ONLY_TRIAL=0、IDC_VENDOR_FEEDBACK_HZ=10、IDC_VENDOR_FEEDBACK_TIMEOUT_S=0.1。初始化会写底盘零速和 PWM 1 零偏。未运行整车 launch 或 init_pose。
+3. 单独 idc-p15-servo- 前缀单元设置 MACHINE_TYPE=JetRover_Mecanum，使用 ros2 run servo_controller servo_controller --ros-args --params-file <原厂工作空间>/install/servo_controller/share/servo_controller/config/servo_controller.yaml -p base_frame:=base_link。检查唯一 RRC 持有者、加载哈希、controller_manager 订阅、servo_manager 转发和 RRC 位置与停止接口。用 python3 -m deployment.local.phase15_feedback NEW.json 做两段静态检查，执行前另核验最新真实状态、限位和现场批准范围。
+4. 未改开机配置。需要结束时先确认已停止运动，再按现场安排停实际 ServoManager 单元和增强 RRC 单元，复核串口。禁止依赖旧 PID 或自动启动整车。重启后重新辨识原厂服务和实际持有者，既有授权和静态数据不能直接复用。
+
 ## Phase 1.1 车端环境（2026-12-15）
 
 已有 Humble、原厂工作空间及下节 Python 路径，另加入 vla_server/src。用[增强反馈候选](real_operation/VENDOR_FEEDBACK_INTEGRATION.md)时还须在原厂环境之后加载候选 install/local_setup.bash，匹配实际 RRC 的 Python 模块。沿用已安装的三文件候选，未重建。临时完整 unit 使用 idc-vendor-feedback-full- 前缀、Restart=no、--collect、增强反馈 10 Hz、超时 0.1 s。启动包含 init_pose，须独立现场批准。切换先停当前服务、确认串口空闲，禁止双驱动。结束或回滚时仅停止经核验的实际临时服务，重查串口，恢复完整原厂启动前重新确认。重启后核验 USB、启动会话、实际进程、订阅者、反馈有效性与设备限位。

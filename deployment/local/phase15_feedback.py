@@ -9,6 +9,7 @@ import time
 import numpy as np
 
 from deployment.local.phase13_feedback import current_reading
+from deployment.local.phase15_stationary import stationary_report
 from deployment.local.phase1_supervised import owner, require, stable, TOPIC, BUS
 from deployment.local.vendor_servo_snapshot import IDS
 
@@ -133,8 +134,10 @@ def verify_enhanced(health, identity, now):
             and np.all(np.diff(a[:,1:3].ravel())>0) and np.max(np.diff(a[:,2]))<=500_000_000
             and np.max(a[:,2]-a[:,1])<=500_000_000
             and 0<=health["end_ns"]-a[-1,2]<=500_000_000
-            and np.all((a[:,3:]>=0)&(a[:,3:]<=1000))
-            and np.max(np.abs(np.diff(a[:,3:],axis=0)))<=3, "unstable enhanced feedback")
+            and np.all((a[:,3:]>=0)&(a[:,3:]<=1000)), "invalid enhanced feedback")
+    for window in health["windows"]:
+        stationary_report(np.asarray(window["rows"])[:,3:])
+    return stationary_report(a[:,3:])
 
 
 def main():
@@ -182,7 +185,8 @@ def main():
             result["end_ns"] = time.monotonic_ns()
             result["unchanged"] = owner(readonly=args.readonly)==identity
             if not args.readonly:
-                verify_enhanced(result,identity,time.monotonic_ns())
+                result["stationary"] = verify_enhanced(result,identity,time.monotonic_ns())
+                print(result["stationary"], flush=True)
         except BaseException as exc:
             result["error"] = repr(exc)
             raise

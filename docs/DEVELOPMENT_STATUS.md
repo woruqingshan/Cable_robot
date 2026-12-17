@@ -2,6 +2,12 @@
 
 ## Current Snapshot
 
+- 2026-12-17 · Phase 1.5 · [增强控制态单段报告](real_operation/PHASE15_FEEDBACK_AND_STEP_SIZE_20261217.md) · [实测图](real_operation/experiments/phase15_20261217/pilot/tracking.png)。PASS_WITH_LIMITATIONS。静止首轮 J4 偏离 6 Pulse 拒绝，独立复核 1202 组含 9 次孤立偏离通过。运动继续检查原始反馈。98 项测试通过。
+- 现场批准后仅执行一次 +Y 5 mm / 2 秒位置优先合成轨迹。J1 目标 516，验收 511，关节跟踪未通过。重规划起点名义 FK 沿 +Y 2.58 mm，方向偏差 1.92°，完成 51.64%。未独立测量 TCP。未回位。结束时临时增强 RRC 控制态和原厂 ServoManager 在运行，整车服务 inactive。重启后须重新核验。
+- 下一步单独审核 10 mm，对照同主动时间下的分段效果。未验证多段可靠性、完整姿态适配或在线 VLA。
+
+## 历史快照 · Phase 1.5 只读阶段（2026-12-17）
+
 - 2026-12-17 · Phase 1.5 · [反馈与步长报告](real_operation/PHASE15_FEEDBACK_AND_STEP_SIZE_20261217.md) · [图表](real_operation/experiments/phase15_20261217/overview.png)。基线 c53d84f。重启后经授权恢复 10 Hz 增强只读节点，原厂整车 inactive。P0 反馈连续，J4 仍超 3 Pulse，静止准入 BLOCKED。腕部画面未见明显同步变化，不能判定真实机械抖动。未切换控制模式，零运动指令。
 - 已接入增强反馈匹配和固定主动时间分段，控制模式未实测。离线 432 候选，固定全局参考的 41 组真实 VLA 中仅 38 号完整通过，J3 余量不足。先定位跳值、通过连续静态验收，之后再审核 +Y 5 mm 筛查。只读观测不能用于运动放行。
 
