@@ -75,6 +75,9 @@ def solve_step(tr, p, g, relaxed, row):
 
 
 def plan_case(tr, start, spec, region=None):
+    if "total_s" in spec:
+        from deployment.local.phase15_steps import timed_case
+        return timed_case(tr,start,spec,region)
     x = tr.fk(start)
     p = start.copy()
     relaxed = spec["mode"]=="position_only"

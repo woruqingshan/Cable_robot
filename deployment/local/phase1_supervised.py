@@ -44,17 +44,19 @@ ENHANCED_HASHES = {
 }
 
 
-def driver_profile(unit, entry, env):
+def driver_profile(unit, entry, env, *, readonly=False):
     if unit == "start_app_node.service":
+        require(not readonly, "enhanced observation only")
         root = STOCK
         hashes = {"ros_robot_controller_node.py": DRIVER,
                   "ros_robot_controller_sdk.py": "c4dd48f3176a5dce1e8331846691ce995c0b3c2f79341cfc6c9e89dce1418a89"}
     else:
-        require(unit.startswith("idc-vendor-feedback-full-") and unit.endswith(".service"),
+        prefix = "idc-rrc-readonly-" if readonly else "idc-vendor-feedback-full-"
+        require(unit.startswith(prefix) and unit.endswith(".service"),
                 "unexpected RRC service")
         root, hashes = ENHANCED, ENHANCED_HASHES
         require(env.get("IDC_VENDOR_FEEDBACK_ENABLED") == "1" and
-                env.get("IDC_VENDOR_FEEDBACK_READ_ONLY_TRIAL", "0") == "0" and
+                env.get("IDC_VENDOR_FEEDBACK_READ_ONLY_TRIAL", "0") == ("1" if readonly else "0") and
                 float(env.get("IDC_VENDOR_FEEDBACK_HZ", 0)) == 10 and
                 float(env.get("IDC_VENDOR_FEEDBACK_TIMEOUT_S", 0)) == .1,
                 "unexpected feedback mode")
@@ -62,7 +64,7 @@ def driver_profile(unit, entry, env):
     return root, hashes
 
 
-def owner():
+def owner(*, readonly=False):
     from ros_robot_controller import ros_robot_controller_node
     pid, = subprocess.check_output(["sudo","-n","fuser","/dev/rrc"],timeout=2,
                                    stderr=subprocess.DEVNULL,text=True).split()
@@ -72,7 +74,7 @@ def owner():
     entry = (proc/"cmdline").read_bytes().split(b"\0")[1].decode()
     env = dict(item.split("=",1) for item in (proc/"environ").read_text().split("\0")
                if item.startswith(("IDC_VENDOR_", "PYTHONPATH=")))
-    root, hashes = driver_profile(unit, entry, env)
+    root, hashes = driver_profile(unit, entry, env, readonly=readonly)
     folders = [Path(d)/"ros_robot_controller" for d in env["PYTHONPATH"].split(":") if d]
     package = next((d for d in folders if (d/"ros_robot_controller_node.py").is_file()), None)
     require(package is not None and package.resolve() == Path(ros_robot_controller_node.__file__).resolve().parent,

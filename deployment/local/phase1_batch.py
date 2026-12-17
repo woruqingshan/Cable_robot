@@ -12,6 +12,7 @@ import numpy as np
 from deployment.local.phase1_adapter import ArmMap, URDF, CONFIG
 from deployment.local.phase1_replay import recover
 from deployment.local.phase14_static import verify_window
+from deployment.local.phase15_feedback import Stream, verify_enhanced
 from deployment.local.phase14_taskspace import preview14, replan, assess14
 from deployment.local.phase12_tracking import sample40, plan12, measured_row
 from deployment.local.phase1_supervised import (CONFIG_FILE, TOPIC, BUS, active_graph,
@@ -97,11 +98,13 @@ def main():
                   source={p.name:sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("phase1*.py")},
                   actions=digest(actions),urdf=URDF,config=CONFIG,limits=sha256((args.data/"limits.json").read_bytes()).hexdigest())
     taskspace = req.get("kind")=="taskspace"
+    enhanced = taskspace and identity["owner"][3].startswith("idc-vendor-feedback-full-")
+    verify = verify_enhanced if enhanced else verify_window
     if taskspace:
         health_file = max(args.data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
         health = json.loads(health_file.read_text())
         if args.review:
-            verify_window(health,identity["owner"],time.monotonic_ns())
+            verify(health,identity["owner"],time.monotonic_ns())
         identity["health"] = digest(health)
         from servo_controller import servo_controller, controller_manager
         from cable_robot_control import arm_interface
@@ -133,6 +136,18 @@ def main():
     node.create_subscription(ServosPosition,TOPIC,capture("echo",observed),10)
     node.create_subscription(BusPosition,BUS+"set_position",capture("forwarded",forwarded),10)
     node.create_subscription(ServoStateList,"/controller_manager/servo_states",cached,1)
+    stream = None
+
+    def read(previous):
+        if enhanced:
+            return stream.sample(previous,log)
+        return sample(node,client,previous,log)
+
+    def collect_start():
+        if enhanced:
+            return stream.collect(log)
+        return collect(node,client,log)
+
     def check():
         require(not (args.data/"STOP").exists(),"STOP")
         require(observed==expected[:len(observed)] and forwarded==expected[:len(forwarded)],"external command")
@@ -150,7 +165,10 @@ def main():
             if any(x.node_name=="controller_manager" for x in node.get_subscriptions_info_by_topic(TOPIC)):
                 break
             rclpy.spin_once(node,timeout_sec=.05)
-        start,last=collect(node,client,log)
+        if enhanced:
+            stream = Stream(node)
+            stream.next(timeout=5)
+        start,last=collect_start()
         active_graph(node,observe_bus=True)
         require(not observed and not forwarded,"other commands")
         if not args.review:
@@ -167,8 +185,14 @@ def main():
             rebuilt,_ = preview14(tr,np.array(plan["initial"]),req)
             require(rebuilt==plan["paths"], "changed plan")
         require(0<=time.monotonic_ns()-plan["prepared_ns"]<900e9,"expired plan")
+        if enhanced:
+            # No stale queue across an interactive approval wait.
+            stream.close()
         require(input("Type APPROVE plus batch SHA or STOP: ").strip()=="APPROVE "+digest(plan),"revoked")
         require(0<=time.monotonic_ns()-plan["prepared_ns"]<900e9,"expired plan")
+        if enhanced:
+            stream = Stream(node)
+            stream.next(timeout=5)
         from cable_robot_control.arm_interface import ArmInterface
         from cable_robot_control.safety import ArmLimits
         arm=ArmInterface(node,ArmLimits([1,2,3,4,5],10),topic_timeout_sec=.12)
@@ -185,11 +209,11 @@ def main():
             if stage=="T3":
                 chunk=interpret_chunk(actions[req["sequence"]])
             if taskspace:
-                verify_window(health,identity["owner"],time.monotonic_ns())
+                verify(health,identity["owner"],time.monotonic_ns())
                 require(health_file==max(args.data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
                         and digest(json.loads(health_file.read_text()))==identity["health"],
                         "health window changed")
-                anchor,last = collect(node,client,log)
+                anchor,last = collect_start()
                 require(max(abs(anchor-last_end))<=3, "changed start")
                 spec = req["cases"][index]
                 trial = replan(tr,anchor,spec,region,path)
@@ -198,9 +222,9 @@ def main():
                 log("replanned",stage=stage,trial=trial)
             for i,template in enumerate(path):
                 if i==0:
-                    actual,last=collect(node,client,log)
+                    actual,last=collect_start()
                 else:
-                    actual,last=sample(node,client,last,log)
+                    actual,last=read(last)
                 check()
                 if taskspace and max(abs(actual-last_end))>3:
                     log("state_drift",previous=last_end.tolist(),actual=actual.tolist())
@@ -213,6 +237,10 @@ def main():
                         require(max(abs(actual-anchor))<=2,"changed origin")
                     goal=np.array(template["goal"])
                     duration=max(template["duration_s"],max(abs(actual[:5]-template["pulse"]))/tr.rate)
+                    if "total_s" in spec:
+                        require(duration<=template["duration_s"]+1e-9, "matched time would require speedup")
+                        from deployment.local.phase15_steps import check_segment
+                        check_segment(tr,origin,spec,i,actual,template["pulse"])
                     row=dict(template,start=actual.tolist(),duration_s=duration)
                 elif "kind" in req:
                     row=measured_row(tr,actual,stage,template,actions,i)
@@ -236,7 +264,7 @@ def main():
                         return assess14(p,origin,row,goal,tr,actual,spec["mode"]=="position_only")
                     return classify(target,p,actual,pose_error(goal,tr.fk(p)))
                 end,last=execute_segment(arm,adapter,row,np.array(region["arm_pulse"]),actual,last,
-                    lambda prev:sample(node,client,prev,log),check,log,rate=tr.rate,
+                    read,check,log,rate=tr.rate,
                     validate_actual=validate,assess=assess)
                 require(observed==expected==forwarded,"missing or conflicting command echo")
                 log("accepted_segment",stage=stage,index=i,actual=end.tolist(),measured_fk=tr.fk(end).tolist(),
