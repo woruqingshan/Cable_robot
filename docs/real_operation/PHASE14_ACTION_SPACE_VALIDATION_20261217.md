@@ -90,3 +90,33 @@ JetRover / Jetson Orin NX，Humble。GitHub 与车端起始 HEAD 均为 f129d52a
 - 在仓库根目录执行 `python3 -m pytest -q deployment/local/tests/test_phase1*.py`，57 项通过。运行 `python3 -m deployment.local.phase14_static DATA/health.json` 做静态读取，使用新的数据目录，另备现场实读 limits.json。健康文件名 health*.json，按修改时间选最新一份。最终版回放三窗口在各自结束时依次拒绝、通过、拒绝。15 分钟内仍须结合最近故障和现场状态审核。
 - `phase14_taskspace.request` 构造参数，批次 JSON 包含 kind=taskspace、rate、region 和 cases 数组。各次实测请求见 runs.json，方向归一化，mm 指总长度，deg 指总角度。使用 `python3 -m deployment.local.phase1_batch --data DATA --request REQUEST --out NEW_DRY` 生成计划。只有重新核验并获现场批准后才能在同入口用 --review 指定新 plan.json，输出到独立目录并交互确认 SHA。Ctrl+C 或 DATA/STOP 取消，实体断电独立于软件。新批次不得删除旧 STOP 继续原计划。
 - `python3 -m deployment.local.plot_phase14 RAW OUT` 从原始目录导出。runs.json 中 reads 为主机请求起止单调纳秒加六路 Pulse，samples 为接收单调纳秒加六路 Pulse，published_ns 是主机墙钟纳秒。计划路径、实际发出的通道、完整反馈、每步名义 FK、残差和失败原因分开保存。历史批次原始文件保留车端，仓库只交付实验数据与图表。
+
+## 同日追加 · 原厂主动查询与增强只读对照
+
+现场另行批准只读切换。以下状态更新前文的收尾快照。没有继续驱动机械臂。见[数据、原始回包片段、脚本与文件哈希](experiments/phase14_20261217/feedback_comparison.json)。
+
+**两个接口。** 原厂 get_state 可以连续轮询真实位置，每次请求串行读取 1–5、10。servo_states 仍是目标缓存。首次冷启动探测在 0.45 s 超时，随后 IMU、电池及初始化服务有回复。仅增加 1.5 s 发现等待后复核，无法凭此确认超时根因。关闭 start_app_node.service 后确认旧进程退出且 /dev/rrc 空闲，加载 Humble → ros2_ws → vendor_feedback_candidate_task02_readonly。通过临时 systemd unit 单独运行增强 RRC，启用 READ_ONLY_TRIAL，10 Hz、每通道 0.1 s，保留原厂永久配置。未启动 bringup 或 init_pose。
+
+|约 60 秒静态观测|原厂 get_state|增强只读 pulse_state|
+|---|---:|---:|
+|有效组 / 观测组|568/568|600/600|
+|实测频率 Hz|9.45|10.00|
+|J4 范围 Pulse|214–221|213–221|
+|J4 相邻变化 >3 Pulse|3|4|
+|相邻反馈名义 FK 差 P95 / 最大 mm|1.21 / 2.82|1.46 / 2.85|
+
+增强 raw_feedback 收到 601 组，601 组完整。600 个 pulse_state 均按序号匹配原始组，组内 ID、有效标志、时间顺序和 500 ms 时效通过，序号无缺口。两类话题独立订阅，计数相差一组。原厂记录客户端往返时间，增强记录驱动组内耗时，不作直接延迟比较。两次不是并行采集，整车负载也不同。
+
+增强原始帧 J4 出现 216→221→216、217→213→217。逐段解码均为 ID 4、位置命令 0x05、返回码 0、外层校验通过。增强反馈在到达 ROS 前已包含变化，不能归因于客户端缓存，也不能由回包单独判定机械运动、传感器噪声或供电状况。该构型 J4 单独 5 Pulse 对应名义 FK 差 2.82 mm。没有独立 TCP 测量。反馈跳变门限仍不满足，不能恢复实机连续测试。
+
+**步长离线对照。** 以复核原厂窗口的最后读数 [503,761,15,217,501,505] 为种子，20 mm 总长不变。D 组叠加绕基座 Z 正转 10°，对应每段最大关节变化绝对值与量化后终点残差如下。没有修改 10 步原始任务的验收结果。
+
+|分段数|每段平移|每段主关节变化|名义终点位置残差|
+|---|---:|---:|---:|
+|10|2 mm|4–5 Pulse|1.04 mm|
+|4|5 mm|10–11 Pulse|1.19 mm|
+|2|10 mm|21 Pulse|1.59 mm|
+
+历史 Phase 1.2 外伸从固定起点到第 1 和第 6 个参考点的直线距离为 15.28、97.01 mm，对应名义误差 4.34、5.57 mm。六个点共用一条轨迹，目标方向和构型也在变化，不能证明固定误差模型。后续先交叉核实静止时的原始读数，再比较同方向、相近初态、相同总位移的 2/5/10 mm 分段。沿用插值、重审与异常保护。先试 5 mm，不把离线分段当作新 VLA 动作。
+
+**复核入口。** 车端 ~/zsy_projects/data/experiments/phase14_followup_20261217_uUMEDr/ 保存原始帧、monitor.py、comp.py 与本次实际使用的 switch_readonly.sh。切换脚本只适用于原厂独占且重新现场批准后，不重复运行。使用 systemctl status idc-rrc-readonly-1797494207.service、sudo fuser -v /dev/rrc、ros2 topic echo --once /idc_vla/real/feedback/pulse_state 核对。服务为临时单元，重启后需重新审计。只读节点不接收运动，Phase 1.4 的 verify_window 仍只接受原厂。后续若进入增强控制需另行审核并验证对应反馈接入，不可仅改身份判定。恢复原厂完整服务可能触发自动运动。

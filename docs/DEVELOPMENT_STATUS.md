@@ -4,7 +4,7 @@
 
 - 2026-12-17 · Phase 1.4 · [方向与耦合报告](real_operation/PHASE14_ACTION_SPACE_VALIDATION_20261217.md) · [真机记录](real_operation/experiments/phase14_20261217/runs.json) · [收尾状态](real_operation/experiments/phase14_20261217/closeout.json)。基线 f129d52a，57 项定向回归通过。
 - SOFTWARE_PASS，真机 BLOCKED。初态 20 mm 仅位置 25/26，保姿 5/26。+Y 20 mm 配合绕基座 Z 轴 −10°、0°、+5°、+10° 分别通过 2、4、7、10 步，暂停后再现。A 实际 4 条均保护中断，13 条位置命令转发可核对，+Y 前五步名义有效位移 7.87 mm。C、D 实体 NOT_RUN，未验收在线控制。
-- 原厂 start_app_node.service 保持运行，未切换或回位。三次静态窗口读数完整，首末窗口 J1、J4 分别出现 7、6 次超 3 Pulse 跳变。收尾 [503,761,15,216,501,505] 仅为历史记录。先交叉核验静止性和原始反馈，再现场审核新计划。不得根据静态读取成功率解除运动阻断。
+- 同日后续经现场授权切换到增强只读临时单元，原厂整车 inactive，未执行 bringup 或回位。[静态对照](real_operation/experiments/phase14_20261217/feedback_comparison.json) 中原厂 568/568、增强 600/600 组有效，J4 分别有 3、4 次超过 3 Pulse 的跳变，增强原始回包也包含跳变。只读模式无运动订阅。先独立核实静止抖动，后续反馈通过后再审核 5 mm 分段，不能使用本次历史值直接执行。
 
 ## 历史快照 · Phase 1.3（2026-12-15）
 
