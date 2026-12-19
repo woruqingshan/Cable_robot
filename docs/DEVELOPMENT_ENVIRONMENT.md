@@ -5,6 +5,21 @@
 > 更新：2026-12-14｜本节为当前核验入口；后续带日期章节是历史可复现快照。IP、端口、进程、磁盘路径和硬件状态均需在使用时轻量核验。
 > 当前开发限制见 [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md)。本文件不含密码、Token、代理订阅或私钥。
 
+
+## phase16-static
+
+2026-12-19 · 固定环境相机，640×360 RGB 与配准 16UC1 毫米深度、CameraInfo、24 mm 棋盘。依次加载 Humble、原厂工作空间、Orbbec、项目与增强驱动 overlay，在仓库根目录使用系统 Python、OpenCV、NumPy 和 Matplotlib。先按现有流程核验 RRC 唯一持有者、增强反馈及双相机预览。此入口不拉起任何设备。
+
+```bash
+python3 -m deployment.local.phase16_live "$RUN/run" --seconds 150 --port 8767
+# done.json 出现后在另一同环境终端分析，RUN 必须为事先选好的新实验根目录
+python3 -m deployment.local.analyze_phase16 "$RUN/run/events.jsonl" "$RUN/results"
+```
+
+Mac 复用 8765 隧道，追加 `ssh -N -L 127.0.0.1:8767:127.0.0.1:8767 <jetrover>`，打开 http://127.0.0.1:8767/ 。8765 不通时检查原预览 wrist.jpg。8767 仅监听回环，检查 /status.json 的 now、frame.t、pulse[2] 和计数增量。超过记录时间后继续实时预览，计数为服务启动以来累计值，正式实验以独立文件为准。CSV 仅浏览器抽样。
+
+重设显示基准不会改变特征搜索位置。布局变化后先检查 phase16_vision.py 的固定 ROI 和亮度条件，重新核验外壳与棋盘标注。反馈错误时检查原始数据及驱动身份，不以目标缓存代替。结束时前台 Ctrl+C 或核实监听进程后仅停止测量进程与对应隧道。未设自启，重启后重新核验设备和驱动。
+
 ## Phase 1.5 独立控制节点（2026-12-17）
 
 本次两个临时 systemd 单元均使用 ubuntu、--collect、Restart=no。每个进程依次加载 Humble、原厂 ros2_ws/install/setup.bash、runtime/vendor_feedback_candidate_task02_readonly/install/local_setup.bash。目录名不能说明实际控制权限。

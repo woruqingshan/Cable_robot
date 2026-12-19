@@ -1,0 +1,78 @@
+"""Read-only RGB-D measurement for the fixed Dec 19 overhead layout."""
+import cv2 as cv
+import numpy as np
+
+GRID = np.zeros((54, 3), np.float32)
+GRID[:, :2] = np.mgrid[0:6, 0:9].T.reshape(-1, 2)*24
+CENTER = np.array([255., 127., 1.])
+
+
+def xyz(uv, z, k, d):
+    a = cv.undistortPoints(np.asarray(uv, float).reshape(-1, 1, 2), k, d).reshape(-1, 2)
+    return np.column_stack([a, np.ones(len(a))])*np.asarray(z).reshape(-1, 1)
+
+
+def board(gray, depth, k, d):
+    ok, c = cv.findChessboardCorners(gray, (6, 9), cv.CALIB_CB_FAST_CHECK | cv.CALIB_CB_ADAPTIVE_THRESH)
+    if not ok:
+        return None
+    c = cv.cornerSubPix(gray,c,(4,4),(-1,-1),(3,30,.01)).reshape(-1,2)
+    if c[0,1] > c[-1,1]:
+        c = c[::-1].copy()
+    ok,r,t = cv.solvePnP(GRID,c,k,d)
+    if not ok:
+        return None
+    err = cv.projectPoints(GRID,r,t,k,d)[0].reshape(-1,2)-c
+    result = dict(center=c.mean(0).tolist(), rvec=r.ravel().tolist(), t_mm=t.ravel().tolist(),
+                  rms_px=float(np.sqrt(np.mean((err**2).sum(1)))),corners=c.tolist())
+    if depth is not None:
+        x,y = np.rint(c).astype(int).T
+        z = depth[y,x]
+        p = xyz(c,z,k,d).reshape(9,6,3)
+        p[z.reshape(9,6)==0] = np.nan
+        lengths = np.concatenate([np.linalg.norm(np.diff(p,axis=i),axis=2).ravel() for i in (0,1)])
+        if np.isfinite(lengths).sum()>=80:
+            result["pitch_mm"] = float(np.nanmedian(lengths))
+    return result
+
+
+class Tracker:
+    def __init__(self):
+        self.prev = self.pts = self.orig = None
+
+    def track(self, gray, depth, k, d):
+        if self.prev is None:
+            mask = np.zeros_like(gray)
+            cv.fillConvexPoly(mask,np.int32([[220,155],[241,94],[275,103],[270,155],[249,166]]),255)
+            if (gray[110:146,245:265]>135).mean()<.65:
+                return None
+            self.pts = cv.goodFeaturesToTrack(gray,18,.02,6,mask=mask,blockSize=5)
+            if self.pts is None or len(self.pts)<10:
+                return None
+            self.orig = self.pts.copy()
+            self.prev = gray
+        kw = dict(winSize=(13,13),maxLevel=2)
+        q,a,_ = cv.calcOpticalFlowPyrLK(self.prev,gray,self.pts,None,**kw)
+        b,f,_ = cv.calcOpticalFlowPyrLK(gray,self.prev,q,None,**kw)
+        ok = (a.ravel()>0)&(f.ravel()>0)&(np.linalg.norm(b-self.pts,axis=2).ravel()<.5)
+        if ok.sum()<9:
+            return None
+        m,sel = cv.estimateAffinePartial2D(self.orig[ok],q[ok],ransacReprojThreshold=.9)
+        if m is None or sel.sum()<9 or sel.mean()<.65 or not .7<np.linalg.norm(m[0,:2])<1.4:
+            return None
+        uv = m@CENTER
+        x,y = np.rint(uv).astype(int)
+        if not (10<x<630 and 10<y<350 and (gray[y-9:y+9,x-8:x+8]>130).mean()>.6):
+            return None
+        # Direct matching near the static reference avoids accumulation of subpixel noise.
+        if np.linalg.norm(uv-CENTER[:2])>3:
+            self.prev, self.pts = gray, q
+        result = dict(uv=uv.tolist(),inliers=int(sel.sum()),points=q[ok][sel.ravel()>0,0].tolist(),
+                      angle=float(np.degrees(np.arctan2(m[1,0],m[0,0]))))
+        if depth is not None:
+            z = depth[y-8:y+9,x-7:x+8]
+            good = z[z>0]
+            result["depth_valid"] = len(good)/z.size
+            if len(good)>.75*z.size and np.ptp(np.percentile(good,[10,90]))<20:
+                result["xyz"] = xyz(uv,np.median(good),k,d)[0].tolist()
+        return result

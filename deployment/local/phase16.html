@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JetRover · 静态测量</title>
+<style>
+body{background:#0a141c;color:#e4f3fa;font:15px system-ui;margin:4vh auto;padding:0 3%;max-width:1190px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:24px}small,b{color:#6ce6cd}main{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+section{background:#122532;border:1px solid #294351;padding:16px;border-radius:14px}
+img,canvas{width:100%;border-radius:8px;margin:12px 0}img{aspect-ratio:16/9;object-fit:contain;background:#081018}
+p,footer{color:#a6bfce;line-height:1.7}strong{font:600 19px ui-monospace,monospace;display:block;margin:10px 0}
+button{cursor:pointer;border-radius:8px;padding:9px;background:#8ce7d6;border:none;color:#102937}
+@media(max-width:740px){main{grid-template-columns:1fr}}
+</style>
+<header><div><small>JETROVER　 /　 PHASE 1.6　 ·　 READ ONLY</small><h1>静态视觉与关节反馈</h1></div><b id="health">等待数据</b></header>
+<main><section>环境相机　<small>绿色特征点　橙色测量点　蓝色棋盘格</small>
+<img id="scene" alt="环境画面">
+<header>外壳相对位移 · 相机坐标 / mm<button id="zero">重设显示基准</button></header>
+<strong id="pos">—</strong><small>青色　图像偏移 px　　 黄色　深度变化 mm　　纵轴 ±3</small>
+<canvas width="760" height="112" id="plot"></canvas>
+</section><section>腕部 D405 · 原双相机预览<img id="wrist" alt="腕部画面暂不可用">
+真实 Pulse　J1–5 / 夹爪<strong id="joints">—</strong><p id="events"></p>
+棋盘格　6 × 9 内角点<strong id="grid"></strong><p id="extra"></p><button id="csv">导出显示采样 CSV</button></section></main>
+<footer><p>仅观察腕部外壳，未标定 TCP。曲线为浏览器抽样，统计以服务端记录为准。</p><span id="elapsed"></span></footer>
+<script>
+const el=id=>document.getElementById(id),fmt=x=>Number.isFinite(x)?x.toFixed(2):'—'
+let ref=null,rows=[],history16=[]
+el('zero').onclick=()=>{ref=null;history16=[]}
+el('csv').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['frame_ns,pulse_ns,u,v,x_mm,y_mm,z_mm,j1,j2,j3,j4,j5,g10\n'+rows.join('\n')]));a.download='display.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function draw(){
+let c=el('plot').getContext('2d');c.clearRect(0,0,760,112)
+for(let y of [6,56,106]){c.fillStyle='#385666';c.fillRect(0,y,760,1)}
+for(let i of [0,1]){c.beginPath();c.strokeStyle=['#65f6de','#ffd367'][i];history16.forEach((p,j)=>{if(p)c.lineTo(j*5,56-p[i]*16);else c.moveTo((j+1)*5,56)});c.stroke()}}
+function refresh(id,url){let i=el(id);if(i.complete)i.src=url+'?t='+Date.now()}
+setInterval(()=>refresh('wrist','http://127.0.0.1:8765/wrist.jpg'),350)
+async function tick(){
+let ok=false
+try{
+const s=await (await fetch('/status.json',{signal:AbortSignal.timeout(1200)})).json(),f=s.frame,g=s.grid,p=f?.point,r=s.pulse
+refresh('scene','/environment.jpg')
+if(!r||!p?.xyz||s.now-r[2]>5e8||s.now-f.t>5e8)throw Error()
+ok=true
+if(!ref)ref=p
+let delta=p.xyz.map((x,i)=>x-ref.xyz[i])
+el('pos').textContent=['X','Y','Z'].map((a,i)=>a+' '+fmt(delta[i])).join('　')
+el('joints').textContent=r.slice(3).join('  ')
+el('events').textContent='相邻变化 >3 Pulse 共 '+s.jumps+' 帧 · 反馈异常 '+s.errors+' 次 · 指令消息 '+s.commands+' 条'
+el('grid').textContent=g?'格距 '+fmt(g.pitch_mm)+' mm':'未检出'
+el('extra').textContent='重投影 '+fmt(g?.rms_px)+' px · 外壳内点 '+p.inliers+' · 深度有效 '+fmt(100*p.depth_valid)+'%'
+el('elapsed').textContent='本次记录 '+Math.min(Math.floor((s.now-s.begin)/1e9),s.seconds)+' / '+s.seconds+' s · 此后仅预览'
+history16.push([Math.hypot(...p.uv.map((x,i)=>x-ref.uv[i])),delta[2]])
+rows.push([f.t,r[2],...p.uv,...p.xyz,...r.slice(3)].join(','));if(rows.length>3600)rows.shift()
+}catch(e){history16.push(null);for(let k of ['pos','joints','extra','grid','events','elapsed'])el(k).textContent='—'}
+el('health').textContent=ok?'●  实时观测':'数据过期或测量点缺失'
+el('health').style.color=ok?'#6ce6cd':'#ffa477'
+el('scene').style.opacity=ok?1:.3
+if(history16.length>152)history16.shift();draw();setTimeout(tick,180)}
+tick()
+</script></html>

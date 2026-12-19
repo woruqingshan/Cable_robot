@@ -2,6 +2,9 @@
 
 ## Current Snapshot
 
+- 2026-12-19 · [Phase 1.6 静态视觉](real_operation/PHASE16_STATIC_VISION_20261219.md) · 150 秒 1502 组真实反馈，28 个跳变边沿中 19 个可配对，未见超过静态背景的明显外壳运动。124 项测试通过。保留运动保护，未验证动态跟踪与物理 TCP 精度。
+
+## Phase 1.5 最近运动状态
 - 2026-12-19 · [连续真机路径](real_operation/PHASE15_FEEDBACK_AND_STEP_SIZE_20261217.md) · [逐帧曲线](real_operation/experiments/phase15_20261217/chain_19/tracking.png)。增强 RRC 和原厂 ServoManager 独立运行，未回位。修复静止起点窄幅散布错误拒绝，保留原运动保护。122 项回归通过。
 - 新下发 −Y、−X、+Y 三段均稳定，沿向完成率 85.18%、83.60%、79.21%。−X 终点误差 6.79 mm，现场确认续测后 +Y 相对原审核路径偏移 11.37 mm，超过 10 mm，已停止。停后 J3 最低 8 Pulse，接近本批下界。不可自动续用旧批准。
 - +Z、斜向、旋转与耦合未执行。先核验 J3 跟踪和累积下偏，另审有更大关节余量的构型。自由空间及在线 VLA 验收未通过。
