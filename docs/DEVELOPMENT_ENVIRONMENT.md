@@ -396,3 +396,21 @@ Stage 1 T1/T2 现场只读复核：当前厂商驱动继续占用 `/dev/rrc`，�
 
 最终源码 `e4a2c14` 的打包诊断目录为 `/tmp/idc_general_motion_packaging_diagnostic_e4a2c14/`，40/40文件哈希匹配。新控制包在 JetRover 增量编译通过，CLI 缺服务时退出码2；`handeye_collect` 入口仍来自既有 overlay。该 `/tmp` 包仍使用未审核示例限位，不可启动；正式策略与冻结包尚待现场限位审查。
 软件准备后已建立 `runtime/motion_api/`，所有者 `ubuntu:ubuntu`、权限0700；Socket 文件仍不存在。正式策略与冻结包仍待现场限位审查。上段“目录不存在”记录的是初始诊断快照。
+
+## Phase 1.6-F 只读旁路
+
+使用 JetRover 系统 Python 3.10、NumPy、SciPy、Matplotlib、OpenCV 和 ROS2 Humble。复用已运行的独立增强 RRC、原厂 ServoManager 和双相机网页。按本文件加载 Humble → 原厂 ros2_ws → Orbbec → 项目 overlay → 1208 增强 overlay，在仓库根目录沿用 Phase 1 的 PYTHONPATH。无需新驱动、模型、代理或新服务。检查 8765/status.json 的两路年龄与 8767/status.json 的外壳点、棋盘及新鲜时间。网页在原有限日志结束后仍能提供观测。本次影子进程单独保存数值。
+
+原始数据位于车端实验根目录下 phase16f_ozBRV1/field/events.jsonl。取 RUN 为实验根目录中新建的独立子目录，OUT 为新建的空结果目录。历史相对路径见已提交 manifest.json，CHAIN 为对应 Phase 1.5 的 phase15_chain_20261219_igszvr 目录。下列均为只读观测或离线计算。
+
+```bash
+cp docs/real_operation/experiments/phase16f_20261219/manifest.json "$RUN/sources.json"
+python3 -m deployment.local.phase16f_audit "$RUN/audit.json"
+python3 -m deployment.local.phase16f_events "$RUN" "$OUT"
+python3 -m pytest -q deployment/local/tests/test_phase16f.py
+python3 -m deployment.local.phase16f_replay "$RUN" "$OUT" --chain "$CHAIN"
+python3 -m deployment.local.phase16f_shadow "$RUN/field"
+python3 -m deployment.local.phase16f_field_report "$RUN/field/events.jsonl" "$OUT/field"
+```
+
+单个已配对 JSONL 可代替 replay 的 RUN 参数，支持 kind=pulse、三列总线诊断数组或 matched_feedback 记录。运动记录使用 --chain 单独解释，避免按静态数据打分。历史配对行缺少接收时刻时仅按响应末时间回放，不能验证原始 DDS 延迟。现场采集独立校验实际时效。通信故障或命令出现即终止采集并留日志，不重启机器人。125 秒后旁路自然退出，或 Ctrl+C 终止该观察进程。重启后先复核设备和运行身份，旧记录不可恢复成执行计划。正式运动控制和准入未变更，停用旁路即回滚。

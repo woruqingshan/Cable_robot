@@ -1,0 +1,86 @@
+{
+  "source_sha": "db20ca7c40ce9907c3054d813ab80627fd3806b9b18ef48718df9c37f67047fa",
+  "before": [
+    258966387672,
+    4555871556909,
+    4555888827085,
+    487,
+    786,
+    11,
+    187,
+    498,
+    489
+  ],
+  "after": [
+    258966387674,
+    4556070716011,
+    4556087684290,
+    487,
+    786,
+    11,
+    187,
+    498,
+    489
+  ],
+  "result": {
+    "mode": "ESTIMATOR_SHADOW_ONLY",
+    "motion": "MOTION_BLOCKED",
+    "row": [
+      258966387674,
+      4556070716011,
+      4556087684290,
+      487,
+      786,
+      11,
+      187,
+      498,
+      489
+    ],
+    "phase": "static",
+    "reasons": [
+      "sequence"
+    ],
+    "estimated": null,
+    "delay_ms": null,
+    "valid": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "flags": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "confidence": [
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "states": [
+      "FEEDBACK_FAULT",
+      "FEEDBACK_FAULT",
+      "FEEDBACK_FAULT",
+      "FEEDBACK_FAULT",
+      "FEEDBACK_FAULT",
+      "FEEDBACK_FAULT"
+    ],
+    "state": "FEEDBACK_FAULT",
+    "latched": true
+  },
+  "errors": [
+    [
+      4556014272907,
+      "invalid or missing feedback"
+    ]
+  ]
+}

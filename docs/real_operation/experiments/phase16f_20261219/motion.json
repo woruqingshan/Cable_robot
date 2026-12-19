@@ -1,0 +1,26 @@
+[
+  {
+    "file": "live",
+    "states": {
+      "UNCONFIRMED": 146,
+      "STABLE": 9,
+      "SUSPECTED_OUTLIER": 6
+    },
+    "observations": [
+      "ValueError('endpoint outside tolerance; reassess before next stroke')"
+    ],
+    "sha": "bd105225a8bcb7d1cd341e9bbec4e595a2134aeef3f770657d309e37145a783a"
+  },
+  {
+    "file": "live2",
+    "states": {
+      "UNCONFIRMED": 75,
+      "STABLE": 5,
+      "SUSPECTED_OUTLIER": 1
+    },
+    "observations": [
+      "ValueError('outside approved continuous path')"
+    ],
+    "sha": "ec66e1f6adc24e6300de0b49222c07e4f62ae13cd467287742a0c2bb62267feb"
+  }
+]

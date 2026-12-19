@@ -1,0 +1,65 @@
+{
+  "P15a": {
+    "groups": 1205,
+    "events": 12,
+    "sha": "28a0e24afed796f9e0879e29a2b9f085e166d4d16db4c04867a06eab968dc641",
+    "gaps": 0,
+    "errors": [],
+    "failures": [],
+    "original": "ValueError('clustered spikes')"
+  },
+  "P15b": {
+    "groups": 1201,
+    "events": 13,
+    "sha": "8d5f095dda77e3d19a9ac91c23fea435277587a0e95b6799fb5832cf4a210991",
+    "gaps": 0,
+    "errors": [],
+    "failures": [],
+    "original": null
+  },
+  "P16B": {
+    "groups": 1502,
+    "events": 15,
+    "sha": "54234daba9cb2b2e2e155d81d85094fee3dc1267a2c6bab853b456431b8a7c57",
+    "gaps": 0,
+    "errors": [],
+    "failures": [],
+    "original": null
+  },
+  "P16E": {
+    "groups": 1202,
+    "events": 29,
+    "sha": "17fc8695870f84c44aa5a7a08b71b4b3484f926df5456180aead8e2ac9ea8f44",
+    "gaps": 0,
+    "errors": [],
+    "failures": [],
+    "original": "ValueError('unconfirmed recovery')"
+  },
+  "Power": {
+    "groups": 1253,
+    "events": 35,
+    "sha": "d35a76079d3352d259f268b194fafb93ae4bc3acb1e09b50a82aa2820bc5e3da",
+    "gaps": 0,
+    "errors": [],
+    "failures": [],
+    "original": null
+  },
+  "VIN": {
+    "groups": 1251,
+    "events": 26,
+    "sha": "e176e2618ae7c20fad60b1b6e9d5342db5b6bb3ee253bce928c8f94f2ca4562d",
+    "gaps": 0,
+    "errors": [],
+    "failures": [],
+    "original": null
+  },
+  "Restored": {
+    "groups": 1205,
+    "events": 30,
+    "sha": "5259ca34e77e0870ced14858c1f5e5999f83b18626ea0cc7529cb160ea4b5744",
+    "gaps": 0,
+    "errors": [],
+    "failures": [],
+    "original": "ValueError('excess spike density')"
+  }
+}

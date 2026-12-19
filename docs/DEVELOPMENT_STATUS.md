@@ -2,6 +2,7 @@
 
 ## Current Snapshot
 
+- 2026-12-19 · [Phase 1.6-F 反馈估计与监督](real_operation/PHASE16F_FEEDBACK_ESTIMATION_AND_SUPERVISION.md) · 8819 组历史静态回放、17 类反例和 1251 组现场旁路完成，157 项测试通过。静止名义 FK 峰值 4.59 → 1.42 mm。J3/J4 跨关节尖峰、18/600 异常密度和碰撞验证未完成，MOTION_BLOCKED。未运行实体动作。
 - 2026-12-19 · [J3/J4 端电压实测](real_operation/PHASE16_DYNAMIC_20261219.md) · 只读候选完成 268 次舵机查询，原增强驱动与 ServoManager 已恢复。恢复后第二窗 20/600 超出静态基准带，运动仍未放行。145 项测试通过。
 - 2026-12-19 · [J3/J4 供电与总线复核](real_operation/PHASE16_DYNAMIC_20261219.md) · 1253 组无丢组，静态偏差仍超密度上限。确认运行版本电压读取接口命名错误，隔离修复已编译，未切换。动态实验未运行。
 - 2026-12-19 · [Phase 1.6-E 重启复核](real_operation/PHASE16_DYNAMIC_20261219.md) · 增强反馈和双相机恢复，新增静态 J3 双峰与 J4 视觉复核。跨窗口恢复及异常密度仍未通过，未下发动作。

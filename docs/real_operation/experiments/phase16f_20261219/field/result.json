@@ -1,0 +1,211 @@
+{
+  "run": "Field",
+  "sha": "ce617e9ef6eaca4e812db1bda7b015c0d9e97a855244842d755d18cb5ad35ae8",
+  "vision_sha": null,
+  "groups": 1251,
+  "baseline": [
+    497.0,
+    765.0,
+    10.0,
+    218.0,
+    498.0,
+    489.0
+  ],
+  "matched": 1247,
+  "states": {
+    "UNCONFIRMED": 93,
+    "STABLE": 1134,
+    "SUSPECTED_OUTLIER": 24
+  },
+  "original": null,
+  "combined_stationary": "clustered spikes",
+  "methods": {
+    "raw": {
+      "alarms": 23,
+      "unresolved_runs": 23,
+      "singleton_candidates": 23,
+      "max_abs": 5.0,
+      "p95_abs": 2.0,
+      "bias": [
+        -0.0401,
+        0.0377,
+        0.3152,
+        -0.5132,
+        0.0,
+        -0.0289
+      ],
+      "max_difference": 0.0,
+      "drift31": 1.0,
+      "delay_ms": 0,
+      "raw_onsets_detected": 23,
+      "onset_ms": 0.0
+    },
+    "median5": {
+      "alarms": 0,
+      "unresolved_runs": 0,
+      "singleton_candidates": 0,
+      "max_abs": 1.0,
+      "p95_abs": 1.0,
+      "bias": [
+        -0.0056,
+        0.0016,
+        0.1885,
+        -0.5309,
+        0.0,
+        0.0
+      ],
+      "max_difference": 5.0,
+      "drift31": 1.0,
+      "delay_ms": 200.004475,
+      "raw_onsets_detected": 0,
+      "onset_ms": null
+    },
+    "hampel": {
+      "alarms": 19,
+      "unresolved_runs": 19,
+      "singleton_candidates": 19,
+      "max_abs": 5.0,
+      "p95_abs": 2.0,
+      "bias": [
+        -0.0401,
+        0.0377,
+        0.3152,
+        -0.5132,
+        0.0,
+        -0.0289
+      ],
+      "max_difference": 0.0,
+      "drift31": 1.0,
+      "delay_ms": 0,
+      "raw_onsets_detected": 19,
+      "onset_ms": 0.0
+    },
+    "temporal": {
+      "alarms": 113,
+      "unresolved_runs": 55,
+      "singleton_candidates": 28,
+      "max_abs": 1.0,
+      "p95_abs": 1.0,
+      "bias": [
+        -0.0056,
+        0.0016,
+        0.1885,
+        -0.5309,
+        0.0,
+        0.0
+      ],
+      "max_difference": 5.0,
+      "drift31": 1.0,
+      "delay_ms": 200.004475,
+      "raw_onsets_detected": 23,
+      "onset_ms": 0.0
+    }
+  },
+  "communication": [],
+  "status": null,
+  "gaps": 0,
+  "max_gap_ms": 106.559399,
+  "event_counts": {
+    "Isolated Readout Spike": 21,
+    "Insufficient Evidence": 2,
+    "Short Clustered Anomaly": 4
+  },
+  "shadow_pass": true,
+  "verified_replay": true,
+  "duration_s": 125.001731561,
+  "optical_n": 1136,
+  "optical_gap_ms": 409.199713,
+  "driver_begin": {
+    "cycles": 11702,
+    "complete": 11702,
+    "invalid": 0,
+    "dropped": 0
+  },
+  "driver_end": {
+    "cycles": 12962,
+    "complete": 12962,
+    "invalid": 0,
+    "dropped": 0
+  },
+  "callback_ms": [
+    20.198348,
+    25.4219325,
+    44.715548
+  ],
+  "interval_ms": [
+    99.9892615,
+    103.5196116,
+    106.559399
+  ],
+  "provenance": {
+    "git": "314369581e18eab451448fcee9e0304176add838",
+    "source": {
+      "phase15_stationary.py": "0a7014093539082a2ccdfd0b0faba60a210c31cc50585febd21c899c60276c71",
+      "phase1_supervised.py": "d177ad11b99cdba7123e80c07c630c89d429db60eea52067d5d046a808b21d6d",
+      "feedback_estimator.py": "fce52a506d82458a62cfa73617605a2b82f149fe2ab11f237e20b0db43e12634",
+      "phase16f_shadow.py": "593e01e2447d42160c547aa6c76a7670865648dac5601b1f6547572102b1e815",
+      "phase16f_replay.py": "c5ccd31322f3a7f83ec00ec2d69bfb1f9e59162b2292112c8151a6ad0270b52c",
+      "phase15_feedback.py": "121b7b196d66f15874c72de4d94e15be6401f156bbb5cf36ea869357ea1eaebb",
+      "phase16f_audit.py": "7a61e841319ecb99d67b7496785f1da9659aff691d9a044de22041e9adf0d0dd",
+      "phase16f_events.py": "3a52db970212b2e7659cc22fbfa61f13008c580c8a1b2b9b6a35f13c858968b1",
+      "phase16f_injections.py": "f48c4bb9d8fcec21a1f27d108a17b08f1ec29896cf9e2d22764c9a5ca649564a"
+    },
+    "servo": {
+      "servo_controller.py": "709e42977ea8c98b0e31a4f58f89f5fdf2e2e83a35589eef1e37a39e2e7c84a4",
+      "controller_manager.py": "e49cba56878e9d80a751d2826da4650819eb78a651e7c2e56cc4bb375c645142"
+    },
+    "rrc": {
+      "ros_robot_controller_node.py": "9cc19d0e640fabdcc92b63a559a01f119d949b2a687f2eafeacc0c0cc088412a",
+      "ros_robot_controller_sdk.py": "38bf1cc16f504a5e26d0ec0207acf11781c238a82a0f27987f30f6b30aab1810",
+      "vendor_feedback.py": "e1daef9a9ea7cdd49a2847822ddc82936127c5bd0e8c50cb9870e34b538fa175"
+    },
+    "pubs": {
+      "/servo_controller": [],
+      "/joint_controller": [],
+      "/ros_robot_controller/bus_servo/set_state": [],
+      "/ros_robot_controller/bus_servo/set_position": [
+        "servo_manager"
+      ],
+      "/ros_robot_controller/set_motor": [],
+      "/idc_vla/real/raw_feedback": [
+        "ros_robot_controller"
+      ],
+      "/idc_vla/real/feedback/pulse_state": [
+        "ros_robot_controller"
+      ],
+      "/idc_vla/real/feedback/status": [
+        "ros_robot_controller"
+      ]
+    },
+    "optical": [
+      {
+        "xyz": [
+          -43.2023048795538,
+          -39.31158454709154,
+          258.0
+        ],
+        "grid": [
+          370.58026123046875,
+          206.4093017578125
+        ],
+        "inliers": 18,
+        "wrist_age_s": 0.04301767299966741,
+        "environment_age_s": 0.0043962309996459226
+      },
+      {
+        "xyz": [
+          -43.19852315808528,
+          -39.34028450349541,
+          258.0
+        ],
+        "grid": [
+          370.5845031738281,
+          206.4034423828125
+        ],
+        "inliers": 18,
+        "wrist_age_s": 0.027195267000024614,
+        "environment_age_s": 0.030310652000025584
+      }
+    ]
+  }
+}

@@ -1,0 +1,733 @@
+[
+  {
+    "case": "spike",
+    "expected": "SUSPECTED_OUTLIER",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          506,
+          500,
+          500,
+          500
+        ],
+        "SUSPECTED_OUTLIER",
+        [
+          "3:SUSPECTED_OUTLIER"
+        ]
+      ],
+      [
+        [
+          16,
+          1600000000,
+          1618000000,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "UNCONFIRMED",
+        [
+          "3:UNCONFIRMED"
+        ]
+      ],
+      [
+        [
+          17,
+          1700000000,
+          1718000000,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "UNCONFIRMED",
+        [
+          "3:UNCONFIRMED"
+        ]
+      ],
+      [
+        [
+          18,
+          1800000000,
+          1818000000,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "STABLE",
+        []
+      ]
+    ]
+  },
+  {
+    "case": "burst",
+    "expected": "SUSTAINED_DEVIATION",
+    "deadline_frames": 2,
+    "detected": 2,
+    "elapsed_ms": 200,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          505,
+          500,
+          500,
+          500
+        ],
+        "SUSPECTED_OUTLIER",
+        [
+          "3:SUSPECTED_OUTLIER"
+        ]
+      ],
+      [
+        [
+          16,
+          1600000000,
+          1618000000,
+          500,
+          500,
+          505,
+          500,
+          500,
+          500
+        ],
+        "SUSPECTED_OUTLIER",
+        [
+          "3:SUSPECTED_OUTLIER"
+        ]
+      ],
+      [
+        [
+          17,
+          1700000000,
+          1718000000,
+          500,
+          500,
+          505,
+          500,
+          500,
+          500
+        ],
+        "SUSTAINED_DEVIATION",
+        [
+          "3:SUSTAINED_DEVIATION"
+        ]
+      ],
+      [
+        [
+          18,
+          1800000000,
+          1818000000,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "SUSTAINED_DEVIATION",
+        [
+          "3:SUSTAINED_DEVIATION"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "slow drift",
+    "expected": "SUSTAINED_DEVIATION",
+    "deadline_frames": 8,
+    "detected": 6,
+    "elapsed_ms": 600,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          501,
+          500,
+          500,
+          500
+        ],
+        "STABLE",
+        []
+      ],
+      [
+        [
+          16,
+          1600000000,
+          1618000000,
+          500,
+          500,
+          501,
+          500,
+          500,
+          500
+        ],
+        "STABLE",
+        []
+      ],
+      [
+        [
+          17,
+          1700000000,
+          1718000000,
+          500,
+          500,
+          502,
+          500,
+          500,
+          500
+        ],
+        "STABLE",
+        []
+      ],
+      [
+        [
+          18,
+          1800000000,
+          1818000000,
+          500,
+          500,
+          502,
+          500,
+          500,
+          500
+        ],
+        "STABLE",
+        []
+      ],
+      [
+        [
+          19,
+          1900000000,
+          1918000000,
+          500,
+          500,
+          503,
+          500,
+          500,
+          500
+        ],
+        "STABLE",
+        []
+      ],
+      [
+        [
+          20,
+          2000000000,
+          2018000000,
+          500,
+          500,
+          503,
+          500,
+          500,
+          500
+        ],
+        "STABLE",
+        []
+      ],
+      [
+        [
+          21,
+          2100000000,
+          2118000000,
+          500,
+          500,
+          504,
+          500,
+          500,
+          500
+        ],
+        "SUSTAINED_DEVIATION",
+        [
+          "3:SUSTAINED_DEVIATION"
+        ]
+      ],
+      [
+        [
+          22,
+          2200000000,
+          2218000000,
+          500,
+          500,
+          504,
+          500,
+          500,
+          500
+        ],
+        "SUSTAINED_DEVIATION",
+        [
+          "3:SUSTAINED_DEVIATION"
+        ]
+      ],
+      [
+        [
+          23,
+          2300000000,
+          2318000000,
+          500,
+          500,
+          504,
+          500,
+          500,
+          500
+        ],
+        "SUSTAINED_DEVIATION",
+        [
+          "3:SUSTAINED_DEVIATION"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "step",
+    "expected": "SUSTAINED_DEVIATION",
+    "deadline_frames": 2,
+    "detected": 2,
+    "elapsed_ms": 200,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          509,
+          500,
+          500,
+          500
+        ],
+        "SUSPECTED_OUTLIER",
+        [
+          "3:SUSPECTED_OUTLIER"
+        ]
+      ],
+      [
+        [
+          16,
+          1600000000,
+          1618000000,
+          500,
+          500,
+          509,
+          500,
+          500,
+          500
+        ],
+        "SUSPECTED_OUTLIER",
+        [
+          "3:SUSPECTED_OUTLIER"
+        ]
+      ],
+      [
+        [
+          17,
+          1700000000,
+          1718000000,
+          500,
+          500,
+          509,
+          500,
+          500,
+          500
+        ],
+        "SUSTAINED_DEVIATION",
+        [
+          "3:SUSTAINED_DEVIATION"
+        ]
+      ],
+      [
+        [
+          18,
+          1800000000,
+          1818000000,
+          500,
+          500,
+          509,
+          500,
+          500,
+          500
+        ],
+        "SUSTAINED_DEVIATION",
+        [
+          "3:SUSTAINED_DEVIATION"
+        ]
+      ],
+      [
+        [
+          19,
+          1900000000,
+          1918000000,
+          500,
+          500,
+          509,
+          500,
+          500,
+          500
+        ],
+        "SUSTAINED_DEVIATION",
+        [
+          "3:SUSTAINED_DEVIATION"
+        ]
+      ],
+      [
+        [
+          20,
+          2000000000,
+          2018000000,
+          500,
+          500,
+          509,
+          500,
+          500,
+          500
+        ],
+        "SUSTAINED_DEVIATION",
+        [
+          "3:SUSTAINED_DEVIATION"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "reverse",
+    "expected": "reverse",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          496,
+          500,
+          500,
+          500
+        ],
+        "FEEDBACK_FAULT",
+        [
+          "reverse"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "limit",
+    "expected": "limit",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          999,
+          500,
+          500,
+          500
+        ],
+        "FEEDBACK_FAULT",
+        [
+          "limit"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "expired",
+    "expected": "age/order",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "FEEDBACK_FAULT",
+        [
+          "age/order"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "gap",
+    "expected": "sequence",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          16,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "FEEDBACK_FAULT",
+        [
+          "sequence"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "duplicate",
+    "expected": "sequence",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          14,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "FEEDBACK_FAULT",
+        [
+          "sequence"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "after stop",
+    "expected": "after stop",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          505,
+          500,
+          500,
+          500
+        ],
+        "FEEDBACK_FAULT",
+        [
+          "after stop"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "time reverse",
+    "expected": "interval",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          15,
+          1417999999,
+          1518000000,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "FEEDBACK_FAULT",
+        [
+          "interval"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "outside",
+    "expected": "outside target",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          519,
+          500,
+          500,
+          500
+        ],
+        "FEEDBACK_FAULT",
+        [
+          "outside target"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "controller",
+    "expected": "controller/send failure",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "FEEDBACK_FAULT",
+        [
+          "controller/send failure"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "send",
+    "expected": "controller/send failure",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "FEEDBACK_FAULT",
+        [
+          "controller/send failure"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "stop",
+    "expected": "STOP",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        [
+          15,
+          1500000000,
+          1518000000,
+          500,
+          500,
+          500,
+          500,
+          500,
+          500
+        ],
+        "FEEDBACK_FAULT",
+        [
+          "STOP"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "missing",
+    "expected": "invalid group",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        null,
+        "FEEDBACK_FAULT",
+        [
+          "invalid group"
+        ]
+      ]
+    ]
+  },
+  {
+    "case": "silence",
+    "expected": "invalid group",
+    "deadline_frames": 0,
+    "detected": 0,
+    "elapsed_ms": 0,
+    "trace": [
+      [
+        null,
+        "FEEDBACK_FAULT",
+        [
+          "invalid group"
+        ]
+      ]
+    ]
+  }
+]
