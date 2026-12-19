@@ -42,7 +42,7 @@ if(!ref)ref=p
 let delta=p.xyz.map((x,i)=>x-ref.xyz[i])
 el('pos').textContent=['X','Y','Z'].map((a,i)=>a+' '+fmt(delta[i])).join('　')
 el('joints').textContent=r.slice(3).join('  ')
-el('events').textContent='相邻变化 >3 Pulse 共 '+s.jumps+' 帧 · 反馈异常 '+s.errors+' 次 · 指令消息 '+s.commands+' 条'
+el('events').textContent='相邻变化 >3 Pulse 共 '+s.jumps+' 帧 · 反馈异常 '+s.errors+' 次 · 指令消息 '+ (s.commands??'由执行器记录') +' 条'
 el('grid').textContent=g?'格距 '+fmt(g.pitch_mm)+' mm':'未检出'
 el('extra').textContent='重投影 '+fmt(g?.rms_px)+' px · 外壳内点 '+p.inliers+' · 深度有效 '+fmt(100*p.depth_valid)+'%'
 el('elapsed').textContent='本次记录 '+Math.min(Math.floor((s.now-s.begin)/1e9),s.seconds)+' / '+s.seconds+' s · 此后仅预览'

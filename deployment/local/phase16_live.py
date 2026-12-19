@@ -62,6 +62,8 @@ def main():
     parser.add_argument("out",type=Path)
     parser.add_argument("--seconds",type=int,default=150)
     parser.add_argument("--port",type=int,default=8767)
+    parser.add_argument("--dynamic",action="store_true",
+                        help="Leave command echo subscriptions exclusively to the motion supervisor")
     args = parser.parse_args()
     cv.setNumThreads(1)
     args.out.mkdir(exist_ok=False)
@@ -124,8 +126,11 @@ def main():
     node.create_subscription(CameraInfo,"/environment/rgb/camera_info",intrinsics,qos)
     node.create_subscription(Image,"/environment/depth/image_raw",zimage,qos)
     node.create_subscription(Image,"/environment/rgb/image_raw",rgb,qos)
-    node.create_subscription(ServosPosition,TOPIC,command,qos)
-    node.create_subscription(Bus,BUS+"set_position",command,qos)
+    if not args.dynamic:
+        node.create_subscription(ServosPosition,TOPIC,command,qos)
+        node.create_subscription(Bus,BUS+"set_position",command,qos)
+    else:
+        stats["commands"] = None
     stream = Stream(node)
     prev = None
     try:

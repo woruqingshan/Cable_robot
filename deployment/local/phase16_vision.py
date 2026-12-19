@@ -76,3 +76,27 @@ class Tracker:
             if len(good)>.75*z.size and np.ptp(np.percentile(good,[10,90]))<20:
                 result["xyz"] = xyz(uv,np.median(good),k,d)[0].tolist()
         return result
+
+
+def visual_checkpoint():
+    """Read-only optical availability check between supervised E strokes."""
+    import json
+    import time
+    from urllib.request import urlopen
+
+    with urlopen("http://127.0.0.1:8767/status.json", timeout=.25) as reply:
+        s = json.load(reply)
+    now = time.monotonic_ns()
+    f = s.get("frame") or {}
+    point = f.get("point") or {}
+    grid = s.get("grid") or {}
+    if not (s.get("pulse") and 0 <= now-s["pulse"][2] < 500_000_000
+            and 0 <= now-f.get("t",0) < 500_000_000
+            and s.get("commands",0) is None
+            and now-s["begin"] < (s["seconds"]-12)*1e9
+            and point.get("xyz") and point.get("inliers",0)>=9
+            and grid.get("rms_px",10)<.5
+            and np.linalg.norm(np.subtract(grid["center"],[370.55,206.37]))<2):
+        raise ValueError("missing or stale dynamic optical reference")
+    return dict(t=f["t"],uv=point["uv"],xyz=point["xyz"],
+                grid=grid["center"],inliers=point["inliers"],errors=s["errors"])

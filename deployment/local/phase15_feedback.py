@@ -77,7 +77,10 @@ class Stream:
         while time.monotonic() < deadline:
             keys = self.raw.keys() & self.state.keys()
             if keys and self.status_time is not None:
-                k = min(keys)
+                # During DDS discovery the status topic can arrive after raw/state.
+                # Bootstrap with the most recent common pair only before any
+                # sample is accepted. Never skip a sequence in an active stream.
+                k = max(keys) if self.last is None and timeout == 5 else min(keys)
                 now = time.monotonic_ns()
                 require(0<=now-self.status_time<=500_000_000, "stale driver status")
                 for topic in (RAW,STATE,STATUS):

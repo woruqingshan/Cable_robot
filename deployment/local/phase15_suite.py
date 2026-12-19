@@ -94,6 +94,19 @@ def plan_pair(tr, start, spec, region):
     ret = recovery(tr, end, start, region, spec["total_s"])
     return c, ret
 
+def visual_cases():
+    """Fixed Phase 1.6-E, single stroke per review, no automatic recovery."""
+    return {name:dict(request("D" if deg else "A", d, mm, deg=deg),
+                      steps=1,total_s=6,sampling="resolve")
+            for name,d,mm,deg in [
+                ("E1",(0,0,1),10,0),
+                ("E2",(1,0,0),20,0),
+                ("E3",(1,0,0),40,0),
+                ("E4a",(-1,0,0),20,0),
+                ("E4b",(0,0,1),10,0),
+                ("E5",(0,1,0),20,7)]}
+
+
 def continuous_cases():
     """One supervised position command per task-space stroke. No recovery."""
     cases = {}
@@ -114,8 +127,13 @@ def continuous_cases():
 def chain_preview(tr, start, req):
     specs = continuous_cases()
     names = req["suite"]
-    require(names and names==list(specs)[-len(names):], "chain order")
-    if names != list(specs) and names != list(specs)[1:]:
+    if names and names[0] in visual_cases():
+        specs = visual_cases()
+        require(names == list(specs) or (names == list(specs)[-len(names):]
+                and list(req.get("reference",{}))==names), "visual order or unreviewed suffix")
+    elif not names or names!=list(specs)[-len(names):]:
+        raise ValueError("chain order")
+    elif names != list(specs) and names != list(specs)[1:]:
         require(list(req.get("reference",{}))==names, "missing reference for suffix")
     require(tr.rate == req["rate"] == 22, "chain order or speed")
     p = start.copy()

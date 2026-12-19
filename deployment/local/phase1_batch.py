@@ -109,7 +109,7 @@ def main():
             paired, check_review, monitored_plan, validate_tube, verify_runtime)
         keys = {"suite","region","kind","rate"}
         if chain:
-            from deployment.local.phase15_suite import continuous_cases, chain_review, chain_boundary
+            from deployment.local.phase15_suite import visual_cases, continuous_cases, chain_review, chain_boundary
             from deployment.local.phase14_taskspace import plan_case
             keys.add("continuous")
             if "reference" in req:
@@ -117,6 +117,8 @@ def main():
         require(enhanced and set(req)==keys, "enhanced suite only")
         identity["controller"] = controller()
         specs = continuous_cases() if chain else catalog()
+        if chain and req["suite"] and req["suite"][0] in visual_cases():
+            specs = visual_cases()
     verify = verify_enhanced if enhanced else verify_window
     if taskspace:
         health_file = max(args.data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
@@ -247,6 +249,9 @@ def main():
             require(owner()==identity["owner"],"RRC changed")
             active_graph(node,observe_bus=True)
             prior=None
+            if chain and stage in visual_cases():
+                from deployment.local.phase16_vision import visual_checkpoint
+                log("optical_start",stage=stage,**visual_checkpoint())
             if suite:
                 recovering = stage.startswith("return/")
                 verify_runtime(identity, plan, args.review)
