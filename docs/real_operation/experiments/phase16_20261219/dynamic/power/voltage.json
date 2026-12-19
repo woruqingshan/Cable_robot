@@ -1,0 +1,337 @@
+{
+  "diagnostic": {
+    "groups": 1251,
+    "duration_s": 125.000236597,
+    "gaps": 0,
+    "max_interval_ms": 117.129211,
+    "transaction_p95_ms": 18.3592085,
+    "first": {
+      "cycles": 28,
+      "complete": 28,
+      "invalid": 0,
+      "dropped": 0
+    },
+    "last": {
+      "cycles": 1279,
+      "complete": 1279,
+      "invalid": 0,
+      "dropped": 0
+    },
+    "battery_raw": [
+      11700,
+      11736.0,
+      11769
+    ],
+    "battery_samples": 119,
+    "temperatures": {
+      "1": {
+        "samples": 34,
+        "first": 72,
+        "last": 72,
+        "range": [
+          72,
+          72
+        ],
+        "configured_max": [
+          85
+        ],
+        "voltage_limits": [
+          4500,
+          14000
+        ]
+      },
+      "2": {
+        "samples": 34,
+        "first": 32,
+        "last": 32,
+        "range": [
+          32,
+          32
+        ],
+        "configured_max": [
+          85
+        ],
+        "voltage_limits": [
+          4500,
+          14000
+        ]
+      },
+      "3": {
+        "samples": 100,
+        "first": 71,
+        "last": 71,
+        "range": [
+          71,
+          72
+        ],
+        "configured_max": [
+          85
+        ],
+        "voltage_limits": [
+          4500,
+          14000
+        ]
+      },
+      "4": {
+        "samples": 100,
+        "first": 64,
+        "last": 64,
+        "range": [
+          64,
+          64
+        ],
+        "configured_max": [
+          85
+        ],
+        "voltage_limits": [
+          4500,
+          14000
+        ]
+      }
+    },
+    "pulse_median": [
+      497.0,
+      765.0,
+      10.0,
+      217.0,
+      498.0,
+      489.0
+    ],
+    "pulse_min": [
+      494,
+      764,
+      8,
+      214,
+      498,
+      487
+    ],
+    "pulse_max": [
+      501,
+      766,
+      15,
+      222,
+      498,
+      490
+    ],
+    "adjacent_gt3": [
+      13,
+      0,
+      10,
+      17,
+      0,
+      0
+    ],
+    "peak_window": {
+      "first": 206,
+      "last": 805,
+      "count": 13,
+      "by_joint": [
+        4,
+        0,
+        3,
+        6,
+        0,
+        0
+      ]
+    }
+  },
+  "prior_run": {
+    "baselines": [
+      [
+        497.0,
+        765.0,
+        11.0,
+        217.0,
+        498.0,
+        489.0
+      ],
+      [
+        497.0,
+        765.0,
+        10.0,
+        217.0,
+        498.0,
+        489.0
+      ]
+    ],
+    "first": {
+      "first": 0,
+      "last": 599,
+      "count": 12,
+      "by_joint": [
+        3,
+        0,
+        3,
+        6,
+        0,
+        0
+      ]
+    },
+    "second": {
+      "first": 0,
+      "last": 599,
+      "count": 11,
+      "by_joint": [
+        2,
+        0,
+        4,
+        5,
+        0,
+        0
+      ]
+    },
+    "combined": {
+      "first": 373,
+      "last": 972,
+      "count": 17,
+      "by_joint": [
+        5,
+        0,
+        4,
+        8,
+        0,
+        0
+      ]
+    },
+    "local_bases": {
+      "first": 373,
+      "last": 972,
+      "count": 17,
+      "by_joint": [
+        5,
+        0,
+        4,
+        8,
+        0,
+        0
+      ]
+    },
+    "split": [
+      8,
+      9
+    ]
+  },
+  "resting_fk_deviation_from_full_median_by_window": {
+    "1": {
+      "p95_mm": 1.8285793925870057,
+      "max_mm": 5.069247343683985,
+      "max_pulse": [
+        4,
+        1,
+        5,
+        5,
+        0,
+        2
+      ],
+      "over3": 21
+    },
+    "5": {
+      "p95_mm": 1.4230083391925963,
+      "max_mm": 1.4230083391925963,
+      "max_pulse": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "over3": 0
+    },
+    "11": {
+      "p95_mm": 1.4230083391925963,
+      "max_mm": 1.4230083391925963,
+      "max_pulse": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "over3": 0
+    }
+  },
+  "voltage": {
+    "1": {
+      "n": 34,
+      "raw_range": [
+        11495,
+        11666
+      ],
+      "median": 11615.0,
+      "max_request_ms": 122.433298,
+      "median_interval_s": 3.6989059875,
+      "excursions": 6,
+      "within_150ms": []
+    },
+    "2": {
+      "n": 34,
+      "raw_range": [
+        11508,
+        11619
+      ],
+      "median": 11546.0,
+      "max_request_ms": 104.738972,
+      "median_interval_s": 3.6991514545,
+      "excursions": 0,
+      "within_150ms": []
+    },
+    "3": {
+      "n": 100,
+      "raw_range": [
+        11511,
+        11624
+      ],
+      "median": 11572.0,
+      "max_request_ms": 121.412421,
+      "median_interval_s": 0.995355794,
+      "excursions": 6,
+      "within_150ms": [
+        {
+          "sequence": 1425684733229,
+          "pulse": 15,
+          "voltage_raw": 11559,
+          "offset_ms": -42.14
+        },
+        {
+          "sequence": 1425684733379,
+          "pulse": 14,
+          "voltage_raw": 11553,
+          "offset_ms": -39.56
+        }
+      ]
+    },
+    "4": {
+      "n": 100,
+      "raw_range": [
+        11471,
+        11704
+      ],
+      "median": 11594.0,
+      "max_request_ms": 107.108919,
+      "median_interval_s": 0.996969713,
+      "excursions": 9,
+      "within_150ms": [
+        {
+          "sequence": 1425684732533,
+          "pulse": 221,
+          "voltage_raw": 11602,
+          "offset_ms": 57.83
+        },
+        {
+          "sequence": 1425684732684,
+          "pulse": 221,
+          "voltage_raw": 11584,
+          "offset_ms": 57.08
+        },
+        {
+          "sequence": 1425684732804,
+          "pulse": 222,
+          "voltage_raw": 11626,
+          "offset_ms": 54.97
+        }
+      ]
+    }
+  }
+}

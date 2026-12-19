@@ -15,6 +15,30 @@ def density(p,baseline):
                 by_joint=(err[i:i+600]>3).sum(axis=0).tolist())
 
 
+def voltage_summary(data):
+    rows=np.asarray([v for _,k,v in data if k=="pulse"])
+    result={}
+    for sid in range(1,5):
+        samples=[(v["sent"]*1e9,t,v["voltage"][0]) for t,k,v in data
+                 if k=="servo" and v["id"]==sid and v.get("voltage")]
+        if not samples:
+            continue
+        start,end,vin=np.array(samples).T
+        t=(start+end)/2
+        p=rows[:,2+sid]
+        jumps=np.flatnonzero(abs(p-np.median(p))>3)
+        matches=[]
+        for i in jumps:
+            ts=rows[i,2]
+            j=int(np.argmin(abs(t-ts)))
+            if abs(t[j]-ts)<=150e6:
+                matches.append(dict(sequence=int(rows[i,0]),pulse=int(p[i]),
+                                    voltage_raw=int(vin[j]),offset_ms=round((t[j]-ts)/1e6,2)))
+        result[sid]=dict(n=len(t),raw_range=[int(min(vin)),int(max(vin))],
+                         median=float(np.median(vin)),max_request_ms=max(end-start)/1e6,
+                         median_interval_s=float(np.median(np.diff(t))/1e9) if len(t)>1 else None,
+                         excursions=len(jumps),within_150ms=matches)
+    return result
 def summarize(data):
     def take(key):
         return [v for t,k,v in data if k==key]
@@ -77,5 +101,8 @@ if __name__=="__main__":
     result=dict(diagnostic=summarize(data),
                 prior_run=explain(json.loads(health.read_text())["windows"]))
     result["resting_fk_deviation_from_full_median_by_window"]=resting_fk(data)
+    voltage=voltage_summary(data)
+    if voltage:
+        result["voltage"]=voltage
     out.write_text(json.dumps(result,indent=2)+"\n")
     print(result["diagnostic"])
