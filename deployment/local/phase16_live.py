@@ -64,6 +64,7 @@ def main():
     parser.add_argument("--port",type=int,default=8767)
     parser.add_argument("--dynamic",action="store_true",
                         help="Leave command echo subscriptions exclusively to the motion supervisor")
+    parser.add_argument("--layout",choices=["original","reboot"],default="original")
     args = parser.parse_args()
     cv.setNumThreads(1)
     args.out.mkdir(exist_ok=False)
@@ -72,7 +73,7 @@ def main():
     server = serve(state,args.port)
     rclpy.init()
     node = rclpy.create_node("phase16_passive_measurement")
-    tracker = Tracker()
+    tracker = Tracker(args.layout)
     depth,info = deque(maxlen=6),[]
     begin = None
     last_board = last_jpeg = 0
@@ -119,7 +120,7 @@ def main():
             if point:
                 cv.drawMarker(img,tuple(np.rint(point["uv"]).astype(int)),(45,124,255),cv.MARKER_CROSS,16,2)
             state["jpg"] = cv.imencode(".jpg",img)[1].tobytes()
-    stats = dict(commands=0,errors=0,jumps=0,seconds=args.seconds)
+    stats = dict(layout=args.layout,commands=0,errors=0,jumps=0,seconds=args.seconds)
     def command(msg):
         stats["commands"] += 1
         emit("command",t=time.monotonic_ns())

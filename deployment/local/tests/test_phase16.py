@@ -75,3 +75,13 @@ def test_dynamic_incomplete():
     assert dynamic(None,[],log)[0]["accepted"] is None
     log.insert(2,dict(event="accepted_segment",mono_ns=2000))
     assert dynamic(None,[],log)[0]["after"] is None
+
+
+def test_reboot_tracker_explicit_layout():
+    import pytest
+    with pytest.raises(ValueError):
+        Tracker("auto")
+    assert Tracker().center.tolist()==[255.,127.,1.]
+    after=Tracker("reboot")
+    assert after.center.tolist()==[264.,125.,1.]
+    assert after.track(np.zeros((360,640),np.uint8),None,np.eye(3),np.zeros(5)) is None

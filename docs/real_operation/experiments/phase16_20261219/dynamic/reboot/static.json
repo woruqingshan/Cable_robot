@@ -1,0 +1,340 @@
+[
+  {
+    "original_rejection": "ValueError('stationary excursion')",
+    "windows": [
+      {
+        "groups": 601,
+        "baseline": [
+          497.0,
+          765.0,
+          10.0,
+          218.0,
+          498.0,
+          489.0
+        ],
+        "min": [
+          493,
+          764,
+          8,
+          213,
+          498,
+          487
+        ],
+        "max": [
+          501,
+          767,
+          16,
+          221,
+          498,
+          490
+        ],
+        "sequence_gaps": 0,
+        "max_interval_ms": 116.648585,
+        "max_outliers_in_600": 8,
+        "bad_neighbors": [],
+        "check": "stationary excursion"
+      },
+      {
+        "groups": 601,
+        "baseline": [
+          497.0,
+          765.0,
+          11.0,
+          217.0,
+          498.0,
+          489.0
+        ],
+        "min": [
+          494,
+          764,
+          7,
+          213,
+          498,
+          487
+        ],
+        "max": [
+          501,
+          767,
+          15,
+          224,
+          498,
+          491
+        ],
+        "sequence_gaps": 0,
+        "max_interval_ms": 117.971187,
+        "max_outliers_in_600": 9,
+        "bad_neighbors": [],
+        "check": "stationary excursion"
+      },
+      {
+        "groups": 1202,
+        "baseline": [
+          497.0,
+          765.0,
+          10.0,
+          218.0,
+          498.0,
+          489.0
+        ],
+        "min": [
+          493,
+          764,
+          7,
+          213,
+          498,
+          487
+        ],
+        "max": [
+          501,
+          767,
+          16,
+          224,
+          498,
+          491
+        ],
+        "sequence_gaps": 0,
+        "max_interval_ms": 117.971187,
+        "max_outliers_in_600": 11,
+        "bad_neighbors": [],
+        "check": "stationary excursion"
+      }
+    ],
+    "commands": 0
+  },
+  {
+    "original_rejection": "ValueError('stationary excursion')",
+    "windows": [
+      {
+        "groups": 602,
+        "baseline": [
+          497.0,
+          765.0,
+          11.0,
+          217.0,
+          498.0,
+          489.0
+        ],
+        "min": [
+          494,
+          764,
+          7,
+          214,
+          498,
+          487
+        ],
+        "max": [
+          500,
+          767,
+          14,
+          223,
+          498,
+          490
+        ],
+        "sequence_gaps": 0,
+        "max_interval_ms": 117.209733,
+        "max_outliers_in_600": 6,
+        "bad_neighbors": [],
+        "check": "stationary excursion"
+      },
+      {
+        "groups": 600,
+        "baseline": [
+          497.0,
+          765.0,
+          10.0,
+          217.0,
+          498.0,
+          489.0
+        ],
+        "min": [
+          494,
+          764,
+          7,
+          213,
+          498,
+          487
+        ],
+        "max": [
+          501,
+          767,
+          15,
+          222,
+          498,
+          490
+        ],
+        "sequence_gaps": 0,
+        "max_interval_ms": 147.389615,
+        "max_outliers_in_600": 7,
+        "bad_neighbors": [],
+        "check": "PASS"
+      },
+      {
+        "groups": 1202,
+        "baseline": [
+          497.0,
+          765.0,
+          11.0,
+          217.0,
+          498.0,
+          489.0
+        ],
+        "min": [
+          494,
+          764,
+          7,
+          213,
+          498,
+          487
+        ],
+        "max": [
+          501,
+          767,
+          15,
+          223,
+          498,
+          490
+        ],
+        "sequence_gaps": 0,
+        "max_interval_ms": 147.389615,
+        "max_outliers_in_600": 9,
+        "bad_neighbors": [
+          {
+            "seq": 240653286310,
+            "joint": 3,
+            "samples": [
+              11,
+              11,
+              10,
+              8,
+              7,
+              11,
+              10,
+              10,
+              10
+            ]
+          }
+        ],
+        "check": "stationary excursion"
+      }
+    ],
+    "commands": 0
+  },
+  {
+    "original_rejection": "ValueError('unconfirmed recovery')",
+    "windows": [
+      {
+        "groups": 601,
+        "baseline": [
+          497.0,
+          765.0,
+          11.0,
+          217.0,
+          498.0,
+          489.0
+        ],
+        "min": [
+          494,
+          764,
+          8,
+          213,
+          498,
+          487
+        ],
+        "max": [
+          501,
+          766,
+          16,
+          222,
+          498,
+          490
+        ],
+        "sequence_gaps": 0,
+        "max_interval_ms": 121.807739,
+        "max_outliers_in_600": 12,
+        "bad_neighbors": [],
+        "check": "PASS"
+      },
+      {
+        "groups": 601,
+        "baseline": [
+          497.0,
+          765.0,
+          10.0,
+          217.0,
+          498.0,
+          489.0
+        ],
+        "min": [
+          494,
+          764,
+          7,
+          215,
+          498,
+          487
+        ],
+        "max": [
+          501,
+          767,
+          15,
+          222,
+          498,
+          490
+        ],
+        "sequence_gaps": 0,
+        "max_interval_ms": 119.271138,
+        "max_outliers_in_600": 11,
+        "bad_neighbors": [],
+        "check": "PASS"
+      },
+      {
+        "groups": 1202,
+        "baseline": [
+          497.0,
+          765.0,
+          11.0,
+          217.0,
+          498.0,
+          489.0
+        ],
+        "min": [
+          494,
+          764,
+          7,
+          213,
+          498,
+          487
+        ],
+        "max": [
+          501,
+          767,
+          16,
+          222,
+          498,
+          490
+        ],
+        "sequence_gaps": 0,
+        "max_interval_ms": 121.807739,
+        "max_outliers_in_600": 17,
+        "bad_neighbors": [
+          {
+            "seq": 240653288246,
+            "joint": 3,
+            "samples": [
+              10,
+              12,
+              11,
+              8,
+              15,
+              10,
+              10,
+              10,
+              11
+            ]
+          }
+        ],
+        "check": "unconfirmed recovery"
+      }
+    ],
+    "commands": 0
+  }
+]

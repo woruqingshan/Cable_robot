@@ -37,14 +37,21 @@ def board(gray, depth, k, d):
 
 
 class Tracker:
-    def __init__(self):
+    def __init__(self, layout="original"):
+        if layout not in ("original","reboot"):
+            raise ValueError("unknown housing layout")
+        self.center = np.array([264.,125.,1.]) if layout=="reboot" else CENTER
+        self.reboot = layout=="reboot"
         self.prev = self.pts = self.orig = None
 
     def track(self, gray, depth, k, d):
         if self.prev is None:
             mask = np.zeros_like(gray)
-            cv.fillConvexPoly(mask,np.int32([[220,155],[241,94],[275,103],[270,155],[249,166]]),255)
-            if (gray[110:146,245:265]>135).mean()<.65:
+            roi = ([[229,150],[246,83],[286,90],[285,140],[263,157]] if self.reboot else
+                   [[220,155],[241,94],[275,103],[270,155],[249,166]])
+            cv.fillConvexPoly(mask,np.int32(roi),255)
+            patch = gray[98:132,254:274] if self.reboot else gray[110:146,245:265]
+            if (patch>135).mean()<.65:
                 return None
             self.pts = cv.goodFeaturesToTrack(gray,18,.02,6,mask=mask,blockSize=5)
             if self.pts is None or len(self.pts)<10:
@@ -60,12 +67,12 @@ class Tracker:
         m,sel = cv.estimateAffinePartial2D(self.orig[ok],q[ok],ransacReprojThreshold=.9)
         if m is None or sel.sum()<9 or sel.mean()<.65 or not .7<np.linalg.norm(m[0,:2])<1.4:
             return None
-        uv = m@CENTER
+        uv = m@self.center
         x,y = np.rint(uv).astype(int)
         if not (10<x<630 and 10<y<350 and (gray[y-9:y+9,x-8:x+8]>130).mean()>.6):
             return None
         # Direct matching near the static reference avoids accumulation of subpixel noise.
-        if np.linalg.norm(uv-CENTER[:2])>3:
+        if np.linalg.norm(uv-self.center[:2])>3:
             self.prev, self.pts = gray, q
         result = dict(uv=uv.tolist(),inliers=int(sel.sum()),points=q[ok][sel.ravel()>0,0].tolist(),
                       angle=float(np.degrees(np.arctan2(m[1,0],m[0,0]))))

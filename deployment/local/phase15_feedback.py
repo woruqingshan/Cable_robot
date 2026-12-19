@@ -141,8 +141,9 @@ def verify_enhanced(health, identity, now):
             and 0<=health["end_ns"]-a[-1,2]<=500_000_000
             and np.all((a[:,3:]>=0)&(a[:,3:]<=1000)), "invalid enhanced feedback")
     for window in health["windows"]:
-        stationary_report(np.asarray(window["rows"])[:,3:])
-    return stationary_report(a[:,3:])
+        block = np.asarray(window["rows"])
+        stationary_report(block[:,3:],block[:,2],health.get("optical"))
+    return stationary_report(a[:,3:],a[:,2],health.get("optical"))
 
 
 def main():
@@ -155,6 +156,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--readonly", action="store_true")
+    parser.add_argument("--static-optical", type=Path)
     args = parser.parse_args()
     identity = owner(readonly=args.readonly)
     require(identity[3].startswith("idc-"), "enhanced only")
@@ -190,6 +192,10 @@ def main():
             result["end_ns"] = time.monotonic_ns()
             result["unchanged"] = owner(readonly=args.readonly)==identity
             if not args.readonly:
+                if args.static_optical:
+                    from deployment.local.phase15_stationary import stationary_optical_evidence
+                    result["optical"] = stationary_optical_evidence(
+                        [np.asarray(w["rows"]) for w in result["windows"]],args.static_optical)
                 result["stationary"] = verify_enhanced(result,identity,time.monotonic_ns())
                 print(result["stationary"], flush=True)
         except BaseException as exc:
