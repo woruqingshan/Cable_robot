@@ -163,3 +163,22 @@ def test_patched_sdk_reads_and_preserves_control_frame():
                 sys.modules.pop('serial', None)
             else:
                 sys.modules['serial'] = previous
+
+
+def test_voltage_alias_opt_in():
+    text = (source() / "ros_robot_controller_sdk.py").read_text()
+    stock = patch_sdk(text)
+    patched = patch_sdk(text, vin_alias=True)
+    assert "def bus_servo_read_voltage(" not in stock
+    assert patched.replace(
+        "    def bus_servo_read_voltage(self, servo_id):\n"
+        "        return self.bus_servo_read_vin(servo_id)\n\n","") == stock
+    tree = ast.parse(patched)
+    board = next(x for x in tree.body if isinstance(x,ast.ClassDef) and x.name=="Board")
+    namespace = {}
+    for method in board.body:
+        if isinstance(method,ast.FunctionDef) and method.name in ("bus_servo_read_voltage","bus_servo_read_vin"):
+            exec(compile(ast.Module(body=[method],type_ignores=[]),"sdk","exec"),namespace)
+    mock = types.SimpleNamespace(bus_servo_read_and_unpack=lambda *args:args)
+    mock.bus_servo_read_vin = lambda sid: namespace["bus_servo_read_vin"](mock,sid)
+    assert namespace["bus_servo_read_voltage"](mock,4)==(4,7,"<BBbH")

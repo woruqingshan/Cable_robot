@@ -19,7 +19,13 @@ def replace_once(text, before, after):
     return text.replace(before, after)
 
 
-def patch_sdk(text):
+def patch_sdk(text, *, vin_alias=False):
+    if vin_alias:
+        # Vendor node get_voltage calls read_voltage; SDK names command 0x07 read_vin.
+        anchor = '    def bus_servo_read_vin(self, servo_id):\n'
+        text = replace_once(text, anchor,
+            '    def bus_servo_read_voltage(self, servo_id):\n'
+            '        return self.bus_servo_read_vin(servo_id)\n\n' + anchor)
     text = replace_once(text, '        self.servo_read_lock = threading.Lock()\n',
         '        self.servo_read_lock = threading.Lock()\n'
         '        self.write_lock = threading.Lock()\n'
@@ -178,7 +184,7 @@ def patch_node(text):
     return text
 
 
-def build(vendor_package, output_src):
+def build(vendor_package, output_src, *, vin_alias=False):
     vendor_package, output_src = Path(vendor_package), Path(output_src)
     pkg = output_src / 'ros_robot_controller'
     if pkg.exists():
@@ -208,7 +214,7 @@ def build(vendor_package, output_src):
     shutil.copytree(vendor_package, pkg, ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
     target = pkg / 'ros_robot_controller'
     (target / 'ros_robot_controller_node.py').write_text(patch_node(node.read_text()))
-    (target / 'ros_robot_controller_sdk.py').write_text(patch_sdk(sdk.read_text()))
+    (target / 'ros_robot_controller_sdk.py').write_text(patch_sdk(sdk.read_text(), vin_alias=vin_alias))
     shutil.copyfile(HERE / 'vendor_feedback.py', target / 'vendor_feedback.py')
     hashes = {}
     for name in ('ros_robot_controller_node.py', 'ros_robot_controller_sdk.py', 'vendor_feedback.py'):
@@ -224,8 +230,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--vendor-package', required=True)
     parser.add_argument('--output-src', required=True)
+    parser.add_argument('--vin-alias', action='store_true',
+                        help='Build an isolated voltage diagnostic candidate')
     args = parser.parse_args()
-    print(json.dumps(build(args.vendor_package, args.output_src), indent=2))
+    print(json.dumps(build(args.vendor_package, args.output_src, vin_alias=args.vin_alias), indent=2))
 
 
 if __name__ == '__main__':
