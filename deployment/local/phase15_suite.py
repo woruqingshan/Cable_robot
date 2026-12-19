@@ -94,7 +94,66 @@ def plan_pair(tr, start, spec, region):
     ret = recovery(tr, end, start, region, spec["total_s"])
     return c, ret
 
+def continuous_cases():
+    """One supervised position command per task-space stroke. No recovery."""
+    cases = {}
+    for name, d, mm in (
+        ("X+", (1,0,0), 18), ("Y-", (0,-1,0), 20),
+        ("X-", (-1,0,0), 18), ("Y+", (0,1,0), 15),
+        ("Z+", (0,0,1), 20), ("XY", (1,-1,0), 18),
+        ("XYZ", (1,-1,1), 15)):
+        cases[name] = request("A", d, mm, mode=RELAXED)
+    cases["roll+"] = request("C", frame="tool", deg=10)
+    cases["roll-"] = request("C", frame="tool", deg=-10)
+    cases["baseX"] = request("C", axis=(1,0,0), deg=5)
+    cases["coupled"] = request("D", Y, 20, deg=10)
+    cases["free"] = request("A", Y, 20, mode=RELAXED)
+    return {k:dict(v,steps=1,total_s=6,sampling="resolve") for k,v in cases.items()}
+
+
+def chain_preview(tr, start, req):
+    specs = continuous_cases()
+    names = req["suite"]
+    require(names and names==list(specs)[-len(names):], "chain order")
+    if names != list(specs) and names != list(specs)[1:]:
+        require(list(req.get("reference",{}))==names, "missing reference for suffix")
+    require(tr.rate == req["rate"] == 22, "chain order or speed")
+    p = start.copy()
+    cases = {}
+    for k in req["suite"]:
+        spec = specs[k]
+        trial = plan_case(tr, p, spec, req["region"])
+        require(trial["OFFLINE_IK_PASS"], f"{k} rejected {trial['rejection']}")
+        if "reference" in req:
+            fixed = req["reference"][k]
+            chain_review(tr,p,trial,fixed)
+            validate_tube(tr,p,trial["rows"][0],fixed[0],continuous=True)
+        cases[k] = trial
+        p[:5] = trial["rows"][-1]["pulse"]
+    return {k:c["rows"] for k,c in cases.items()}, cases
+
+
+def chain_boundary(tr, p, reference):
+    # Absolute, batch-fixed corridor, independent of the local tracking verdict.
+    pe, re = pose_error(tr.fk(p), tr.fk(np.asarray(reference)))
+    require(max(abs(p[:5]-reference[:5])) <= 12 and pe <= .010 and re <= .10,
+            "outside approved continuous path")
+
+
+def chain_review(tr, start, trial, old):
+    require(len(old)==1 and len(trial["rows"])==1, "changed chain length")
+    row, ref = trial["rows"][0], old[0]
+    require(row["duration_s"] == ref["duration_s"], "chain timing")
+    chain_boundary(tr, start, ref["start"])
+    chain_boundary(tr, np.array(row["pulse"]), ref["pulse"])
+    # New IK may track a small offset of the measured starting configuration.
+    d = np.subtract(row["pulse"], start[:5])
+    d0 = np.subtract(ref["pulse"], ref["start"][:5])
+    require(max(abs(d-d0))<=4, "changed local pulse displacement")
+
 def preview_suite(tr, start, req):
+    if req.get("continuous") is True:
+        return chain_preview(tr, start, req)
     names = req["suite"]
     require(tr.rate == req["rate"] == 22 and names and len(set(names)) == len(names)
             and [n for n in proposal() if n in names] == names, "unexpected suite order or speed")
@@ -210,13 +269,19 @@ def collect_suite_start(stream, log, check):
         b = np.median(rows, axis=0)
         e = abs(rows-b)
         i, j = np.where(e > 2)
-        require(len(i)==1 and 0<i[0] and j[0]<5 and e.max()<=5, "unconfirmed start")
-        index, joint = int(i[0]), int(j[0])
-        if index==4:
-            take()
-        require(max(abs(rows[index-1]-b))<=2 and max(abs(rows[index+1]-b))<=2,
-                "unconfirmed start recovery")
-        log("start_recheck",joint=joint+1,baseline=b.tolist(),raw=rows[index].tolist())
+        # Two-sided jitter can fail the range test without a single outlier.
+        # Only one extra block, never substitute an average for raw feedback.
+        if not len(i) and np.ptp(rows,axis=0).max() <= 3 and np.ptp(np.array(rows)[:,5]) <= 2:
+            log("start_recheck",reason="narrow_scatter",baseline=b.tolist(),
+                raw=np.asarray(rows).tolist())
+        else:
+            require(len(i)==1 and 0<i[0] and j[0]<5 and e.max()<=5, "unconfirmed start")
+            index, joint = int(i[0]), int(j[0])
+            if index==4:
+                take()
+            require(max(abs(rows[index-1]-b))<=2 and max(abs(rows[index+1]-b))<=2,
+                    "unconfirmed start recovery")
+            log("start_recheck",joint=joint+1,baseline=b.tolist(),raw=rows[index].tolist())
         fresh = [take() for _ in range(5)]
         require(accepted(fresh) and np.max(abs(fresh-b))<=2, "unstable fresh start")
     return rows[-1], last
@@ -226,8 +291,10 @@ def verify_runtime(identity, plan, review):
     import subprocess
     from deployment.local.phase1_supervised import CONFIG_FILE
     guard_controller(identity["controller"])
-    require(json.loads(review.read_text()) == plan and
-            list(plan["paths"]) == [k for n in plan["request"]["suite"] for k in (n, "return/"+n)],
+    names = plan["request"]["suite"]
+    order = names if plan["request"].get("continuous") is True else [
+        k for n in names for k in (n, "return/"+n)]
+    require(json.loads(review.read_text()) == plan and list(plan["paths"]) == order,
             "review or order changed")
     require(subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip() == identity["git"]
             and sha256(Path(CONFIG_FILE).read_bytes()).hexdigest() == identity["config"],
@@ -247,12 +314,15 @@ def monitored_plan(build, stream, check):
         return job.result()
 
 
-def validate_tube(tr, actual, row, old):
+def validate_tube(tr, actual, row, old, *, continuous=False):
     # For linear pulse interpolation the coordinate-wise joint extrema of
     # the displacement from the reviewed line are bounded by its endpoints.
     require(max(abs(actual[:5]-old["start"][:5])) <= 12, "segment start outside review")
     for q, ref in zip(np.linspace(actual[:5], row["pulse"], 21),
                       np.linspace(old["start"][:5], old["pulse"], 21)):
+        if continuous:
+            chain_boundary(tr, np.rint(q).astype(int), np.rint(ref).astype(int))
+            continue
         require(strict(pose_error(tr.fk(np.rint(q).astype(int)),
                                   tr.fk(np.rint(ref).astype(int)))), "outside reviewed FK tube")
 

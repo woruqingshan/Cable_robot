@@ -57,6 +57,9 @@ def test_missing_controller_and_failed_ik():
         monitored_plan(fail,Passive(),lambda:None)
 
 @pytest.mark.parametrize("values,ok", [
+    ([239,240,238,241,238]+[239,239,238,239,239], True),
+    ([239,240,238,241,238]+[239,240,238,241,238], False),
+    ([239,240,238,241,238]+[244]*5, False),
     ([216,216,216,213,216]+[216]*5, True),
     ([216]*4+[220]+[216]*6, True),
     ([216,216,216,213,213], False),
@@ -77,7 +80,7 @@ def test_fresh_guard(values,ok):
         return collect_suite_start(Fake(),lambda event,**kw:history.append(event),lambda:None)
     if ok:
         p, _ = run()
-        assert not values and p[3]==216 and history==["start_recheck"]
+        assert not values and p[3] in (216,239) and history==["start_recheck"]
     else:
         with pytest.raises((ValueError,TimeoutError)):
             run()

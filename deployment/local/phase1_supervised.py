@@ -188,6 +188,46 @@ def active_graph(node, *, observe_bus=False):
             "unexpected bus publisher")
 
 
+def reverse_diagnosis(start, delta, before, trigger, following):
+    """Describe raw evidence after STOP, never authorize continuation."""
+    direction = np.sign(delta)
+    ix = np.where((trigger[:5]-start[:5])*direction < -3)[0]
+    if not len(ix) or before is None or len(following) != 3:
+        return "UNCONFIRMED"
+    offset = (trigger[ix]-start[ix])*direction[ix]
+    later = (np.asarray(following)[:, ix]-start[ix])*direction[ix]
+    if np.any(later[0] < -3):
+        return "CONSECUTIVE_REVERSE_READINGS"
+    if (len(ix)==1 and min(offset)>=-5 and
+            np.all(abs(before[ix]-start[ix])<=2) and
+            np.all(abs(later)<=2)):
+        return "ISOLATED_READING_AFTER_STOP"
+    return "UNCONFIRMED"
+
+
+def diagnose_after_stop(start, delta, before, trigger, sent, previous, read, log):
+    # No validated physical stopping bound: STOP always precedes this probe.
+    frames, stamps = [], []
+    deadline = time.monotonic()+.65
+    error = None
+    for _ in range(3):
+        try:
+            if time.monotonic() >= deadline:
+                break
+            p, stamp = read(previous)
+            if not 0 < stamp-previous <= 500_000_000 or time.monotonic() > deadline:
+                break
+            frames.append(p)
+            stamps.append(stamp)
+            previous = stamp
+        except Exception as exc:
+            error = repr(exc)
+            break
+    log("reverse_evidence", verdict=reverse_diagnosis(start,delta,before,trigger,frames),
+        sent_ns=sent, prior=None if before is None else before.tolist(),
+        trigger=trigger.tolist(), subsequent=[v.tolist() for v in frames],
+        response_ns=stamps, error=error)
+
 def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, check, log, *, validate_actual=None, assess=None, rate=None):
     target=adapter.encode([plan_data["target_rad"]],names=NAMES,units="absolute_rad",
         model_sha=plan_data["urdf"],local=bounds)[0]
@@ -214,6 +254,7 @@ def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, chec
     check()
     require(0<=time.monotonic_ns()-previous<=300_000_000,"stale start")
     log("dispatch_intent",command=changed,duration=duration,measured_start=start.tolist())
+    reverse = prior = None
     try:
         before=time.monotonic_ns()
         arm.move_joint(changed,duration)
@@ -232,7 +273,10 @@ def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, chec
                     "local range or gripper drift")
             if validate_actual is not None:
                 validate_actual(p)
-                require(np.all((p[:5]-start[:5])*np.sign(delta)>=-3),"reverse motion")
+                if np.any((p[:5]-start[:5])*np.sign(delta)<-3):
+                    reverse = p.copy()
+                    raise ValueError("reverse motion")
+                prior = p.copy()
                 require(np.all(p[:5]>=np.minimum(start[:5],target)-5) and
                         np.all(p[:5]<=np.maximum(start[:5],target)+5),"unexpected excursion")
             check()
@@ -253,6 +297,8 @@ def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, chec
     except BaseException:
         arm.stop_arm()
         log("stop_requested")
+        if reverse is not None and getattr(read, "enhanced_audit", False):
+            diagnose_after_stop(start,delta,prior,reverse,sent,previous,read,log)
         raise
 
 

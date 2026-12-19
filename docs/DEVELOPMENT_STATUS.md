@@ -2,6 +2,12 @@
 
 ## Current Snapshot
 
+- 2026-12-19 · [连续真机路径](real_operation/PHASE15_FEEDBACK_AND_STEP_SIZE_20261217.md) · [逐帧曲线](real_operation/experiments/phase15_20261217/chain_19/tracking.png)。增强 RRC 和原厂 ServoManager 独立运行，未回位。修复静止起点窄幅散布错误拒绝，保留原运动保护。122 项回归通过。
+- 新下发 −Y、−X、+Y 三段均稳定，沿向完成率 85.18%、83.60%、79.21%。−X 终点误差 6.79 mm，现场确认续测后 +Y 相对原审核路径偏移 11.37 mm，超过 10 mm，已停止。停后 J3 最低 8 Pulse，接近本批下界。不可自动续用旧批准。
+- +Z、斜向、旋转与耦合未执行。先核验 J3 跟踪和累积下偏，另审有更大关节余量的构型。自由空间及在线 VLA 验收未通过。
+
+## 历史快照 · Phase 1.5 批量（2026-12-17）
+
 - 2026-12-17 · Phase 1.5 · [批量报告](real_operation/PHASE15_FEEDBACK_AND_STEP_SIZE_20261217.md) · [实测曲线](real_operation/experiments/phase15_20261217/full_suite/figures/tracking.png)。合成 72 条，40 条通过路径，26 条现场审核。本轮完成 +Y 10 mm 去程，名义 FK 沿向 7.718 mm、77.18%，终点残差 2.381 mm，J1 欠 5 Pulse。历史 5 mm 未重做。真实 TCP 未测量。
 - 恢复段 J1 从 530 指向 514，第二组回读 534 触发反向保护，已请求停止，未继续回位或测试。另 25 条获审去程 NOT_RUN。614 组被动复核 J1 530–531，增强控制态和 ServoManager 保持运行。疑似瞬态异常，物理原因仍未确认，先核实方向与停止后连续反馈，再重新现场审核。不可续用原批次。
 - 固定参考 VLA 41 组仅 38 号通过十步机械臂路径，夹爪语义阻止重采样及实体对照。步长排名和多方向实体结论未建立。回归 113 项通过。

@@ -103,12 +103,20 @@ def main():
     taskspace = req.get("kind")=="taskspace"
     enhanced = taskspace and identity["owner"][3].startswith("idc-vendor-feedback-full-")
     suite = "suite" in req
+    chain = suite and req.get("continuous") is True
     if suite:
         from deployment.local.phase15_suite import (controller, guard_controller, catalog, recovery,
             paired, check_review, monitored_plan, validate_tube, verify_runtime)
-        require(enhanced and set(req)=={"suite","region","kind","rate"}, "enhanced suite only")
+        keys = {"suite","region","kind","rate"}
+        if chain:
+            from deployment.local.phase15_suite import continuous_cases, chain_review, chain_boundary
+            from deployment.local.phase14_taskspace import plan_case
+            keys.add("continuous")
+            if "reference" in req:
+                keys.add("reference")
+        require(enhanced and set(req)==keys, "enhanced suite only")
         identity["controller"] = controller()
-        specs = catalog()
+        specs = continuous_cases() if chain else catalog()
     verify = verify_enhanced if enhanced else verify_window
     if taskspace:
         health_file = max(args.data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
@@ -152,6 +160,8 @@ def main():
         if enhanced:
             return stream.sample(previous,log)
         return sample(node,client,previous,log)
+
+    read.enhanced_audit = enhanced
 
     def collect_start():
         if enhanced:
@@ -251,14 +261,25 @@ def main():
                 anchor,last = collect_start()
                 require(max(abs(anchor-last_end))<=3, "changed start")
                 if suite:
-                    if recovering:
+                    if chain:
+                        chain_boundary(tr,anchor,path[0]["start"])
+                        build = lambda: plan_case(tr,anchor,specs[stage],region)
+                    elif recovering:
                         seconds = specs[stage.split("/",1)[1]]["total_s"]
                         build = lambda: recovery(tr, anchor, initial, region, seconds)
                     else:
                         require(paired(anchor, initial, tr), "untrusted common start")
                         build = lambda: replan(tr,anchor,specs[stage],region,path)
                     trial = monitored_plan(build, stream, check)
-                    check_review(tr,trial["rows"],path)
+                    if chain:
+                        if not trial["OFFLINE_IK_PASS"]:
+                            log("chain_infeasible",stage=stage,rejection=trial["rejection"])
+                            continue
+                        chain_review(tr,anchor,trial,path)
+                        if "reference" in req:
+                            chain_review(tr,anchor,trial,req["reference"][stage])
+                    else:
+                        check_review(tr,trial["rows"],path)
                     spec = trial["spec"]
                 else:
                     spec = req["cases"][index]
@@ -285,7 +306,9 @@ def main():
                     duration=max(template["duration_s"],max(abs(actual[:5]-template["pulse"]))/tr.rate)
                     if suite:
                         require(duration<=template["duration_s"]+1e-9, "suite speed")
-                        validate_tube(tr, actual, template, plan["paths"][stage][i])
+                        validate_tube(tr, actual, template, plan["paths"][stage][i], continuous=chain)
+                        if chain and "reference" in req:
+                            validate_tube(tr,actual,template,req["reference"][stage][i],continuous=True)
                     if "total_s" in spec:
                         require(duration<=template["duration_s"]+1e-9, "matched time would require speedup")
                         from deployment.local.phase15_steps import check_segment
@@ -319,6 +342,10 @@ def main():
                 log("accepted_segment",stage=stage,index=i,actual=end.tolist(),measured_fk=tr.fk(end).tolist(),
                     measured_rad=tr.q(end).tolist(),**assess(end))
                 last_end=end
+                if chain:
+                    chain_boundary(tr,end,plan["paths"][stage][i]["pulse"])
+                    if "reference" in req:
+                        chain_boundary(tr,end,req["reference"][stage][i]["pulse"])
             if taskspace:
                 result=assess(end)
                 log("stroke_end",stage=stage,**result)
