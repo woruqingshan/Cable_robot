@@ -64,7 +64,7 @@ def main():
     parser.add_argument("--port",type=int,default=8767)
     parser.add_argument("--dynamic",action="store_true",
                         help="Leave command echo subscriptions exclusively to the motion supervisor")
-    parser.add_argument("--layout",choices=["original","reboot"],default="original")
+    parser.add_argument("--layout",choices=["original","reboot","pilot"],default="original")
     args = parser.parse_args()
     cv.setNumThreads(1)
     args.out.mkdir(exist_ok=False)
@@ -107,7 +107,7 @@ def main():
         if ts-last_board>500_000_000:
             last_board = ts
             grid = board(gray,z,*info)
-            state["data"].update(grid=grid)
+            state["data"].update(grid=grid,grid_t=ts)
             emit("grid",t=ts,grid=grid)
         if ts-last_jpeg>125_000_000:
             last_jpeg = ts
@@ -151,7 +151,9 @@ def main():
             if prev and row[0]==prev[0]+1 and max(abs(x-y) for x,y in zip(prev[3:],row[3:]))>3:
                 stats["jumps"] += 1
             prev = row
-            emit("pulse",row=row,t=time.monotonic_ns())
+            emit("pulse", row=row, t=time.monotonic_ns(),
+                 responses=[[c["servo_id"], c["read_started_at_ns"], c["response_received_at_ns"],
+                             c["raw_payload_hex"]] for c in stream.last_raw["channels"]])
             if not log.closed and time.monotonic_ns()-begin>=args.seconds*1e9:
                 log.close()
                 (args.out/"done.json").write_text(json.dumps(stats))

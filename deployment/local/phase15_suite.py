@@ -94,6 +94,12 @@ def plan_pair(tr, start, spec, region):
     ret = recovery(tr, end, start, region, spec["total_s"])
     return c, ret
 
+def pilot_cases():
+    """Independent single stroke. Never prepend to the E series."""
+    return {"G_pilot": dict(request("A", (0, 0, 1), 8, steps=1),
+                            total_s=6, sampling="resolve")}
+
+
 def visual_cases():
     """Fixed Phase 1.6-E, single stroke per review, no automatic recovery."""
     return {name:dict(request("D" if deg else "A", d, mm, deg=deg),
@@ -127,7 +133,10 @@ def continuous_cases():
 def chain_preview(tr, start, req):
     specs = continuous_cases()
     names = req["suite"]
-    if names and names[0] in visual_cases():
+    if names == ["G_pilot"]:
+        require("reference" not in req, "pilot needs independent review")
+        specs = pilot_cases()
+    elif names and names[0] in visual_cases():
         specs = visual_cases()
         require(names == list(specs) or (names == list(specs)[-len(names):]
                 and list(req.get("reference",{}))==names), "visual order or unreviewed suffix")

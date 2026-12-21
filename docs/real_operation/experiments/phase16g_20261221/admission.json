@@ -1,0 +1,2616 @@
+{
+ "error": "ValueError('stationary excursion')",
+ "counts": [
+  {
+   "imu": 2836,
+   "battery": 58
+  },
+  {
+   "imu": 2835,
+   "battery": 57
+  }
+ ],
+ "windows_then_combined": [
+  {
+   "n": 601,
+   "result": "PASS",
+   "baseline": [
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "max600": 9,
+   "sequence_breaks": 0,
+   "max_gap_ms": 106.968164,
+   "timestamps_ordered": true,
+   "excursions": [
+    [
+     39,
+     1,
+     557739991236,
+     816859671977,
+     [
+      498,
+      502,
+      498
+     ]
+    ],
+    [
+     46,
+     1,
+     557739991243,
+     817560423676,
+     [
+      497,
+      502,
+      497
+     ]
+    ],
+    [
+     158,
+     3,
+     557739991355,
+     828760057024,
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    [
+     365,
+     3,
+     557739991562,
+     849462194085,
+     [
+      10,
+      14,
+      10
+     ]
+    ],
+    [
+     377,
+     3,
+     557739991574,
+     850659554765,
+     [
+      10,
+      14,
+      10
+     ]
+    ],
+    [
+     433,
+     1,
+     557739991630,
+     856260707831,
+     [
+      497,
+      502,
+      497
+     ]
+    ],
+    [
+     527,
+     1,
+     557739991724,
+     865666259521,
+     [
+      498,
+      502,
+      500
+     ]
+    ],
+    [
+     552,
+     3,
+     557739991749,
+     868159748445,
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    [
+     581,
+     1,
+     557739991778,
+     871061260457,
+     [
+      497,
+      502,
+      498
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 601,
+   "result": "stationary excursion",
+   "baseline": [
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "max600": 8,
+   "sequence_breaks": 0,
+   "max_gap_ms": 110.578026,
+   "timestamps_ordered": true,
+   "excursions": [
+    [
+     36,
+     3,
+     557739991834,
+     876661213944,
+     [
+      10,
+      14,
+      10
+     ]
+    ],
+    [
+     137,
+     3,
+     557739991935,
+     886762977888,
+     [
+      10,
+      14,
+      11
+     ]
+    ],
+    [
+     191,
+     3,
+     557739991989,
+     892160713923,
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    [
+     267,
+     1,
+     557739992065,
+     899762065036,
+     [
+      498,
+      502,
+      497
+     ]
+    ],
+    [
+     349,
+     3,
+     557739992147,
+     907964864037,
+     [
+      10,
+      16,
+      10
+     ]
+    ],
+    [
+     463,
+     3,
+     557739992261,
+     919360694128,
+     [
+      10,
+      14,
+      10
+     ]
+    ],
+    [
+     483,
+     1,
+     557739992281,
+     921360915745,
+     [
+      498,
+      502,
+      498
+     ]
+    ],
+    [
+     491,
+     1,
+     557739992289,
+     922161774415,
+     [
+      498,
+      502,
+      498
+     ]
+    ]
+   ]
+  },
+  {
+   "n": 1202,
+   "result": "stationary excursion",
+   "baseline": [
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "max600": 11,
+   "sequence_breaks": 0,
+   "max_gap_ms": 110.578026,
+   "timestamps_ordered": true,
+   "excursions": [
+    [
+     39,
+     1,
+     557739991236,
+     816859671977,
+     [
+      498,
+      502,
+      498
+     ]
+    ],
+    [
+     46,
+     1,
+     557739991243,
+     817560423676,
+     [
+      497,
+      502,
+      497
+     ]
+    ],
+    [
+     158,
+     3,
+     557739991355,
+     828760057024,
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    [
+     365,
+     3,
+     557739991562,
+     849462194085,
+     [
+      10,
+      14,
+      10
+     ]
+    ],
+    [
+     377,
+     3,
+     557739991574,
+     850659554765,
+     [
+      10,
+      14,
+      10
+     ]
+    ],
+    [
+     433,
+     1,
+     557739991630,
+     856260707831,
+     [
+      497,
+      502,
+      497
+     ]
+    ],
+    [
+     527,
+     1,
+     557739991724,
+     865666259521,
+     [
+      498,
+      502,
+      500
+     ]
+    ],
+    [
+     552,
+     3,
+     557739991749,
+     868159748445,
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    [
+     581,
+     1,
+     557739991778,
+     871061260457,
+     [
+      497,
+      502,
+      498
+     ]
+    ],
+    [
+     637,
+     3,
+     557739991834,
+     876661213944,
+     [
+      10,
+      14,
+      10
+     ]
+    ],
+    [
+     738,
+     3,
+     557739991935,
+     886762977888,
+     [
+      10,
+      14,
+      11
+     ]
+    ],
+    [
+     792,
+     3,
+     557739991989,
+     892160713923,
+     [
+      10,
+      15,
+      10
+     ]
+    ],
+    [
+     868,
+     1,
+     557739992065,
+     899762065036,
+     [
+      498,
+      502,
+      497
+     ]
+    ],
+    [
+     950,
+     3,
+     557739992147,
+     907964864037,
+     [
+      10,
+      16,
+      10
+     ]
+    ],
+    [
+     1064,
+     3,
+     557739992261,
+     919360694128,
+     [
+      10,
+      14,
+      10
+     ]
+    ],
+    [
+     1084,
+     1,
+     557739992281,
+     921360915745,
+     [
+      498,
+      502,
+      498
+     ]
+    ],
+    [
+     1092,
+     1,
+     557739992289,
+     922161774415,
+     [
+      498,
+      502,
+      498
+     ]
+    ]
+   ]
+  }
+ ],
+ "group_end_ns": 907964864037,
+ "optical": [
+  [
+   907549297626,
+   292.9785217677735,
+   141.00261083624986,
+   -27.445126885413455,
+   -34.548802771897364,
+   321.0
+  ],
+  [
+   907581762375,
+   292.93808366667724,
+   140.9324664024898,
+   -27.56684298365732,
+   -34.719241616379115,
+   322.0
+  ],
+  [
+   907614769585,
+   292.98322796216775,
+   141.0336140807038,
+   -27.52640306887328,
+   -34.62867437764433,
+   322.0
+  ],
+  [
+   907689156524,
+   292.95066747305316,
+   140.97560884404052,
+   -27.555565438742153,
+   -34.68061424141695,
+   322.0
+  ],
+  [
+   907715605225,
+   292.99535396757983,
+   140.99959671502992,
+   -27.430109262025468,
+   -34.55148711577903,
+   321.0
+  ],
+  [
+   907752344879,
+   292.95354272955046,
+   140.9415348043511,
+   -27.638571813102416,
+   -34.81891643625672,
+   323.0
+  ],
+  [
+   907791622710,
+   292.96951804585575,
+   141.02549915296737,
+   -27.538676667680754,
+   -34.63594383468973,
+   322.0
+  ],
+  [
+   907818127510,
+   292.9730803759962,
+   140.9621582099185,
+   -27.4499955988043,
+   -34.584907162890964,
+   321.0
+  ],
+  [
+   907954344272,
+   292.9760789291058,
+   140.98951451633823,
+   -27.532816565414876,
+   -34.66815667969633,
+   322.0
+  ],
+  [
+   908019922732,
+   292.9435513711424,
+   140.97766553384702,
+   -27.64752998766604,
+   -34.78647346002001,
+   323.0
+  ],
+  [
+   908056805146,
+   292.9964861733129,
+   141.00236049561255,
+   -27.42909811676381,
+   -34.54902015967734,
+   321.0
+  ],
+  [
+   908083856534,
+   292.94767768746686,
+   140.94178414648778,
+   -27.643837462929287,
+   -34.81869450701735,
+   323.0
+  ],
+  [
+   908159616438,
+   292.97690758559605,
+   140.96415049614689,
+   -27.446580074634202,
+   -34.58312782865884,
+   321.0
+  ],
+  [
+   908290503043,
+   292.96715267453067,
+   140.98292622158706,
+   -27.45527764921751,
+   -34.566374420220036,
+   321.0
+  ],
+  [
+   908322160331,
+   292.962984428697,
+   141.01445989115692,
+   -27.458986197627503,
+   -34.53823313118758,
+   321.0
+  ],
+  [
+   908360889753,
+   292.9381066664477,
+   140.9662766235183,
+   -27.65242219192634,
+   -34.796702845408575,
+   323.0
+  ],
+  [
+   908390460759,
+   292.98549850527746,
+   141.01937452746694,
+   -27.609855073580608,
+   -34.74900354238263,
+   323.0
+  ]
+ ],
+ "ptp": [
+  0.058402506635673035,
+  0.10114767821400505,
+  0.22332407516253028,
+  0.2806833050691395,
+  2.0
+ ],
+ "optical_static_test": "PASS_DIAGNOSTIC_ONLY",
+ "shadow": [
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992144,
+    907644833957,
+    907663125380,
+    495,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 200.432369,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    -2,
+    0,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992145,
+    907744870932,
+    907762141152,
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 201.35152,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992146,
+    907845904150,
+    907862448509,
+    497,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 199.323129,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992147,
+    907944756650,
+    907964864037,
+    497,
+    764,
+    16,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [
+    "3:SUSPECTED_OUTLIER"
+   ],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 202.722885,
+   "valid": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "low",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "SUSPECTED_OUTLIER",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    -1,
+    0,
+    5,
+    0,
+    0,
+    0
+   ],
+   "state": "SUSPECTED_OUTLIER",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992148,
+    908044178714,
+    908062289936,
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [
+    "3:UNCONFIRMED"
+   ],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 199.841427,
+   "valid": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "low",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "UNCONFIRMED",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    2,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "state": "UNCONFIRMED",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992149,
+    908145099766,
+    908160854005,
+    498,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [
+    "3:UNCONFIRMED"
+   ],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 195.989968,
+   "valid": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "low",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "UNCONFIRMED",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    0,
+    0,
+    0,
+    -1,
+    0,
+    0
+   ],
+   "state": "UNCONFIRMED",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992150,
+    908244306716,
+    908262713601,
+    498,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    497,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "delay_ms": 200.423665,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992151,
+    908344650465,
+    908361567996,
+    498,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [
+    "3:UNCONFIRMED"
+   ],
+   "estimated": [
+    498,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "delay_ms": 200.713991,
+   "valid": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "low",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "UNCONFIRMED",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    1,
+    0,
+    -6,
+    -1,
+    0,
+    0
+   ],
+   "state": "UNCONFIRMED",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992152,
+    908444545554,
+    908462248213,
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    498,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "delay_ms": 199.534612,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992153,
+    908545152199,
+    908561413952,
+    497,
+    764,
+    12,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    498,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "delay_ms": 199.845956,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    -1,
+    0,
+    2,
+    1,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992154,
+    908645101946,
+    908661574207,
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 199.325994,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    -1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992155,
+    908744236484,
+    908761796288,
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 200.382336,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    -1,
+    0,
+    0,
+    1,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992156,
+    908844551915,
+    908861307326,
+    498,
+    764,
+    11,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 199.733119,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992157,
+    908944484701,
+    908961873937,
+    497,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 200.077649,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    0,
+    0,
+    -2,
+    -1,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992158,
+    909044374958,
+    909061481043,
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 200.173717,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992159,
+    909144157721,
+    909159926778,
+    498,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 198.052841,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    1,
+    0,
+    0,
+    -1,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992160,
+    909244409884,
+    909261194513,
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 199.71347,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    0,
+    0,
+    -1,
+    0,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992161,
+    909344554304,
+    909360742487,
+    497,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    498,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "delay_ms": 200.815709,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992162,
+    909444134665,
+    909460638993,
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 199.44448,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992163,
+    909544532604,
+    909560571404,
+    497,
+    764,
+    11,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 199.828917,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    -1,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992164,
+    909644963633,
+    909661730502,
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 201.091509,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992165,
+    909744889580,
+    909762263871,
+    497,
+    764,
+    11,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 201.692467,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992166,
+    909845766839,
+    909861433844,
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    497,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 199.703342,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  },
+  {
+   "mode": "ESTIMATOR_SHADOW_ONLY",
+   "motion": "MOTION_BLOCKED",
+   "row": [
+    557739992167,
+    909944823046,
+    909961571514,
+    498,
+    764,
+    10,
+    219,
+    498,
+    489
+   ],
+   "phase": "static",
+   "reasons": [],
+   "estimated": [
+    498,
+    764,
+    10,
+    220,
+    498,
+    489
+   ],
+   "delay_ms": 199.307643,
+   "valid": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "flags": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "confidence": [
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported",
+    "supported"
+   ],
+   "states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE"
+   ],
+   "hampel": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "mad": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trend4": [
+    1,
+    0,
+    -1,
+    -1,
+    0,
+    0
+   ],
+   "state": "STABLE",
+   "latched": false
+  }
+ ]
+}

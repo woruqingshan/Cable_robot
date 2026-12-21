@@ -41,6 +41,19 @@ def pair(raw, state, now, previous=None):
     return [state["sequence"], first, last, *pulses]
 
 
+def publishers_ready(node, *, bootstrap):
+    """Wait for DDS discovery only before the first group. Never trust unknown IDs."""
+    missing = False
+    for topic in (RAW, STATE, STATUS):
+        pubs = [(p.node_namespace, p.node_name) for p in node.get_publishers_info_by_topic(topic)]
+        if bootstrap and (not pubs or pubs == [("_NODE_NAMESPACE_UNKNOWN_", "_NODE_NAME_UNKNOWN_")]):
+            missing = True
+            continue
+        require(pubs == [("/", "ros_robot_controller")],
+                f"unexpected feedback publisher {topic}: {pubs}")
+    return not missing
+
+
 class Stream:
     def __init__(self, node):
         from std_msgs.msg import String
@@ -83,16 +96,21 @@ class Stream:
                 k = max(keys) if self.last is None and timeout == 5 else min(keys)
                 now = time.monotonic_ns()
                 require(0<=now-self.status_time<=500_000_000, "stale driver status")
-                for topic in (RAW,STATE,STATUS):
-                    pubs = self.node.get_publishers_info_by_topic(topic)
-                    require([(p.node_namespace,p.node_name) for p in pubs]==[("/","ros_robot_controller")],
-                            "unexpected feedback publisher")
+                if not publishers_ready(self.node, bootstrap=self.last is None and timeout == 5):
+                    # Never carry an unverified group through discovery.
+                    self.raw.clear()
+                    self.state.clear()
+                    self.status_time = None
+                    rclpy.spin_once(self.node, timeout_sec=.02)
+                    continue
                 if self.last is None:
                     # DDS discovery of the two subscriptions need not coincide.
                     for buf in (self.raw,self.state):
                         for old in [n for n in buf if n<k]:
                             del buf[old]
-                row = pair(self.raw.pop(k),self.state.pop(k),now,self.last)
+                raw = self.raw.pop(k)
+                row = pair(raw,self.state.pop(k),now,self.last)
+                self.last_raw = raw
                 if getattr(self, "audit", None):
                     self.audit(row)
                 self.last = row[0],row[2]

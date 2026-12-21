@@ -1,0 +1,32 @@
+{
+  "n": 1204,
+  "valid": 1203,
+  "tracked": 1204,
+  "gap_ms": [
+    37.9453665,
+    135.117622,
+    273.553847
+  ],
+  "rgb_depth_ms": [
+    8.594432000000001,
+    16.1881984,
+    55.01312
+  ],
+  "xyz_range": [
+    0.2887886053434272,
+    0.20409255136193138,
+    1.0
+  ],
+  "pitch_mm": 24.162726517914603,
+  "rms_px": 0.1851983368396759,
+  "frames_grid": 129,
+  "groups": 705,
+  "errors": [
+    {
+      "kind": "error",
+      "t": 956627876891,
+      "error": "unexpected feedback publisher /idc_vla/real/raw_feedback: [('_NODE_NAMESPACE_UNKNOWN_', '_NODE_NAME_UNKNOWN_')]"
+    }
+  ],
+  "seq_breaks": 0
+}

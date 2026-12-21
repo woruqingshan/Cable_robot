@@ -38,10 +38,13 @@ def board(gray, depth, k, d):
 
 class Tracker:
     def __init__(self, layout="original"):
-        if layout not in ("original","reboot"):
+        if layout not in ("original","reboot","pilot"):
             raise ValueError("unknown housing layout")
         self.center = np.array([264.,125.,1.]) if layout=="reboot" else CENTER
         self.reboot = layout=="reboot"
+        self.pilot = layout == "pilot"
+        if self.pilot:
+            self.center = np.array([290.,149.,1.])
         self.prev = self.pts = self.orig = None
 
     def track(self, gray, depth, k, d):
@@ -49,8 +52,12 @@ class Tracker:
             mask = np.zeros_like(gray)
             roi = ([[229,150],[246,83],[286,90],[285,140],[263,157]] if self.reboot else
                    [[220,155],[241,94],[275,103],[270,155],[249,166]])
+            if self.pilot:
+                roi = [[262,164],[276,142],[279,115],[310,124],[309,160],[283,177]]
             cv.fillConvexPoly(mask,np.int32(roi),255)
             patch = gray[98:132,254:274] if self.reboot else gray[110:146,245:265]
+            if self.pilot:
+                patch = gray[132:151,283:303]
             if (patch>135).mean()<.65:
                 return None
             self.pts = cv.goodFeaturesToTrack(gray,18,.02,6,mask=mask,blockSize=5)
@@ -97,13 +104,20 @@ def visual_checkpoint():
     f = s.get("frame") or {}
     point = f.get("point") or {}
     grid = s.get("grid") or {}
+    center = [370.55,206.37]
+    if s.get("layout") == "pilot":
+        center = [358.44,265.]
+        if not (0 <= now-s.get("grid_t",0) < 1e9
+                and abs(grid.get("pitch_mm",0)-24) < 1
+                and abs(f["stamp"]-f["depth_stamp"]) <= 50_000_000):
+            raise ValueError("missing pilot scale or unsynchronized depth")
     if not (s.get("pulse") and 0 <= now-s["pulse"][2] < 500_000_000
             and 0 <= now-f.get("t",0) < 500_000_000
             and s.get("commands",0) is None
             and now-s["begin"] < (s["seconds"]-12)*1e9
             and point.get("xyz") and point.get("inliers",0)>=9
             and grid.get("rms_px",10)<.5
-            and np.linalg.norm(np.subtract(grid["center"],[370.55,206.37]))<2):
+            and np.linalg.norm(np.subtract(grid["center"],center))<2):
         raise ValueError("missing or stale dynamic optical reference")
-    return dict(t=f["t"],uv=point["uv"],xyz=point["xyz"],
+    return dict(layout=s.get("layout"),t=f["t"],uv=point["uv"],xyz=point["xyz"],
                 grid=grid["center"],inliers=point["inliers"],errors=s["errors"])

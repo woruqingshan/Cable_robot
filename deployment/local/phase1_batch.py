@@ -109,7 +109,7 @@ def main():
             paired, check_review, monitored_plan, validate_tube, verify_runtime)
         keys = {"suite","region","kind","rate"}
         if chain:
-            from deployment.local.phase15_suite import visual_cases, continuous_cases, chain_review, chain_boundary
+            from deployment.local.phase15_suite import pilot_cases, visual_cases, continuous_cases, chain_review, chain_boundary
             from deployment.local.phase14_taskspace import plan_case
             keys.add("continuous")
             if "reference" in req:
@@ -117,7 +117,9 @@ def main():
         require(enhanced and set(req)==keys, "enhanced suite only")
         identity["controller"] = controller()
         specs = continuous_cases() if chain else catalog()
-        if chain and req["suite"] and req["suite"][0] in visual_cases():
+        if chain and req["suite"] == ["G_pilot"]:
+            specs = pilot_cases()
+        elif chain and req["suite"] and req["suite"][0] in visual_cases():
             specs = visual_cases()
     verify = verify_enhanced if enhanced else verify_window
     if taskspace:
@@ -249,7 +251,7 @@ def main():
             require(owner()==identity["owner"],"RRC changed")
             active_graph(node,observe_bus=True)
             prior=None
-            if chain and stage in visual_cases():
+            if chain and (stage in visual_cases() or stage in pilot_cases()):
                 from deployment.local.phase16_vision import visual_checkpoint
                 log("optical_start",stage=stage,**visual_checkpoint())
             if suite:
@@ -340,6 +342,12 @@ def main():
                     if taskspace:
                         return assess14(p,origin,row,goal,tr,actual,spec["mode"]=="position_only")
                     return classify(target,p,actual,pose_error(goal,tr.fk(p)))
+                if chain and stage == "G_pilot":
+                    require(index == i == 0 and len(path) == len(plan["paths"]) == 1
+                            and duration == 6 and changed, "pilot must be one nonzero stroke")
+                    optical = visual_checkpoint()
+                    require(optical["layout"] == "pilot", "pilot layout required")
+                    log("optical_dispatch", stage=stage, **optical)
                 end,last=execute_segment(arm,adapter,row,np.array(region["arm_pulse"]),actual,last,
                     read,check,log,rate=tr.rate,
                     validate_actual=validate,assess=assess)

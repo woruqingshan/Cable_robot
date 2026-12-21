@@ -45,6 +45,15 @@ def compare(tr, vision, log):
             record["failure"]=[x for x in segment if x["event"] in ("failure","stop_requested","settled")]
             continue
         end=accepted["mono_ns"]
+        if plan["stage"] == "G_pilot":
+            from deployment.local.phase16g_measure import measurement
+            try:
+                if sum(x["event"] == "published" for x in log) != 1:
+                    raise ValueError("expected one pilot publication")
+                record.update(measurement(tr, vision, start, end, row))
+            except ValueError as exc:
+                record["measurement_failure"] = str(exc)
+            continue
         a=endpoint(start-550_000_000,start-20_000_000)
         b=endpoint(end-200_000_000,end+300_000_000)
         record.update(before=a,after=b)
