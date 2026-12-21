@@ -1,0 +1,1306 @@
+[
+ [
+  "analyze_phase16g3",
+  62,
+  "analyze",
+  "C",
+  "",
+  "issues.append('feedback gap')"
+ ],
+ [
+  "analyze_phase16g3",
+  66,
+  "endpoint",
+  "C",
+  "len(part) != 5 or hi - part[-1, 2] > 200000000.0",
+  "raise ValueError('incomplete endpoint')"
+ ],
+ [
+  "analyze_phase16g3",
+  69,
+  "endpoint",
+  "C",
+  "",
+  "issues.append('endpoint scatter')"
+ ],
+ [
+  "analyze_phase16g3",
+  72,
+  "endpoint",
+  "C",
+  "",
+  "issues.append('optical endpoint')"
+ ],
+ [
+  "analyze_phase16g3",
+  83,
+  "analyze",
+  "C",
+  "",
+  "issues.append('optical gap')"
+ ],
+ [
+  "phase15_feedback",
+  25,
+  "pair",
+  "B",
+  "",
+  "require(valid is not None and raw['sequence'] == state['sequence'] and (raw['complete'] is True) and (len(raw['channels']) == len(IDS)) and (seq is None or state['sequence'] == seq + 1), 'invalid or missing feedback')"
+ ],
+ [
+  "phase15_feedback",
+  34,
+  "pair",
+  "B",
+  "",
+  "require(row['servo_id'] == sid and row['command'] == 5 and (row['error'] is None) and (not row['events']) and (row['outer_frame_validated'] is True) and (bytes.fromhex(row['raw_payload_hex']) == struct.pack('<BBbh', sid, 5, 0, p)) and (row['raw_pulse'] == p) and (row['response_received_at_ns'] == ts) and (type(start) is int) and (prev < start <= ts), 'raw/state mismatch')"
+ ],
+ [
+  "phase15_feedback",
+  40,
+  "pair",
+  "B",
+  "",
+  "require(0 <= now - first <= 500000000, 'expired raw group')"
+ ],
+ [
+  "phase15_feedback",
+  52,
+  "publishers_ready",
+  "B",
+  "",
+  "require(pubs == [('/', 'ros_robot_controller')], f'unexpected feedback publisher {topic}: {pubs}')"
+ ],
+ [
+  "phase15_feedback",
+  69,
+  "receive",
+  "B",
+  "",
+  "require(k not in buf and (self.last is None or k > self.last[0]) and (len(buf) < 12), 'duplicate or backlogged feedback')"
+ ],
+ [
+  "phase15_feedback",
+  77,
+  "status",
+  "B",
+  "",
+  "require(d['collector_state'] == 'RUNNING' and (not d['worker_error']) and (not d['receiver_error']) and (d['feedback']['valid'] is True) and (not d['feedback']['error']) and (not d['motion_error']) and (not d['gate']['error']), 'enhanced RRC status fault')"
+ ],
+ [
+  "phase15_feedback",
+  98,
+  "next",
+  "B",
+  "",
+  "require(0 <= now - self.status_time <= 500000000, 'stale driver status')"
+ ],
+ [
+  "phase15_feedback",
+  119,
+  "next",
+  "B",
+  "",
+  "raise TimeoutError('no complete enhanced group')"
+ ],
+ [
+  "phase15_feedback",
+  132,
+  "sample",
+  "B",
+  "",
+  "raise TimeoutError('no complete group after command')"
+ ],
+ [
+  "phase15_feedback",
+  140,
+  "collect",
+  "B",
+  "",
+  "require(stable(rows) and np.abs(np.diff(rows, axis=0)).max() <= 3, 'unstable start')"
+ ],
+ [
+  "phase15_feedback",
+  144,
+  "verify_enhanced",
+  "B",
+  "",
+  "require(identity[3].startswith('idc-vendor-feedback-full-') and health['owner'] == identity and health['unchanged'] and (not health['error']) and (health['boot'] == Path('/proc/sys/kernel/random/boot_id').read_text().strip()) and (len(health['windows']) == 2) and (0 <= now - health['end_ns'] < 900000000000.0), 'wrong mode, owner or expired enhanced preflight')"
+ ],
+ [
+  "phase15_feedback",
+  152,
+  "verify_enhanced",
+  "B",
+  "",
+  "require(window['elapsed'] >= 60 and len(rows) >= 590 and counts.get('imu') and counts.get('battery') and (not counts.get('command')) and (rows[-1][2] - rows[0][1] >= 59000000000.0), 'incomplete static window')"
+ ],
+ [
+  "phase15_feedback",
+  156,
+  "verify_enhanced",
+  "B",
+  "",
+  "require(a.shape[1:] == (9,) and a.dtype.kind == 'i' and np.all(np.diff(a[:, 0]) == 1) and np.all(np.diff(a[:, 1:3].ravel()) > 0) and (np.max(np.diff(a[:, 2])) <= 500000000) and (np.max(a[:, 2] - a[:, 1]) <= 500000000) and (0 <= health['end_ns'] - a[-1, 2] <= 500000000) and np.all((a[:, 3:] >= 0) & (a[:, 3:] <= 1000)), 'invalid enhanced feedback')"
+ ],
+ [
+  "phase15_feedback",
+  164,
+  "verify_enhanced",
+  "B",
+  "",
+  "require(not errors, '; '.join(errors))"
+ ],
+ [
+  "phase15_feedback",
+  181,
+  "main",
+  "B",
+  "",
+  "require(identity[3].startswith('idc-'), 'enhanced only')"
+ ],
+ [
+  "phase15_feedback",
+  201,
+  "main",
+  "B",
+  "",
+  "require(not counts['command'], 'external command')"
+ ],
+ [
+  "phase15_feedback",
+  208,
+  "main",
+  "B",
+  "",
+  "require(not counts['command'], 'external command')"
+ ],
+ [
+  "phase15_feedback",
+  223,
+  "main",
+  "B",
+  "",
+  "raise"
+ ],
+ [
+  "phase15_stationary",
+  35,
+  "confirm_static_point",
+  "B",
+  "",
+  "require(measurements.ndim == 2 and measurements.shape[1] == 6 and (len(measurements) >= 8) and np.isfinite(measurements).all(), 'no independent static evidence')"
+ ],
+ [
+  "phase15_stationary",
+  38,
+  "confirm_static_point",
+  "B",
+  "",
+  "require(np.all(np.diff(dt) > 0) and max(abs(dt)) <= 450 and (min(abs(dt)) <= 50) and (dt[0] <= -250) and (dt[-1] >= 250) and (max(np.diff(dt)) <= 200) and (min(abs(dt[dt < 0]), default=999) <= 100) and (min(dt[dt > 0], default=999) <= 100), 'optical coverage')"
+ ],
+ [
+  "phase15_stationary",
+  43,
+  "confirm_static_point",
+  "B",
+  "",
+  "require(np.linalg.norm(np.ptp(measurements[:, 1:3], axis=0)) <= 0.3 and np.max(np.linalg.norm(xyz - np.median(xyz, axis=0), axis=1)) <= 1.2, 'optical movement')"
+ ],
+ [
+  "phase15_stationary",
+  51,
+  "diagnose",
+  "B",
+  "",
+  "require(p.ndim == 2 and p.shape[1] == 6 and (len(p) >= 20) and (p.dtype.kind == 'i'), 'invalid stationary readings')"
+ ],
+ [
+  "phase15_stationary",
+  57,
+  "diagnose",
+  "B",
+  "",
+  "require(b.shape == (5, 2) and b.dtype.kind == 'i' and np.all(b[:, 0] <= b[:, 1]), 'invalid static limits')"
+ ],
+ [
+  "phase15_stationary",
+  67,
+  "diagnose",
+  "B",
+  "",
+  "reject('FEEDBACK_FAULT', 'stationary joint limit')"
+ ],
+ [
+  "phase15_stationary",
+  71,
+  "diagnose",
+  "B",
+  "",
+  "reject('FEEDBACK_FAULT', 'invalid feedback timing')"
+ ],
+ [
+  "phase15_stationary",
+  81,
+  "diagnose",
+  "B",
+  "",
+  "reject('FEEDBACK_FAULT', 'excess spike density')"
+ ],
+ [
+  "phase15_stationary",
+  85,
+  "diagnose",
+  "B",
+  "",
+  "reject('PERSISTENT_DEVIATION', 'sustained stationary drift')"
+ ],
+ [
+  "phase15_stationary",
+  96,
+  "fail",
+  "B",
+  "",
+  "reject(kind, why)"
+ ],
+ [
+  "phase15_stationary",
+  98,
+  "diagnose",
+  "B",
+  "",
+  "fail('FEEDBACK_FAULT', 'gripper drift')"
+ ],
+ [
+  "phase15_stationary",
+  100,
+  "diagnose",
+  "B",
+  "",
+  "fail('INSUFFICIENT_EVIDENCE', 'unconfirmed boundary spike')"
+ ],
+ [
+  "phase15_stationary",
+  104,
+  "diagnose",
+  "B",
+  "",
+  "fail('CORRELATED_ANOMALY', 'clustered spikes')"
+ ],
+ [
+  "phase15_stationary",
+  106,
+  "diagnose",
+  "B",
+  "",
+  "fail('PERSISTENT_DEVIATION', 'consecutive deviations')"
+ ],
+ [
+  "phase15_stationary",
+  108,
+  "diagnose",
+  "B",
+  "",
+  "fail('INSUFFICIENT_EVIDENCE', 'unconfirmed recovery')"
+ ],
+ [
+  "phase15_stationary",
+  112,
+  "diagnose",
+  "B",
+  "",
+  "fail('INSUFFICIENT_EVIDENCE', 'clustered spikes')"
+ ],
+ [
+  "phase15_stationary",
+  117,
+  "diagnose",
+  "B",
+  "",
+  "fail('INSUFFICIENT_EVIDENCE', 'unconfirmed J3 pair')"
+ ],
+ [
+  "phase15_stationary",
+  123,
+  "diagnose",
+  "B",
+  "",
+  "fail('INSUFFICIENT_EVIDENCE', 'stationary excursion')"
+ ],
+ [
+  "phase15_stationary",
+  130,
+  "diagnose",
+  "B",
+  "",
+  "fail('FEEDBACK_FAULT', 'insufficient joint margin')"
+ ],
+ [
+  "phase15_stationary",
+  136,
+  "diagnose",
+  "B",
+  "",
+  "fail('INSUFFICIENT_EVIDENCE', 'unconfirmed static excursion')"
+ ],
+ [
+  "phase15_stationary",
+  141,
+  "diagnose",
+  "B",
+  "",
+  "fail('MECHANICAL_MOTION_SUSPECTED' if str(exc) == 'optical movement' else 'INSUFFICIENT_EVIDENCE', str(exc))"
+ ],
+ [
+  "phase15_stationary",
+  156,
+  "stationary_report",
+  "B",
+  "",
+  "require(not report['reasons'], ', '.join((r[1] for r in report['reasons'])))"
+ ],
+ [
+  "phase15_suite",
+  167,
+  "chain_boundary",
+  "A",
+  "",
+  "require(max(abs(p[:5] - reference[:5])) <= POLICY.path_pulse and pe <= POLICY.path_m and (re <= POLICY.path_rad), 'outside approved continuous path')"
+ ],
+ [
+  "phase15_suite",
+  172,
+  "chain_review",
+  "A",
+  "",
+  "require(len(old) == 1 and len(trial['rows']) == 1, 'changed chain length')"
+ ],
+ [
+  "phase15_suite",
+  174,
+  "chain_review",
+  "A",
+  "",
+  "require(row['duration_s'] == ref['duration_s'], 'chain timing')"
+ ],
+ [
+  "phase15_suite",
+  180,
+  "chain_review",
+  "A",
+  "",
+  "require(max(abs(d - d0)) <= 4, 'changed local pulse displacement')"
+ ],
+ [
+  "phase15_suite",
+  206,
+  "controller",
+  "A",
+  "",
+  "require('/idc-p15-servo-' in group, 'unexpected controller unit')"
+ ],
+ [
+  "phase15_suite",
+  211,
+  "controller",
+  "A",
+  "",
+  "require(len(matches) == 1, 'controller identity')"
+ ],
+ [
+  "phase15_suite",
+  217,
+  "guard_controller",
+  "A",
+  "",
+  "require([proc.name, (proc / 'stat').read_text().split()[21], (proc / 'cgroup').read_text().strip(), sha256((proc / 'cmdline').read_bytes()).hexdigest()] == expected, 'controller changed')"
+ ],
+ [
+  "phase15_suite",
+  306,
+  "collect_suite_start",
+  "A",
+  "",
+  "require(len(i) == 1 and 0 < i[0] and (j[0] < 5) and (e.max() <= 5), 'unconfirmed start')"
+ ],
+ [
+  "phase15_suite",
+  310,
+  "collect_suite_start",
+  "A",
+  "",
+  "require(max(abs(rows[index - 1] - b)) <= 2 and max(abs(rows[index + 1] - b)) <= 2, 'unconfirmed start recovery')"
+ ],
+ [
+  "phase15_suite",
+  314,
+  "collect_suite_start",
+  "B",
+  "",
+  "require(accepted(fresh) and np.max(abs(fresh - b)) <= 2, 'unstable fresh start')"
+ ],
+ [
+  "phase15_suite",
+  325,
+  "verify_runtime",
+  "A",
+  "",
+  "require(json.loads(review.read_text()) == plan and list(plan['paths']) == order, 'review or order changed')"
+ ],
+ [
+  "phase15_suite",
+  327,
+  "verify_runtime",
+  "A",
+  "",
+  "require(subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip() == identity['git'] and sha256(Path(CONFIG_FILE).read_bytes()).hexdigest() == identity['config'], 'configuration changed')"
+ ],
+ [
+  "phase15_suite",
+  331,
+  "verify_runtime",
+  "A",
+  "",
+  "require(sha256(p.read_bytes()).hexdigest() == identity['source'][p.name], 'runtime changed')"
+ ],
+ [
+  "phase15_suite",
+  348,
+  "validate_tube",
+  "A",
+  "",
+  "require(max(abs(actual[:5] - old['start'][:5])) <= POLICY.path_pulse, 'segment start outside review')"
+ ],
+ [
+  "phase15_suite",
+  354,
+  "validate_tube",
+  "A",
+  "",
+  "require(strict(pose_error(tr.fk(np.rint(q).astype(int)), tr.fk(np.rint(ref).astype(int)))), 'outside reviewed FK tube')"
+ ],
+ [
+  "phase16_vision",
+  122,
+  "visual_checkpoint",
+  "B",
+  "not (0 <= now - s.get('grid_t', 0) < 1000000000.0 and abs(grid.get('pitch_mm', 0) - 24) < 1 and (abs(f['stamp'] - f['depth_stamp']) <= 50000000))",
+  "raise ValueError('missing pilot scale or unsynchronized depth')"
+ ],
+ [
+  "phase16_vision",
+  130,
+  "visual_checkpoint",
+  "B",
+  "not (s.get('pulse') and 0 <= now - s['pulse'][2] < 500000000 and (0 <= now - f.get('t', 0) < 500000000) and (s.get('commands', 0) is None) and (now - s['begin'] < (s['seconds'] - 12) * 1000000000.0) and point.get('xyz') and (point.get('inliers', 0) >= 9) and (grid.get('rms_px', 10) < 0.5) and (np.linalg.norm(np.subtract(grid['center'], center)) < 2))",
+  "raise ValueError('missing or stale dynamic optical reference')"
+ ],
+ [
+  "phase16_vision",
+  145,
+  "ready_optics",
+  "B",
+  "str(exc) != 'missing or stale dynamic optical reference'",
+  "raise"
+ ],
+ [
+  "phase16_vision",
+  155,
+  "ready_optics",
+  "B",
+  "",
+  "raise ValueError('optical readiness timeout')"
+ ],
+ [
+  "phase16g3_joint",
+  11,
+  "specs",
+  "A",
+  "",
+  "require(req['continuous'] is True and req['rate'] == 22 and (type(names) is list) and names and (len(set(names)) == len(names)) and (list(req['strokes']) == names), 'joint schedule')"
+ ],
+ [
+  "phase16g3_joint",
+  15,
+  "specs",
+  "A",
+  "",
+  "require(label.isalnum() and label.startswith('J') and (type(stroke) is list) and (len(stroke) == 3) and all((type(x) is int for x in stroke)), 'invalid stroke')"
+ ],
+ [
+  "phase16g3_joint",
+  18,
+  "specs",
+  "A",
+  "",
+  "require(1 <= j <= 5 and 0 < abs(delta) <= 50 and (2 <= seconds <= 12) and (abs(delta) <= seconds * req['rate']), 'invalid joint, distance or duration')"
+ ],
+ [
+  "phase16g3_joint",
+  31,
+  "relative",
+  "A",
+  "",
+  "require(np.array_equal(encoded, target), 'joint round trip')"
+ ],
+ [
+  "phase16g4_supervision",
+  54,
+  "raw_decision",
+  "A",
+  "",
+  "decision('BOUND_OR_GRIPPER', 'local range or gripper drift')"
+ ],
+ [
+  "phase16g4_supervision",
+  56,
+  "raw_decision",
+  "A",
+  "",
+  "decision('ACTIVE_REVERSE', 'reverse motion')"
+ ],
+ [
+  "phase16g4_supervision",
+  58,
+  "raw_decision",
+  "A",
+  "",
+  "decision('CORRELATED_ANOMALY', 'correlated excursion')"
+ ],
+ [
+  "phase16g4_supervision",
+  60,
+  "raw_decision",
+  "A",
+  "",
+  "decision('ACTIVE_OVERSHOOT', 'unexpected excursion')"
+ ],
+ [
+  "phase16g4_supervision",
+  64,
+  "raw_decision",
+  "B",
+  "",
+  "decision('PERSISTENT_DEVIATION', 'persistent held drift')"
+ ],
+ [
+  "phase16g4_supervision",
+  67,
+  "raw_decision",
+  "B",
+  "",
+  "decision('HELD_UNCONFIRMED', 'unexpected excursion')"
+ ],
+ [
+  "phase16g4_supervision",
+  68,
+  "raw_decision",
+  "B",
+  "",
+  "decision('HELD_WATCH' if hold.any() else 'NORMAL')"
+ ],
+ [
+  "phase1_adapter",
+  15,
+  "matrix",
+  "A",
+  "raw.ndim != 2 or raw.shape[1] != cols or (not len(raw))",
+  "raise ValueError('expected nonempty [N,5]')"
+ ],
+ [
+  "phase1_adapter",
+  18,
+  "matrix",
+  "A",
+  "any((np.asarray(x).ndim or np.asarray(x).dtype.kind not in kinds for x in raw.flat))",
+  "raise ValueError('non-numeric or non-integral channel')"
+ ],
+ [
+  "phase1_adapter",
+  21,
+  "matrix",
+  "A",
+  "not np.isfinite(out).all()",
+  "raise ValueError('nonfinite joint data')"
+ ],
+ [
+  "phase1_adapter",
+  29,
+  "__init__",
+  "A",
+  "self.sha != URDF or tuple(model.joint_order) != NAMES",
+  "raise ValueError('vendor model/order mismatch')"
+ ],
+ [
+  "phase1_adapter",
+  31,
+  "__init__",
+  "A",
+  "sha256(Path(config).read_bytes()).hexdigest() != CONFIG",
+  "raise ValueError('vendor configuration changed')"
+ ],
+ [
+  "phase1_adapter",
+  34,
+  "__init__",
+  "A",
+  "conv.configuration_sha256 != CONFIG",
+  "raise ValueError('configuration changed during load')"
+ ],
+ [
+  "phase1_adapter",
+  41,
+  "__init__",
+  "A",
+  "device.shape != (5, 2) or np.any(device < 0) or np.any(device > 1000)",
+  "raise ValueError('device limits')"
+ ],
+ [
+  "phase1_adapter",
+  45,
+  "__init__",
+  "A",
+  "np.any(self.low >= self.high)",
+  "raise ValueError('empty device range')"
+ ],
+ [
+  "phase1_adapter",
+  49,
+  "check_q",
+  "A",
+  "np.any(q < self.limits[:, 0]) or np.any(q > self.limits[:, 1])",
+  "raise ValueError('URDF limit')"
+ ],
+ [
+  "phase1_adapter",
+  55,
+  "decode",
+  "A",
+  "np.any(p < self.low) or np.any(p > self.high)",
+  "raise ValueError('device pulse limit')"
+ ],
+ [
+  "phase1_adapter",
+  60,
+  "encode",
+  "A",
+  "tuple(names) != NAMES or units != 'absolute_rad' or model_sha != self.sha",
+  "raise ValueError('trajectory identity mismatch')"
+ ],
+ [
+  "phase1_adapter",
+  64,
+  "encode",
+  "A",
+  "np.any(exact < self.low) or np.any(exact > self.high)",
+  "raise ValueError('unrounded pulse outside range')"
+ ],
+ [
+  "phase1_adapter",
+  68,
+  "encode",
+  "A",
+  "np.any(np.abs(back - q) > np.abs(self.scale) / 2 + 1e-12)",
+  "raise ValueError('round trip')"
+ ],
+ [
+  "phase1_adapter",
+  72,
+  "encode",
+  "A",
+  "bounds.shape != (5, 2) or np.any(p < bounds[:, 0]) or np.any(p > bounds[:, 1])",
+  "raise ValueError('outside reviewed local range')"
+ ],
+ [
+  "phase1_batch",
+  44,
+  "preview",
+  "A",
+  "",
+  "require(not t2['first_failure'], 'T2 rejected')"
+ ],
+ [
+  "phase1_batch",
+  65,
+  "preview",
+  "A",
+  "",
+  "require(type(length) is int and 0 < length <= len(trial['steps']), 'unavailable strict prefix')"
+ ],
+ [
+  "phase1_batch",
+  67,
+  "preview",
+  "A",
+  "",
+  "require(paths, 'empty plan')"
+ ],
+ [
+  "phase1_batch",
+  114,
+  "main",
+  "A",
+  "",
+  "require(chain and enhanced and ('reference' not in req), 'joint mode requires enhanced chain')"
+ ],
+ [
+  "phase1_batch",
+  127,
+  "main",
+  "A",
+  "",
+  "require(enhanced and set(req) == keys, 'enhanced suite only')"
+ ],
+ [
+  "phase1_batch",
+  177,
+  "cb",
+  "A",
+  "",
+  "require(len(queue) <= len(expected) and float(m.duration) == expected_times[len(queue) - 1], 'command duration mismatch')"
+ ],
+ [
+  "phase1_batch",
+  203,
+  "stationary_check",
+  "A",
+  "",
+  "require(not (args.data / 'STOP').exists(), 'STOP')"
+ ],
+ [
+  "phase1_batch",
+  204,
+  "stationary_check",
+  "A",
+  "",
+  "require(observed == expected[:len(observed)] and forwarded == expected[:len(forwarded)], 'external command')"
+ ],
+ [
+  "phase1_batch",
+  212,
+  "check",
+  "A",
+  "",
+  "require(not (args.data / 'STOP').exists(), 'STOP')"
+ ],
+ [
+  "phase1_batch",
+  214,
+  "check",
+  "A",
+  "",
+  "require(0 <= time.monotonic_ns() - plan['prepared_ns'] < 900000000000.0 and 0 <= time.monotonic_ns() - health['end_ns'] < 900000000000.0, 'expired suite')"
+ ],
+ [
+  "phase1_batch",
+  217,
+  "check",
+  "A",
+  "",
+  "require(observed == expected[:len(observed)] and forwarded == expected[:len(forwarded)], 'external command')"
+ ],
+ [
+  "phase1_batch",
+  218,
+  "check",
+  "A",
+  "",
+  "require(arm.servo_position_pub.get_subscription_count() == 2 and arm.bus_state_pub.get_subscription_count() == 1, 'position or stop path missing')"
+ ],
+ [
+  "phase1_batch",
+  221,
+  "cancel",
+  "A",
+  "",
+  "raise KeyboardInterrupt('revoked')"
+ ],
+ [
+  "phase1_batch",
+  225,
+  "main",
+  "A",
+  "",
+  "require(client.wait_for_service(timeout_sec=4), 'no vendor readback')"
+ ],
+ [
+  "phase1_batch",
+  240,
+  "main",
+  "A",
+  "",
+  "require(not observed and (not forwarded), 'other commands')"
+ ],
+ [
+  "phase1_batch",
+  250,
+  "main",
+  "A",
+  "",
+  "require(plan['identity'] == identity, 'review identity mismatch')"
+ ],
+ [
+  "phase1_batch",
+  253,
+  "main",
+  "A",
+  "",
+  "require(rebuilt == plan['paths'], 'changed plan')"
+ ],
+ [
+  "phase1_batch",
+  254,
+  "main",
+  "A",
+  "",
+  "require(0 <= time.monotonic_ns() - plan['prepared_ns'] < 900000000000.0, 'expired plan')"
+ ],
+ [
+  "phase1_batch",
+  258,
+  "main",
+  "A",
+  "",
+  "require(input('Type APPROVE plus batch SHA or STOP: ').strip() == 'APPROVE ' + digest(plan), 'revoked')"
+ ],
+ [
+  "phase1_batch",
+  259,
+  "main",
+  "A",
+  "",
+  "require(0 <= time.monotonic_ns() - plan['prepared_ns'] < 900000000000.0, 'expired plan')"
+ ],
+ [
+  "phase1_batch",
+  277,
+  "validate",
+  "A",
+  "",
+  "require(abs(p[5] - initial[5]) <= 4, 'gripper drift')"
+ ],
+ [
+  "phase1_batch",
+  281,
+  "pending",
+  "A",
+  "",
+  "require(not (args.data / 'STOP').exists(), 'STOP')"
+ ],
+ [
+  "phase1_batch",
+  283,
+  "pending",
+  "A",
+  "",
+  "require(observed == expected == forwarded, 'external command')"
+ ],
+ [
+  "phase1_batch",
+  287,
+  "pilot_owner",
+  "A",
+  "",
+  "require(current == identity['owner'], 'RRC changed')"
+ ],
+ [
+  "phase1_batch",
+  295,
+  "main",
+  "A",
+  "",
+  "require(owner() == identity['owner'], 'RRC changed')"
+ ],
+ [
+  "phase1_batch",
+  309,
+  "main",
+  "A",
+  "",
+  "require(health_file == max(args.data.glob('health*.json'), key=lambda p: p.stat().st_mtime_ns) and digest(json.loads(health_file.read_text())) == identity['health'], 'health window changed')"
+ ],
+ [
+  "phase1_batch",
+  313,
+  "main",
+  "A",
+  "",
+  "require(max(abs(anchor - last_end)) <= 3, 'changed start')"
+ ],
+ [
+  "phase1_batch",
+  315,
+  "main",
+  "A",
+  "",
+  "require(len(path) == 1, 'single stroke')"
+ ],
+ [
+  "phase1_batch",
+  326,
+  "main",
+  "A",
+  "",
+  "require(paired(anchor, initial, tr), 'untrusted common start')"
+ ],
+ [
+  "phase1_batch",
+  358,
+  "main",
+  "A",
+  "",
+  "require(max(abs(actual - last_end)) <= 3, 'unexpected state drift')"
+ ],
+ [
+  "phase1_batch",
+  362,
+  "main",
+  "A",
+  "",
+  "require(owner() == identity['owner'], 'RRC changed')"
+ ],
+ [
+  "phase1_batch",
+  365,
+  "main",
+  "A",
+  "",
+  "require((Path('/proc') / pid / 'stat').read_text().split()[21] == birth, 'RRC process changed')"
+ ],
+ [
+  "phase1_batch",
+  369,
+  "main",
+  "B",
+  "",
+  "require(max(abs(actual - anchor)) <= 2, 'changed origin')"
+ ],
+ [
+  "phase1_batch",
+  377,
+  "main",
+  "A",
+  "",
+  "require(duration <= template['duration_s'] + 1e-09, 'suite speed')"
+ ],
+ [
+  "phase1_batch",
+  382,
+  "main",
+  "A",
+  "",
+  "require(duration <= template['duration_s'] + 1e-09, 'matched time would require speedup')"
+ ],
+ [
+  "phase1_batch",
+  393,
+  "main",
+  "A",
+  "",
+  "require(template['native'] == actions[req['sequence']]['values'][i], 'native step mismatch')"
+ ],
+ [
+  "phase1_batch",
+  409,
+  "main",
+  "A",
+  "",
+  "require(len(changed) == 1 and changed[0][0] == row['joint_id'], 'single joint only')"
+ ],
+ [
+  "phase1_batch",
+  411,
+  "main",
+  "A",
+  "",
+  "require(optical['layout'] == 'pilot', 'invalid visual layout')"
+ ],
+ [
+  "phase1_batch",
+  414,
+  "main",
+  "A",
+  "",
+  "require(index == i == 0 and len(path) == len(plan['paths']) == 1 and (duration == 6) and changed, 'pilot must be one nonzero stroke')"
+ ],
+ [
+  "phase1_batch",
+  417,
+  "main",
+  "A",
+  "",
+  "require(optical['layout'] == 'pilot', 'pilot layout required')"
+ ],
+ [
+  "phase1_batch",
+  422,
+  "main",
+  "A",
+  "",
+  "require(observed == expected == forwarded, 'missing or conflicting command echo')"
+ ],
+ [
+  "phase1_batch",
+  437,
+  "main",
+  "A",
+  "",
+  "require(paired(end, initial, tr), 'recovery outside paired start')"
+ ],
+ [
+  "phase1_batch",
+  446,
+  "main",
+  "B",
+  "",
+  "require(max(abs(rest - end)) <= POLICY.post_rest, 'motion after settling')"
+ ],
+ [
+  "phase1_batch",
+  450,
+  "main",
+  "C",
+  "",
+  "require(result['position_pass'] and (spec['mode'] == 'position_only' or result['full_pose_pass']), 'endpoint outside tolerance; reassess before next stroke')"
+ ],
+ [
+  "phase1_batch",
+  456,
+  "main",
+  "A",
+  "",
+  "raise"
+ ],
+ [
+  "phase1_supervised",
+  32,
+  "require",
+  "A",
+  "not ok",
+  "raise ValueError(message)"
+ ],
+ [
+  "phase1_supervised",
+  50,
+  "driver_profile",
+  "A",
+  "",
+  "require(not readonly, 'enhanced observation only')"
+ ],
+ [
+  "phase1_supervised",
+  56,
+  "driver_profile",
+  "A",
+  "",
+  "require(unit.startswith(prefix) and unit.endswith('.service'), 'unexpected RRC service')"
+ ],
+ [
+  "phase1_supervised",
+  59,
+  "driver_profile",
+  "B",
+  "",
+  "require(env.get('IDC_VENDOR_FEEDBACK_ENABLED') == '1' and env.get('IDC_VENDOR_FEEDBACK_READ_ONLY_TRIAL', '0') == ('1' if readonly else '0') and (float(env.get('IDC_VENDOR_FEEDBACK_HZ', 0)) == 10) and (float(env.get('IDC_VENDOR_FEEDBACK_TIMEOUT_S', 0)) == 0.1), 'unexpected feedback mode')"
+ ],
+ [
+  "phase1_supervised",
+  64,
+  "driver_profile",
+  "A",
+  "",
+  "require(Path(entry) == root / 'lib/ros_robot_controller/ros_robot_controller', 'unexpected RRC entry')"
+ ],
+ [
+  "phase1_supervised",
+  81,
+  "owner",
+  "A",
+  "",
+  "require(package is not None and package.resolve() == Path(ros_robot_controller_node.__file__).resolve().parent, 'driver overlay mismatch')"
+ ],
+ [
+  "phase1_supervised",
+  84,
+  "owner",
+  "A",
+  "",
+  "require(root in package.resolve().parents, 'unexpected enhanced overlay')"
+ ],
+ [
+  "phase1_supervised",
+  85,
+  "owner",
+  "A",
+  "",
+  "require(all((sha256((package / name).read_bytes()).hexdigest() == value for (name, value) in hashes.items())), 'driver identity mismatch')"
+ ],
+ [
+  "phase1_supervised",
+  187,
+  "active_graph",
+  "A",
+  "",
+  "require(names == sorted(expected), f'unexpected subscription: {topic} {names}')"
+ ],
+ [
+  "phase1_supervised",
+  188,
+  "active_graph",
+  "A",
+  "",
+  "require([x.node_name for x in node.get_publishers_info_by_topic(BUS + 'set_position')] == ['servo_manager'], 'unexpected bus publisher')"
+ ],
+ [
+  "phase1_supervised",
+  235,
+  "execute_segment",
+  "A",
+  "",
+  "require(target.tolist() == plan_data['pulse'], 'target mismatch')"
+ ],
+ [
+  "phase1_supervised",
+  237,
+  "execute_segment",
+  "A",
+  "",
+  "require(np.max(abs(start - expected)) <= 2, 'start changed; repeat dry-run')"
+ ],
+ [
+  "phase1_supervised",
+  240,
+  "execute_segment",
+  "A",
+  "",
+  "require(np.isfinite(duration) and 0.02 <= duration <= 30, 'vendor duration')"
+ ],
+ [
+  "phase1_supervised",
+  242,
+  "execute_segment",
+  "A",
+  "",
+  "require(validate_actual is not None and rate and np.isfinite(rate) and (max(abs(delta)) <= duration * rate + 1e-08), 'invalid runtime timing or workspace')"
+ ],
+ [
+  "phase1_supervised",
+  246,
+  "execute_segment",
+  "A",
+  "",
+  "require(all((1 <= i <= 5 for i in changed)), 'arm only')"
+ ],
+ [
+  "phase1_supervised",
+  248,
+  "execute_segment",
+  "A",
+  "",
+  "require(assess is not None, 'unchanged historical target')"
+ ],
+ [
+  "phase1_supervised",
+  250,
+  "execute_segment",
+  "B",
+  "",
+  "require(0 <= time.monotonic_ns() - previous <= POLICY.fresh_ns, 'stale start')"
+ ],
+ [
+  "phase1_supervised",
+  252,
+  "execute_segment",
+  "A",
+  "",
+  "require(verdict['state'] != 'FAILED', 'invalid stationary target')"
+ ],
+ [
+  "phase1_supervised",
+  256,
+  "execute_segment",
+  "B",
+  "",
+  "require(0 <= time.monotonic_ns() - previous <= POLICY.fresh_ns, 'stale start')"
+ ],
+ [
+  "phase1_supervised",
+  268,
+  "execute_segment",
+  "B",
+  "",
+  "require(0 < end - previous <= POLICY.gap_ns, 'feedback gap')"
+ ],
+ [
+  "phase1_supervised",
+  277,
+  "execute_segment",
+  "A",
+  "decision['stop']",
+  "raise ValueError(decision['reason'])"
+ ],
+ [
+  "phase1_supervised",
+  284,
+  "execute_segment",
+  "B",
+  "",
+  "require(end - sent < (duration + POLICY.settling_s) * 1000000000.0, 'timeout')"
+ ],
+ [
+  "phase1_supervised",
+  291,
+  "execute_segment",
+  "A",
+  "",
+  "require(verdict['state'] != 'FAILED', 'tracking deviation or no response')"
+ ],
+ [
+  "phase1_supervised",
+  297,
+  "execute_segment",
+  "A",
+  "",
+  "raise TimeoutError('no stable arrival')"
+ ],
+ [
+  "phase1_supervised",
+  299,
+  "execute_segment",
+  "A",
+  "",
+  "arm.stop_arm()"
+ ],
+ [
+  "phase1_supervised",
+  305,
+  "execute_segment",
+  "A",
+  "",
+  "raise"
+ ],
+ [
+  "phase1_trajectory",
+  104,
+  "review_path",
+  "A",
+  "",
+  "require(box.shape == (3, 2) and joints.shape == (5, 2) and np.isfinite(box).all() and np.isfinite(joints).all(), 'invalid reviewed area')"
+ ],
+ [
+  "phase1_trajectory",
+  108,
+  "review_path",
+  "A",
+  "",
+  "require(inside(value, joints), 'outside reviewed joints')"
+ ],
+ [
+  "phase1_trajectory",
+  109,
+  "review_path",
+  "A",
+  "",
+  "require(inside(traj.fk(value)[:3, 3] * 1000, box), 'outside reviewed workspace')"
+ ]
+]

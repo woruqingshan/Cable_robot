@@ -5,6 +5,7 @@ from hashlib import sha256
 from pathlib import Path
 
 import numpy as np
+from deployment.local.phase16g4_supervision import POLICY
 from scipy.spatial.transform import Rotation
 
 from deployment.local.analyze_phase15 import trials
@@ -163,7 +164,7 @@ def chain_preview(tr, start, req):
 def chain_boundary(tr, p, reference):
     # Absolute, batch-fixed corridor, independent of the local tracking verdict.
     pe, re = pose_error(tr.fk(p), tr.fk(np.asarray(reference)))
-    require(max(abs(p[:5]-reference[:5])) <= 12 and pe <= .010 and re <= .10,
+    require(max(abs(p[:5]-reference[:5])) <= POLICY.path_pulse and pe <= POLICY.path_m and re <= POLICY.path_rad,
             "outside approved continuous path")
 
 
@@ -344,7 +345,7 @@ def monitored_plan(build, stream, check):
 def validate_tube(tr, actual, row, old, *, continuous=False):
     # For linear pulse interpolation the coordinate-wise joint extrema of
     # the displacement from the reviewed line are bounded by its endpoints.
-    require(max(abs(actual[:5]-old["start"][:5])) <= 12, "segment start outside review")
+    require(max(abs(actual[:5]-old["start"][:5])) <= POLICY.path_pulse, "segment start outside review")
     for q, ref in zip(np.linspace(actual[:5], row["pulse"], 21),
                       np.linspace(old["start"][:5], old["pulse"], 21)):
         if continuous:

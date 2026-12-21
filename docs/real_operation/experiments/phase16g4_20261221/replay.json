@@ -1,0 +1,1124 @@
+{
+ "causal": [
+  {
+   "t": 854764590188,
+   "pulse": [
+    498,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 854866203870,
+   "pulse": [
+    498,
+    764,
+    15,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 854965598664,
+   "pulse": [
+    498,
+    764,
+    15,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 855063603609,
+   "pulse": [
+    496,
+    764,
+    15,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 11,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 855162932194,
+   "pulse": [
+    497,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 855262816565,
+   "pulse": [
+    498,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 855382836782,
+   "pulse": [
+    498,
+    764,
+    15,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 855472156261,
+   "pulse": [
+    498,
+    764,
+    16,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 855562692081,
+   "pulse": [
+    497,
+    764,
+    16,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 855662388699,
+   "pulse": [
+    499,
+    764,
+    16,
+    217,
+    498,
+    488
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 855762797909,
+   "pulse": [
+    499,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 855861958968,
+   "pulse": [
+    499,
+    764,
+    16,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 855981607183,
+   "pulse": [
+    501,
+    764,
+    16,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 856073951030,
+   "pulse": [
+    501,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 856163399562,
+   "pulse": [
+    502,
+    764,
+    15,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 856262262920,
+   "pulse": [
+    502,
+    764,
+    16,
+    217,
+    498,
+    488
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 856362305339,
+   "pulse": [
+    503,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 856462096202,
+   "pulse": [
+    504,
+    764,
+    16,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 856564090592,
+   "pulse": [
+    505,
+    764,
+    16,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 856661634529,
+   "pulse": [
+    505,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 856762424383,
+   "pulse": [
+    505,
+    764,
+    15,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 856862766741,
+   "pulse": [
+    505,
+    764,
+    15,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 856963811960,
+   "pulse": [
+    505,
+    764,
+    15,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 857082844422,
+   "pulse": [
+    505,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 857178973423,
+   "pulse": [
+    505,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 857269891351,
+   "pulse": [
+    506,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 857364853707,
+   "pulse": [
+    506,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 857462357613,
+   "pulse": [
+    507,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 857568909525,
+   "pulse": [
+    508,
+    764,
+    16,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 857665416576,
+   "pulse": [
+    508,
+    764,
+    16,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 857764814178,
+   "pulse": [
+    509,
+    764,
+    15,
+    217,
+    498,
+    490
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 857862105180,
+   "pulse": [
+    510,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 857967842164,
+   "pulse": [
+    510,
+    764,
+    16,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 858082139340,
+   "pulse": [
+    510,
+    764,
+    15,
+    217,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 858170682275,
+   "pulse": [
+    510,
+    764,
+    15,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 858261584806,
+   "pulse": [
+    510,
+    764,
+    15,
+    218,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 858361230797,
+   "pulse": [
+    513,
+    764,
+    15,
+    217,
+    498,
+    488
+   ],
+   "decision": {
+    "stop": false,
+    "kind": "NORMAL",
+    "reason": null,
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [],
+    "held_offsets": [],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  },
+  {
+   "t": 858463718376,
+   "pulse": [
+    513,
+    764,
+    16,
+    223,
+    498,
+    489
+   ],
+   "decision": {
+    "stop": true,
+    "kind": "HELD_UNCONFIRMED",
+    "reason": "unexpected excursion",
+    "active": [
+     1
+    ],
+    "held": [
+     2,
+     3,
+     4,
+     5
+    ],
+    "excursions": [
+     4
+    ],
+    "held_offsets": [
+     4
+    ],
+    "min_margin": 12,
+    "confirmation_wait_ms": 0
+   }
+  }
+ ],
+ "retrospective": {
+  "bracket": [
+   218,
+   217,
+   223,
+   218,
+   217
+  ],
+  "optical_px": 0.06989138687307776,
+  "label": "ISOLATED_READING_AFTER_STOP",
+  "next_j4_s": 0.10134071,
+  "nominal_extra_pulse": 0.50670355,
+  "physical_bound": null
+ }
+}

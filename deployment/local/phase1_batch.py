@@ -9,6 +9,7 @@ import subprocess
 import time
 
 import numpy as np
+from deployment.local.phase16g4_supervision import POLICY, outcomes
 from deployment.local.phase1_adapter import ArmMap, URDF, CONFIG
 from deployment.local.phase1_replay import recover
 from deployment.local.phase14_static import verify_window
@@ -135,9 +136,9 @@ def main():
     if chain and (single or req["suite"] == ["G_pilot"] or
                   (req["suite"] and req["suite"][0] in visual_cases())):
         # cv2 and HTTP cold imports can take longer than a status TTL.
-        from deployment.local.phase16_vision import visual_checkpoint
+        from deployment.local.phase16_vision import visual_checkpoint, ready_optics
         if single or req["suite"] == ["G_pilot"]:
-            log("optical_preflight", **visual_checkpoint())
+            log("optical_preflight", **ready_optics())
     verify = verify_window
     if enhanced:
         edge = adapter.limits/adapter.scale[:,None]+adapter.init[:,None]
@@ -295,7 +296,7 @@ def main():
             active_graph(node,observe_bus=True)
             prior=None
             if chain and (single or stage in visual_cases() or stage in pilot_cases()):
-                view = monitored_plan(visual_checkpoint,stream,check) if pilot else visual_checkpoint()
+                view = monitored_plan(ready_optics,stream,check) if pilot else visual_checkpoint()
                 log("optical_start",stage=stage,**view)
             if suite:
                 recovering = stage.startswith("return/")
@@ -428,6 +429,8 @@ def main():
                         chain_boundary(tr,end,req["reference"][stage][i]["pulse"])
             if taskspace:
                 result=assess(end)
+                if single:
+                    log("motion_result",stage=stage,labels=outcomes(True,reached=result["joint_reached"]))
                 log("stroke_end",stage=stage,**result)
                 if suite:
                     if recovering:
@@ -436,11 +439,11 @@ def main():
                 if single:
                     # Remain supervised through the post-motion optical endpoint.
                     settled_ns=time.monotonic_ns()
-                    while time.monotonic_ns()-settled_ns < 1_800_000_000:
+                    while time.monotonic_ns()-settled_ns < POLICY.post_seconds*1e9:
                         check()
                         rest,last=read(last)
                         validate(rest)
-                        require(max(abs(rest-end))<=3, "motion after settling")
+                        require(max(abs(rest-end))<=POLICY.post_rest, "motion after settling")
                         chain_boundary(tr,rest,plan["paths"][stage][0]["pulse"])
                     log("optical_end",stage=stage,**visual_checkpoint())
                     continue

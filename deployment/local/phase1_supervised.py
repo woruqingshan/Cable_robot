@@ -13,6 +13,7 @@ import time
 import signal
 from hashlib import sha256
 import numpy as np
+from deployment.local.phase16g4_supervision import POLICY, raw_decision
 from scipy.spatial.transform import Rotation
 from deployment.local.phase1_adapter import ArmMap, URDF, CONFIG, NAMES
 from deployment.local.vendor_servo_snapshot import SERVICE, query_once
@@ -145,7 +146,7 @@ def plan(adapter, ik, start, label, *, delta=None, action=None):
                 evidence=evidence,collision="UNVERIFIED",calibrated=False)
 
 def stable(samples):
-    return len(samples)>=3 and bool(np.all(np.ptp(samples[-3:],axis=0)<=2))
+    return len(samples)>=3 and bool(np.all(np.ptp(samples[-3:],axis=0)<=POLICY.stable_range))
 
 
 def arrived(samples, target, initial):
@@ -246,45 +247,45 @@ def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, chec
     if not changed:
         require(assess is not None,"unchanged historical target")
         check()
-        require(0<=time.monotonic_ns()-previous<=300_000_000,"stale start")
+        require(0<=time.monotonic_ns()-previous<=POLICY.fresh_ns,"stale start")
         verdict=assess(start)
         require(verdict["state"]!="FAILED","invalid stationary target")
         log("stationary",actual=start.tolist(),**verdict)
         return start,previous
     check()
-    require(0<=time.monotonic_ns()-previous<=300_000_000,"stale start")
+    require(0<=time.monotonic_ns()-previous<=POLICY.fresh_ns,"stale start")
     log("dispatch_intent",command=changed,duration=duration,measured_start=start.tolist())
-    reverse = prior = None
+    reverse = prior = decision = None
     try:
         before=time.monotonic_ns()
         arm.move_joint(changed,duration)
         sent=time.monotonic_ns()
         log("published",sent_ns=sent,before_ns=before)
         settled=[]
-        while time.monotonic_ns()-sent < (duration+2)*1e9:
+        while time.monotonic_ns()-sent < (duration+POLICY.settling_s)*1e9:
             check()
             p,end=read(max(previous,sent))
-            require(0<end-previous<=500_000_000,"feedback gap")
+            require(0<end-previous<=POLICY.gap_ns,"feedback gap")
             previous=end
             measured=adapter.decode([p[:5]])[0]
             log("tracking",pulse=p.tolist(),rad=measured.tolist(),target_minus_actual=(target-p[:5]).tolist(),
                 error_rad=(np.array(plan_data["target_rad"])-measured).tolist(),received_ns=end)
-            require(np.all(p[:5]>=bounds[:,0]) and np.all(p[:5]<=bounds[:,1]) and abs(p[5]-start[5])<=3,
-                    "local range or gripper drift")
+            decision=raw_decision(start,target,p,bounds,prior)
+            if decision["stop"]:
+                if decision["kind"]=="ACTIVE_REVERSE":
+                    reverse=p.copy()
+                raise ValueError(decision["reason"])
             if validate_actual is not None:
                 validate_actual(p)
-                if np.any((p[:5]-start[:5])*np.sign(delta)<-3):
-                    reverse = p.copy()
-                    raise ValueError("reverse motion")
-                prior = p.copy()
-                require(np.all(p[:5]>=np.minimum(start[:5],target)-5) and
-                        np.all(p[:5]<=np.maximum(start[:5],target)+5),"unexpected excursion")
+            if decision["kind"]!="NORMAL":
+                log("feedback_watch",decision=decision)
+            prior=p.copy()
             check()
-            require(end-sent < (duration+2)*1e9,"timeout")
+            require(end-sent < (duration+POLICY.settling_s)*1e9,"timeout")
             if end-sent >= duration*1e9:
                 settled.append(p)
                 if assess is not None:
-                    if len(settled)>=4 and stable(settled):
+                    if len(settled)>=POLICY.settled_samples and stable(settled):
                         verdict=assess(p)
                         log("settled",actual=p.tolist(),**verdict)
                         require(verdict["state"]!="FAILED","tracking deviation or no response")
@@ -297,6 +298,8 @@ def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, chec
     except BaseException:
         arm.stop_arm()
         log("stop_requested")
+        if decision and decision["stop"]:
+            log("raw_decision",decision=decision)
         if reverse is not None and getattr(read, "enhanced_audit", False):
             diagnose_after_stop(start,delta,prior,reverse,sent,previous,read,log)
         raise

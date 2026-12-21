@@ -37,14 +37,18 @@ def board(gray, depth, k, d):
 
 
 class Tracker:
-    def __init__(self, layout="original"):
+    def __init__(self, layout="original", *, g4=False, offset=(0, 0)):
         if layout not in ("original","reboot","pilot"):
             raise ValueError("unknown housing layout")
         self.center = np.array([264.,125.,1.]) if layout=="reboot" else CENTER
         self.reboot = layout=="reboot"
         self.pilot = layout == "pilot"
+        self.g4 = g4 and self.pilot
         if self.pilot:
-            self.center = np.array([290.,149.,1.])
+            self.center = np.array([290.,133.,1.] if self.g4 else [290.,149.,1.])
+        self.offset = np.array(offset, dtype=int)
+        if self.g4:
+            self.center[:2] += self.offset
         self.prev = self.pts = self.orig = None
 
     def track(self, gray, depth, k, d):
@@ -54,13 +58,18 @@ class Tracker:
                    [[220,155],[241,94],[275,103],[270,155],[249,166]])
             if self.pilot:
                 roi = [[262,164],[276,142],[279,115],[310,124],[309,160],[283,177]]
+            if self.g4:
+                roi = [[260,159],[274,135],[278,109],[309,118],[307,151],[285,170]]
+            if self.g4:
+                roi = np.array(roi) + self.offset
             cv.fillConvexPoly(mask,np.int32(roi),255)
             patch = gray[98:132,254:274] if self.reboot else gray[110:146,245:265]
             if self.pilot:
-                patch = gray[132:151,283:303]
+                dx, dy = self.offset
+                patch = gray[120+dy:139+dy,282+dx:302+dx] if self.g4 else gray[132:151,283:303]
             if (patch>135).mean()<.65:
                 return None
-            self.pts = cv.goodFeaturesToTrack(gray,18,.02,6,mask=mask,blockSize=5)
+            self.pts = cv.goodFeaturesToTrack(gray,36 if self.g4 else 18,.02,4 if self.g4 else 6,mask=mask,blockSize=5)
             if self.pts is None or len(self.pts)<10:
                 return None
             self.orig = self.pts.copy()
@@ -79,7 +88,7 @@ class Tracker:
         if not (10<x<630 and 10<y<350 and (gray[y-9:y+9,x-8:x+8]>130).mean()>.6):
             return None
         # Direct matching near the static reference avoids accumulation of subpixel noise.
-        if np.linalg.norm(uv-self.center[:2])>3:
+        if np.linalg.norm(uv-self.center[:2])>3 and (not self.g4 or np.median(np.linalg.norm((q-self.pts)[ok],axis=2))>4):
             self.prev, self.pts = gray, q
         result = dict(uv=uv.tolist(),inliers=int(sel.sum()),points=q[ok][sel.ravel()>0,0].tolist(),
                       angle=float(np.degrees(np.arctan2(m[1,0],m[0,0]))))
@@ -121,3 +130,26 @@ def visual_checkpoint():
         raise ValueError("missing or stale dynamic optical reference")
     return dict(layout=s.get("layout"),t=f["t"],uv=point["uv"],xyz=point["xyz"],
                 grid=grid["center"],inliers=point["inliers"],errors=s["errors"])
+
+
+def ready_optics(read=visual_checkpoint, *, timeout=2.0):
+    """Before planning only. Require three distinct consecutive valid samples."""
+    import time
+    deadline = time.monotonic() + timeout
+    last, count, gaps = -1, 0, 0
+    while time.monotonic() < deadline:
+        try:
+            sample = read()
+        except ValueError as exc:
+            if str(exc) != "missing or stale dynamic optical reference":
+                raise
+            count = 0
+            gaps += 1
+        else:
+            if sample["t"] > last:
+                last = sample["t"]
+                count += 1
+                if count == 3 and time.monotonic() < deadline:
+                    return dict(sample, startup_gaps=gaps)
+        time.sleep(.05)
+    raise ValueError("optical readiness timeout")

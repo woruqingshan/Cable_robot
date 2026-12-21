@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import numpy as np
+from deployment.local.phase16g4_supervision import POLICY, outcomes
 from deployment.local.phase16g2_geometry import visibility
 
 
@@ -78,7 +79,7 @@ def analyze(tr, events, sync, calibration, k):
             out.append(dict(stage=plan["stage"],sent_ns=start,measurement_validity=issues+[str(exc)]))
             continue
         gap=max(np.diff([a0["t"] for a0 in valid]),default=1e10)/1e6
-        if gap>200 or gap<=0 or any(dt<=0 for dt in np.diff([f["stamp"] for f in valid])):
+        if gap>POLICY.optical_gap_ms or gap<=0 or any(dt<=0 for dt in np.diff([f["stamp"] for f in valid])):
             issues.append("optical gap")
         delta=None if a is None or b is None else b-a
         fk=(tr.fk(after)-tr.fk(before))[:3,3]*1000
@@ -112,6 +113,9 @@ def analyze(tr, events, sync, calibration, k):
                      curve=dict(t=t.tolist(),raw=rows[:,j+2].tolist()))
             if a is not None:
                 r["camera_model"]=visibility(tr,before,after,calibration,k,a,50)
+            r["outcomes"]=outcomes(stop is None, reached=done.get("joint_reached") if done else None,
+                                   optical=not any("optical" in v for v in issues),
+                                   stop=bool(stop),feedback_fault="feedback gap" in issues)
             out.append(r)
     return out
 

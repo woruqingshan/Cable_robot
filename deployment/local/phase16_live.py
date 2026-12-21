@@ -4,6 +4,7 @@ import json
 import threading
 import time
 from collections import deque
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -64,6 +65,8 @@ def main():
     parser.add_argument("--port",type=int,default=8767)
     parser.add_argument("--dynamic",action="store_true",
                         help="Leave command echo subscriptions exclusively to the motion supervisor")
+    parser.add_argument("--roi-offset", type=int, nargs=2, default=[0, 0])
+    parser.add_argument("--g4", action="store_true")
     parser.add_argument("--layout",choices=["original","reboot","pilot"],default="original")
     args = parser.parse_args()
     cv.setNumThreads(1)
@@ -73,7 +76,12 @@ def main():
     server = serve(state,args.port)
     rclpy.init()
     node = rclpy.create_node("phase16_passive_measurement")
-    tracker = Tracker(args.layout)
+    tracker = Tracker(args.layout, g4=args.g4, offset=args.roi_offset)
+    worker = ThreadPoolExecutor(max_workers=1)
+    pending = None
+    def solve_grid(gray,z,info):
+        tic = time.monotonic_ns()
+        return board(gray,z,*info), (time.monotonic_ns()-tic)/1e6
     depth,info = deque(maxlen=6),[]
     begin = None
     last_board = last_jpeg = 0
@@ -89,7 +97,7 @@ def main():
         if m.encoding=="16UC1" and (m.width,m.height)==(640,360):
             depth.append((stamp(m),np.frombuffer(m.data,dtype='<u2').reshape(360,m.step//2)[:,:640]))
     def rgb(m):
-        nonlocal last_board,last_jpeg,count
+        nonlocal last_board,last_jpeg,count,pending
         ts = time.monotonic_ns()
         if not info or not depth or m.encoding!="rgb8" or (m.width,m.height)!=(640,360):
             return
@@ -100,15 +108,22 @@ def main():
         if abs(zd-st)>50_000_000:
             z = None
         point = tracker.track(gray,z,*info)
-        frame = dict(t=ts,stamp=st,depth_stamp=zd,point=point)
+        tracked = time.monotonic_ns()
+        frame = dict(t=ts,stamp=st,depth_stamp=zd,point=point,
+                     tracking_ms=(tracked-ts)/1e6)
         count += 1
         state["data"].update(frame=frame,count=count)
         emit("frame",**frame)
-        if ts-last_board>500_000_000:
+        logged = time.monotonic_ns()
+        if pending is not None and pending.done():
+            grid,elapsed = pending.result()
+            state["data"].update(grid=grid,grid_t=last_board)
+            emit("grid",t=last_board,grid=grid,solve_ms=elapsed,ready_ns=logged)
+            pending = None
+        if pending is None and ts-last_board>500_000_000:
             last_board = ts
-            grid = board(gray,z,*info)
-            state["data"].update(grid=grid,grid_t=ts)
-            emit("grid",t=ts,grid=grid)
+            pending = worker.submit(solve_grid,gray,z,tuple(info))
+        render = time.monotonic_ns()
         if ts-last_jpeg>125_000_000:
             last_jpeg = ts
             img = cv.cvtColor(color,cv.COLOR_RGB2BGR)
@@ -120,7 +135,9 @@ def main():
             if point:
                 cv.drawMarker(img,tuple(np.rint(point["uv"]).astype(int)),(45,124,255),cv.MARKER_CROSS,16,2)
             state["jpg"] = cv.imencode(".jpg",img)[1].tobytes()
-    stats = dict(layout=args.layout,commands=0,errors=0,jumps=0,seconds=args.seconds)
+        emit("timing",t=ts,log_ms=(logged-tracked)/1e6,
+             preview_ms=(time.monotonic_ns()-render)/1e6)
+    stats = dict(layout=args.layout,g4=args.g4,offset=args.roi_offset,commands=0,errors=0,jumps=0,seconds=args.seconds)
     def command(msg):
         stats["commands"] += 1
         emit("command",t=time.monotonic_ns())
@@ -160,6 +177,7 @@ def main():
             state["data"].update(stats,pulse=row,begin=begin)
     finally:
         log.close()
+        worker.shutdown(wait=True)
         server.shutdown()
         node.destroy_node()
         rclpy.shutdown()

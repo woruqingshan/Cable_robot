@@ -1,5 +1,6 @@
 """Runtime trajectories. Reference and measured states are always separate."""
 import numpy as np
+from deployment.local.phase16g4_supervision import POLICY
 from scipy.spatial.transform import Rotation
 from deployment.local.phase1_adapter import NAMES, URDF
 from deployment.local.phase1_supervised import require
@@ -114,10 +115,10 @@ def classify(target,p,initial,errors):
     delta=target-initial[:5]
     k=int(np.argmax(abs(delta)))
     moved=(p[k]-initial[k])*np.sign(delta[k])
-    joint=bool(max(e)<=4)
+    joint=bool(max(e)<=POLICY.track)
     task=strict(errors)
-    fault=(max(e)>12 or errors[0]>.012 or errors[1]>.15 or
-           (abs(delta[k])>=10 and moved<3))
+    fault=(max(e)>POLICY.path_pulse or errors[0]>POLICY.endpoint_m or errors[1]>POLICY.endpoint_rad or
+           (abs(delta[k])>=POLICY.stall_delta and moved<POLICY.stall_progress))
     state=("FAILED" if fault else "JOINT_REACHED" if joint else
            "TASK_SPACE_ACCEPTED" if task else "STABLE_WITH_RESIDUAL")
     return dict(state=state,joint_reached=joint and not fault,task_space_accepted=task and not fault,

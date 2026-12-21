@@ -1,0 +1,230 @@
+{
+ "owner": [
+  "6985",
+  "33903",
+  "/dev/ttyACM0",
+  "idc-vendor-feedback-full-p15-1797835054.service",
+  {
+   "ros_robot_controller_node.py": "9cc19d0e640fabdcc92b63a559a01f119d949b2a687f2eafeacc0c0cc088412a",
+   "ros_robot_controller_sdk.py": "38bf1cc16f504a5e26d0ec0207acf11781c238a82a0f27987f30f6b30aab1810",
+   "vendor_feedback.py": "e1daef9a9ea7cdd49a2847822ddc82936127c5bd0e8c50cb9870e34b538fa175"
+  }
+ ],
+ "boot": "ab901709-002c-4650-89e1-7d282cebc2eb",
+ "windows": [
+  {
+   "counts": {
+    "imu": 2830,
+    "battery": 57
+   },
+   "elapsed": 60.09658439000009,
+   "n": 601
+  },
+  {
+   "counts": {
+    "imu": 2826,
+    "battery": 57
+   },
+   "elapsed": 60.00194459499994,
+   "n": 600
+  }
+ ],
+ "error": null,
+ "unchanged": true,
+ "end_ns": 2094567101739,
+ "optical": {},
+ "diagnostics": [
+  {
+   "baseline": [
+    513.0,
+    764.0,
+    15.0,
+    217.0,
+    498.0,
+    489.0
+   ],
+   "recovered_j3_pairs": [],
+   "events": [],
+   "classification": "NORMAL",
+   "reasons": [],
+   "max_window_count": 0,
+   "optical_j4_indices": [],
+   "adjacent_gt3": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "isolated": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_offset": [
+    1.0,
+    0.0,
+    1.0,
+    2.0,
+    0.0,
+    2.0
+   ],
+   "median_drift": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "baseline": [
+    513.0,
+    764.0,
+    15.0,
+    217.0,
+    498.0,
+    489.0
+   ],
+   "recovered_j3_pairs": [],
+   "events": [],
+   "classification": "NORMAL",
+   "reasons": [],
+   "max_window_count": 0,
+   "optical_j4_indices": [],
+   "adjacent_gt3": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "isolated": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_offset": [
+    1.0,
+    0.0,
+    1.0,
+    2.0,
+    0.0,
+    2.0
+   ],
+   "median_drift": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "baseline": [
+    513.0,
+    764.0,
+    15.0,
+    217.0,
+    498.0,
+    489.0
+   ],
+   "recovered_j3_pairs": [],
+   "events": [],
+   "classification": "NORMAL",
+   "reasons": [],
+   "max_window_count": 0,
+   "optical_j4_indices": [],
+   "adjacent_gt3": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "isolated": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "max_offset": [
+    1.0,
+    0.0,
+    1.0,
+    2.0,
+    0.0,
+    2.0
+   ],
+   "median_drift": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "stationary": {
+  "baseline": [
+   513.0,
+   764.0,
+   15.0,
+   217.0,
+   498.0,
+   489.0
+  ],
+  "recovered_j3_pairs": [],
+  "events": [],
+  "classification": "NORMAL",
+  "reasons": [],
+  "max_window_count": 0,
+  "optical_j4_indices": [],
+  "adjacent_gt3": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "isolated": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "max_offset": [
+   1.0,
+   0.0,
+   1.0,
+   2.0,
+   0.0,
+   2.0
+  ],
+  "median_drift": [
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0
+  ]
+ }
+}
