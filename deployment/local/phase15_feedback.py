@@ -9,7 +9,7 @@ import time
 import numpy as np
 
 from deployment.local.phase13_feedback import current_reading
-from deployment.local.phase15_stationary import stationary_report
+from deployment.local.phase15_stationary import diagnose_windows
 from deployment.local.phase1_supervised import owner, require, stable, TOPIC, BUS
 from deployment.local.vendor_servo_snapshot import IDS
 
@@ -140,7 +140,7 @@ class Stream:
         require(stable(rows) and np.abs(np.diff(rows,axis=0)).max()<=3, "unstable start")
         return rows[-1],last
 
-def verify_enhanced(health, identity, now):
+def verify_enhanced(health, identity, now, bounds=None):
     require(identity[3].startswith("idc-vendor-feedback-full-")
             and health["owner"]==identity and health["unchanged"]
             and not health["error"] and health["boot"]==Path("/proc/sys/kernel/random/boot_id").read_text().strip()
@@ -158,10 +158,11 @@ def verify_enhanced(health, identity, now):
             and np.max(a[:,2]-a[:,1])<=500_000_000
             and 0<=health["end_ns"]-a[-1,2]<=500_000_000
             and np.all((a[:,3:]>=0)&(a[:,3:]<=1000)), "invalid enhanced feedback")
-    for window in health["windows"]:
-        block = np.asarray(window["rows"])
-        stationary_report(block[:,3:],block[:,2],health.get("optical"))
-    return stationary_report(a[:,3:],a[:,2],health.get("optical"))
+    reports = diagnose_windows(health,bounds)
+    errors = [f"{n}: {kind} {why}" for n, report in enumerate(reports)
+              for kind,why in report["reasons"]]
+    require(not errors, "; ".join(errors))
+    return reports[-1]
 
 
 def main():
@@ -214,6 +215,7 @@ def main():
                     from deployment.local.phase15_stationary import stationary_optical_evidence
                     result["optical"] = stationary_optical_evidence(
                         [np.asarray(w["rows"]) for w in result["windows"]],args.static_optical)
+                result["diagnostics"] = diagnose_windows(result)
                 result["stationary"] = verify_enhanced(result,identity,time.monotonic_ns())
                 print(result["stationary"], flush=True)
         except BaseException as exc:

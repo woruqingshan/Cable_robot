@@ -121,7 +121,19 @@ def main():
             specs = pilot_cases()
         elif chain and req["suite"] and req["suite"][0] in visual_cases():
             specs = visual_cases()
-    verify = verify_enhanced if enhanced else verify_window
+    if chain and (req["suite"] == ["G_pilot"] or
+                  (req["suite"] and req["suite"][0] in visual_cases())):
+        # cv2 and HTTP cold imports can take longer than a status TTL.
+        from deployment.local.phase16_vision import visual_checkpoint
+        if req["suite"] == ["G_pilot"]:
+            log("optical_preflight", **visual_checkpoint())
+    verify = verify_window
+    if enhanced:
+        edge = adapter.limits/adapter.scale[:,None]+adapter.init[:,None]
+        bounds = np.column_stack((np.maximum(adapter.low, np.ceil(edge.min(axis=1))),
+                                  np.minimum(adapter.high, np.floor(edge.max(axis=1))))).astype(int)
+        def verify(health, owner_id, now):
+            return verify_enhanced(health, owner_id, now, bounds)
     if taskspace:
         health_file = max(args.data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
         health = json.loads(health_file.read_text())
@@ -247,13 +259,29 @@ def main():
         def validate(p):
             review_path(tr,p,p[:5],region)
             require(abs(p[5]-initial[5])<=4,"gripper drift")
+        def pilot_owner():
+            # fuser can outlast status freshness. Keep spinning on this thread.
+            def pending():
+                require(not (args.data/"STOP").exists(), "STOP")
+                guard_controller(identity["controller"])
+                require(not observed and not forwarded, "external command")
+            pending()
+            current = monitored_plan(owner,stream,pending)
+            pending()
+            require(current == identity["owner"], "RRC changed")
+            log("verified_owner", feedback_ns=stream.last[1])
+
         for index,(stage,path) in enumerate(plan["paths"].items()):
-            require(owner()==identity["owner"],"RRC changed")
+            pilot = chain and stage == "G_pilot"
+            if pilot:
+                pilot_owner()
+            else:
+                require(owner()==identity["owner"],"RRC changed")
             active_graph(node,observe_bus=True)
             prior=None
             if chain and (stage in visual_cases() or stage in pilot_cases()):
-                from deployment.local.phase16_vision import visual_checkpoint
-                log("optical_start",stage=stage,**visual_checkpoint())
+                view = monitored_plan(visual_checkpoint,stream,check) if pilot else visual_checkpoint()
+                log("optical_start",stage=stage,**view)
             if suite:
                 recovering = stage.startswith("return/")
                 verify_runtime(identity, plan, args.review)
@@ -295,6 +323,10 @@ def main():
                 origin = tr.fk(anchor)
                 log("replanned",stage=stage,trial=trial)
             for i,template in enumerate(path):
+                if pilot:
+                    # Recheck serial ownership before collecting the final fresh
+                    # anchor, never block the dispatch clock on process discovery.
+                    pilot_owner()
                 if i==0:
                     actual,last=collect_start()
                 else:
@@ -305,7 +337,12 @@ def main():
                 require(max(abs(actual-last_end))<=3,"unexpected state drift")
                 validate(actual)
                 if taskspace:
-                    require(owner()==identity["owner"], "RRC changed")
+                    if not pilot:
+                        require(owner()==identity["owner"], "RRC changed")
+                    else:
+                        pid, birth = identity["owner"][:2]
+                        require((Path("/proc")/pid/"stat").read_text().split()[21] == birth,
+                                "RRC process changed")
                     active_graph(node,observe_bus=True)
                     if i==0:
                         require(max(abs(actual-anchor))<=2,"changed origin")

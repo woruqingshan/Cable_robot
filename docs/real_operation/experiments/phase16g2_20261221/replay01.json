@@ -1,0 +1,343 @@
+[
+ {
+  "baseline": [
+   498.0,
+   764.0,
+   10.0,
+   220.0,
+   498.0,
+   489.0
+  ],
+  "recovered_j3_pairs": [],
+  "events": [
+   {
+    "index": 349,
+    "joint": 3,
+    "pulse": 16,
+    "margin": 14,
+    "offset": 6.0,
+    "optical": "unknown",
+    "classification": "INSUFFICIENT_EVIDENCE",
+    "reasons": [
+     "no independent static evidence"
+    ]
+   },
+   {
+    "index": 379,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 432,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 437,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 565,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   }
+  ],
+  "classification": "INSUFFICIENT_EVIDENCE",
+  "reasons": [
+   [
+    "INSUFFICIENT_EVIDENCE",
+    "no independent static evidence"
+   ]
+  ],
+  "max_window_count": 5,
+  "optical_j4_indices": [],
+  "adjacent_gt3": [
+   4,
+   0,
+   10,
+   0,
+   0,
+   0
+  ],
+  "isolated": [
+   0,
+   0,
+   5,
+   0,
+   0,
+   0
+  ],
+  "max_offset": [
+   3.0,
+   0.0,
+   6.0,
+   1.0,
+   0.0,
+   2.0
+  ],
+  "median_drift": [
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "baseline": [
+   498.0,
+   764.0,
+   10.0,
+   220.0,
+   498.0,
+   489.0
+  ],
+  "recovered_j3_pairs": [],
+  "events": [
+   {
+    "index": 11,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 312,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 401,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 528,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   }
+  ],
+  "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+  "reasons": [],
+  "max_window_count": 4,
+  "optical_j4_indices": [],
+  "adjacent_gt3": [
+   3,
+   0,
+   5,
+   0,
+   0,
+   0
+  ],
+  "isolated": [
+   1,
+   0,
+   3,
+   0,
+   0,
+   0
+  ],
+  "max_offset": [
+   4.0,
+   0.0,
+   5.0,
+   1.0,
+   0.0,
+   2.0
+  ],
+  "median_drift": [
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0
+  ]
+ },
+ {
+  "baseline": [
+   498.0,
+   764.0,
+   10.0,
+   220.0,
+   498.0,
+   489.0
+  ],
+  "recovered_j3_pairs": [],
+  "events": [
+   {
+    "index": 349,
+    "joint": 3,
+    "pulse": 16,
+    "margin": 14,
+    "offset": 6.0,
+    "optical": "unknown",
+    "classification": "INSUFFICIENT_EVIDENCE",
+    "reasons": [
+     "no independent static evidence"
+    ]
+   },
+   {
+    "index": 379,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 432,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 437,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 565,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 611,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 912,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 1001,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 1128,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   }
+  ],
+  "classification": "INSUFFICIENT_EVIDENCE",
+  "reasons": [
+   [
+    "INSUFFICIENT_EVIDENCE",
+    "no independent static evidence"
+   ]
+  ],
+  "max_window_count": 7,
+  "optical_j4_indices": [],
+  "adjacent_gt3": [
+   7,
+   0,
+   15,
+   0,
+   0,
+   0
+  ],
+  "isolated": [
+   1,
+   0,
+   8,
+   0,
+   0,
+   0
+  ],
+  "max_offset": [
+   4.0,
+   0.0,
+   6.0,
+   1.0,
+   0.0,
+   2.0
+  ],
+  "median_drift": [
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0
+  ]
+ }
+]

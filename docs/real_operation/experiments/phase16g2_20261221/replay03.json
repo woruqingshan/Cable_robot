@@ -1,0 +1,489 @@
+[
+ {
+  "baseline": [
+   498.0,
+   764.0,
+   10.0,
+   220.0,
+   498.0,
+   489.0
+  ],
+  "recovered_j3_pairs": [],
+  "events": [
+   {
+    "index": 39,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 46,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 158,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 365,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 377,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 433,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 527,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 552,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 581,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   }
+  ],
+  "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+  "reasons": [],
+  "max_window_count": 9,
+  "optical_j4_indices": [],
+  "adjacent_gt3": [
+   9,
+   0,
+   8,
+   0,
+   0,
+   0
+  ],
+  "isolated": [
+   5,
+   0,
+   4,
+   0,
+   0,
+   0
+  ],
+  "max_offset": [
+   4.0,
+   1.0,
+   5.0,
+   1.0,
+   0.0,
+   2.0
+  ],
+  "median_drift": [
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "baseline": [
+   498.0,
+   764.0,
+   10.0,
+   220.0,
+   498.0,
+   489.0
+  ],
+  "recovered_j3_pairs": [],
+  "events": [
+   {
+    "index": 36,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 137,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 191,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 267,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 349,
+    "joint": 3,
+    "pulse": 16,
+    "margin": 14,
+    "offset": 6.0,
+    "optical": "rest_supported_transient_unresolved",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 463,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 483,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 491,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   }
+  ],
+  "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+  "reasons": [],
+  "max_window_count": 8,
+  "optical_j4_indices": [],
+  "adjacent_gt3": [
+   6,
+   0,
+   11,
+   0,
+   0,
+   0
+  ],
+  "isolated": [
+   3,
+   0,
+   5,
+   0,
+   0,
+   0
+  ],
+  "max_offset": [
+   4.0,
+   0.0,
+   6.0,
+   1.0,
+   0.0,
+   2.0
+  ],
+  "median_drift": [
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0
+  ]
+ },
+ {
+  "baseline": [
+   498.0,
+   764.0,
+   10.0,
+   220.0,
+   498.0,
+   489.0
+  ],
+  "recovered_j3_pairs": [],
+  "events": [
+   {
+    "index": 39,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 46,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 158,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 365,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 377,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 433,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 527,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 552,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 581,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 637,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 738,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 792,
+    "joint": 3,
+    "pulse": 15,
+    "margin": 13,
+    "offset": 5.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 868,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 950,
+    "joint": 3,
+    "pulse": 16,
+    "margin": 14,
+    "offset": 6.0,
+    "optical": "rest_supported_transient_unresolved",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 1064,
+    "joint": 3,
+    "pulse": 14,
+    "margin": 12,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 1084,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   },
+   {
+    "index": 1092,
+    "joint": 1,
+    "pulse": 502,
+    "margin": 496,
+    "offset": 4.0,
+    "optical": "not required",
+    "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+    "reasons": []
+   }
+  ],
+  "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+  "reasons": [],
+  "max_window_count": 11,
+  "optical_j4_indices": [],
+  "adjacent_gt3": [
+   15,
+   0,
+   19,
+   0,
+   0,
+   0
+  ],
+  "isolated": [
+   8,
+   0,
+   9,
+   0,
+   0,
+   0
+  ],
+  "max_offset": [
+   4.0,
+   1.0,
+   6.0,
+   1.0,
+   0.0,
+   2.0
+  ],
+  "median_drift": [
+   1.0,
+   0.0,
+   1.0,
+   1.0,
+   0.0,
+   1.0
+  ]
+ }
+]

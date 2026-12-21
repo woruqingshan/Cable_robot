@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "rrc": [
+      "9467",
+      "55629",
+      "/dev/ttyACM0",
+      "idc-vendor-feedback-full-p15-1797827478.service",
+      {
+        "ros_robot_controller_node.py": "9cc19d0e640fabdcc92b63a559a01f119d949b2a687f2eafeacc0c0cc088412a",
+        "ros_robot_controller_sdk.py": "38bf1cc16f504a5e26d0ec0207acf11781c238a82a0f27987f30f6b30aab1810",
+        "vendor_feedback.py": "e1daef9a9ea7cdd49a2847822ddc82936127c5bd0e8c50cb9870e34b538fa175"
+      }
+    ],
+    "servo": [
+      "9578",
+      "57391",
+      "0::/system.slice/idc-p15-servo-1797827495.service",
+      "850c06667c320f3bcf9e280c6b1c0fde4d4fc5f44a5027ae12ee368ce3d65be8"
+    ],
+    "source": {
+      "servo_controller.py": "709e42977ea8c98b0e31a4f58f89f5fdf2e2e83a35589eef1e37a39e2e7c84a4",
+      "controller_manager.py": "e49cba56878e9d80a751d2826da4650819eb78a651e7c2e56cc4bb375c645142"
+    },
+    "git": "0228316076976c32f1df7a779c83e6b36c3f1f4a"
+  },
+  "publishers": {
+    "/servo_controller": [],
+    "/joint_controller": [],
+    "/ros_robot_controller/bus_servo/set_state": [],
+    "/ros_robot_controller/bus_servo/set_position": [
+      "servo_manager"
+    ],
+    "/ros_robot_controller/set_motor": [],
+    "/idc_vla/real/raw_feedback": [
+      "ros_robot_controller"
+    ],
+    "/idc_vla/real/feedback/pulse_state": [
+      "ros_robot_controller"
+    ],
+    "/idc_vla/real/feedback/status": [
+      "ros_robot_controller"
+    ]
+  },
+  "optical": {
+    "xyz": [
+      -28.274728423894544,
+      -27.559020893906244,
+      319.0
+    ],
+    "grid": [
+      358.5855407714844,
+      265.1041564941406
+    ],
+    "inliers": 10,
+    "wrist_age_s": 0.026497946999825217,
+    "environment_age_s": 0.03510210900003585
+  }
+}

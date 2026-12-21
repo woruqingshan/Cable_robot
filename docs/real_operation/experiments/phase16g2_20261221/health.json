@@ -1,0 +1,415 @@
+{
+ "rows": [
+  604,
+  600
+ ],
+ "counts": [
+  {
+   "imu": 2833,
+   "battery": 57
+  },
+  {
+   "imu": 2827,
+   "battery": 57
+  }
+ ],
+ "diagnostics": [
+  {
+   "baseline": [
+    498.0,
+    764.0,
+    10.0,
+    219.0,
+    498.0,
+    489.0
+   ],
+   "recovered_j3_pairs": [],
+   "events": [
+    {
+     "index": 8,
+     "joint": 1,
+     "pulse": 502,
+     "margin": 496,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 59,
+     "joint": 3,
+     "pulse": 14,
+     "margin": 12,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    }
+   ],
+   "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+   "reasons": [],
+   "max_window_count": 2,
+   "optical_j4_indices": [],
+   "adjacent_gt3": [
+    3,
+    0,
+    2,
+    0,
+    0,
+    0
+   ],
+   "isolated": [
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   "max_offset": [
+    4.0,
+    1.0,
+    4.0,
+    1.0,
+    0.0,
+    2.0
+   ],
+   "median_drift": [
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "baseline": [
+    498.0,
+    764.0,
+    10.0,
+    220.0,
+    498.0,
+    489.0
+   ],
+   "recovered_j3_pairs": [],
+   "events": [
+    {
+     "index": 24,
+     "joint": 3,
+     "pulse": 14,
+     "margin": 12,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 142,
+     "joint": 1,
+     "pulse": 502,
+     "margin": 496,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 212,
+     "joint": 3,
+     "pulse": 14,
+     "margin": 12,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 311,
+     "joint": 3,
+     "pulse": 14,
+     "margin": 12,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 325,
+     "joint": 3,
+     "pulse": 14,
+     "margin": 12,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 338,
+     "joint": 1,
+     "pulse": 502,
+     "margin": 496,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 474,
+     "joint": 1,
+     "pulse": 502,
+     "margin": 496,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    }
+   ],
+   "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+   "reasons": [],
+   "max_window_count": 7,
+   "optical_j4_indices": [],
+   "adjacent_gt3": [
+    7,
+    0,
+    8,
+    0,
+    0,
+    0
+   ],
+   "isolated": [
+    3,
+    0,
+    4,
+    0,
+    0,
+    0
+   ],
+   "max_offset": [
+    4.0,
+    0.0,
+    4.0,
+    1.0,
+    0.0,
+    2.0
+   ],
+   "median_drift": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "baseline": [
+    498.0,
+    764.0,
+    10.0,
+    219.0,
+    498.0,
+    489.0
+   ],
+   "recovered_j3_pairs": [],
+   "events": [
+    {
+     "index": 8,
+     "joint": 1,
+     "pulse": 502,
+     "margin": 496,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 59,
+     "joint": 3,
+     "pulse": 14,
+     "margin": 12,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 628,
+     "joint": 3,
+     "pulse": 14,
+     "margin": 12,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 746,
+     "joint": 1,
+     "pulse": 502,
+     "margin": 496,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 816,
+     "joint": 3,
+     "pulse": 14,
+     "margin": 12,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 915,
+     "joint": 3,
+     "pulse": 14,
+     "margin": 12,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 929,
+     "joint": 3,
+     "pulse": 14,
+     "margin": 12,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 942,
+     "joint": 1,
+     "pulse": 502,
+     "margin": 496,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    },
+    {
+     "index": 1078,
+     "joint": 1,
+     "pulse": 502,
+     "margin": 496,
+     "offset": 4.0,
+     "optical": "not required",
+     "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+     "reasons": []
+    }
+   ],
+   "classification": "ISOLATED_MEASUREMENT_OUTLIER",
+   "reasons": [],
+   "max_window_count": 7,
+   "optical_j4_indices": [],
+   "adjacent_gt3": [
+    10,
+    0,
+    10,
+    0,
+    0,
+    0
+   ],
+   "isolated": [
+    4,
+    0,
+    5,
+    0,
+    0,
+    0
+   ],
+   "max_offset": [
+    4.0,
+    1.0,
+    4.0,
+    1.0,
+    0.0,
+    2.0
+   ],
+   "median_drift": [
+    1.0,
+    0.0,
+    1.0,
+    1.0,
+    0.0,
+    1.0
+   ]
+  }
+ ],
+ "limits": [
+  [
+   0,
+   1000
+  ],
+  [
+   0,
+   1000
+  ],
+  [
+   0,
+   1000
+  ],
+  [
+   0,
+   1000
+  ],
+  [
+   0,
+   1000
+  ]
+ ],
+ "health_hash": "b7f8eb3119ebccbbe537d07a891b31a3fad7a79f1ca6513d240acd3e32bc5416",
+ "preview": "G_pilot [[498, 757, 24, 213, 498]]\nDRY_RUN 1a625edd8aad8f575c421f68189e9fbaeb54766c142dfc7401d9945193d3c87f [498 764  10 219 498 489]",
+ "request": {
+  "kind": "taskspace",
+  "suite": [
+   "G_pilot"
+  ],
+  "rate": 22,
+  "continuous": true,
+  "region": {
+   "arm_pulse": [
+    [
+     492,
+     504
+    ],
+    [
+     751,
+     770
+    ],
+    [
+     5,
+     30
+    ],
+    [
+     208,
+     226
+    ],
+    [
+     492,
+     504
+    ]
+   ],
+   "xyz_mm": [
+    [
+     121,
+     137
+    ],
+    [
+     -9,
+     7
+    ],
+    [
+     166,
+     190
+    ]
+   ]
+  }
+ }
+}
