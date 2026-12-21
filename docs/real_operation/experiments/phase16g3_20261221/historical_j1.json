@@ -1,0 +1,339 @@
+[
+ {
+  "source": "phase14_20261217_Iy7gM5/Ax_live",
+  "sha256": "5d02527b71729105a7317955d7456bcca3b9f113afd6f057625a3cd491c48d91",
+  "intent": {
+   "event": "dispatch_intent",
+   "wall_ns": 1797492871373591232,
+   "mono_ns": 2179923404599,
+   "command": {
+    "1": 509
+   },
+   "duration": 0.8,
+   "measured_start": [
+    501,
+    761,
+    15,
+    218,
+    501,
+    505
+   ]
+  },
+  "forwarded": {
+   "event": "forwarded",
+   "wall_ns": 1797492871378273751,
+   "mono_ns": 2179928087502,
+   "positions": [
+    [
+     1,
+     509.0
+    ]
+   ]
+  },
+  "settled": {
+   "event": "settled",
+   "wall_ns": 1797492872628633049,
+   "mono_ns": 2181178447728,
+   "actual": [
+    505,
+    761,
+    15,
+    218,
+    501,
+    505
+   ],
+   "state": "JOINT_REACHED",
+   "joint_reached": true,
+   "task_space_accepted": true,
+   "measured_error_m_rad": [
+    0.0020718882911852404,
+    0.016755160819145576
+   ],
+   "dominant_progress_pulse": 4,
+   "full_pose_error_m_rad": [
+    0.0020718882911852404,
+    0.03769911184307752
+   ],
+   "full_pose_pass": true,
+   "position_pass": true,
+   "command_tracking_m_rad": [
+    0.0017459214807382915,
+    0.016755160819145576
+   ],
+   "metrics": {
+    "desired_mm": [
+     0.0,
+     6.0,
+     0.0
+    ],
+    "displacement_mm": [
+     -0.00822706416395147,
+     3.928128042912463,
+     0.0
+    ],
+    "rotation_base_deg": [
+     6.658624094293895e-17,
+     -9.339086957403068e-16,
+     2.160000000000001
+    ],
+    "error_m_rad": [
+     0.0020718882911852404,
+     0.03769911184307752
+    ],
+    "along_mm": 3.928128042912463,
+    "lateral_mm": 0.00822706416395147,
+    "fraction": 0.6546880071520772,
+    "direction_deg": 0.1200000000017446
+   }
+  },
+  "delta": 8,
+  "actual_delta": 4,
+  "completion": 0.5,
+  "error": 4,
+  "rate": 10.0
+ },
+ {
+  "source": "phase14_20261217_Iy7gM5/Ax_live",
+  "sha256": "5d02527b71729105a7317955d7456bcca3b9f113afd6f057625a3cd491c48d91",
+  "intent": {
+   "event": "dispatch_intent",
+   "wall_ns": 1797492872892551036,
+   "mono_ns": 2181442364435,
+   "command": {
+    "1": 514
+   },
+   "duration": 0.8,
+   "measured_start": [
+    505,
+    761,
+    15,
+    218,
+    501,
+    505
+   ]
+  },
+  "forwarded": {
+   "event": "forwarded",
+   "wall_ns": 1797492872899389930,
+   "mono_ns": 2181449204353,
+   "positions": [
+    [
+     1,
+     514.0
+    ]
+   ]
+  },
+  "settled": {
+   "event": "settled",
+   "wall_ns": 1797492874127807633,
+   "mono_ns": 2182677622088,
+   "actual": [
+    510,
+    761,
+    15,
+    218,
+    501,
+    505
+   ],
+   "state": "JOINT_REACHED",
+   "joint_reached": true,
+   "task_space_accepted": true,
+   "measured_error_m_rad": [
+    0.0018921197042984254,
+    0.016755160819145572
+   ],
+   "dominant_progress_pulse": 5,
+   "full_pose_error_m_rad": [
+    0.0018921197042984254,
+    0.05864306286700947
+   ],
+   "full_pose_pass": true,
+   "position_pass": true,
+   "command_tracking_m_rad": [
+    0.0017459214807382917,
+    0.016755160819145572
+   ],
+   "metrics": {
+    "desired_mm": [
+     0.0,
+     8.0,
+     0.0
+    ],
+    "displacement_mm": [
+     -0.07677751186691006,
+     6.1094386576823565,
+     0.0
+    ],
+    "rotation_base_deg": [
+     2.0041832945383108e-16,
+     -5.412998930861478e-15,
+     3.36
+    ],
+    "error_m_rad": [
+     0.0018921197042984254,
+     0.05864306286700947
+    ],
+    "along_mm": 6.1094386576823565,
+    "lateral_mm": 0.07677751186691006,
+    "fraction": 0.7636798322102946,
+    "direction_deg": 0.7199999999995327
+   }
+  },
+  "delta": 9,
+  "actual_delta": 5,
+  "completion": 0.5555555555555556,
+  "error": 4,
+  "rate": 11.25
+ },
+ {
+  "source": "phase15_noise_20261217_M11xLF/live",
+  "sha256": "a70ac25ec7aec1f1d3e6753c4f25017b0ffd166dcf05e3b2d31a2d0841faab68",
+  "intent": {
+   "event": "dispatch_intent",
+   "wall_ns": 1797498463652007321,
+   "mono_ns": 1730434726364,
+   "command": {
+    "1": 516
+   },
+   "duration": 2.0,
+   "measured_start": [
+    504,
+    764,
+    15,
+    216,
+    501,
+    505
+   ]
+  },
+  "forwarded": {
+   "event": "forwarded",
+   "wall_ns": 1797498463658069570,
+   "mono_ns": 1730440788997,
+   "positions": [
+    [
+     1,
+     516.0
+    ]
+   ]
+  },
+  "settled": {
+   "event": "settled",
+   "wall_ns": 1797498465966809412,
+   "mono_ns": 1732749529287,
+   "actual": [
+    511,
+    764,
+    15,
+    216,
+    501,
+    505
+   ],
+   "state": "TASK_SPACE_ACCEPTED",
+   "joint_reached": false,
+   "task_space_accepted": true,
+   "measured_error_m_rad": [
+    0.0024197250734262765,
+    0.02094395102393196
+   ],
+   "dominant_progress_pulse": 7,
+   "full_pose_error_m_rad": [
+    0.0024197250734262765,
+    0.02513274122871834
+   ],
+   "full_pose_pass": true,
+   "position_pass": true,
+   "command_tracking_m_rad": [
+    0.0021527453177572586,
+    0.02094395102393196
+   ],
+   "metrics": {
+    "desired_mm": [
+     0.0,
+     5.0,
+     0.0
+    ],
+    "displacement_mm": [
+     -0.08655012885733226,
+     2.5818233095651224,
+     0.0
+    ],
+    "rotation_base_deg": [
+     3.214691051199359e-17,
+     -1.1199191578327666e-15,
+     1.4399999999999997
+    ],
+    "error_m_rad": [
+     0.0024197250734262765,
+     0.02513274122871834
+    ],
+    "along_mm": 2.5818233095651224,
+    "lateral_mm": 0.08655012885733226,
+    "fraction": 0.5163646619130244,
+    "direction_deg": 1.9199999999992672
+   }
+  },
+  "delta": 12,
+  "actual_delta": 7,
+  "completion": 0.5833333333333334,
+  "error": 5,
+  "rate": 6.0
+ },
+ {
+  "source": "phase1_long_20261215/live2",
+  "sha256": "e6d7455b49b5b26e09f1ecd2771426ad6992ecd2bf862418391fc22af1bddd40",
+  "intent": {
+   "event": "dispatch_intent",
+   "wall_ns": 1797322123808226305,
+   "mono_ns": 429231541715,
+   "command": {
+    "1": 577
+   },
+   "duration": 1.9090909090909092,
+   "measured_start": [
+    535,
+    764,
+    13,
+    219,
+    497,
+    505
+   ]
+  },
+  "forwarded": {
+   "event": "forwarded",
+   "wall_ns": 1797322123811293077,
+   "mono_ns": 429234608967,
+   "positions": [
+    [
+     1,
+     577.0
+    ]
+   ]
+  },
+  "settled": {
+   "event": "settled",
+   "wall_ns": 1797322126130407339,
+   "mono_ns": 431553723805,
+   "actual": [
+    570,
+    764,
+    14,
+    219,
+    497,
+    505
+   ],
+   "state": "TASK_SPACE_ACCEPTED",
+   "joint_reached": false,
+   "task_space_accepted": true,
+   "measured_error_m_rad": [
+    0.004016239219500683,
+    0.035977836485410676
+   ],
+   "dominant_progress_pulse": 35
+  },
+  "delta": 42,
+  "actual_delta": 35,
+  "completion": 0.8333333333333334,
+  "error": 7,
+  "rate": 22.0
+ }
+]

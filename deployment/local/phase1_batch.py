@@ -25,6 +25,9 @@ from workspace_analysis.retargeting.source_action import interpret_chunk
 
 
 def preview(tr,start,req,actions):
+    if req.get("kind")=="jointspace":
+        from deployment.local.phase16g3_joint import preview as joint_preview
+        return joint_preview(tr,start,req)
     if "suite" in req:
         from deployment.local.phase15_suite import preview_suite
         return preview_suite(tr,start,req)
@@ -100,10 +103,14 @@ def main():
                   git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                   source={p.name:sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("phase1*.py")},
                   actions=digest(actions),urdf=URDF,config=CONFIG,limits=sha256((args.data/"limits.json").read_bytes()).hexdigest())
-    taskspace = req.get("kind")=="taskspace"
+    single = req.get("kind")=="jointspace"
+    taskspace = single or req.get("kind")=="taskspace"
     enhanced = taskspace and identity["owner"][3].startswith("idc-vendor-feedback-full-")
     suite = "suite" in req
     chain = suite and req.get("continuous") is True
+    if single:
+        from deployment.local.phase16g3_joint import specs as single_specs, relative
+        require(chain and enhanced and "reference" not in req, "joint mode requires enhanced chain")
     if suite:
         from deployment.local.phase15_suite import (controller, guard_controller, catalog, recovery,
             paired, check_review, monitored_plan, validate_tube, verify_runtime)
@@ -114,18 +121,22 @@ def main():
             keys.add("continuous")
             if "reference" in req:
                 keys.add("reference")
+        if single:
+            keys.add("strokes")
         require(enhanced and set(req)==keys, "enhanced suite only")
         identity["controller"] = controller()
         specs = continuous_cases() if chain else catalog()
-        if chain and req["suite"] == ["G_pilot"]:
+        if single:
+            specs = single_specs(req)
+        elif chain and req["suite"] == ["G_pilot"]:
             specs = pilot_cases()
         elif chain and req["suite"] and req["suite"][0] in visual_cases():
             specs = visual_cases()
-    if chain and (req["suite"] == ["G_pilot"] or
+    if chain and (single or req["suite"] == ["G_pilot"] or
                   (req["suite"] and req["suite"][0] in visual_cases())):
         # cv2 and HTTP cold imports can take longer than a status TTL.
         from deployment.local.phase16_vision import visual_checkpoint
-        if req["suite"] == ["G_pilot"]:
+        if single or req["suite"] == ["G_pilot"]:
             log("optical_preflight", **visual_checkpoint())
     verify = verify_window
     if enhanced:
@@ -154,12 +165,16 @@ def main():
     node=rclpy.create_node("phase1_batch")
     client=node.create_client(GetBusServoState,SERVICE)
     observed,forwarded,expected=[],[],[]
+    expected_times=[]
     cache={}
     def capture(kind,queue):
         def cb(m):
             msg=[(int(x.id),float(x.position)) for x in m.position]
             queue.append((getattr(m,"position_unit","pulse"),msg))
-            log(kind,positions=msg)
+            log(kind,positions=msg,duration=float(m.duration))
+            if single:
+                require(len(queue)<=len(expected) and float(m.duration)==expected_times[len(queue)-1],
+                        "command duration mismatch")
         return cb
     def cached(m):
         data={int(v.id):int(v.position) for v in m.servo_state}
@@ -264,7 +279,7 @@ def main():
             def pending():
                 require(not (args.data/"STOP").exists(), "STOP")
                 guard_controller(identity["controller"])
-                require(not observed and not forwarded, "external command")
+                require(observed==expected==forwarded, "external command")
             pending()
             current = monitored_plan(owner,stream,pending)
             pending()
@@ -272,14 +287,14 @@ def main():
             log("verified_owner", feedback_ns=stream.last[1])
 
         for index,(stage,path) in enumerate(plan["paths"].items()):
-            pilot = chain and stage == "G_pilot"
+            pilot = single or (chain and stage == "G_pilot")
             if pilot:
                 pilot_owner()
             else:
                 require(owner()==identity["owner"],"RRC changed")
             active_graph(node,observe_bus=True)
             prior=None
-            if chain and (stage in visual_cases() or stage in pilot_cases()):
+            if chain and (single or stage in visual_cases() or stage in pilot_cases()):
                 view = monitored_plan(visual_checkpoint,stream,check) if pilot else visual_checkpoint()
                 log("optical_start",stage=stage,**view)
             if suite:
@@ -295,7 +310,11 @@ def main():
                         "health window changed")
                 anchor,last = collect_start()
                 require(max(abs(anchor-last_end))<=3, "changed start")
-                if suite:
+                if single:
+                    require(len(path)==1,"single stroke")
+                    chain_boundary(tr,anchor,path[0]["start"])
+                    spec = {"mode":"full_pose"}
+                elif suite:
                     if chain:
                         chain_boundary(tr,anchor,path[0]["start"])
                         build = lambda: plan_case(tr,anchor,specs[stage],region)
@@ -319,9 +338,10 @@ def main():
                 else:
                     spec = req["cases"][index]
                     trial = replan(tr,anchor,spec,region,path)
-                path = trial["rows"]
-                origin = tr.fk(anchor)
-                log("replanned",stage=stage,trial=trial)
+                if not single:
+                    path = trial["rows"]
+                    origin = tr.fk(anchor)
+                    log("replanned",stage=stage,trial=trial)
             for i,template in enumerate(path):
                 if pilot:
                     # Recheck serial ownership before collecting the final fresh
@@ -346,6 +366,10 @@ def main():
                     active_graph(node,observe_bus=True)
                     if i==0:
                         require(max(abs(actual-anchor))<=2,"changed origin")
+                    if single:
+                        template=relative(tr,actual,specs[stage],region)
+                        chain_review(tr,actual,{"rows":[template]},path)
+                        origin=tr.fk(actual)
                     goal=np.array(template["goal"])
                     duration=max(template["duration_s"],max(abs(actual[:5]-template["pulse"]))/tr.rate)
                     if suite:
@@ -374,11 +398,17 @@ def main():
                 changed=[(j+1,float(v)) for j,v in enumerate(target) if v!=actual[j]]
                 if changed:
                     expected.append(("pulse",changed))
+                    expected_times.append(row["duration_s"])
                 log("validated",stage=stage,index=i,plan=row,feedback_end_ns=last)
                 def assess(p):
                     if taskspace:
                         return assess14(p,origin,row,goal,tr,actual,spec["mode"]=="position_only")
                     return classify(target,p,actual,pose_error(goal,tr.fk(p)))
+                if single:
+                    require(len(changed)==1 and changed[0][0]==row["joint_id"], "single joint only")
+                    optical = visual_checkpoint()
+                    require(optical["layout"]=="pilot","invalid visual layout")
+                    log("optical_dispatch",stage=stage,**optical)
                 if chain and stage == "G_pilot":
                     require(index == i == 0 and len(path) == len(plan["paths"]) == 1
                             and duration == 6 and changed, "pilot must be one nonzero stroke")
@@ -403,6 +433,17 @@ def main():
                     if recovering:
                         require(paired(end, initial, tr), "recovery outside paired start")
                     log("case_end",stage=stage,actual=end.tolist())
+                if single:
+                    # Remain supervised through the post-motion optical endpoint.
+                    settled_ns=time.monotonic_ns()
+                    while time.monotonic_ns()-settled_ns < 1_800_000_000:
+                        check()
+                        rest,last=read(last)
+                        validate(rest)
+                        require(max(abs(rest-end))<=3, "motion after settling")
+                        chain_boundary(tr,rest,plan["paths"][stage][0]["pulse"])
+                    log("optical_end",stage=stage,**visual_checkpoint())
+                    continue
                 require(result["position_pass"] and
                         (spec["mode"]=="position_only" or result["full_pose_pass"]),
                         "endpoint outside tolerance; reassess before next stroke")
