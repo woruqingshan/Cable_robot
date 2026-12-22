@@ -1,0 +1,19 @@
+#!/bin/bash
+# The local operator invokes start only while the robot is idle and clear.
+set -e
+cd "$(dirname "$(readlink -f "$0")")/../.."
+case "$1" in
+  start|status) ;;
+  *) echo '用法: ~/jet status（只读）或 ~/jet start（现场静止、净空后切换驱动并启动双相机）'; exit 2 ;;
+esac
+[[ $# == 1 && $(id -un) == ubuntu ]] || exit 2
+base="$HOME/zsy_projects"
+source /opt/ros/humble/setup.bash
+source "$HOME/ros2_ws/install/local_setup.bash"
+source "$base/ascam_ros2_ws/install/local_setup.bash"
+source "$base/runtime/ros2_overlay/install/local_setup.bash"
+source "$base/runtime/vendor_feedback_candidate_task02_readonly/install/local_setup.bash"
+export PYTHONPATH="$PWD/workspace_analysis/src:$PWD/workspace_analysis/experiments:$PWD:$PWD/vla_protocol/src:$PWD/vla_server/src:$PWD/cable_robot_vla:$PWD/cable_robot_control:$base/runtime/python:$PYTHONPATH"
+export ROS_DOMAIN_ID=0 ROS_LOCALHOST_ONLY=0 MACHINE_TYPE=JetRover_Mecanum
+sudo -v
+exec /usr/bin/python3 -m deployment.local.jet_boot "$1"
