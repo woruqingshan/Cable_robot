@@ -58,7 +58,7 @@ def sweep(tr, start, target):
     return result
 
 
-def body_bounds(tr, start, target):
+def body_bounds(tr, start, target, *, samples=None):
     """Nominal visual mesh boxes of the five-axis chain, excluding auxiliary joints."""
     from xml.etree import ElementTree as ET
     from pathlib import Path
@@ -85,7 +85,7 @@ def body_bounds(tr, start, target):
                 vertices += np.fromstring(origin.get('xyz','0 0 0'),sep=' ')
             meshes[spec.child,idx] = vertices*1000,sha
     boxes = {}
-    for p in np.rint(np.linspace(start[:5],target,21)).astype(int):
+    for p in (np.rint(np.linspace(start[:5],target,21)).astype(int) if samples is None else samples):
         joints = kdl.JntArray(5)
         for j,v in enumerate(tr.q(p)):
             joints[j] = v

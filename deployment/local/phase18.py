@@ -119,3 +119,25 @@ def mock(path,folder,tr):
 if __name__=='__main__':
     from deployment.local.analyze_phase12_drift import rig
     mock(Path(sys.argv[1]),Path(sys.argv[2]),rig())
+
+
+def state_payload(obs, *, mode, calibration=None):
+    """Explicit offline LIBERO state selection. No implicit zero fallback."""
+    if mode == 'diagnostic_zero' and calibration is None:
+        return dict(mode=mode, state=[0.0]*8, calibration_id=None)
+    if mode != 'mapped' or not isinstance(calibration, dict):
+        raise ValueError('explicit mapping required')
+    ref = calibration.get('id')
+    lut = np.asarray(calibration.get('pulse_to_fingers_m'), dtype=float)
+    if (not isinstance(ref, str) or not ref.strip() or lut.ndim != 2
+            or lut.shape[0]<2 or lut.shape[1]!=3 or not np.isfinite(lut).all()
+            or np.any(np.diff(lut[:,0])<=0)):
+        raise ValueError('invalid finger calibration')
+    p = obs['joint_pulse'][5]
+    if not lut[0,0] <= p <= lut[-1,0]:
+        raise ValueError('outside calibrated gripper range')
+    fingers = [np.interp(p, lut[:,0], col) for col in lut[:,1:].T]
+    state = libero_state(obs, calibration['world_base'], calibration['nominal_eef'], fingers)
+    if not np.isfinite(state).all():
+        raise ValueError('invalid mapped state')
+    return dict(mode=mode, state=state.tolist(), calibration_id=ref)

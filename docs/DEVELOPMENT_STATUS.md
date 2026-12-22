@@ -2,6 +2,11 @@
 
 ## Current Snapshot
 
+### 2026-12-22 · Phase 1.7-A
+
+- [水平 RJ45 工位设计](real_operation/PHASE17_WORKSPACE_DESIGN.md) 已完成离线筛选。首选网口位于 J1 正前 225 mm、J2 上方 220 mm，须实测夹持 TCP、基座高度和环境外参再重算。腕部末段可能出画，接触和碰撞未验收。
+- 本轮仅 ~/jet status 及只读采集，READY，无动作下发、无新动态对照。统一恢复规则见 AGENTS.md。209 项回归通过。
+
 ### 2026-12-22 · 重启恢复入口
 
 - 小车现场手动运行 `~/jet start`，只读检查 `~/jet status`。[操作与诊断](DEVELOPMENT_ENVIRONMENT.md#2026-12-22-手动恢复-jetrover)。本次重启后已恢复 1208 增强版、独立控制器、双相机、8765/8767，重复运行无重复单元。未执行动作。正式运动仍须重新预检。

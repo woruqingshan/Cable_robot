@@ -1,0 +1,12 @@
+{
+ "units": "mm, degrees; offline hypotheses only",
+ "x_from_J1": [180,400], "y": [-150,150], "z_from_J2": [-50,250],
+ "coarse":10, "fine":5, "approach":80, "path_step":5, "insertion":0,
+ "tip_extension":30, "measured_J2_above_table":null,
+ "chassis_top_relative_J2":-70,
+ "chassis_half_width":115, "chassis_front_from_J1":120,
+ "max_step_deg":10, "distances":[350,400,450,500],
+ "elevations":[30,35,40,45,50], "azimuths":[-45,-35,-25,25,35,45],
+ "tag_side":30, "tag_above_camera":30, "panel_half_width":75,
+ "panel_half_height":40, "residual_pulse":[3,2,8,5,0]
+}

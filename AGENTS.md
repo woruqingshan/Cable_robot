@@ -17,3 +17,10 @@
 - Context → Implement → Verify → Document → Commit/Push → Handoff. For each independent development task, update the Current Snapshot and keep detailed evidence in the existing module report/results directories. Record experiment ID/date, Git and loaded code identity, inputs, equipment, method, acceptance criteria, measurements, failures, limits and next steps. A short Markdown note suffices for small trials.
 - The user authorizes ordinary commits and pushes of completed task changes to the current development branch without repeated approval. Run relevant tests, review the diff, scope, file sizes and sensitive content, then commit, push normally and verify the remote SHA. Never force-push, overwrite unrelated work or bypass permissions. Keep local commits on failure and report what remains unpublished. Hand off the SHA, links, results and unfinished work. Historical publication preferences do not override this workflow.
 - Publication does not authorize sensitive data disclosure, motion or driver changes. Only interpreted, retargeted, quantized and independently checked candidates may run inside a specific on-site approved envelope. One batch approval can cover multiple segments with fresh measured feedback gates. Halt on faults, unexpected motion or boundary violations. Obtain separate on-site confirmation for driver switches, bringup that may initialize pose and new contact tasks.
+
+## JetRover 实验环境恢复
+
+- 纯离线任务无需恢复真机。真机任务先运行 `~/jet status`，READY 时复用，不重复启动服务。
+- 需要恢复时先取得现场确认，再运行 `~/jet start`。仅在统一入口失败时针对具体失败模块诊断，不自行重建启动流程，不重复切换驱动或重启整车。
+- READY 仅表示观测就绪。运动仍须独立准入与现场授权。
+- Mac 可使用 `deployment/local/JetRover.command`，预配置 SSH 别名 jetrover 或设置 JETROVER_SSH_HOST，并先核验主机密钥。仅本地转发 18765/18767 到车端 8765/8767。连接参数和凭据留在本机。
