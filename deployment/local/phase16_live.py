@@ -110,7 +110,9 @@ def main():
         point = tracker.track(gray,z,*info)
         tracked = time.monotonic_ns()
         frame = dict(t=ts,stamp=st,depth_stamp=zd,point=point,
-                     tracking_ms=(tracked-ts)/1e6)
+                     tracking_ms=(tracked-ts)/1e6,callback_wall_ns=time.time_ns(),
+                     rejection=tracker.reason or ("depth_sync" if z is None else
+                        "depth_support" if not (point or {}).get("xyz") else None))
         count += 1
         state["data"].update(frame=frame,count=count)
         emit("frame",**frame)

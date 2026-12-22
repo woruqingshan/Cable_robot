@@ -30,12 +30,21 @@ let c=el('plot').getContext('2d');c.clearRect(0,0,760,112)
 for(let y of [6,56,106]){c.fillStyle='#385666';c.fillRect(0,y,760,1)}
 for(let i of [0,1]){c.beginPath();c.strokeStyle=['#65f6de','#ffd367'][i];history16.forEach((p,j)=>{if(p)c.lineTo(j*5,56-p[i]*16);else c.moveTo((j+1)*5,56)});c.stroke()}}
 function refresh(id,url){let i=el(id);if(i.complete)i.src=url+'?t='+Date.now()}
-setInterval(()=>refresh('wrist','http://127.0.0.1:8765/wrist.jpg'),350)
+const wristPort = location.port==='18767'?'18765':'8765'
+setInterval(()=>refresh('wrist',location.protocol+'//'+location.hostname+':'+wristPort+'/wrist.jpg'),350)
+const live=document.createElement('div')
+el('scene').before(live)
+let loaded=0,seq=0
+el('scene').onload=()=>{loaded=Date.now()}
+setInterval(()=>{
+ refresh('scene','/environment.jpg')
+ live.textContent=Date.now()-loaded<1500?'画面接收 '+new Date(loaded).toLocaleTimeString()+' · 采集帧 '+seq:'图像未更新'
+},250)
 async function tick(){
 let ok=false
 try{
-const s=await (await fetch('/status.json',{signal:AbortSignal.timeout(1200)})).json(),f=s.frame,g=s.grid,p=f?.point,r=s.pulse
-refresh('scene','/environment.jpg')
+const s=await (await fetch('/status.json',{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(1200):undefined})).json(),f=s.frame,g=s.grid,p=f?.point,r=s.pulse
+seq=s.count
 if(!r||!p?.xyz||s.now-r[2]>5e8||s.now-f.t>5e8)throw Error()
 ok=true
 if(!ref)ref=p
@@ -51,7 +60,7 @@ rows.push([f.t,r[2],...p.uv,...p.xyz,...r.slice(3)].join(','));if(rows.length>36
 }catch(e){history16.push(null);for(let k of ['pos','joints','extra','grid','events','elapsed'])el(k).textContent='—'}
 el('health').textContent=ok?'●  实时观测':'数据过期或测量点缺失'
 el('health').style.color=ok?'#6ce6cd':'#ffa477'
-el('scene').style.opacity=ok?1:.3
+el('scene').style.opacity=Date.now()-loaded<1500?1:.3
 if(history16.length>152)history16.shift();draw();setTimeout(tick,180)}
 tick()
 </script></html>

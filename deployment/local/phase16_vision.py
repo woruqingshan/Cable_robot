@@ -52,6 +52,7 @@ class Tracker:
         self.prev = self.pts = self.orig = None
 
     def track(self, gray, depth, k, d):
+        self.reason = None
         if self.prev is None:
             mask = np.zeros_like(gray)
             roi = ([[229,150],[246,83],[286,90],[285,140],[263,157]] if self.reboot else
@@ -68,10 +69,12 @@ class Tracker:
                 dx, dy = self.offset
                 patch = gray[120+dy:139+dy,282+dx:302+dx] if self.g4 else gray[132:151,283:303]
             if (patch>135).mean()<.65:
-                return None
+                self.reason = "init_patch"
+                return None # logged
             self.pts = cv.goodFeaturesToTrack(gray,36 if self.g4 else 18,.02,4 if self.g4 else 6,mask=mask,blockSize=5)
             if self.pts is None or len(self.pts)<10:
-                return None
+                self.reason = "features"
+                return None # logged
             self.orig = self.pts.copy()
             self.prev = gray
         kw = dict(winSize=(13,13),maxLevel=2)
@@ -79,14 +82,17 @@ class Tracker:
         b,f,_ = cv.calcOpticalFlowPyrLK(gray,self.prev,q,None,**kw)
         ok = (a.ravel()>0)&(f.ravel()>0)&(np.linalg.norm(b-self.pts,axis=2).ravel()<.5)
         if ok.sum()<9:
-            return None
+            self.reason = "forward_backward"
+            return None # logged
         m,sel = cv.estimateAffinePartial2D(self.orig[ok],q[ok],ransacReprojThreshold=.9)
         if m is None or sel.sum()<9 or sel.mean()<.65 or not .7<np.linalg.norm(m[0,:2])<1.4:
-            return None
+            self.reason = "affine"
+            return None # logged
         uv = m@self.center
         x,y = np.rint(uv).astype(int)
         if not (10<x<630 and 10<y<350 and (gray[y-9:y+9,x-8:x+8]>130).mean()>.6):
-            return None
+            self.reason = "anchor_patch"
+            return None # logged
         # Direct matching near the static reference avoids accumulation of subpixel noise.
         if np.linalg.norm(uv-self.center[:2])>3 and (not self.g4 or np.median(np.linalg.norm((q-self.pts)[ok],axis=2))>4):
             self.prev, self.pts = gray, q
@@ -115,7 +121,7 @@ def visual_checkpoint():
     grid = s.get("grid") or {}
     center = [370.55,206.37]
     if s.get("layout") == "pilot":
-        center = [358.44,265.]
+        center = [363.76,286.74] if s.get("g4") and s.get("offset") in ([-33,46],[-10,48],[-13,56]) else [358.44,265.]
         if not (0 <= now-s.get("grid_t",0) < 1e9
                 and abs(grid.get("pitch_mm",0)-24) < 1
                 and abs(f["stamp"]-f["depth_stamp"]) <= 50_000_000):
