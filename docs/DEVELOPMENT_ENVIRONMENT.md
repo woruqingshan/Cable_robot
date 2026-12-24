@@ -424,3 +424,25 @@ python3 -m deployment.local.phase16f_field_report "$RUN/field/events.jsonl" "$OU
 Mac 连接时可用 ssh -L 127.0.0.1:8765:127.0.0.1:8765 -L 127.0.0.1:8767:127.0.0.1:8767 ubuntu@jetrover，按实际入口替换别名。保持隧道窗口开启。失败时看 NOT READY 和 systemctl list-units 'idc-*'、journalctl -u 实际单元名，先核实串口和控制源。脚本不会杀未知持有者，不自动回滚或重启整车。需停止时确认无运动，再依次手动停止本轮预览、相机、ServoManager 和增强驱动的具体单元，复核串口。
 
 实测原厂 PID 3201，第一次切换时增强服务创建后串口尚未打开，早期版本提前报错。修复为有界等待后核验，现场复用已启动驱动继续恢复。增强 PID 7356、独立控制器 7599，十组反馈通过。单独停止测量后补启成功。再次 start 六个临时单元完全相同，未重复启动。8 项测试通过，含延迟打开模拟。修订后未再次重启整车。
+
+## 2026-12-24 · Phase 1.8-B 服务器恢复
+
+从服务器仓库根目录运行 [pi05_env.sh](../deployment/cloud/scripts/pi05_env.sh)。先核对分支和远端 SHA。小车是本轮唯一开发工作区，服务器只快进或运行相同内容的私有副本。
+
+```bash
+bash deployment/cloud/scripts/pi05_env.sh check
+```
+
+本次原 pi05 环境缺失。保留工作盘 venvs/vla-model（Python 3.12、torch 2.8.0+cu128 及 CUDA 库），在它上面加载隔离依赖，未原地修改。默认 venvs/pi05-b18 是各依赖目录的链接入口，依赖本轮私有 runs 目录，清理前先迁移。无需 activate。旧 Python 3.11 环境不适用本增量锁。变量 IDC_WORK、IDC_ASSETS、PI05_BASE_PYTHON、PI05_ENV 可改工作盘、持久盘、基础解释器、增量目录。
+
+若增量环境丢失且基础 vla-model、持久盘 third_party/openpi-RLT 和 lerobot 的固定 Git 对象仍在，选择全新目录安装。需要网络时先检查代理进程及连通性，必要时加载工作盘 runs/bootstrap/use_proxy.sh。不会下载权重。
+
+```bash
+export PI05_ENV="$HOME/autodl-tmp/idc-vla/venvs/pi05-b18-new"
+bash deployment/cloud/scripts/pi05_env.sh build
+bash deployment/cloud/scripts/pi05_env.sh check
+```
+
+[增量清单](../deployment/cloud/requirements-phase18-overlay.lock) 来自实际导入路径。LeRobot 由本地 Git 以固定提交安装，保留 direct_url 身份校验。NumPy 1.26.4 配 ml_dtypes 0.5.1、tensorstore 0.1.74，避免新版 NumPy ABI 冲突。JAX 及 CUDA 插件 0.5.3。复用模式已测 GPU_IMPORT_PASS，全新合并安装未在空机器复现。check 不加载权重。正式 GPU 验收仍需实际推理。
+
+私有目录 RUN 内放已比对哈希的历史 request.json，命名 replay.json。首次使用新目录，运行 `bash deployment/cloud/scripts/pi05_env.sh serve "$RUN"`。只监听 127.0.0.1:19853/v1/inspect。等待 DIRECT 后使用 SSH 转发，禁止公网绑定。仅对可信单用户机器开放本地端口。停止服务用前台 Ctrl+C。对照实验结束后脚本自行退出。[实验说明](model_adaptation/14_Phase18B_Real_Dual_GPU.md)。

@@ -29,7 +29,7 @@ def validate_candidate(candidate, *, policy_type=None, native_space=None, shape=
  if shape and candidate.horizon and (candidate.horizon.generated!=shape[0] or candidate.horizon.transmitted!=shape[0]):
   raise ValueError('INCOMPLETE_NATIVE_HORIZON')
 
-def main():
+def main(on_record=None,gate=None):
  p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--seconds',type=float,default=30);p.add_argument('--server-url');p.add_argument('--instruction',default='Inspect the RJ45 cable and network port.')
  p.add_argument('--model-id',default='smolvla_base_research_inspection_v1');p.add_argument('--request-timeout-s',type=float,default=30.)
  p.add_argument('--expected-policy-type');p.add_argument('--expected-native-space');p.add_argument('--expected-shape',type=int,nargs=2,metavar=('H','D'))
@@ -172,6 +172,10 @@ def main():
                               'modes':{mode:{'completed_steps':row['completed_steps'],'first_failure_index':row['first_failure_index']}
                                        for mode,row in rows.items()}})
     except Exception as e:errors.append({'at':time.time(),'inference_error':str(e)})
+   if gate:
+    decision=gate()
+    if decision=="stop":break
+    if decision=="wait":continue
    if not (client and client.busy) and schedule.current(now,allow_new=now-start<a.seconds):
     slot=schedule.pending
     if slot.checks and now>slot.deadline:
@@ -219,13 +223,14 @@ def main():
       images=[dict(camera_id=a.camera_id,frame_id=m.header.frame_id,stamp=dict(nanoseconds=stamp_ns(m),clock_domain='driver_ros_header_unverified_acquisition'),width=m.width,height=m.height,codec='png',pixel_encoding='rgb8',sha256=sha256(raw).hexdigest(),data_base64=base64.b64encode(raw).decode())]
      values=dict(schema_version=1,request_id=uuid.uuid4().hex,session_id=session,observation_seq=seq,task_revision=0,robot_id='jetrover_real_inspection',robot_profile_id='jetrover_joint_abs_rad_v1',state_revision=report['sequence'],scene_id='unregistered_static_scene',scene_sha256='0'*64,model_id=a.model_id,instruction=a.instruction,joints=dict(names=conv['joint_names'][:5],positions=conv['positions'][:5],unit='rad',stamp=joint_stamp),gripper=dict(name='r_joint',position=conv['positions'][5],unit='rad',stamp=grip_stamp,simulated=False,calibrated=False),images=images,feedback_report=report,conversion_evidence=conv,timing_evidence=dict(feedback_receive_age_s=raw_age,image_receive_age_s=image_age,receive_pair_difference_s=abs(report_received-received),physical_synchronization_verified=False))
      if environment_cam:values['timing_evidence'].update(pairing)
-     o=ResearchObservation.model_validate(values);body=codec.dumps(o);(r.path/f'observation_{seq:06d}.json').write_bytes(body);observations.append({'request_id':o.request_id,'bytes':len(body),'seq':seq,'timing':values['timing_evidence']});latest['last_observation_feedback_sequence']=report['sequence'];seq+=1
+     o=ResearchObservation.model_validate(values);encode_at=time.monotonic();body=codec.dumps(o);encoded=time.monotonic();(r.path/f'observation_{seq:06d}.json').write_bytes(body);observations.append({'request_id':o.request_id,'bytes':len(body),'seq':seq,'timing':values['timing_evidence']});latest['last_observation_feedback_sequence']=report['sequence'];seq+=1
      finished_at=time.monotonic()
      performance.append({'build_s':finished_at-ready_at,'feedback_age_at_finish_s':finished_at-report_received,
                          'image_age_at_finish_s':finished_at-received})
      schedule.accept(ready_at,finished_at,feedback_sequence=report['sequence'],wrist_source_ns=stamp_ns(m))
      latest['last_observation_wrist_source_ns']=stamp_ns(m)
      if client:client.submit(o)
+     if on_record:on_record(body,ready_at,encoded-encode_at)
     except Exception as e:
      reason=str(e)
      retryable=reason in ('WAITING_FOR_FEEDBACK','FEEDBACK_INVALID_NO_QUERY_OR_INFERENCE',
@@ -241,7 +246,8 @@ def main():
  finally:
   if preview:preview.shutdown();preview.server_close()
   if client:client.close()
-  node.destroy_node();rclpy.shutdown()
+  node.destroy_node()
+  if rclpy.ok():rclpy.shutdown()
   metrics=dict(duration_s=time.monotonic()-start,model_id=a.model_id,server_url=a.server_url,request_timeout_s=a.request_timeout_s,expected_policy_type=a.expected_policy_type,expected_native_space=a.expected_native_space,expected_shape=a.expected_shape,camera_id=a.camera_id,max_receive_pair_skew_s=a.max_receive_pair_skew_s,shadow_r2=a.shadow_r2,shadow_results=shadow_results,observations=observations,responses=len(results),camera=cam.status(),environment_camera=environment_cam.status() if environment_cam else None,pairing_samples=pairing_samples,frame_rejections=dict(wrist=dict(wrist_buffer.rejections),environment=dict(environment_buffer.rejections)),source_identity=source_identity,scheduling={'policy':a.feedback_pairing_policy,**schedule.status()},performance=performance,raw_feedback_received=len(raw_feedback_times),raw_feedback_complete=latest.get('raw_complete_count',0),initial_feedback=latest.get('first_feedback'),feedback_status_hz=(len(feedback_times)-1)/(feedback_times[-1]-feedback_times[0]) if len(feedback_times)>1 else None,errors=errors,final_feedback=latest.get('feedback'))
   (r.path/'metrics.json').write_text(json.dumps(metrics,indent=2));r.observations.close();r.events.close();print(str(r.path),json.dumps({'observations':len(observations),'responses':len(results),'errors':len(errors)}))
 if __name__=='__main__':main()

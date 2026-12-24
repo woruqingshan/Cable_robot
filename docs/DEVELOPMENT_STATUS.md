@@ -2,6 +2,12 @@
 
 ## Current Snapshot
 
+### 2026-12-24 · Phase 1.8-B / C
+
+- [路线](model_adaptation/PHASE18_ROADMAP.md) · [真实双图 GPU](model_adaptation/14_Phase18B_Real_Dual_GPU.md) · [策略响应](model_adaptation/15_Phase18C_Policy_Response.md)。回放一致，轻量实时 20/21 双图请求成功，含全部采集尝试 20/31。原图另 8 份有效响应。66 次对照显示双相机及语言敏感、State 数值无响应。28 条离线轨迹均未十步通过。无运动下发或物理验收。
+- 收尾只读复查为 NOT READY，1208 反馈 10/10，环境相机话题未发布。未恢复相机或重跑推理。后续先核验观测，再改善传输、工位与工具对齐、跨构型方向评价。GPU 环境见 [恢复说明](DEVELOPMENT_ENVIRONMENT.md)。
+
+
 ### 2026-12-22 · Phase 1.7-A
 
 - [水平 RJ45 工位设计](real_operation/PHASE17_WORKSPACE_DESIGN.md) 已完成离线筛选。首选网口位于 J1 正前 225 mm、J2 上方 220 mm，须实测夹持 TCP、基座高度和环境外参再重算。腕部末段可能出画，接触和碰撞未验收。

@@ -1,0 +1,151 @@
+{
+ "first": {
+  "captured": 25,
+  "paired": 19,
+  "success": 3,
+  "errors": {
+   "HTTP Error 400: Bad Request": 2,
+   "timed out": 2
+  },
+  "unreturned": 18,
+  "capture_errors": {
+   "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 1
+  },
+  "ms": {
+   "encoding": [
+    6.93,
+    7.75,
+    7.84
+   ],
+   "server": [
+    196.61,
+    198.12,
+    198.29
+   ],
+   "pre": [
+    37.83,
+    40.97,
+    41.32
+   ],
+   "gpu": [
+    103.7,
+    103.81,
+    103.83
+   ],
+   "post": [
+    1.99,
+    2.21,
+    2.23
+   ],
+   "rtt": [
+    17509.18,
+    55390.68,
+    59599.74
+   ],
+   "e2e": [
+    28734.75,
+    119037.16,
+    129070.76
+   ]
+  }
+ },
+ "full": {
+  "captured": 8,
+  "paired": 7,
+  "success": 5,
+  "errors": {
+   "timed out": 2,
+   "missing dual": 1
+  },
+  "unreturned": 0,
+  "capture_errors": null,
+  "ms": {
+   "encoding": [
+    7.0,
+    7.18,
+    7.22
+   ],
+   "server": [
+    178.86,
+    184.91,
+    185.54
+   ],
+   "pre": [
+    26.86,
+    28.22,
+    28.26
+   ],
+   "gpu": [
+    104.23,
+    104.45,
+    104.48
+   ],
+   "post": [
+    2.55,
+    3.38,
+    3.43
+   ],
+   "rtt": [
+    5413.42,
+    10912.35,
+    12254.87
+   ],
+   "e2e": [
+    5688.87,
+    11154.73,
+    12490.1
+   ]
+  }
+ },
+ ".": {
+  "captured": 26,
+  "paired": 21,
+  "success": 20,
+  "errors": {
+   "missing dual": 5,
+   "timed out": 1
+  },
+  "unreturned": 0,
+  "capture_errors": {
+   "IMAGE_STATE_RECEIVE_SKEW_EXCEEDED": 3,
+   "NO_FRESH_RGB_FRAME": 2
+  },
+  "ms": {
+   "encoding": [
+    6.69,
+    12.0,
+    14.29
+   ],
+   "server": [
+    137.18,
+    146.88,
+    147.13
+   ],
+   "pre": [
+    16.33,
+    25.55,
+    26.41
+   ],
+   "gpu": [
+    103.67,
+    104.35,
+    104.61
+   ],
+   "post": [
+    2.32,
+    3.97,
+    4.95
+   ],
+   "rtt": [
+    4166.74,
+    16298.76,
+    50476.18
+   ],
+   "e2e": [
+    4591.71,
+    16693.55,
+    50910.39
+   ]
+  }
+ }
+}
