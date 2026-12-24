@@ -42,6 +42,7 @@ print('GPU_IMPORT_PASS',jax.devices(),config.get_config('pi05_libero').model)
 END
 case $mode in
     build|check) ;;
+    d1) exec "$V" -u deployment/local/phase18d/gpu.py "${2:?private observation directory}" ;;
     serve)
         run=${2:?private directory with replay.json}
         [[ -s $run/replay.json && ! -e $run/compare.json && ! -e $run/config.yaml ]]

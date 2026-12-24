@@ -11,6 +11,7 @@ base="$HOME/zsy_projects"
 source /opt/ros/humble/setup.bash
 source "$HOME/ros2_ws/install/local_setup.bash"
 source "$base/ascam_ros2_ws/install/local_setup.bash"
+source "$HOME/third_party/orbbec_ws/install/local_setup.bash"
 source "$base/runtime/ros2_overlay/install/local_setup.bash"
 source "$base/runtime/vendor_feedback_candidate_task02_readonly/install/local_setup.bash"
 export PYTHONPATH="$PWD/workspace_analysis/src:$PWD/workspace_analysis/experiments:$PWD:$PWD/vla_protocol/src:$PWD/vla_server/src:$PWD/cable_robot_vla:$PWD/cable_robot_control:$base/runtime/python:$PYTHONPATH"

@@ -1,0 +1,736 @@
+{
+ "A_all": {
+  "passes": [
+   156,
+   66,
+   52,
+   39,
+   13
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 255
+  },
+  "complete_seeds": {
+   "41": 27
+  }
+ },
+ "A1": {
+  "passes": [
+   20,
+   6,
+   6,
+   3,
+   1
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 35
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A1.0.background": {
+  "passes": [
+   20,
+   8,
+   6,
+   3,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 28
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A1.0.other": {
+  "passes": [
+   20,
+   6,
+   6,
+   3,
+   1
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 35
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A1.0.target": {
+  "passes": [
+   20,
+   6,
+   6,
+   3,
+   1
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 35
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A1.1.background": {
+  "passes": [
+   18,
+   7,
+   3,
+   3,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 49
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A1.1.other": {
+  "passes": [
+   17,
+   6,
+   3,
+   3,
+   2
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 33
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A1.1.target": {
+  "passes": [
+   19,
+   6,
+   5,
+   3,
+   0
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 35
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A1.crop0": {
+  "passes": [
+   15,
+   10,
+   9,
+   9,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 45
+  },
+  "complete_seeds": {
+   "41": 3,
+   "89": 3
+  }
+ },
+ "A1.crop1": {
+  "passes": [
+   15,
+   6,
+   3,
+   3,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 36
+  },
+  "complete_seeds": {
+   "41": 3,
+   "89": 1
+  }
+ },
+ "A2": {
+  "passes": [
+   20,
+   10,
+   6,
+   6,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 36
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A2.crop0": {
+  "passes": [
+   15,
+   12,
+   12,
+   12,
+   5
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 34
+  },
+  "complete_seeds": {
+   "41": 3,
+   "59": 3,
+   "89": 3
+  }
+ },
+ "A2.crop1": {
+  "passes": [
+   15,
+   10,
+   9,
+   7,
+   5
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 39
+  },
+  "complete_seeds": {
+   "7": 2,
+   "41": 3,
+   "59": 1,
+   "89": 3
+  }
+ },
+ "A3": {
+  "passes": [
+   14,
+   9,
+   6,
+   6,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 14
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A3.0.background": {
+  "passes": [
+   15,
+   10,
+   6,
+   6,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 14
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A3.0.other": {
+  "passes": [
+   14,
+   9,
+   6,
+   6,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 12
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A3.0.target": {
+  "passes": [
+   16,
+   7,
+   6,
+   6,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 13
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A3.1.background": {
+  "passes": [
+   15,
+   13,
+   5,
+   4,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 37
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A3.1.other": {
+  "passes": [
+   18,
+   6,
+   6,
+   5,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 25
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A3.1.target": {
+  "passes": [
+   12,
+   6,
+   3,
+   3,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 31
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A3.crop0": {
+  "passes": [
+   15,
+   15,
+   12,
+   12,
+   6
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 25
+  },
+  "complete_seeds": {
+   "41": 3,
+   "59": 1,
+   "89": 3
+  }
+ },
+ "A3.crop1": {
+  "passes": [
+   15,
+   10,
+   5,
+   4,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 33
+  },
+  "complete_seeds": {
+   "41": 3,
+   "89": 1
+  }
+ },
+ "A4": {
+  "passes": [
+   18,
+   6,
+   5,
+   3,
+   1
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 30
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A5": {
+  "passes": [
+   18,
+   10,
+   6,
+   6,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 34
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A6": {
+  "passes": [
+   18,
+   7,
+   6,
+   6,
+   2
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 17
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A7": {
+  "passes": [
+   17,
+   6,
+   6,
+   3,
+   0
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 37
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A7.crop0": {
+  "passes": [
+   15,
+   10,
+   9,
+   9,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 51
+  },
+  "complete_seeds": {
+   "41": 3,
+   "89": 3
+  }
+ },
+ "A7.crop1": {
+  "passes": [
+   15,
+   6,
+   3,
+   3,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 48
+  },
+  "complete_seeds": {
+   "7": 1,
+   "41": 3,
+   "89": 1
+  }
+ },
+ "A8": {
+  "passes": [
+   17,
+   6,
+   6,
+   3,
+   0
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 38
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A8.crop0": {
+  "passes": [
+   15,
+   9,
+   9,
+   9,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 52
+  },
+  "complete_seeds": {
+   "41": 3,
+   "89": 3
+  }
+ },
+ "A8.crop1": {
+  "passes": [
+   15,
+   5,
+   3,
+   3,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 36
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "A9": {
+  "passes": [
+   14,
+   6,
+   5,
+   3,
+   0
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 14
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "B1": {
+  "passes": [
+   17,
+   6,
+   6,
+   3,
+   1
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 39
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "B2": {
+  "passes": [
+   14,
+   6,
+   6,
+   5,
+   0
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 38
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "B3": {
+  "passes": [
+   21,
+   13,
+   7,
+   7,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 26
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "E1": {
+  "passes": [
+   20,
+   6,
+   6,
+   5,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 29
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "E2": {
+  "passes": [
+   16,
+   9,
+   6,
+   6,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 15
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "E3": {
+  "passes": [
+   14,
+   6,
+   3,
+   3,
+   0
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 24
+  },
+  "complete_seeds": {
+   "41": 1
+  }
+ },
+ "E4": {
+  "passes": [
+   18,
+   8,
+   5,
+   3,
+   0
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 21
+  },
+  "complete_seeds": {
+   "41": 1
+  }
+ },
+ "L": {
+  "passes": [
+   15,
+   5,
+   3,
+   3,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 18
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "Y": {
+  "passes": [
+   15,
+   7,
+   6,
+   4,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 26
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "Y.0.background": {
+  "passes": [
+   17,
+   8,
+   6,
+   6,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 26
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "Y.0.other": {
+  "passes": [
+   15,
+   6,
+   6,
+   4,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 27
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "Y.0.target": {
+  "passes": [
+   15,
+   6,
+   6,
+   3,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 28
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "Y.1.background": {
+  "passes": [
+   16,
+   13,
+   3,
+   3,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 48
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "Y.1.other": {
+  "passes": [
+   16,
+   7,
+   3,
+   3,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 39
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "Y.1.target": {
+  "passes": [
+   16,
+   6,
+   5,
+   3,
+   3
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 30
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ },
+ "repeat": {
+  "passes": [
+   20,
+   6,
+   6,
+   3,
+   1
+  ],
+  "refused_steps": {
+   "URDF limit nearest J3": 35
+  },
+  "complete_seeds": {
+   "41": 3
+  }
+ }
+}

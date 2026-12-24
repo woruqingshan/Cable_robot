@@ -1,0 +1,983 @@
+[
+ {
+  "observation_id": "ca363b6a64ff4bbd8df0c38ab03fec7f",
+  "joint_pulse": [
+   498,
+   764,
+   14,
+   218,
+   498,
+   489
+  ],
+  "joint_rad": [
+   0.008377580409572781,
+   -1.105840614063607,
+   2.035752039526186,
+   1.181238837749762,
+   0.008377580409572781
+  ],
+  "gripper_state": {
+   "name": "r_joint",
+   "position": 0.8838347332099284,
+   "unit": "rad",
+   "stamp": {
+    "nanoseconds": 1385437993330,
+    "clock_domain": "host_monotonic_receive_not_sample"
+   },
+   "simulated": false,
+   "calibrated": false
+  },
+  "nominal_fk": [
+   [
+    -0.5144736114888958,
+    0.004067631521851468,
+    0.8574965641070378,
+    0.12853298353357717
+   ],
+   [
+    -0.004067631521851468,
+    0.9999659222926105,
+    -0.007183914482459367,
+    -0.0008662635634536734
+   ],
+   [
+    -0.8574965641070377,
+    -0.007183914482459367,
+    -0.5144395337815063,
+    0.17750769815904494
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "feedback_timestamp": [
+   [
+    1385415632865,
+    1385419360489
+   ],
+   [
+    1385419462607,
+    1385422338409
+   ],
+   [
+    1385422617048,
+    1385428451570
+   ],
+   [
+    1385428570328,
+    1385431001627
+   ],
+   [
+    1385431095776,
+    1385435557039
+   ],
+   [
+    1385435624147,
+    1385437993330
+   ]
+  ],
+  "camera_timestamps": {
+   "wrist_rgb": 1798099471074757813,
+   "environment_rgb": 1798099471088218112
+  },
+  "synchronization_quality": {
+   "feedback_receive_age_s": 0.04536394100000507,
+   "image_receive_age_s": 0.04798337800002628,
+   "receive_pair_difference_s": 0.0026194370000212075,
+   "physical_synchronization_verified": false,
+   "pairing_basis": "host_receive_diagnostic",
+   "camera_time_semantics_verified": false,
+   "max_camera_skew_s": 0.05,
+   "wrist_source_stamp_ns": 1798099471074757813,
+   "wrist_receive_monotonic_s": 1385.456336844,
+   "environment_source_stamp_ns": 1798099471088218112,
+   "environment_receive_monotonic_s": 1385.459523991,
+   "environment_image_receive_age_s": 0.04479623099996388,
+   "camera_source_stamp_difference_s": 0.013460299,
+   "camera_receive_pair_difference_s": 0.003187147000062396,
+   "camera_to_camera_skew_s": 0.003187147000062396,
+   "status": "paired",
+   "pairing_confidence": "host_receipt_only"
+  },
+  "calibration_status": "nominal_only",
+  "model_input_validity": "real_state_unmapped",
+  "language_instruction": "Inspect the RJ45 cable and network port.",
+  "wrist_rgb": "87426cc2bdfa45e97724b828134835c64c62bb015853db092124b81e5748be9f",
+  "environment_rgb": "be3c7bc04677aa6766e6fd79e94e5cc9a7e081bf263a9f404fe9ac3fb1244a95"
+ },
+ {
+  "observation_id": "93d01216ebed4946b9ca9de447aaab11",
+  "joint_pulse": [
+   498,
+   764,
+   14,
+   217,
+   498,
+   489
+  ],
+  "joint_rad": [
+   0.008377580409572781,
+   -1.105840614063607,
+   2.035752039526186,
+   1.1854276279545486,
+   0.008377580409572781
+  ],
+  "gripper_state": {
+   "name": "r_joint",
+   "position": 0.8838347332099284,
+   "unit": "rad",
+   "stamp": {
+    "nanoseconds": 1385931234455,
+    "clock_domain": "host_monotonic_receive_not_sample"
+   },
+   "simulated": false,
+   "calibrated": false
+  },
+  "nominal_fk": [
+   [
+    -0.5180608353035486,
+    0.004037578562816298,
+    0.8553342439560915,
+    0.12824218751060984
+   ],
+   [
+    -0.004037578562816299,
+    0.9999661740695815,
+    -0.0071657990477179195,
+    -0.0008638273393936833
+   ],
+   [
+    -0.8553342439560915,
+    -0.00716579904771792,
+    -0.5180270093731303,
+    0.1770252424810178
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "feedback_timestamp": [
+   [
+    1385915708949,
+    1385918359267
+   ],
+   [
+    1385918541933,
+    1385921073493
+   ],
+   [
+    1385921153433,
+    1385923686209
+   ],
+   [
+    1385923763205,
+    1385926092163
+   ],
+   [
+    1385926154150,
+    1385928580552
+   ],
+   [
+    1385928671917,
+    1385931234455
+   ]
+  ],
+  "camera_timestamps": {
+   "wrist_rgb": 1798099471508188477,
+   "environment_rgb": 1798099471462694912
+  },
+  "synchronization_quality": {
+   "feedback_receive_age_s": 0.04010621900010847,
+   "image_receive_age_s": 0.03912818300000254,
+   "receive_pair_difference_s": 0.0009780360001059307,
+   "physical_synchronization_verified": false,
+   "pairing_basis": "host_receive_diagnostic",
+   "camera_time_semantics_verified": false,
+   "max_camera_skew_s": 0.05,
+   "wrist_source_stamp_ns": 1798099471508188477,
+   "wrist_receive_monotonic_s": 1385.967838661,
+   "environment_source_stamp_ns": 1798099471462694912,
+   "environment_receive_monotonic_s": 1385.969937366,
+   "environment_image_receive_age_s": 0.03702947800002221,
+   "camera_source_stamp_difference_s": 0.045493565,
+   "camera_receive_pair_difference_s": 0.0020987049999803276,
+   "camera_to_camera_skew_s": 0.0020987049999803276,
+   "status": "paired",
+   "pairing_confidence": "host_receipt_only"
+  },
+  "calibration_status": "nominal_only",
+  "model_input_validity": "real_state_unmapped",
+  "language_instruction": "Inspect the RJ45 cable and network port.",
+  "wrist_rgb": "66d3b4beef2a787066adbd0b89de7e2dfef8fca721791c3a89fe78ba369b4406",
+  "environment_rgb": "0b7e03c9c02150f1c86289f31ae9bcebdeead0937420cc6eef0a3580ad09359a"
+ },
+ {
+  "observation_id": "dc3dfdf282b549329b1daefe098930a1",
+  "joint_pulse": [
+   498,
+   764,
+   14,
+   218,
+   498,
+   489
+  ],
+  "joint_rad": [
+   0.008377580409572781,
+   -1.105840614063607,
+   2.035752039526186,
+   1.181238837749762,
+   0.008377580409572781
+  ],
+  "gripper_state": {
+   "name": "r_joint",
+   "position": 0.8838347332099284,
+   "unit": "rad",
+   "stamp": {
+    "nanoseconds": 1386343698311,
+    "clock_domain": "host_monotonic_receive_not_sample"
+   },
+   "simulated": false,
+   "calibrated": false
+  },
+  "nominal_fk": [
+   [
+    -0.5144736114888958,
+    0.004067631521851468,
+    0.8574965641070378,
+    0.12853298353357717
+   ],
+   [
+    -0.004067631521851468,
+    0.9999659222926105,
+    -0.007183914482459367,
+    -0.0008662635634536734
+   ],
+   [
+    -0.8574965641070377,
+    -0.007183914482459367,
+    -0.5144395337815063,
+    0.17750769815904494
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "feedback_timestamp": [
+   [
+    1386316202178,
+    1386323807163
+   ],
+   [
+    1386323983716,
+    1386326481706
+   ],
+   [
+    1386326565935,
+    1386329475307
+   ],
+   [
+    1386329594610,
+    1386333405566
+   ],
+   [
+    1386333503588,
+    1386340708071
+   ],
+   [
+    1386340886864,
+    1386343698311
+   ]
+  ],
+  "camera_timestamps": {
+   "wrist_rgb": 1798099471974959229,
+   "environment_rgb": 1798099471964068096
+  },
+  "synchronization_quality": {
+   "feedback_receive_age_s": 0.16174003900005118,
+   "image_receive_age_s": 0.1630705099998977,
+   "receive_pair_difference_s": 0.0013304709998465114,
+   "physical_synchronization_verified": false,
+   "pairing_basis": "host_receive_diagnostic",
+   "camera_time_semantics_verified": false,
+   "max_camera_skew_s": 0.05,
+   "wrist_source_stamp_ns": 1798099471974959229,
+   "wrist_receive_monotonic_s": 1386.353741219,
+   "environment_source_stamp_ns": 1798099471964068096,
+   "environment_receive_monotonic_s": 1386.345650256,
+   "environment_image_receive_age_s": 0.17116147299998374,
+   "camera_source_stamp_difference_s": 0.010891133,
+   "camera_receive_pair_difference_s": 0.008090963000086049,
+   "camera_to_camera_skew_s": 0.008090963000086049,
+   "status": "paired",
+   "pairing_confidence": "host_receipt_only"
+  },
+  "calibration_status": "nominal_only",
+  "model_input_validity": "real_state_unmapped",
+  "language_instruction": "Inspect the RJ45 cable and network port.",
+  "wrist_rgb": "69ff47b7329694ad2f7fc2c16a1f3904cf1de0338adb7cd17fd4e390c0b5a7f3",
+  "environment_rgb": "9928c13f66db4a5a39407bf4ca86dafed3dcfa509dacffba262ade0614a44ca7"
+ },
+ {
+  "observation_id": "e04e2f0aee1b4e308d6000048faea84b",
+  "joint_pulse": [
+   498,
+   764,
+   14,
+   218,
+   498,
+   489
+  ],
+  "joint_rad": [
+   0.008377580409572781,
+   -1.105840614063607,
+   2.035752039526186,
+   1.181238837749762,
+   0.008377580409572781
+  ],
+  "gripper_state": {
+   "name": "r_joint",
+   "position": 0.8838347332099284,
+   "unit": "rad",
+   "stamp": {
+    "nanoseconds": 1387435154722,
+    "clock_domain": "host_monotonic_receive_not_sample"
+   },
+   "simulated": false,
+   "calibrated": false
+  },
+  "nominal_fk": [
+   [
+    -0.5144736114888958,
+    0.004067631521851468,
+    0.8574965641070378,
+    0.12853298353357717
+   ],
+   [
+    -0.004067631521851468,
+    0.9999659222926105,
+    -0.007183914482459367,
+    -0.0008662635634536734
+   ],
+   [
+    -0.8574965641070377,
+    -0.007183914482459367,
+    -0.5144395337815063,
+    0.17750769815904494
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "feedback_timestamp": [
+   [
+    1387418996769,
+    1387422677798
+   ],
+   [
+    1387422773515,
+    1387425163819
+   ],
+   [
+    1387425222958,
+    1387427510697
+   ],
+   [
+    1387427566892,
+    1387430014127
+   ],
+   [
+    1387430064370,
+    1387432723328
+   ],
+   [
+    1387432778883,
+    1387435154722
+   ]
+  ],
+  "camera_timestamps": {
+   "wrist_rgb": 1798099473075296875,
+   "environment_rgb": 1798099473071962112
+  },
+  "synchronization_quality": {
+   "feedback_receive_age_s": 0.0647610060000261,
+   "image_receive_age_s": 0.06665633900001922,
+   "receive_pair_difference_s": 0.0018953329999931157,
+   "physical_synchronization_verified": false,
+   "pairing_basis": "host_receive_diagnostic",
+   "camera_time_semantics_verified": false,
+   "max_camera_skew_s": 0.05,
+   "wrist_source_stamp_ns": 1798099473075296875,
+   "wrist_receive_monotonic_s": 1387.453018496,
+   "environment_source_stamp_ns": 1798099473071962112,
+   "environment_receive_monotonic_s": 1387.44287424,
+   "environment_image_receive_age_s": 0.07680059499989511,
+   "camera_source_stamp_difference_s": 0.003334763,
+   "camera_receive_pair_difference_s": 0.010144255999875895,
+   "camera_to_camera_skew_s": 0.010144255999875895,
+   "status": "paired",
+   "pairing_confidence": "host_receipt_only"
+  },
+  "calibration_status": "nominal_only",
+  "model_input_validity": "real_state_unmapped",
+  "language_instruction": "Inspect the RJ45 cable and network port.",
+  "wrist_rgb": "a2d4a5201e303fe8cf1e109279cea9c874650b9f8421a227b320e8b0557a37dd",
+  "environment_rgb": "8e3f6d430ece148d3bf1a10636cb0c308fd6c2b6f5f87cda8272b9fc8cc62043"
+ },
+ {
+  "observation_id": "6a0bc58382044ae9bd31bdde7db2ac6a",
+  "joint_pulse": [
+   498,
+   764,
+   14,
+   218,
+   498,
+   489
+  ],
+  "joint_rad": [
+   0.008377580409572781,
+   -1.105840614063607,
+   2.035752039526186,
+   1.181238837749762,
+   0.008377580409572781
+  ],
+  "gripper_state": {
+   "name": "r_joint",
+   "position": 0.8838347332099284,
+   "unit": "rad",
+   "stamp": {
+    "nanoseconds": 1387935185288,
+    "clock_domain": "host_monotonic_receive_not_sample"
+   },
+   "simulated": false,
+   "calibrated": false
+  },
+  "nominal_fk": [
+   [
+    -0.5144736114888958,
+    0.004067631521851468,
+    0.8574965641070378,
+    0.12853298353357717
+   ],
+   [
+    -0.004067631521851468,
+    0.9999659222926105,
+    -0.007183914482459367,
+    -0.0008662635634536734
+   ],
+   [
+    -0.8574965641070377,
+    -0.007183914482459367,
+    -0.5144395337815063,
+    0.17750769815904494
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "feedback_timestamp": [
+   [
+    1387915828891,
+    1387918432167
+   ],
+   [
+    1387922052649,
+    1387924636371
+   ],
+   [
+    1387924780443,
+    1387927293730
+   ],
+   [
+    1387927374246,
+    1387930082711
+   ],
+   [
+    1387930133850,
+    1387932438869
+   ],
+   [
+    1387932504889,
+    1387935185288
+   ]
+  ],
+  "camera_timestamps": {
+   "wrist_rgb": 1798099473575437500,
+   "environment_rgb": 1798099473544071936
+  },
+  "synchronization_quality": {
+   "feedback_receive_age_s": 0.06090927900004317,
+   "image_receive_age_s": 0.0599877260001449,
+   "receive_pair_difference_s": 0.0009215529998982674,
+   "physical_synchronization_verified": false,
+   "pairing_basis": "host_receive_diagnostic",
+   "camera_time_semantics_verified": false,
+   "max_camera_skew_s": 0.05,
+   "wrist_source_stamp_ns": 1798099473575437500,
+   "wrist_receive_monotonic_s": 1387.960268072,
+   "environment_source_stamp_ns": 1798099473544071936,
+   "environment_receive_monotonic_s": 1387.918187546,
+   "environment_image_receive_age_s": 0.1020682520002083,
+   "camera_source_stamp_difference_s": 0.031365564,
+   "camera_receive_pair_difference_s": 0.0420805260000634,
+   "camera_to_camera_skew_s": 0.0420805260000634,
+   "status": "paired",
+   "pairing_confidence": "host_receipt_only"
+  },
+  "calibration_status": "nominal_only",
+  "model_input_validity": "real_state_unmapped",
+  "language_instruction": "Inspect the RJ45 cable and network port.",
+  "wrist_rgb": "d87f9987b23d805a91abab23011b6317bcb4db278f7f511ec5e713853fd3d521",
+  "environment_rgb": "fd262c0b55587d2f50818fa98267b468cdcdcac576e98ce6de745294855aac1d"
+ },
+ {
+  "observation_id": "ab339f13fe3c44b0b70fa9207584ac8a",
+  "joint_pulse": [
+   496,
+   764,
+   14,
+   217,
+   498,
+   489
+  ],
+  "joint_rad": [
+   0.016755160819145562,
+   -1.105840614063607,
+   2.035752039526186,
+   1.1854276279545486,
+   0.008377580409572781
+  ],
+  "gripper_state": {
+   "name": "r_joint",
+   "position": 0.8838347332099284,
+   "unit": "rad",
+   "stamp": {
+    "nanoseconds": 1388437390973,
+    "clock_domain": "host_monotonic_receive_not_sample"
+   },
+   "simulated": false,
+   "calibrated": false
+  },
+  "nominal_fk": [
+   [
+    -0.5180764804003943,
+    0.012414635915867129,
+    0.8552441974494868,
+    0.12823133252658028
+   ],
+   [
+    0.00030260866030309367,
+    0.999897258791664,
+    -0.014331095174986548,
+    -0.0017275940524104968
+   ],
+   [
+    -0.8553342439560915,
+    -0.00716579904771792,
+    -0.5180270093731303,
+    0.1770252424810178
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "feedback_timestamp": [
+   [
+    1388414736929,
+    1388417357230
+   ],
+   [
+    1388421399782,
+    1388424913858
+   ],
+   [
+    1388425051657,
+    1388427591185
+   ],
+   [
+    1388427685334,
+    1388430627252
+   ],
+   [
+    1388430743962,
+    1388433650037
+   ],
+   [
+    1388433734426,
+    1388437390973
+   ]
+  ],
+  "camera_timestamps": {
+   "wrist_rgb": 1798099474042220459,
+   "environment_rgb": 1798099474016006912
+  },
+  "synchronization_quality": {
+   "feedback_receive_age_s": 0.021445627000048262,
+   "image_receive_age_s": 0.020713780000050974,
+   "receive_pair_difference_s": 0.0007318469999972876,
+   "physical_synchronization_verified": false,
+   "pairing_basis": "host_receive_diagnostic",
+   "camera_time_semantics_verified": false,
+   "max_camera_skew_s": 0.05,
+   "wrist_source_stamp_ns": 1798099474042220459,
+   "wrist_receive_monotonic_s": 1388.504348636,
+   "environment_source_stamp_ns": 1798099474016006912,
+   "environment_receive_monotonic_s": 1388.506213536,
+   "environment_image_receive_age_s": 0.018848880000177815,
+   "camera_source_stamp_difference_s": 0.026213547,
+   "camera_receive_pair_difference_s": 0.0018648999998731597,
+   "camera_to_camera_skew_s": 0.0018648999998731597,
+   "status": "paired",
+   "pairing_confidence": "host_receipt_only"
+  },
+  "calibration_status": "nominal_only",
+  "model_input_validity": "real_state_unmapped",
+  "language_instruction": "Inspect the RJ45 cable and network port.",
+  "wrist_rgb": "8d08a12aacc0a3e566e38ab98d1c9d6cd980dd4d89795864f433a6a4593d7640",
+  "environment_rgb": "e7971fa663824be407dc14d8d4e71cf03cf83df33b64304db4a3209d28e1e1d4"
+ },
+ {
+  "observation_id": "efd2f4e65adb420e819df4d58a093a67",
+  "joint_pulse": [
+   498,
+   764,
+   14,
+   218,
+   498,
+   489
+  ],
+  "joint_rad": [
+   0.008377580409572781,
+   -1.105840614063607,
+   2.035752039526186,
+   1.181238837749762,
+   0.008377580409572781
+  ],
+  "gripper_state": {
+   "name": "r_joint",
+   "position": 0.8838347332099284,
+   "unit": "rad",
+   "stamp": {
+    "nanoseconds": 1388935675744,
+    "clock_domain": "host_monotonic_receive_not_sample"
+   },
+   "simulated": false,
+   "calibrated": false
+  },
+  "nominal_fk": [
+   [
+    -0.5144736114888958,
+    0.004067631521851468,
+    0.8574965641070378,
+    0.12853298353357717
+   ],
+   [
+    -0.004067631521851468,
+    0.9999659222926105,
+    -0.007183914482459367,
+    -0.0008662635634536734
+   ],
+   [
+    -0.8574965641070377,
+    -0.007183914482459367,
+    -0.5144395337815063,
+    0.17750769815904494
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "feedback_timestamp": [
+   [
+    1388914620698,
+    1388917728288
+   ],
+   [
+    1388917840038,
+    1388920437809
+   ],
+   [
+    1388920828998,
+    1388926354510
+   ],
+   [
+    1388926489365,
+    1388929228872
+   ],
+   [
+    1388929313548,
+    1388931713644
+   ],
+   [
+    1388931786640,
+    1388935675744
+   ]
+  ],
+  "camera_timestamps": {
+   "wrist_rgb": 1798099474575676270,
+   "environment_rgb": 1798099474556187904
+  },
+  "synchronization_quality": {
+   "feedback_receive_age_s": 0.10788260399999672,
+   "image_receive_age_s": 0.10686600500002896,
+   "receive_pair_difference_s": 0.001016598999967755,
+   "physical_synchronization_verified": false,
+   "pairing_basis": "host_receive_diagnostic",
+   "camera_time_semantics_verified": false,
+   "max_camera_skew_s": 0.05,
+   "wrist_source_stamp_ns": 1798099474575676270,
+   "wrist_receive_monotonic_s": 1388.970348672,
+   "environment_source_stamp_ns": 1798099474556187904,
+   "environment_receive_monotonic_s": 1388.926821543,
+   "environment_image_receive_age_s": 0.15039313400006904,
+   "camera_source_stamp_difference_s": 0.019488366,
+   "camera_receive_pair_difference_s": 0.04352712900004008,
+   "camera_to_camera_skew_s": 0.04352712900004008,
+   "status": "paired",
+   "pairing_confidence": "host_receipt_only"
+  },
+  "calibration_status": "nominal_only",
+  "model_input_validity": "real_state_unmapped",
+  "language_instruction": "Inspect the RJ45 cable and network port.",
+  "wrist_rgb": "0c52620b699891e465a6ad4f3b26bca00a59e2be2d4b8cf455ae84b3fa11af3a",
+  "environment_rgb": "4be50e0b972a927396c4fc632aec534a80ee7379604f9903e6792e8add984f3f"
+ },
+ {
+  "observation_id": "b950cbcbea2149ce9fbc1771e1fddab7",
+  "joint_pulse": [
+   498,
+   764,
+   14,
+   217,
+   498,
+   489
+  ],
+  "joint_rad": [
+   0.008377580409572781,
+   -1.105840614063607,
+   2.035752039526186,
+   1.1854276279545486,
+   0.008377580409572781
+  ],
+  "gripper_state": {
+   "name": "r_joint",
+   "position": 0.8838347332099284,
+   "unit": "rad",
+   "stamp": {
+    "nanoseconds": 1390530493067,
+    "clock_domain": "host_monotonic_receive_not_sample"
+   },
+   "simulated": false,
+   "calibrated": false
+  },
+  "nominal_fk": [
+   [
+    -0.5180608353035486,
+    0.004037578562816298,
+    0.8553342439560915,
+    0.12824218751060984
+   ],
+   [
+    -0.004037578562816299,
+    0.9999661740695815,
+    -0.0071657990477179195,
+    -0.0008638273393936833
+   ],
+   [
+    -0.8553342439560915,
+    -0.00716579904771792,
+    -0.5180270093731303,
+    0.1770252424810178
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "feedback_timestamp": [
+   [
+    1390514122017,
+    1390517632061
+   ],
+   [
+    1390517772228,
+    1390520656350
+   ],
+   [
+    1390520776772,
+    1390523235720
+   ],
+   [
+    1390523332461,
+    1390525788528
+   ],
+   [
+    1390525858195,
+    1390528166639
+   ],
+   [
+    1390528225170,
+    1390530493067
+   ]
+  ],
+  "camera_timestamps": {
+   "wrist_rgb": 1798099476176013672,
+   "environment_rgb": 1798099476172130048
+  },
+  "synchronization_quality": {
+   "feedback_receive_age_s": 0.04995306599994365,
+   "image_receive_age_s": 0.030107079000117665,
+   "receive_pair_difference_s": 0.019845986999825982,
+   "physical_synchronization_verified": false,
+   "pairing_basis": "host_receive_diagnostic",
+   "camera_time_semantics_verified": false,
+   "max_camera_skew_s": 0.05,
+   "wrist_source_stamp_ns": 1798099476176013672,
+   "wrist_receive_monotonic_s": 1390.554605937,
+   "environment_source_stamp_ns": 1798099476172130048,
+   "environment_receive_monotonic_s": 1390.549852884,
+   "environment_image_receive_age_s": 0.03486013199994886,
+   "camera_source_stamp_difference_s": 0.003883624,
+   "camera_receive_pair_difference_s": 0.004753052999831198,
+   "camera_to_camera_skew_s": 0.004753052999831198,
+   "status": "paired",
+   "pairing_confidence": "host_receipt_only"
+  },
+  "calibration_status": "nominal_only",
+  "model_input_validity": "real_state_unmapped",
+  "language_instruction": "Inspect the RJ45 cable and network port.",
+  "wrist_rgb": "189ce2291b961e0ec07670e59477786526b6d5cd17294c37e9377b88a52833ff",
+  "environment_rgb": "5500be345f5933779b96fa822a62f61ae8ec7696e1fbcad38d0a3fe1354e247f"
+ },
+ {
+  "observation_id": "e31940bd1615456ca7f7583b26b53e2d",
+  "joint_pulse": [
+   498,
+   764,
+   14,
+   217,
+   498,
+   489
+  ],
+  "joint_rad": [
+   0.008377580409572781,
+   -1.105840614063607,
+   2.035752039526186,
+   1.1854276279545486,
+   0.008377580409572781
+  ],
+  "gripper_state": {
+   "name": "r_joint",
+   "position": 0.8838347332099284,
+   "unit": "rad",
+   "stamp": {
+    "nanoseconds": 1391040774852,
+    "clock_domain": "host_monotonic_receive_not_sample"
+   },
+   "simulated": false,
+   "calibrated": false
+  },
+  "nominal_fk": [
+   [
+    -0.5180608353035486,
+    0.004037578562816298,
+    0.8553342439560915,
+    0.12824218751060984
+   ],
+   [
+    -0.004037578562816299,
+    0.9999661740695815,
+    -0.0071657990477179195,
+    -0.0008638273393936833
+   ],
+   [
+    -0.8553342439560915,
+    -0.00716579904771792,
+    -0.5180270093731303,
+    0.1770252424810178
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "feedback_timestamp": [
+   [
+    1391025386191,
+    1391028394095
+   ],
+   [
+    1391028472371,
+    1391030900853
+   ],
+   [
+    1391030955640,
+    1391033383641
+   ],
+   [
+    1391033436668,
+    1391035905696
+   ],
+   [
+    1391035956611,
+    1391038299360
+   ],
+   [
+    1391038356707,
+    1391040774852
+   ]
+  ],
+  "camera_timestamps": {
+   "wrist_rgb": 1798099476642833984,
+   "environment_rgb": 1798099476640162048
+  },
+  "synchronization_quality": {
+   "feedback_receive_age_s": 0.037663001000055374,
+   "image_receive_age_s": 0.03688017500007845,
+   "receive_pair_difference_s": 0.0007828259999769216,
+   "physical_synchronization_verified": false,
+   "pairing_basis": "host_receive_diagnostic",
+   "camera_time_semantics_verified": false,
+   "max_camera_skew_s": 0.05,
+   "wrist_source_stamp_ns": 1798099476642833984,
+   "wrist_receive_monotonic_s": 1391.06225267,
+   "environment_source_stamp_ns": 1798099476640162048,
+   "environment_receive_monotonic_s": 1391.013380686,
+   "environment_image_receive_age_s": 0.08575215900009425,
+   "camera_source_stamp_difference_s": 0.002671936,
+   "camera_receive_pair_difference_s": 0.0488719840000158,
+   "camera_to_camera_skew_s": 0.0488719840000158,
+   "status": "paired",
+   "pairing_confidence": "host_receipt_only"
+  },
+  "calibration_status": "nominal_only",
+  "model_input_validity": "real_state_unmapped",
+  "language_instruction": "Inspect the RJ45 cable and network port.",
+  "wrist_rgb": "e0b20e8bfb837f66973e5247c1bf5027c2e21619c8eecdbae17e08705b98378a",
+  "environment_rgb": "675ba6c545a1b6ebb44d187d93de9a2efec9dc97d8a6e9cc78bf8c7e5d6a3391"
+ }
+]

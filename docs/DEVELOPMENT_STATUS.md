@@ -2,6 +2,11 @@
 
 ## Current Snapshot
 
+### 2026-12-24 · Phase 1.8-D1 临时 RJ45 工位
+
+- [目标响应](model_adaptation/16_Phase18D1_RJ45_Target_Grounding.md)。补载 Orbbec 工作区后 READY。9 组有效双图，选 3 个时刻，10 种子 × 47 条件，共 1410 次冻结 GPU 推理。无下发、无物理任务验收。提示可改变动作，视觉定位证据不足。
+- A 组 270 条中完整 IK 27 条，量化后可编码 13 条。下一步 D2 优先目标移动对照、外参与 TCP 标定、量化约束及其他模型比较。
+
 ### 2026-12-24 · Phase 1.8-B / C
 
 - [路线](model_adaptation/PHASE18_ROADMAP.md) · [真实双图 GPU](model_adaptation/14_Phase18B_Real_Dual_GPU.md) · [策略响应](model_adaptation/15_Phase18C_Policy_Response.md)。回放一致，轻量实时 20/21 双图请求成功，含全部采集尝试 20/31。原图另 8 份有效响应。66 次对照显示双相机及语言敏感、State 数值无响应。28 条离线轨迹均未十步通过。无运动下发或物理验收。

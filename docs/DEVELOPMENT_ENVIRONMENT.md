@@ -446,3 +446,7 @@ bash deployment/cloud/scripts/pi05_env.sh check
 [增量清单](../deployment/cloud/requirements-phase18-overlay.lock) 来自实际导入路径。LeRobot 由本地 Git 以固定提交安装，保留 direct_url 身份校验。NumPy 1.26.4 配 ml_dtypes 0.5.1、tensorstore 0.1.74，避免新版 NumPy ABI 冲突。JAX 及 CUDA 插件 0.5.3。复用模式已测 GPU_IMPORT_PASS，全新合并安装未在空机器复现。check 不加载权重。正式 GPU 验收仍需实际推理。
 
 私有目录 RUN 内放已比对哈希的历史 request.json，命名 replay.json。首次使用新目录，运行 `bash deployment/cloud/scripts/pi05_env.sh serve "$RUN"`。只监听 127.0.0.1:19853/v1/inspect。等待 DIRECT 后使用 SSH 转发，禁止公网绑定。仅对可信单用户机器开放本地端口。停止服务用前台 Ctrl+C。对照实验结束后脚本自行退出。[实验说明](model_adaptation/14_Phase18B_Real_Dual_GPU.md)。
+
+## 2026-12-24 · D1 环境相机恢复
+
+统一入口在项目 overlay 前补载 ~/third_party/orbbec_ws/install/local_setup.bash。USB 可见但图像未发布时，检查组件容器日志及实际进程 AMENT_PREFIX_PATH。若日志出现 Could not find requested resource in ament index，核对 orbbec_camera 组件注册。仅处理已核实失败的相机单元，保留 RRC 和控制器。GPU 离线批次见 [D1](model_adaptation/16_Phase18D1_RJ45_Target_Grounding.md)。
