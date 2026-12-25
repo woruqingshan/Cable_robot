@@ -1,4 +1,4 @@
-"""Relative, one-axis strokes; only phase1_batch may send them."""
+"""Relative or explicitly fixed one-axis strokes; only phase1_batch may send them."""
 import numpy as np
 from deployment.local.phase1_adapter import NAMES, URDF
 from deployment.local.phase1_supervised import require
@@ -13,15 +13,24 @@ def specs(req):
             and list(req["strokes"]) == names, "joint schedule")
     for label, stroke in req["strokes"].items():
         require(label.isalnum() and label.startswith("J") and type(stroke) is list
-                and len(stroke) == 3 and all(type(x) is int for x in stroke), "invalid stroke")
-        j, delta, seconds = stroke
+                and (len(stroke) == 3 or (req.get("kind")=="tag_joint" and
+                     len(stroke)==4 and stroke[3]=="absolute"))
+                and all(type(x) is int for x in stroke[:3]), "invalid stroke")
+        j, delta, seconds = stroke[:3]
+        if len(stroke)==4:
+            require(j in (1,3) and 2<=seconds<=5 and 0<=delta<=1000,"absolute specification")
+            continue
         require(1 <= j <= 5 and 0 < abs(delta) <= 50 and 2 <= seconds <= 12
                 and abs(delta) <= seconds*req["rate"], "invalid joint, distance or duration")
     return req["strokes"]
 
 
 def relative(tr, p, stroke, region):
-    j, delta, seconds = stroke
+    j, delta, seconds = stroke[:3]
+    if len(stroke)==4:
+        require(stroke[3]=="absolute" and j in (1,3),"invalid fixed stroke")
+        delta = int(delta-p[j-1])
+        require(0<abs(delta)<=min(50,seconds*tr.rate),"fixed stroke exceeds range or rate")
     target = p[:5].copy()
     target[j-1] += delta
     review_path(tr,p,target,region)

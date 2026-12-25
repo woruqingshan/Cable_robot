@@ -2,6 +2,10 @@
 
 ## Current Snapshot
 
+### 2026-12-25 · Phase 1.6-I5 部分完成
+
+- [固定目标与方向对照](real_operation/PHASE16I5_REPEATABILITY.md) 12 段含准备，9 段完整，3 段判稳后保护。J3 正向 30/50 实走 22/43，同目标双向差 9 Pulse。J1 +50 在线 44，保持轴 J3 偏移触发停止，缺匹配重复。下一步保留停机前后同步证据、重新审核独立批次，不自动恢复或补偿。
+
 ### 2026-12-25 · Phase 1.6-I4 / 1.7-B / D1 构型对照
 
 - [真实运动](real_operation/PHASE16I_APRILTAG_PHYSICAL_VALIDATION.md) 4段。J1 +30/3s 实走27。J3 新构型 +30/6s 与 +30/3s 均实走24，反向 −30/3s 走−29。Tag 端点可用，整段覆盖有限。起点波动阻止后续50 Pulse和重复定位，未补偿、未自动重试。

@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.spatial.transform import Rotation
 
-def endpoint(frames):
+def endpoint(frames, audit=None):
     tags=[f['tag'][0] for f in frames if len(f['tag'])==1]
     good=[x for x in tags if x['id']==0 and x['front'] and not x['ambiguous'] and x['rms_px']<.5 and min(x['edges_px'])>20]
     if len(good)<15:raise ValueError('short endpoint '+str(len(good)))
@@ -12,6 +12,19 @@ def endpoint(frames):
     rot=Rotation.from_matrix(a[:,:3,:3])
     keep &= (rot.mean().inv()*rot).magnitude()<np.deg2rad(5)
     if keep.sum()<15:raise ValueError('unstable endpoint')
+    if audit is not None:
+        index = {id(tag):i for i,tag in enumerate(good)}
+        for f in frames:
+            tag = f['tag'][0] if len(f['tag'])==1 else None
+            if tag is None:
+                reason = 'missing_or_multiple'
+            elif id(tag) not in index:
+                reason = 'id_front_ambiguity_rms_or_size'
+            elif not keep[index[id(tag)]]:
+                reason = 'translation_MAD_or_rotation'
+            else:
+                reason = 'kept'
+            audit.append(reason)
     return np.median(p[keep],0),rot[keep].mean(),[len(frames),len(tags),int(keep.sum())]
 
 def analyze(root,label):

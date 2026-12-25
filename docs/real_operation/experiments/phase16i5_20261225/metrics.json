@@ -1,0 +1,1918 @@
+{
+  "rows": [
+    {
+      "label": "A21",
+      "j": 3,
+      "seconds": 5,
+      "start": 231,
+      "target": 281,
+      "online": 273,
+      "end": 274.0,
+      "valid": true,
+      "late_n": 13,
+      "error": 7.0,
+      "actual": 43.0,
+      "ratio": 0.86,
+      "xyz": [
+        -5.477093107806572,
+        17.662485015955188,
+        196.39033995061692
+      ],
+      "R": [
+        [
+          -0.10464919375134088,
+          -0.9841146141316718,
+          0.14341189804080176
+        ],
+        [
+          -0.8230078205816121,
+          0.00474302322527639,
+          -0.5680102384571863
+        ],
+        [
+          0.5583069706789442,
+          -0.17747092714908402,
+          -0.8104303773354903
+        ]
+      ],
+      "mm": 45.25434591838791,
+      "vector": [
+        5.8993291883153836,
+        13.653455161724636,
+        -42.74034278963819
+      ],
+      "degrees": 9.773526569165657,
+      "endpoint_masks": [
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ]
+      ],
+      "frames": [
+        [
+          36,
+          36,
+          34
+        ],
+        [
+          44,
+          44,
+          43
+        ]
+      ],
+      "noise95": 0.5109354688687504,
+      "gap_ms": 205.365912,
+      "paired95_ms": 45.6140639,
+      "detection": 0.992,
+      "seq_gaps": 0,
+      "settled_s": 5.474847007
+    },
+    {
+      "label": "Direction1",
+      "j": 3,
+      "seconds": 3,
+      "start": 284,
+      "target": 261,
+      "online": 262,
+      "end": 262.0,
+      "valid": true,
+      "late_n": 13,
+      "error": -1.0,
+      "actual": -22.0,
+      "ratio": 0.9565217391304348,
+      "xyz": [
+        -7.044107677187888,
+        13.205432622095543,
+        207.4946921851312
+      ],
+      "R": [
+        [
+          -0.10815152558062985,
+          -0.9848606646957877,
+          0.13547220618841
+        ],
+        [
+          -0.7913689436408212,
+          0.002811779675156608,
+          -0.6113323882601598
+        ],
+        [
+          0.6016963042560546,
+          -0.17332502713119963,
+          -0.7796922421151666
+        ]
+      ],
+      "mm": 22.26732278238657,
+      "vector": [
+        -2.9794220383929257,
+        -8.936533783022554,
+        20.176597140177705
+      ],
+      "degrees": 6.321465155648119,
+      "endpoint_masks": [
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation"
+        ]
+      ],
+      "frames": [
+        [
+          32,
+          32,
+          32
+        ],
+        [
+          39,
+          39,
+          36
+        ]
+      ],
+      "noise95": 0.7912878283577797,
+      "gap_ms": 232.812563,
+      "paired95_ms": 49.17980279999998,
+      "detection": 1.0,
+      "seq_gaps": 0,
+      "settled_s": 3.403039305
+    },
+    {
+      "label": "Direction2",
+      "j": 3,
+      "seconds": 3,
+      "start": 262,
+      "target": 231,
+      "online": 231,
+      "end": 231.0,
+      "valid": true,
+      "late_n": 13,
+      "error": 0.0,
+      "actual": -31.0,
+      "ratio": 1.0,
+      "xyz": [
+        -11.348176380760542,
+        4.0034956692473855,
+        239.20514523996775
+      ],
+      "R": [
+        [
+          -0.11538671523843594,
+          -0.9847305777195239,
+          0.13035181337694257
+        ],
+        [
+          -0.7162593854473389,
+          -0.008439339991517504,
+          -0.6977831112165932
+        ],
+        [
+          0.6882284495028413,
+          -0.17388061089345397,
+          -0.7043487307081874
+        ]
+      ],
+      "mm": 33.17756339410748,
+      "vector": [
+        -4.302493548448574,
+        -9.210535166538074,
+        31.581724208496667
+      ],
+      "degrees": 6.766778826987708,
+      "endpoint_masks": [
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ]
+      ],
+      "frames": [
+        [
+          41,
+          41,
+          40
+        ],
+        [
+          40,
+          40,
+          40
+        ]
+      ],
+      "noise95": 0.8367856496375164,
+      "gap_ms": 216.33964,
+      "paired95_ms": 49.2683503,
+      "detection": 0.9444444444444444,
+      "seq_gaps": 0,
+      "settled_s": 3.401712816
+    },
+    {
+      "label": "Direction3",
+      "j": 3,
+      "seconds": 3,
+      "start": 231,
+      "target": 261,
+      "online": 253,
+      "end": 253.0,
+      "valid": true,
+      "late_n": 13,
+      "error": 8.0,
+      "actual": 22.0,
+      "ratio": 0.7333333333333333,
+      "xyz": [
+        -8.219865151821663,
+        10.071205655684794,
+        216.32718969676063
+      ],
+      "R": [
+        [
+          -0.10942577583710505,
+          -0.9854565658824971,
+          0.13000521659349912
+        ],
+        [
+          -0.7673650636910564,
+          0.0006178363615856886,
+          -0.641210166251792
+        ],
+        [
+          0.6318044464934289,
+          -0.16992638122818157,
+          -0.7562725476663992
+        ]
+      ],
+      "mm": 23.863735202642292,
+      "vector": [
+        3.1231695481994315,
+        6.0682674456511005,
+        -22.867002427145536
+      ],
+      "degrees": 4.418091792532115,
+      "endpoint_masks": [
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ]
+      ],
+      "frames": [
+        [
+          26,
+          26,
+          26
+        ],
+        [
+          41,
+          41,
+          41
+        ]
+      ],
+      "noise95": 0.918468924928301,
+      "gap_ms": 225.079783,
+      "paired95_ms": 47.6012175,
+      "detection": 0.975,
+      "seq_gaps": 0,
+      "settled_s": 3.456563965
+    },
+    {
+      "label": "High1",
+      "j": 3,
+      "seconds": 4,
+      "start": 253,
+      "target": 291,
+      "online": 284,
+      "end": 284.0,
+      "valid": true,
+      "late_n": 13,
+      "error": 7.0,
+      "actual": 31.0,
+      "ratio": 0.8157894736842105,
+      "xyz": [
+        -4.056227494753173,
+        22.125425397060113,
+        187.19109938888565
+      ],
+      "R": [
+        [
+          -0.10097710374168242,
+          -0.9833470025387662,
+          0.15110359730319226
+        ],
+        [
+          -0.8518674004969454,
+          0.00700111903325687,
+          -0.5237107181477758
+        ],
+        [
+          0.513931470616967,
+          -0.1816030201574466,
+          -0.838388207562091
+        ]
+      ],
+      "mm": 31.656136316736493,
+      "vector": [
+        4.148288744726893,
+        12.030009536448182,
+        -28.985885143413185
+      ],
+      "degrees": 8.300041624848419,
+      "endpoint_masks": [
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ]
+      ],
+      "frames": [
+        [
+          32,
+          32,
+          32
+        ],
+        [
+          38,
+          38,
+          38
+        ]
+      ],
+      "noise95": 0.4451336173383559,
+      "gap_ms": 308.872213,
+      "paired95_ms": 48.223813799999995,
+      "detection": 1.0,
+      "seq_gaps": 0,
+      "settled_s": 4.416961512
+    },
+    {
+      "label": "J1B1",
+      "j": 1,
+      "seconds": 3,
+      "start": 526,
+      "target": 498,
+      "online": 502,
+      "end": 502.0,
+      "valid": true,
+      "late_n": 13,
+      "error": -4.0,
+      "actual": -24.0,
+      "ratio": 0.8571428571428571,
+      "xyz": [
+        -4.798116265387017,
+        11.230603629711943,
+        215.45944445175303
+      ],
+      "R": [
+        [
+          -0.022275165982383056,
+          -0.9912767230123338,
+          0.12990102152941252
+        ],
+        [
+          -0.7715184714537457,
+          -0.0655900164426459,
+          -0.6328168755246086
+        ],
+        [
+          0.635816848774969,
+          -0.11431713850941622,
+          -0.7633272736231073
+        ]
+      ],
+      "mm": 3.7108463810370274,
+      "vector": [
+        3.5388488076214744,
+        1.1150847091900964,
+        0.0592964736060253
+      ],
+      "degrees": 5.030890360710921,
+      "endpoint_masks": [
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation"
+        ]
+      ],
+      "frames": [
+        [
+          29,
+          29,
+          26
+        ],
+        [
+          47,
+          47,
+          43
+        ]
+      ],
+      "noise95": 0.6554773361097294,
+      "gap_ms": 228.567267,
+      "paired95_ms": 48.920765399999986,
+      "detection": 1.0,
+      "seq_gaps": 0,
+      "settled_s": 3.425497087
+    },
+    {
+      "label": "J1B2",
+      "j": 1,
+      "seconds": 5,
+      "start": 502,
+      "target": 552,
+      "online": 546,
+      "end": 546.0,
+      "valid": false,
+      "late_n": 11,
+      "error": 6.0,
+      "actual": 44.0,
+      "ratio": 0.88,
+      "xyz": [
+        -11.6090753077422,
+        9.568935067567283,
+        217.17661748389116
+      ],
+      "R": [
+        [
+          -0.19081914465575212,
+          -0.9713547709721027,
+          0.1416261379215773
+        ],
+        [
+          -0.770233507910405,
+          0.05871712408900308,
+          -0.6350532596804375
+        ],
+        [
+          0.6085461340973909,
+          -0.2302655168462075,
+          -0.7593743440666597
+        ]
+      ],
+      "mm": 7.19446466642384,
+      "vector": [
+        -6.82253006655913,
+        -1.6518653780971118,
+        1.576307742784337
+      ],
+      "degrees": 9.810289286842938,
+      "endpoint_masks": [
+        [
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ]
+      ],
+      "frames": [
+        [
+          32,
+          32,
+          31
+        ],
+        [
+          37,
+          37,
+          34
+        ]
+      ],
+      "noise95": 0.7059188065715393,
+      "gap_ms": 243.292877,
+      "paired95_ms": 47.773760499999995,
+      "detection": 0.9924242424242424,
+      "seq_gaps": 0,
+      "settled_s": 5.457573168
+    },
+    {
+      "label": "Pair1",
+      "j": 3,
+      "seconds": 5,
+      "start": 275,
+      "target": 231,
+      "online": 231,
+      "end": 231.0,
+      "valid": true,
+      "late_n": 13,
+      "error": 0.0,
+      "actual": -44.0,
+      "ratio": 1.0,
+      "xyz": [
+        -11.351232705706597,
+        4.044551198479402,
+        238.6234168421288
+      ],
+      "R": [
+        [
+          -0.117168455311028,
+          -0.9847331642385737,
+          0.12873285644587196
+        ],
+        [
+          -0.7133120062519984,
+          -0.006743090737907742,
+          -0.7008141782698529
+        ],
+        [
+          0.6909830206428929,
+          -0.17394000682990152,
+          -0.7016319114801132
+        ]
+      ],
+      "mm": 44.96711763609081,
+      "vector": [
+        -5.929677409161538,
+        -13.731567147733353,
+        42.40665817992027
+      ],
+      "degrees": 9.963978194743294,
+      "endpoint_masks": [
+        [
+          "kept",
+          "missing_or_multiple",
+          "missing_or_multiple",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "missing_or_multiple",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ]
+      ],
+      "frames": [
+        [
+          36,
+          33,
+          33
+        ],
+        [
+          37,
+          37,
+          36
+        ]
+      ],
+      "noise95": 0.5939114103906405,
+      "gap_ms": 172.390318,
+      "paired95_ms": 48.54278675,
+      "detection": 0.9769230769230769,
+      "seq_gaps": 0,
+      "settled_s": 5.426804195
+    },
+    {
+      "label": "Pair2",
+      "j": 3,
+      "seconds": 3,
+      "start": 231,
+      "target": 261,
+      "online": 253,
+      "end": 253.0,
+      "valid": false,
+      "late_n": 0,
+      "error": 8.0,
+      "actual": 22.0,
+      "ratio": 0.7333333333333333,
+      "xyz": [
+        -8.251450877864023,
+        10.066990635640899,
+        215.64855917051284
+      ],
+      "R": [
+        [
+          -0.10953054352802234,
+          -0.9855607471017408,
+          0.12912425723586524
+        ],
+        [
+          -0.7642434141042783,
+          0.00043851071246185647,
+          -0.6449277569670816
+        ],
+        [
+          0.6355588596130903,
+          -0.16932165095052956,
+          -0.7532563404888766
+        ]
+      ],
+      "mm": 24.20281843766086,
+      "vector": [
+        3.111039333569927,
+        6.025007091491548,
+        -23.23353490407419
+      ],
+      "degrees": 4.250122821657968,
+      "endpoint_masks": [
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ]
+      ],
+      "frames": [
+        [
+          31,
+          31,
+          30
+        ],
+        [
+          32,
+          32,
+          30
+        ]
+      ],
+      "noise95": 1.1057645599276424,
+      "gap_ms": 522.821566,
+      "paired95_ms": 47.788962399999996,
+      "detection": 1.0,
+      "seq_gaps": 0,
+      "settled_s": 3.457461791
+    },
+    {
+      "label": "Prep31",
+      "j": 3,
+      "seconds": 3,
+      "start": 252,
+      "target": 231,
+      "online": 231,
+      "end": 231.0,
+      "valid": true,
+      "late_n": 13,
+      "error": 0.0,
+      "actual": -21.0,
+      "ratio": 1.0,
+      "xyz": [
+        -11.375264821675582,
+        4.004541415473603,
+        239.07235902740499
+      ],
+      "R": [
+        [
+          -0.11583059207289267,
+          -0.9848864049362166,
+          0.12877128294716267
+        ],
+        [
+          -0.7152813671592188,
+          -0.007243256543663611,
+          -0.6987990419494591
+        ],
+        [
+          0.6891703996363181,
+          -0.17305000608626908,
+          -0.7036319035253163
+        ]
+      ],
+      "mm": 22.865714736188703,
+      "vector": [
+        -2.922706315246076,
+        -5.63382262528122,
+        21.967219687945203
+      ],
+      "degrees": 4.040912992512538,
+      "endpoint_masks": [
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ]
+      ],
+      "frames": [
+        [
+          28,
+          28,
+          28
+        ],
+        [
+          43,
+          43,
+          41
+        ]
+      ],
+      "noise95": 0.9901310144136897,
+      "gap_ms": 288.836169,
+      "paired95_ms": 49.3957428,
+      "detection": 1.0,
+      "seq_gaps": 0,
+      "settled_s": 3.320577148
+    },
+    {
+      "label": "Rep31",
+      "j": 3,
+      "seconds": 3,
+      "start": 253,
+      "target": 231,
+      "online": 231,
+      "end": 231.0,
+      "valid": true,
+      "late_n": 13,
+      "error": 0.0,
+      "actual": -22.0,
+      "ratio": 1.0,
+      "xyz": [
+        -11.309290293689193,
+        4.026755050404877,
+        238.35433746466478
+      ],
+      "R": [
+        [
+          -0.11529653519576204,
+          -0.9849477409346836,
+          0.12878142955999555
+        ],
+        [
+          -0.7122189598155402,
+          -0.008402698312060669,
+          -0.7019070792778391
+        ],
+        [
+          0.692423903581558,
+          -0.17264803007489016,
+          -0.7005296535194906
+        ]
+      ],
+      "mm": 23.093360726171152,
+      "vector": [
+        -3.097815402621613,
+        -6.053479879389232,
+        22.069486417000604
+      ],
+      "degrees": 4.750491097530698,
+      "endpoint_masks": [
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept"
+        ]
+      ],
+      "frames": [
+        [
+          39,
+          39,
+          38
+        ],
+        [
+          34,
+          34,
+          33
+        ]
+      ],
+      "noise95": 1.117746468457235,
+      "gap_ms": 308.001139,
+      "paired95_ms": 49.432497999999974,
+      "detection": 1.0,
+      "seq_gaps": 0,
+      "settled_s": 3.399979805
+    },
+    {
+      "label": "Rep32",
+      "j": 3,
+      "seconds": 3,
+      "start": 231,
+      "target": 261,
+      "online": 253,
+      "end": 253.0,
+      "valid": false,
+      "late_n": 0,
+      "error": 8.0,
+      "actual": 22.0,
+      "ratio": 0.7333333333333333,
+      "xyz": [
+        -8.212073810243595,
+        10.064389953858353,
+        216.4741581423433
+      ],
+      "R": [
+        [
+          -0.10921246895003849,
+          -0.985342690380762,
+          0.13104357725214177
+        ],
+        [
+          -0.768568883400766,
+          0.00010143092869614734,
+          -0.6397670366468297
+        ],
+        [
+          0.6303764812347745,
+          -0.17058655347057064,
+          -0.7573148088352
+        ]
+      ],
+      "mm": 23.13219195880875,
+      "vector": [
+        3.1211650905984722,
+        6.036782328724508,
+        -22.111397341914085
+      ],
+      "degrees": 4.712111784904561,
+      "endpoint_masks": [
+        [
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ],
+        [
+          "kept",
+          "translation_MAD_or_rotation",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "translation_MAD_or_rotation",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept",
+          "kept"
+        ]
+      ],
+      "frames": [
+        [
+          33,
+          33,
+          33
+        ],
+        [
+          34,
+          34,
+          31
+        ]
+      ],
+      "noise95": 1.1843557324547715,
+      "gap_ms": 477.069632,
+      "paired95_ms": 46.94023764999999,
+      "detection": 0.987012987012987,
+      "seq_gaps": 0,
+      "settled_s": 3.393906671
+    }
+  ],
+  "groups": {
+    "261/1/all": {
+      "n": 3,
+      "mean": 253.0,
+      "median": 253.0,
+      "bias": 8.0,
+      "mae": 8.0,
+      "sd": 0.0,
+      "bounds": [
+        253.0,
+        253.0
+      ],
+      "span": 0.0,
+      "rms": 8.0,
+      "order": [
+        253.0,
+        253.0,
+        253.0
+      ],
+      "center": [
+        -8.227796613309762,
+        10.06752874839468,
+        216.14996900320557
+      ],
+      "distances": [
+        0.17743619121445528,
+        0.5019677620304813,
+        0.3245853608871799
+      ],
+      "sd_mm": [
+        0.020852324201364833,
+        0.003439567101915422,
+        0.44040753426794865
+      ],
+      "rms_mm": 0.36000504282247836,
+      "max_mm": 0.8265415774706248,
+      "angles_deg": [
+        0.058373616922915116,
+        0.224295500578798,
+        0.1694687715318462
+      ]
+    },
+    "261/1/complete": {
+      "n": 1,
+      "mean": 253.0,
+      "median": 253.0,
+      "bias": 8.0,
+      "mae": 8.0,
+      "sd": null,
+      "bounds": [
+        253.0,
+        253.0
+      ],
+      "span": 0.0,
+      "rms": 8.0,
+      "order": [
+        253.0
+      ],
+      "center": [
+        -8.219865151821663,
+        10.071205655684794,
+        216.32718969676063
+      ],
+      "distances": [
+        0.0
+      ],
+      "sd_mm": null,
+      "rms_mm": 0.0,
+      "max_mm": null,
+      "angles_deg": [
+        4.2500887144890884e-14
+      ]
+    },
+    "261/-1/all": {
+      "n": 1,
+      "mean": 262.0,
+      "median": 262.0,
+      "bias": -1.0,
+      "mae": 1.0,
+      "sd": null,
+      "bounds": [
+        262.0,
+        262.0
+      ],
+      "span": 0.0,
+      "rms": 1.0,
+      "order": [
+        262.0
+      ],
+      "center": [
+        -7.044107677187888,
+        13.205432622095543,
+        207.4946921851312
+      ],
+      "distances": [
+        0.0
+      ],
+      "sd_mm": null,
+      "rms_mm": 0.0,
+      "max_mm": null,
+      "angles_deg": [
+        1.4400573796779057e-14
+      ]
+    },
+    "261/-1/complete": {
+      "n": 1,
+      "mean": 262.0,
+      "median": 262.0,
+      "bias": -1.0,
+      "mae": 1.0,
+      "sd": null,
+      "bounds": [
+        262.0,
+        262.0
+      ],
+      "span": 0.0,
+      "rms": 1.0,
+      "order": [
+        262.0
+      ],
+      "center": [
+        -7.044107677187888,
+        13.205432622095543,
+        207.4946921851312
+      ],
+      "distances": [
+        0.0
+      ],
+      "sd_mm": null,
+      "rms_mm": 0.0,
+      "max_mm": null,
+      "angles_deg": [
+        1.4400573796779057e-14
+      ]
+    },
+    "231/-1/all": {
+      "n": 4,
+      "mean": 231.0,
+      "median": 231.0,
+      "bias": 0.0,
+      "mae": 0.0,
+      "sd": 0.0,
+      "bounds": [
+        231.0,
+        231.0
+      ],
+      "span": 0.0,
+      "rms": 0.0,
+      "order": [
+        231.0,
+        231.0,
+        231.0,
+        231.0
+      ],
+      "center": [
+        -11.345991050457979,
+        4.0198358334013164,
+        238.81381464354158
+      ],
+      "distances": [
+        0.3916776893472138,
+        0.19206677745906772,
+        0.26064548975257185,
+        0.4609925151452276
+      ],
+      "sd_mm": [
+        0.027301708414058663,
+        0.019660832630811916,
+        0.39469626922397566
+      ],
+      "rms_mm": 0.34305656592031747,
+      "max_mm": 0.8520134958411961,
+      "angles_deg": [
+        0.1710353155713586,
+        0.1017603603850977,
+        0.0890648312084245,
+        0.1768731577712254
+      ]
+    },
+    "231/-1/complete": {
+      "n": 4,
+      "mean": 231.0,
+      "median": 231.0,
+      "bias": 0.0,
+      "mae": 0.0,
+      "sd": 0.0,
+      "bounds": [
+        231.0,
+        231.0
+      ],
+      "span": 0.0,
+      "rms": 0.0,
+      "order": [
+        231.0,
+        231.0,
+        231.0,
+        231.0
+      ],
+      "center": [
+        -11.345991050457979,
+        4.0198358334013164,
+        238.81381464354158
+      ],
+      "distances": [
+        0.3916776893472138,
+        0.19206677745906772,
+        0.26064548975257185,
+        0.4609925151452276
+      ],
+      "sd_mm": [
+        0.027301708414058663,
+        0.019660832630811916,
+        0.39469626922397566
+      ],
+      "rms_mm": 0.34305656592031747,
+      "max_mm": 0.8520134958411961,
+      "angles_deg": [
+        0.1710353155713586,
+        0.1017603603850977,
+        0.0890648312084245,
+        0.1768731577712254
+      ]
+    }
+  },
+  "J3_positive": {
+    "b": 7.5,
+    "k": 0.8264705882352941,
+    "fixed": {
+      "mae": 0.5,
+      "rmse": 0.5,
+      "errors": [
+        0.5,
+        -0.5
+      ]
+    },
+    "proportional": {
+      "mae": 2.2352941176470598,
+      "rmse": 2.3040884378451634,
+      "errors": [
+        2.7941176470588225,
+        -1.676470588235297
+      ]
+    }
+  },
+  "direction": {
+    "pulse": -9.0,
+    "mm": 9.445570210901684,
+    "degrees": 2.2088430655571183
+  }
+}

@@ -147,7 +147,7 @@ def ready_optics(read=visual_checkpoint, *, timeout=2.0):
         try:
             sample = read()
         except ValueError as exc:
-            if str(exc) != "missing or stale dynamic optical reference":
+            if str(exc) not in ("missing or stale dynamic optical reference", "no fresh tag"):
                 raise
             count = 0
             gaps += 1
