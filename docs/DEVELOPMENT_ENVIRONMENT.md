@@ -450,3 +450,16 @@ bash deployment/cloud/scripts/pi05_env.sh check
 ## 2026-12-24 · D1 环境相机恢复
 
 统一入口在项目 overlay 前补载 ~/third_party/orbbec_ws/install/local_setup.bash。USB 可见但图像未发布时，检查组件容器日志及实际进程 AMENT_PREFIX_PATH。若日志出现 Could not find requested resource in ament index，核对 orbbec_camera 组件注册。仅处理已核实失败的相机单元，保留 RRC 和控制器。GPU 离线批次见 [D1](model_adaptation/16_Phase18D1_RJ45_Target_Grounding.md)。
+
+## 2026-12-25 · 1208 示教预演与 Tag 记录
+
+`~/jet status` 确认观测，`~/jet teach` 只读预演。见 [手册](MANUAL_TEACH.md)。不与旧 driver.sock 研究驱动共享串口。
+
+车端仓库根目录 bash 中按 deployment/local/jet 加载环境，仅在无同类记录进程时启动。TAG_RUN 指向新的私有目录，记录器独占创建 tag.jsonl；默认运行 2400 秒。record 文件存在期间额外存原始 PNG。超时保留日志，新会话另建目录。RGB、深度、相机身份和原始反馈不得上传 GitHub。
+
+    source <(sed -n '/^base=/,/^export ROS/p' deployment/local/jet)
+    umask 077
+    export TAG_RUN=$(mktemp -d "$HOME/zsy_projects/data/experiments/tag_XXXXXX")
+    nice -n 6 python3 -m deployment.local.phase16i_camera
+
+8767 的 phase16_live 进程须带同一 TAG_RUN 环境变量才能读取附加的 live.json 和 tag.jpg。独立 systemd-run 需显式传入，原有默认启动不自动启用 Tag。仅重载只读网页服务时使用新输出目录，保留原驱动与 ServoManager。页面服务于本机，SSH 本地转发 18765→8765、18767→8767。浏览器计数非正式检测率。旧光流失锁不等于相机离线。若采集负载大，应检查 ROS 序号及时间戳，避免重复开启检测器。Tag 不可见、状态过期或配对失败时不准以缓存代替实测。

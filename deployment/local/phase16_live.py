@@ -1,5 +1,6 @@
 """ROS subscriptions only. Read-only HTTP, no motion or device launch."""
 import argparse
+import os
 import json
 import threading
 import time
@@ -21,6 +22,7 @@ def stamp(m):
 
 
 def serve(state, port):
+    folder = os.getenv("TAG_RUN")
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             key = urlsplit(self.path).path
@@ -29,8 +31,15 @@ def serve(state, port):
                 mime = "text/html; charset=utf-8"
             elif key == "/status.json":
                 data = dict(state["data"], now=time.monotonic_ns())
+                if folder:
+                    try:
+                        data["marker"] = json.loads((Path(folder)/"live.json").read_text())
+                    except (OSError,ValueError):
+                        data["marker"] = None
                 content = json.dumps(data,allow_nan=False).encode()
                 mime = "application/json"
+            elif key == "/tag.jpg" and folder and (Path(folder)/"tag.jpg").exists():
+                content,mime = (Path(folder)/"tag.jpg").read_bytes(),"image/jpeg"
             elif key == "/environment.jpg" and state.get("jpg"):
                 content,mime = state["jpg"],"image/jpeg"
             else:

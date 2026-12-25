@@ -1,0 +1,16 @@
+{
+  "status": "NOT_VALIDATED",
+  "n_train": 0,
+  "n_test": 0,
+  "diagnostic_diversity": [
+    0.323036093434399,
+    0.1332455995950926,
+    7.85200030512108e-06
+  ],
+  "train_singular_rad": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "reason": "insufficient independent rotation axes or calibration poses"
+}

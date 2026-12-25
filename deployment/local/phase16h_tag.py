@@ -54,7 +54,14 @@ class Tags:
                 z=depth_mm[max(0,y-2):y+3,max(0,x-2):x+3]
                 if (z>0).sum()>=13:
                     dz=float(np.median(z[z>0])-1000*t[2,0])
-            out.append(dict(id=i,role=self.roles[i],stamp_ns=stamp_ns,T_camera_tag=pose.tolist(),
+            edges=np.linalg.norm(c[0]-np.roll(c[0],1,axis=0),axis=1)
+            zcorners=(obj@pose[:3,:3].T+t.flatten())[:,2]
+            if not np.isfinite(pose).all() or min(zcorners)<=0:
+                continue
+            rms=float(np.sqrt(np.mean(np.sum((cv.projectPoints(obj,r,t,self.k,self.d)[0].reshape(4,2)-c[0])**2,axis=1))))
+            ambiguous=bool(n>1 and ts[1][2,0]>0 and errors.ravel()[1]-errors.ravel()[0]<.15)
+            out.append(dict(corners=c[0].tolist(),edges_px=edges.tolist(),rms_px=rms,
+                            ambiguous=ambiguous,front=bool(pose[:3,2]@t.ravel()<0),id=i,role=self.roles[i],stamp_ns=stamp_ns,T_camera_tag=pose.tolist(),
                             reprojection_px=errors.ravel().tolist(),depth_residual_mm=dz,
                             edge_px=float(np.linalg.norm(c[0,0]-c[0,1]))))
             cv.aruco.drawDetectedMarkers(overlay,[c],np.array([[i]],np.int32))

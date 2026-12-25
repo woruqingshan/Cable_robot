@@ -24,3 +24,5 @@
 - 需要恢复时先取得现场确认，再运行 `~/jet start`。仅在统一入口失败时针对具体失败模块诊断，不自行重建启动流程，不重复切换驱动或重启整车。
 - READY 仅表示观测就绪。运动仍须独立准入与现场授权。
 - Mac 可使用 `deployment/local/JetRover.command`，预配置 SSH 别名 jetrover 或设置 JETROVER_SSH_HOST，并先核验主机密钥。仅本地转发 18765/18767 到车端 8765/8767。连接参数和凭据留在本机。
+
+- `~/jet teach` 当前仅用于 1208 只读状态及示教预演。SET、JOG 不发布，STOP 不代替硬件急停。正式实验使用独立审核流程，见 docs/MANUAL_TEACH.md。

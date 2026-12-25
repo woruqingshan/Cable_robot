@@ -2,6 +2,13 @@
 
 ## Current Snapshot
 
+### 2026-12-25 · Phase 1.6-I4 / 1.7-B / D1 构型对照
+
+- [真实运动](real_operation/PHASE16I_APRILTAG_PHYSICAL_VALIDATION.md) 4段。J1 +30/3s 实走27。J3 新构型 +30/6s 与 +30/3s 均实走24，反向 −30/3s 走−29。Tag 端点可用，整段覆盖有限。起点波动阻止后续50 Pulse和重复定位，未补偿、未自动重试。
+- [相机标定](real_operation/PHASE17B_CAMERA_CALIBRATION.md) 仅软件与数据采集诊断。没有独立验证外参和 TCP 精度。下一步先解决保持轴波动和采集缺组，再采独立多轴姿态、匹配行程对照。
+- [D1 对照](model_adaptation/17_Phase18D1_Configuration_Analysis.md) 固定历史动作严格量化 FK 十步从13增至177/270，邻域研究候选188/270。无新推理，无 VLA 执行。
+- [示教](MANUAL_TEACH.md) 仅真实读取及预演。
+
 ### 2026-12-24 · Phase 1.8-D1 临时 RJ45 工位
 
 - [目标响应](model_adaptation/16_Phase18D1_RJ45_Target_Grounding.md)。补载 Orbbec 工作区后 READY。9 组有效双图，选 3 个时刻，10 种子 × 47 条件，共 1410 次冻结 GPU 推理。无下发、无物理任务验收。提示可改变动作，视觉定位证据不足。

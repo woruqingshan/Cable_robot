@@ -26,7 +26,10 @@ from workspace_analysis.retargeting.source_action import interpret_chunk
 
 
 def preview(tr,start,req,actions):
-    if req.get("kind")=="jointspace":
+    if req.get("kind")=="transfer":
+        from deployment.local.phase16i_transfer import preview as staging
+        return staging(tr,start,req)
+    if req.get("kind") in ("jointspace","tag_joint"):
         from deployment.local.phase16g3_joint import preview as joint_preview
         return joint_preview(tr,start,req)
     if "suite" in req:
@@ -104,13 +107,17 @@ def main():
                   git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                   source={p.name:sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("phase1*.py")},
                   actions=digest(actions),urdf=URDF,config=CONFIG,limits=sha256((args.data/"limits.json").read_bytes()).hexdigest())
-    single = req.get("kind")=="jointspace"
+    tagged = req.get("kind")=="tag_joint"
+    transfer = req.get("kind")=="transfer"
+    single = tagged or transfer or req.get("kind")=="jointspace"
     taskspace = single or req.get("kind")=="taskspace"
     enhanced = taskspace and identity["owner"][3].startswith("idc-vendor-feedback-full-")
     suite = "suite" in req
     chain = suite and req.get("continuous") is True
     if single:
         from deployment.local.phase16g3_joint import specs as single_specs, relative
+        if transfer:
+            from deployment.local.phase16i_transfer import specs as single_specs, waypoint as relative
         require(chain and enhanced and "reference" not in req, "joint mode requires enhanced chain")
     if suite:
         from deployment.local.phase15_suite import (controller, guard_controller, catalog, recovery,
@@ -137,6 +144,13 @@ def main():
                   (req["suite"] and req["suite"][0] in visual_cases())):
         # cv2 and HTTP cold imports can take longer than a status TTL.
         from deployment.local.phase16_vision import visual_checkpoint, ready_optics
+        if transfer:
+            from deployment.local.phase16i_transfer import recording as visual_checkpoint
+            ready_optics = visual_checkpoint
+        if tagged:
+            from deployment.local.phase16i_gate import checkpoint as visual_checkpoint
+            from functools import partial
+            ready_optics = partial(ready_optics,read=visual_checkpoint)
         if single or req["suite"] == ["G_pilot"]:
             log("optical_preflight", **ready_optics())
     verify = verify_window
@@ -406,9 +420,12 @@ def main():
                         return assess14(p,origin,row,goal,tr,actual,spec["mode"]=="position_only")
                     return classify(target,p,actual,pose_error(goal,tr.fk(p)))
                 if single:
-                    require(len(changed)==1 and changed[0][0]==row["joint_id"], "single joint only")
+                    if transfer:
+                        require(row["pulse"]==path[0]["pulse"] and changed, "changed transfer")
+                    else:
+                        require(len(changed)==1 and changed[0][0]==row["joint_id"], "single joint only")
                     optical = visual_checkpoint()
-                    require(optical["layout"]=="pilot","invalid visual layout")
+                    require(optical["layout"]==("tag24" if tagged else "staging" if transfer else "pilot"),"invalid visual layout")
                     log("optical_dispatch",stage=stage,**optical)
                 if chain and stage == "G_pilot":
                     require(index == i == 0 and len(path) == len(plan["paths"]) == 1
