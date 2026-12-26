@@ -1,0 +1,5 @@
+{
+ "radius": 18,
+ "pose": "SO3",
+ "matched": "inclusive"
+}
