@@ -2,6 +2,22 @@
 
 ## Current Snapshot
 
+### 2026-12-26 · 开发优先级与阶段映射
+
+离车先做 [1.8-E State 契约及实验](model_adaptation/PHASE18_ROADMAP.md)，再做 [2.x 未来可操作性研究](research/PHASE2_ROADMAP.md) 和 [1.9 软件闭环](model_adaptation/PHASE19_ROADMAP.md)。历史编号保留。Notion P1 对应 1.6，P2 对应 1.7/1.8，P3 对应 1.9，P4 对应 2.x。历史 P2 工作空间代码继续复用。工程验证与论文贡献分别评价。
+
+下表各行依次列出依赖输入、实现与输出、离线验收、现场验收、当前状态。PLANNED 为设计，IMPLEMENTED 为已有代码，SOFTWARE_PASS 为定向测试通过，LIVE_PASS 为指定现场验收通过，PASS_WITH_LIMITATIONS 为有限证据，BLOCKED 为缺少条件，NOT_RUN 为尚未运行。下列为规划时快照，后续以上方增量为准。
+
+|阶段|输入 → 实现与输出|软件验收|现场验收|状态|
+|---|---|---|---|---|
+|1.6/I6 执行基础|全姿态目标、反馈和 Tag → 位移、跟踪及异常对账|逐段重算和回归|13 段中 11 完整、2 中断，原始证据待取|PASS_WITH_LIMITATIONS|
+|1.6-I7 精度|I6 归档后匹配起点 → 前进 5/10/20/30 mm、后退、上下、可行左右及固定 A/B|预演与全姿态筛选|每条件至少三次有效样本，分开报告姿态、跟踪、重复性和 Tag 噪声|NOT_RUN|
+|1.7-A 场景|URDF、网口几何 → 工位筛选|可达与间隙检查|固定工位实测复核|PASS_WITH_LIMITATIONS|
+|1.7-B 任务位姿|多轴姿态和双图 → 环境、Tag、工具与 TCP 变换|非退化和留出误差|独立姿态和插头夹持验证|BLOCKED|
+
+恢复连接后先只读 `~/jet status`，记录 Git 状态、HEAD、两类 diff、未跟踪及必要忽略项。仓库外私有备份 staged/unstaged 二进制补丁和额外文件，核验 SHA-256 后才 fetch。保留原树和 I6_SDiS，核查 phase1_batch、phase16i6*、测试、grid/metrics/versions.json、traces.json.gz、计划源码哈希、独立 probe、Tag、事件、固定 B 与两次中断。新目录复算，脱敏提交，禁止重跑恢复或上传原图、网页和私有日志。然后 I7、工位标定、E5、1.9-C。新增运动另需现场授权。
+
+
 ### 2026-12-25 · Phase 1.6-I6 笛卡尔精度实验，结果摘要已归档
 
 - [真机结果与数据范围](real_operation/PHASE16I6_CARTESIAN_ACCURACY.md) 共 13 段，11 段完整、2 段保护中断。前进 10 mm 的 Tag 位移 10.41 mm，姿态变化 1.79°。固定 B 点 3 次到达，最大两两距离 2.23 mm。未验证物理 TCP 精度。
