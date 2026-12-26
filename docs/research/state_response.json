@@ -1,0 +1,203 @@
+{
+  "7": {
+    "S0": {
+      "normalized_l2": 0.0,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S1": {
+      "normalized_l2": 1.0148448186734675,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S2": {
+      "normalized_l2": 0.40703298459417425,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S3": {
+      "normalized_l2": 0.23107974322542635,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S4": {
+      "normalized_l2": 1.4709050202732088,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "19": {
+    "S0": {
+      "normalized_l2": 0.0,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S1": {
+      "normalized_l2": 1.0148448186734675,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S2": {
+      "normalized_l2": 0.40703298459417425,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S3": {
+      "normalized_l2": 0.23107974322542635,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S4": {
+      "normalized_l2": 1.4709050202732088,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "41": {
+    "S0": {
+      "normalized_l2": 0.0,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S1": {
+      "normalized_l2": 1.0148448186734675,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S2": {
+      "normalized_l2": 0.40703298459417425,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S3": {
+      "normalized_l2": 0.23107974322542635,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S4": {
+      "normalized_l2": 1.4709050202732088,
+      "same_tokens": true,
+      "decoded": {
+        "first": 0.0,
+        "chunk": 0.0,
+        "channels": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}
