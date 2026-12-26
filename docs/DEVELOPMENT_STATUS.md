@@ -2,6 +2,8 @@
 
 ## Current Snapshot
 
+2026-12-27 · [E6-B/D](model_adaptation/24_Phase18E6_Token_Activation.md) IMPLEMENTED，18 项 CPU 测试通过，含固定源码文本路径、几何往返及既有回归。D1 三对图像可回放。缺原版词表与统计，实际 Token ID、严格加载及 E6-C/E NOT_RUN。无车端、服务或权重修改。
+
 2026-12-27 · [E6-A](model_adaptation/23_Phase18E6_State_Conditioning.md) 研究设计完成。冻结 State 条件化优先于 V4 扩展。E6-B–G NOT_RUN，E7 预留。现场优先 I6 保全。
 
 ### 2026-12-27 · V4 离线研究（PASS_WITH_LIMITATIONS）
