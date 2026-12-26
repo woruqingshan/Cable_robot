@@ -20,7 +20,13 @@ def actions():
 
 
 def pilot():
-    return json.loads((ROOT/"pilot.json").read_text())["configurations"]
+    if (ROOT/"pilot.json").exists():
+        return json.loads((ROOT/"pilot.json").read_text())["configurations"]
+    with (OUT/"splits/matrix.csv").open() as f:
+        return [dict(pulse=list(map(int,r["pulse"].split())),
+                     H=[int(r[f"H{i}"]) for i in range(1,10)],
+                     **{k:float(r[k]) for k in ("M1","M2","M3")})
+                for r in csv.DictReader(f)]
 
 
 def save(name,rows,summary,start,params):
