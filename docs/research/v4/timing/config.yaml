@@ -1,0 +1,6 @@
+{
+ "workers": 6,
+ "candidate_budget": 13,
+ "L1": 5,
+ "L2": 2
+}
