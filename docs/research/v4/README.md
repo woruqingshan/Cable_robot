@@ -11,10 +11,11 @@
 ```bash
 export PYTHONPATH="$PWD:$PWD/workspace_analysis/src:$PWD/workspace_analysis/tests:$PWD/cable_robot_vla"
 python -m deployment.local.tests.phase20_pilot
-for m in splits figures oracle pairs strata regions expand timing handoff; do
+for m in splits oracle pairs strata regions expand timing handoff; do
     python -m "deployment.local.v4.$m" || exit 1
 done
 python -m deployment.local.v4.handoff --stress
+python -m deployment.local.v4.figures
 python -m unittest deployment.local.tests.test_phase18e deployment.local.tests.test_phase19 deployment.local.tests.test_phase20 deployment.local.v4.test_v4
 ```
 

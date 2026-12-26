@@ -85,3 +85,49 @@ def render():
 if __name__=='__main__':
     render()
 
+
+
+def comparisons():
+    import json
+    def report(name):
+        return json.loads((OUT/name/"summary.json").read_text())
+    def records(name):
+        with (OUT/name/"metrics.csv").open() as f:
+            return list(csv.DictReader(f))
+    def bars(name,title,series,values,limit):
+        h=95+len(values)*41
+        parts=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 {h}">',
+               '<rect width="100%" height="100%" fill="#f5f8fa"/><g font-family="Arial,sans-serif" fill="#193749">',
+               f'<text x="20" y="29" font-size="18">{title}</text>']
+        colors=['#007e78','#c25929']
+        for j,key in enumerate(series):
+            parts.append(f'<text x="{20+j*310}" y="53" fill="{colors[j]}" font-size="14">{key}</text>')
+        for i,(key,*nums) in enumerate(values):
+            y=72+i*41
+            parts.append(f'<text x="20" y="{y+14}" font-size="13">{key}</text>')
+            for j,n in enumerate(nums):
+                w=410*n/limit
+                parts.append(f'<rect x="180" y="{y+15*j}" width="{w:.2f}" height="11" fill="{colors[j]}"/>')
+                parts.append(f'<text x="{185+w:.2f}" y="{y+10+15*j}" font-size="12">{n:.3g}</text>')
+        folder=OUT/name/"figures"
+        folder.mkdir(exist_ok=True)
+        (folder/"results.svg").write_text("".join(parts)+"</g></svg>")
+    bars("oracle","First decision and fixed greedy continuation · H",["Nearest","Best available"],
+         [(f"Case {r['case']}",int(r["baseline"]),int(r["oracle"])) for r in records("oracle") if r["step"]=="1"],10)
+    bars("pairs","J3 sweep · mean H on nine sequences",["Old background","New background"],
+         [(f"Pulse {a['j3']}",a["H"],b["H"]) for a,b in zip(report("pairs")["sweep"][:7],report("pairs")["sweep"][7:])],10)
+    bars("regions","Fixed probe pair · within-box Spearman correlation",["Probe 1 + 2 vs remaining 7"],
+         [(r["radius"]+" pulse radius",float(r["real_probe"])) for r in records("regions") if r["axis"]=="+X"],1)
+    bars("strata","Historical D1 · mean H by dominant direction",["Old","New"],
+         [(r["bin"]+"   n="+r["n"],float(r["old"]),float(r["new"])) for r in records("strata") if r["feature"]=="direction"],10)
+    bars("expand","First-decision ablation · mean H",["Local","Oracle"],
+         [(r["level"]+" scale "+r["scale"],float(r["H"]),float(r["oracle"])) for r in records("expand") if r["method"]=="K1"],10)
+    bars("timing","First-decision latency · seconds",["Median","P95"],
+         [(k,*v["p50p95"]) for k,v in report("timing").items() if isinstance(v,dict)],2)
+    for name in ("handoff","stress"):
+        bars(name,name.title()+" · synthetic cases out of 24",["Target reached","Full subsequent stroke"],
+             [(k,v[0],v[2]) for k,v in report(name).items() if isinstance(v,list)],24)
+
+
+if __name__=="__main__":
+    comparisons()
