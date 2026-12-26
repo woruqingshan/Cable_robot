@@ -1,0 +1,52 @@
+{
+ "valid": 11.0,
+ "dq": 0.00837758040957288,
+ "mm": 1.9828936047550665,
+ "same3": 0.8484848484848485,
+ "same5": 0.8484848484848485,
+ "regret": 0.0,
+ "n": 66,
+ "different": 0,
+ "gains": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "stops": [
+  "POSITION_RESIDUAL_EXCEEDED",
+  "complete",
+  "complete",
+  "POSITION_RESIDUAL_EXCEEDED",
+  "POSITION_RESIDUAL_EXCEEDED",
+  "POSITION_RESIDUAL_EXCEEDED",
+  "complete",
+  "POSITION_RESIDUAL_EXCEEDED",
+  "POSITION_RESIDUAL_EXCEEDED",
+  "POSITION_RESIDUAL_EXCEEDED"
+ ],
+ "exact_last_two": [
+  0,
+  2,
+  2,
+  null,
+  null,
+  0,
+  2,
+  null,
+  null,
+  null
+ ],
+ "p50p95": [
+  0.24655908299999996,
+  0.5888853860000003
+ ],
+ "cpu_jobs": 19.371160125999996,
+ "wall_s": 6.562385666
+}

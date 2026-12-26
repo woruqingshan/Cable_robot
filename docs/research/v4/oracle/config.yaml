@@ -1,0 +1,5 @@
+{
+ "follow": "local_optimal",
+ "pulse": 1,
+ "workers": 5
+}
