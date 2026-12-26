@@ -2,6 +2,12 @@
 
 ## Current Snapshot
 
+### 2026-12-27 · V4 离线研究（PASS_WITH_LIMITATIONS）
+
+- [复现与索引](research/v4/README.md) · [M4](research/PHASE20_M4_VALIDATION.md) 255 种划分；双探针 30/36 有定义，平均 ρ .676，按种子分组不稳定。200 起点、1800 历史配对、4800 合成配对。真实跨工位 NOT_RUN。
+- [Oracle](research/PHASE21_ORACLE_ANALYSIS.md) 66 个决策点无 H 差异；[扩展和消融](research/PHASE21_ALGORITHM_ABLATION.md) 90 个同尾策略候选池未延长 H。压力组渐进到达 24/24、末段调姿 23/24，完整后续均 22/24。下一轮优先独立受限几何和交接位姿，不增加 K 作为主线。
+- [示范接口](research/JETROVER_DATA_COLLECTION_SPEC.md) SOFTWARE_PASS，13 项定向测试通过。无 GPU 训练、部署、服务变更或运动。上线先保全 I6，随后按原计划完成 I7、标定与独立实测。
+
 2026-12-26 · [1.9-A/B](model_adaptation/22_Phase19_Replay.md) SOFTWARE_PASS（历史回放、模拟递推），C NOT_RUN。[2.0/2.1-A](research/PHASE20_PILOT.md) PASS_WITH_LIMITATIONS：D1 重算一致，50 构型 450 例，10 组配对前瞻无 H 增益。无新运动、服务启动、部署或参数修改。车端恢复仍先 I6 保全。
 
 2026-12-26 · [E3](model_adaptation/20_Phase18E3_State_Adapter.md) SOFTWARE_PASS；[E4](model_adaptation/21_Phase18E4_State_Experiment.md) 历史响应复核通过，新增 GPU NOT_RUN。
