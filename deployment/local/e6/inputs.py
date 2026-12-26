@@ -100,7 +100,13 @@ def conditions(stage, poses, i, bounds):
         return
     lo,hi = bounds
     center = (lo+hi)/2
-    if stage=="scan":
+    if stage in ("scan","center"):
+        if stage=="center":
+            T = np.eye(4)
+            T[:3,3] = center[:3]
+            T[:3,:3] = Rotation.from_rotvec(center[3:6]).as_matrix()
+            s = state(T,center[6:])
+
         yield "B1",True,s
         for j,axis in enumerate("xyzXYZ"):
             for value in ([-100,-50,-20,-10,10,20,50,100] if j<3 else [-20,-10,-5,5,10,20]):
@@ -109,7 +115,7 @@ def conditions(stage, poses, i, bounds):
                     t[j,3] += value*.001
                 else:
                     t[:3,:3] = Rotation.from_rotvec(np.eye(3)[j-3]*np.deg2rad(value)).as_matrix()@T[:3,:3]
-                yield f"{axis}:{value}",True,state(t)
+                yield f"{axis}:{value}",True,state(t,s[6:])
         for u in (0,.25,.5,.75,1):
             yield f"g:{u}",True,state(T,lo[6:]+[u,1-u]*(hi[6:]-lo[6:]))
         return

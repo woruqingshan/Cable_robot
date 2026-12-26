@@ -78,12 +78,17 @@ def setup(ckpt,enabled,tokens_only):
 
 def replay(args):
     enabled = args.discrete_state_input=="true"
+    if args.stage in ("scan","center") and not enabled:
+        raise ValueError("scans require discrete state")
+    if len(set(args.tasks)) != len(args.tasks):
+        raise ValueError("duplicate task")
     pairs = [read_pair(args.data,i) for i in range(3)]
     poses = [np.asarray(m["nominal_fk"]) for m,_ in pairs]
     prompts = json.loads((args.data/"design.json").read_text())["prompts"]
     policy,transform,sp,bounds,device = setup(args.checkpoint,enabled,args.tokens_only)
     root = Path(__file__).resolve().parents[3]
-    identity = dict(git=git(root,"rev-parse","HEAD"),openpi=REV,stats=STATS,
+    vocab = sha256(sp.serialized_model_proto()).hexdigest()
+    identity = dict(vocab=vocab,git=git(root,"rev-parse","HEAD"),openpi=REV,stats=STATS,
                     checkpoint="pi05_libero",device=str(device),enabled=enabled,
                     stage=args.stage,bounds=bounds.tolist(),horizon=10,noise_shape=[10,32])
     if git(root,"status","--porcelain","--","deployment/local/e6"):
@@ -108,6 +113,9 @@ def replay(args):
                             continue
                         obs = {**images,"prompt":prompts[task],"observation/state":x}
                         inputs = transform(dict(obs))
+                        if np.asarray(inputs["state"]).shape!=(32,) or not np.allclose(
+                                inputs["state"][:8],(x-bounds[0])/(bounds[1]-bounds[0]+1e-6)*2-1):
+                            raise ValueError("unexpected normalized state")
                         row = dict(identity,i=i,id=m["observation_id"],task=task,prompt=prompts[task],
                                    image_sha=[m["environment_rgb"],m["wrist_rgb"]],seed=seed,key=label,
                                    noise_sha=sha256(z).hexdigest(),outside=((x<bounds[0])|(x>bounds[1])).tolist(),
@@ -132,7 +140,7 @@ if __name__=="__main__":
     p = argparse.ArgumentParser()
     for name in ("data","checkpoint","output"):
         p.add_argument(name,type=Path)
-    p.add_argument("--stage",choices=["pilot","scan","mapping"],default="pilot")
+    p.add_argument("--stage",choices=["pilot","scan","center","mapping"],default="pilot")
     p.add_argument("--discrete-state-input",choices=["false","true"],required=True)
     p.add_argument("--tasks",nargs="+",default=["A1"])
     p.add_argument("--tokens-only",action="store_true")

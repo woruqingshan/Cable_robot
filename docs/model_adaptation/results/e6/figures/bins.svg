@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="480">
+<rect width="940" height="480" fill="#f4f7fc"/><g font-family="sans-serif" fill="#172e45">
+<text x="32" y="44" font-size="24">State bins from archived inputs   /   one observation, three seeds</text>
+<text x="32" y="80">False   ·   task + newline                    True   ·   Task + State bins + Action (before tokenization)</text>
+<text x="248" y="128">X</text>
+<text x="32" y="168">S0   Zero</text>
+<rect x="231" y="143" width="78" height="41" fill="#dfe8f1"/><text x="248" y="168">183</text>
+<text x="32" y="216">S1   Nominal FK</text>
+<rect x="231" y="191" width="78" height="41" fill="#94e1d5"/><text x="248" y="216">250</text>
+<text x="32" y="264">S2   Zero + X</text>
+<rect x="231" y="239" width="78" height="41" fill="#94e1d5"/><text x="248" y="264">235</text>
+<text x="32" y="312">S3   Zero + Rx</text>
+<rect x="231" y="287" width="78" height="41" fill="#dfe8f1"/><text x="248" y="312">183</text>
+<text x="32" y="360">S4   Zero + fingers</text>
+<rect x="231" y="335" width="78" height="41" fill="#dfe8f1"/><text x="248" y="360">183</text>
+<text x="331" y="128">Y</text>
+<rect x="314" y="143" width="78" height="41" fill="#dfe8f1"/><text x="331" y="168">115</text>
+<rect x="314" y="191" width="78" height="41" fill="#dfe8f1"/><text x="331" y="216">115</text>
+<rect x="314" y="239" width="78" height="41" fill="#dfe8f1"/><text x="331" y="264">115</text>
+<rect x="314" y="287" width="78" height="41" fill="#dfe8f1"/><text x="331" y="312">115</text>
+<rect x="314" y="335" width="78" height="41" fill="#dfe8f1"/><text x="331" y="360">115</text>
+<text x="414" y="128">Z</text>
+<rect x="397" y="143" width="78" height="41" fill="#ffdbb8"/><text x="414" y="168">-1</text>
+<rect x="397" y="191" width="78" height="41" fill="#94e1d5"/><text x="414" y="216">28</text>
+<rect x="397" y="239" width="78" height="41" fill="#ffdbb8"/><text x="414" y="264">-1</text>
+<rect x="397" y="287" width="78" height="41" fill="#ffdbb8"/><text x="414" y="312">-1</text>
+<rect x="397" y="335" width="78" height="41" fill="#ffdbb8"/><text x="414" y="360">-1</text>
+<text x="497" y="128">Rx</text>
+<rect x="480" y="143" width="78" height="41" fill="#ffdbb8"/><text x="497" y="168">-1</text>
+<rect x="480" y="191" width="78" height="41" fill="#ffdbb8"/><text x="497" y="216">-1</text>
+<rect x="480" y="239" width="78" height="41" fill="#ffdbb8"/><text x="497" y="264">-1</text>
+<rect x="480" y="287" width="78" height="41" fill="#ffdbb8"/><text x="497" y="312">-1</text>
+<rect x="480" y="335" width="78" height="41" fill="#ffdbb8"/><text x="497" y="360">-1</text>
+<text x="580" y="128">Ry</text>
+<rect x="563" y="143" width="78" height="41" fill="#dfe8f1"/><text x="580" y="168">134</text>
+<rect x="563" y="191" width="78" height="41" fill="#94e1d5"/><text x="580" y="216">239</text>
+<rect x="563" y="239" width="78" height="41" fill="#dfe8f1"/><text x="580" y="264">134</text>
+<rect x="563" y="287" width="78" height="41" fill="#dfe8f1"/><text x="580" y="312">134</text>
+<rect x="563" y="335" width="78" height="41" fill="#dfe8f1"/><text x="580" y="360">134</text>
+<text x="663" y="128">Rz</text>
+<rect x="646" y="143" width="78" height="41" fill="#dfe8f1"/><text x="663" y="168">168</text>
+<rect x="646" y="191" width="78" height="41" fill="#94e1d5"/><text x="663" y="216">166</text>
+<rect x="646" y="239" width="78" height="41" fill="#dfe8f1"/><text x="663" y="264">168</text>
+<rect x="646" y="287" width="78" height="41" fill="#dfe8f1"/><text x="663" y="312">168</text>
+<rect x="646" y="335" width="78" height="41" fill="#dfe8f1"/><text x="663" y="360">168</text>
+<text x="746" y="128">G1</text>
+<rect x="729" y="143" width="78" height="41" fill="#ffdbb8"/><text x="746" y="168">-1</text>
+<rect x="729" y="191" width="78" height="41" fill="#ffdbb8"/><text x="746" y="216">-1</text>
+<rect x="729" y="239" width="78" height="41" fill="#ffdbb8"/><text x="746" y="264">-1</text>
+<rect x="729" y="287" width="78" height="41" fill="#ffdbb8"/><text x="746" y="312">-1</text>
+<rect x="729" y="335" width="78" height="41" fill="#94e1d5"/><text x="746" y="360">121</text>
+<text x="829" y="128">G2</text>
+<rect x="812" y="143" width="78" height="41" fill="#ffdbb8"/><text x="829" y="168">255</text>
+<rect x="812" y="191" width="78" height="41" fill="#ffdbb8"/><text x="829" y="216">255</text>
+<rect x="812" y="239" width="78" height="41" fill="#ffdbb8"/><text x="829" y="264">255</text>
+<rect x="812" y="287" width="78" height="41" fill="#ffdbb8"/><text x="829" y="312">255</text>
+<rect x="812" y="335" width="78" height="41" fill="#94e1d5"/><text x="829" y="360">133</text>
+<text x="32" y="423">Teal = changed from S0   /   Orange = extreme bin (-1 or 255). S3 and S0 are identical.</text>
+<text x="32" y="451">Derived from logged normalized values. No True inference or vocabulary IDs measured.</text></g></svg>

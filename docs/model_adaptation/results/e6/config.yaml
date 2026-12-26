@@ -1,0 +1,21 @@
+date: "2026-12-27"
+probe_base: fc7ae3d99ac320f38fa45e91724b3a67c124ca1a
+openpi: c1e40ac360185778c98cf20da2820e22d2d415e7
+checkpoint: pi05_libero
+stats_sha256: b3a44bb2810436fb62917decaea58bd4d9110255df527dea21e8fd40c960bd84
+archived: {source: ../phase18bc/response.json, groups: [S0,S1,S2,S3,S4], discrete_state_input: false}
+planned:
+  data: D1
+  indices: [0, 4, 8]
+  pilot_index: 0
+  prompts: [A1]
+  seeds: [7,19,41]
+  horizon: 10
+  noise: [10,32]
+  repeats: [A1r,B1r]
+  position_m: 0.005
+  rotation_rad: 0.1
+  normalized_workspace_halfwidth_m: 0.10
+  reference_scale: 1.0
+  physical_calibration: false
+  inference_count: 33
