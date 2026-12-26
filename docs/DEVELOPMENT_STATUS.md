@@ -2,6 +2,8 @@
 
 ## Current Snapshot
 
+2026-12-27 · [E6-A](model_adaptation/23_Phase18E6_State_Conditioning.md) 研究设计完成。冻结 State 条件化优先于 V4 扩展。E6-B–G NOT_RUN，E7 预留。现场优先 I6 保全。
+
 ### 2026-12-27 · V4 离线研究（PASS_WITH_LIMITATIONS）
 
 - [复现与索引](research/v4/README.md) · [M4](research/PHASE20_M4_VALIDATION.md) 255 种划分；双探针 30/36 有定义，平均 ρ .676，按种子分组不稳定。200 起点、1800 历史配对、4800 合成配对。真实跨工位 NOT_RUN。

@@ -28,3 +28,18 @@
 |E3|反馈、FK、标定 → robot/task/model state|单位、时间配对、诊断隔离|交 E5|PLANNED|
 |E4|E3、历史图像、GPU → S0–7|固定噪声比较三层动作与连续性|无需新运动|NOT_RUN|
 |E5|标定、E4 → 实测双图状态对|校验同步及归一化一次|真实观测配对、方向与跨构型验证|NOT_RUN|
+
+## [Phase 1.8-E6 · Training-Free State Conditioning](23_Phase18E6_State_Conditioning.md)
+
+优先于 V4 扩展。E1–4 后续证据见开发状态。现场上线先保全 I6。
+
+|阶段|验收|初始状态|
+|---|---|---|
+|E6-A Research Design|假设、配对和决策|计划已制定|
+|E6-B State Path Activation|源码、开关和真实分词|PLANNED|
+|E6-C Frozen Model State Sensitivity|同权重固定噪声 GPU|NOT_RUN|
+|E6-D Cross-embodiment State Mapping|几何往返与分布|PLANNED|
+|E6-E State Effectiveness Evaluation|幅度、方向及量化前缀|NOT_RUN|
+|E6-F Real Observation Validation|标定与同步|NOT_RUN|
+|E6-G Closed-loop Validation|现场闭环|NOT_RUN|
+|E7 State-conditioned Post-training|条件触发，同预算消融|预留|
