@@ -2,6 +2,12 @@
 
 ## Current Snapshot
 
+2026-12-26 · [1.9-A/B](model_adaptation/22_Phase19_Replay.md) SOFTWARE_PASS（历史回放、模拟递推），C NOT_RUN。[2.0/2.1-A](research/PHASE20_PILOT.md) PASS_WITH_LIMITATIONS：D1 重算一致，50 构型 450 例，10 组配对前瞻无 H 增益。无新运动、服务启动、部署或参数修改。车端恢复仍先 I6 保全。
+
+2026-12-26 · [E3](model_adaptation/20_Phase18E3_State_Adapter.md) SOFTWARE_PASS；[E4](model_adaptation/21_Phase18E4_State_Experiment.md) 历史响应复核通过，新增 GPU NOT_RUN。
+
+2026-12-26 · [E1](model_adaptation/18_Phase18E1_State_Contract.md) / [E2](model_adaptation/19_Phase18E2_State_Routes.md) 静态审计完成。当前冻结配置无状态数值预测路径，保留外部真实反馈。原训练作业未核验。
+
 ### 2026-12-26 · 开发优先级与阶段映射
 
 离车先做 [1.8-E State 契约及实验](model_adaptation/PHASE18_ROADMAP.md)，再做 [2.x 未来可操作性研究](research/PHASE2_ROADMAP.md) 和 [1.9 软件闭环](model_adaptation/PHASE19_ROADMAP.md)。历史编号保留。Notion P1 对应 1.6，P2 对应 1.7/1.8，P3 对应 1.9，P4 对应 2.x。历史 P2 工作空间代码继续复用。工程验证与论文贡献分别评价。
