@@ -31,3 +31,40 @@ def test_statistics():
     assert x['-Z']['tag_error_mm']['mae']==1
     y=summary([a,dict(a,lengths=[10,8,7,9])])['+X']['tag_error_mm']
     assert y['rmse']==1 and y['mean']==0 and np.isclose(y['sd'],np.sqrt(2))
+
+
+def test_i7_does_not_read_stationary_files(tmp_path):
+    from deployment.local.phase16i7 import request
+    from deployment.local.phase1_batch import stationary_evidence
+    from deployment.local.phase15_stationary import diagnose
+    req=request('plus','+X',{})
+    assert stationary_evidence(req,tmp_path) is None
+    path=tmp_path/'health.json'
+    path.write_text('deliberately invalid')
+    assert stationary_evidence(req,tmp_path) is None
+    assert stationary_evidence(dict(req,kind='tag_cartesian'),tmp_path)==path
+    assert not diagnose(np.full((30,6),500))['reasons']
+    req['strokes']['plus']['reference']=[500]*6
+    with pytest.raises(ValueError):
+        stationary_evidence(req,tmp_path)
+
+
+def test_stale_feedback_blocks_dispatch():
+    from deployment.local.phase1_supervised import execute_segment
+    from deployment.local.phase1_adapter import URDF
+    start=np.full(6,500)
+    target=start[:5]+1
+    row=dict(start=start.tolist(),target_rad=[0]*5,pulse=target.tolist(),urdf=URDF,duration_s=2)
+    with pytest.raises(ValueError,match='stale start'):
+        execute_segment(None,SimpleNamespace(encode=lambda *a,**kw:[target]),
+                        row,[[0,1000]]*5,start,0,None,lambda:None,None)
+
+
+def test_residual_and_vision_are_separate():
+    from deployment.local.phase1_trajectory import classify
+    from deployment.local.phase16i7 import quality
+    v=classify(np.array([510]*5),np.array([505]*6),np.array([500]*6),[.003,.01])
+    assert v['state']=='TASK_SPACE_ACCEPTED' and not v['joint_reached']
+    r=dict(frames=[[30,29,24]]*2,complete=True,gap_count=0,dynamic_count=[29,30],gap_ms=130)
+    assert quality(r)=='endpoints_only' and r['complete']
+    assert quality(dict(r,gap_count=1))=='insufficient'

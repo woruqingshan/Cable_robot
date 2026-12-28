@@ -25,7 +25,19 @@ from workspace_analysis.retargeting.reference_ik import ReferencePoseIK
 from workspace_analysis.retargeting.source_action import interpret_chunk
 
 
+def stationary_evidence(req,data):
+    """Legacy protocols keep the historical windows. I7 uses live Stream checks."""
+    if req.get('kind')=='i7_relative':
+        from deployment.local.phase16i7 import checked_request
+        checked_request(req)
+        return None
+    return max(data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
+
+
 def preview(tr,start,req,actions):
+    if req.get('kind')=='i7_relative':
+        from deployment.local.phase16i7 import checked_request
+        req=checked_request(req)
     if req.get("kind")=="tag_cartesian":
         from deployment.local.phase16i6 import preview as cart_preview
         return cart_preview(tr,start,req)
@@ -110,7 +122,8 @@ def main():
                   git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                   source={p.name:sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("phase1*.py")},
                   actions=digest(actions),urdf=URDF,config=CONFIG,limits=sha256((args.data/"limits.json").read_bytes()).hexdigest())
-    cartesian = req.get("kind")=="tag_cartesian"
+    i7 = req.get("kind")=="i7_relative"
+    cartesian = i7 or req.get("kind")=="tag_cartesian"
     tagged = cartesian or req.get("kind")=="tag_joint"
     transfer = req.get("kind")=="transfer"
     single = tagged or transfer or req.get("kind")=="jointspace"
@@ -141,7 +154,11 @@ def main():
         identity["controller"] = controller()
         specs = continuous_cases() if chain else catalog()
         if single:
-            specs = single_specs(req)
+            if i7:
+                from deployment.local.phase16i7 import checked_request
+                specs=single_specs(checked_request(req))
+            else:
+                specs = single_specs(req)
         elif chain and req["suite"] == ["G_pilot"]:
             specs = pilot_cases()
         elif chain and req["suite"] and req["suite"][0] in visual_cases():
@@ -167,11 +184,14 @@ def main():
         def verify(health, owner_id, now):
             return verify_enhanced(health, owner_id, now, bounds)
     if taskspace:
-        health_file = max(args.data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
-        health = json.loads(health_file.read_text())
-        if args.review or suite:
-            verify(health,identity["owner"],time.monotonic_ns())
-        identity["health"] = digest(health)
+        health_file = stationary_evidence(req,args.data)
+        if health_file is not None:
+            health = json.loads(health_file.read_text())
+            if args.review or suite:
+                verify(health,identity["owner"],time.monotonic_ns())
+            identity["health"] = digest(health)
+        else:
+            identity["protocol"]="i7_relative"
         from servo_controller import servo_controller, controller_manager
         from cable_robot_control import arm_interface
         from workspace_analysis.retargeting import reference_ik
@@ -232,7 +252,7 @@ def main():
         require(not (args.data/"STOP").exists(),"STOP")
         if suite and plan:
             require(0<=time.monotonic_ns()-plan["prepared_ns"]<900e9 and
-                    0<=time.monotonic_ns()-health["end_ns"]<900e9, "expired suite")
+                    (i7 or 0<=time.monotonic_ns()-health["end_ns"]<900e9), "expired suite")
             guard_controller(identity["controller"])
         require(observed==expected[:len(observed)] and forwarded==expected[:len(forwarded)],"external command")
         require(arm.servo_position_pub.get_subscription_count()==2 and
@@ -325,10 +345,11 @@ def main():
             if stage=="T3":
                 chunk=interpret_chunk(actions[req["sequence"]])
             if taskspace:
-                verify(health,identity["owner"],time.monotonic_ns())
-                require(health_file==max(args.data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
-                        and digest(json.loads(health_file.read_text()))==identity["health"],
-                        "health window changed")
+                if not i7:
+                    verify(health,identity["owner"],time.monotonic_ns())
+                    require(health_file==max(args.data.glob("health*.json"),key=lambda p:p.stat().st_mtime_ns)
+                            and digest(json.loads(health_file.read_text()))==identity["health"],
+                            "health window changed")
                 anchor,last = collect_start()
                 require(max(abs(anchor-last_end))<=3, "changed start")
                 if single:
@@ -364,11 +385,15 @@ def main():
                     origin = tr.fk(anchor)
                     log("replanned",stage=stage,trial=trial)
             for i,template in enumerate(path):
-                if pilot:
+                if pilot and not i7:
                     # Recheck serial ownership before collecting the final fresh
                     # anchor, never block the dispatch clock on process discovery.
                     pilot_owner()
-                if i==0:
+                if i7:
+                    # The checked single-stroke anchor was just collected after owner
+                    # and optics discovery. execute_segment still checks freshness.
+                    actual=anchor
+                elif i==0:
                     actual,last=collect_start()
                 else:
                     actual,last=read(last)
@@ -470,7 +495,15 @@ def main():
                         validate(rest)
                         require(max(abs(rest-end))<=POLICY.post_rest, "motion after settling")
                         chain_boundary(tr,rest,plan["paths"][stage][0]["pulse"])
-                    log("optical_end",stage=stage,**visual_checkpoint())
+                    if i7:
+                        try:
+                            view=visual_checkpoint()
+                        except (ValueError, OSError, KeyError) as exc:
+                            log("measurement_invalid",stage=stage,detail=str(exc))
+                        else:
+                            log("optical_end",stage=stage,**view)
+                    else:
+                        log("optical_end",stage=stage,**visual_checkpoint())
                     continue
                 require(result["position_pass"] and
                         (spec["mode"]=="position_only" or result["full_pose_pass"]),

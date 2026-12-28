@@ -2,6 +2,8 @@
 
 ## Current Snapshot
 
+2026-12-28 · V8.1 I7 单段相对位移改为实时反馈准入，历史静态窗口只用于原协议或独立诊断，实测待执行。[说明](real_operation/PHASE16I7_CARTESIAN_REPEATABILITY.md)。
+
 2026-12-28 · V8.1 [工程规范](../AGENTS.md) 区分运动、测量和专项诊断。长期静态采样不得默认成为新实验前置条件。实时状态和物理保护仍须核验。
 
 2026-12-28 · V8 现场确认显式启动 B 正常。[I7 更新](real_operation/PHASE16I7_CARTESIAN_REPEATABILITY.md) 四向运动学通过，503/503 Tag 合格。两轮共 2,402 组静态反馈均出现 J3/J4 关联跳变，I7 动态 BLOCKED，未发令。下一步先定位静态异常，再做相对 ±X。私有双图新增 40 组、四批次。

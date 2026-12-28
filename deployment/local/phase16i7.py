@@ -1,10 +1,37 @@
-"""Offline I7 screens and directional summaries. No hardware interface."""
+"""I7 relative requests, screens and measurement summaries. No publishers."""
 from collections import defaultdict
 import numpy as np
 from deployment.local.phase14_taskspace import solve_step
 from deployment.local.phase16i6 import endpoint
 
 STROKES={'+X':[10,0,0],'-X':[-10,0,0],'+Z':[0,0,10],'-Z':[0,0,-10]}
+
+
+def request(label,direction,region):
+    """One independent relative target, always recomputed from measured pulses."""
+    return dict(kind='i7_relative',rate=22,continuous=True,suite=[label],region=region,
+                strokes={label:dict(reference=None,mm=STROKES[direction].copy(),seconds=2)})
+
+
+def checked_request(req):
+    from deployment.local.phase16i6 import specs
+    from deployment.local.phase1_supervised import require
+    require(req.get('kind')=='i7_relative','I7 request')
+    canonical=dict(req,kind='tag_cartesian')
+    stroke=next(iter(specs(canonical).values()))
+    require(stroke['reference'] is None and stroke['mm'] in STROKES.values()
+            and stroke['seconds']==2,'I7 requires a relative 10 mm stroke over 2 s')
+    return canonical
+
+
+def quality(row):
+    """Retain completion even when vision permits only endpoint analysis."""
+    if row['gap_count'] or min(x[2] for x in row['frames'])<15:
+        return 'insufficient'
+    valid,total=row['dynamic_count']
+    if valid!=total or not total or row['gap_ms']>200:
+        return 'endpoints_only'
+    return 'dynamic_and_endpoints'
 
 
 def screen(tr,p,region):
@@ -27,7 +54,7 @@ def summary(rows):
     """Call separately per matched setup. Freeze A/B outside relative groups."""
     groups=defaultdict(list)
     for r in rows:
-        if not r['complete'] or r['gap_count']:
+        if not r['complete'] or r['gap_count'] or r.get('quality')=='insufficient':
             continue
         direction=next((k for k,d in STROKES.items() if np.allclose(r['cmd'],d,atol=1e-6)),None)
         if direction and r['duration']==2 and r['reference_pulses'] is None:
