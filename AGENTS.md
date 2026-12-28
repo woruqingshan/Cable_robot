@@ -26,3 +26,12 @@
 - Mac 可使用 `deployment/local/JetRover.command`，预配置 SSH 别名 jetrover 或设置 JETROVER_SSH_HOST，并先核验主机密钥。仅本地转发 18765/18767 到车端 8765/8767。连接参数和凭据留在本机。
 
 - `~/jet teach` 当前仅用于 1208 只读状态及示教预演。SET、JOG 不发布，STOP 不代替硬件急停。只有显式 ~/jet teach --manual 可手动发令，必须现场批准具体运动范围。正式实验使用独立审核流程，见 docs/MANUAL_TEACH.md。
+
+## Engineering Simplicity and Experiment Execution
+
+- This real-robot research prototype prioritizes the research question, usability and experiment throughput. Apply KISS and YAGNI. Prefer existing interfaces and the simplest solution that preserves physical safeguards and hardware fault handling.
+- Keep ordinary motion, research measurement and targeted diagnostics separate. Record data quality independently from permission to move. Never silently promote a diagnostic experiment to a prerequisite for other tasks.
+- Reuse prior validation when conditions are unchanged. Read current hardware state live. When a software rule blocks a run, examine its purpose and evidence before asking anyone to repeat the procedure.
+- For any new blocking rule document the problem, observed failure, threshold source, why existing controls are insufficient and cost to normal runs.
+- Do not default to long stationary captures, repeated settling gates, repeated authorization, indefinite waits, automatic motion retries or returns, unrelated diagnostics or complex state machines.
+- A disappointing result alone does not justify extra research phases. For requested hardware experiments, offline calculations support live execution. Report any unexecuted motion and its concrete blocker.
