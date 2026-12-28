@@ -2,6 +2,8 @@
 
 ## Current Snapshot
 
+2026-12-28 · 1208 [手动示教](MANUAL_TEACH.md) SOFTWARE_PASS，车端 21 项通过。一次 J1 SET 发令、回显、转发与反馈通过，504→判稳 507→后读 506，目标 511。精确到位未通过，未实测制动。无自动回位。
+
 2026-12-28 · I6 原始复算 PASS_WITH_LIMITATIONS，13 段、11 完整、2 中断。车端隔离回归 142 项通过。[实测报告](real_operation/PHASE16I6_CARTESIAN_ACCURACY.md) · [逐段复核](real_operation/experiments/phase16i6_20261225/audit.json)。前两段旧源码仅有哈希，私有证据已独立保全。未发令。
 
 2026-12-28 · V6-A [I6 转录复核](real_operation/experiments/phase16i6_20261225/fk_review.md) PASS_WITH_LIMITATIONS。13 段的 91 项名义 FK 数值与转录相容，11 完整、2 中断。原车端取证 BLOCKED（SSH 连接受限），禁止据此宣称完整归档。Mac 用 bash deployment/local/i6_save.sh 先读状态，再将分离补丁、未跟踪文件、I6 目录及摘要流式保全到私有新目录，逐项核对 inventory 和遗漏，勿公开原包。合成 Git 仓库测试通过。原工作树不做同步或清理，未启动任何驱动。

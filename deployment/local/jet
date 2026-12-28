@@ -6,7 +6,8 @@ case "$1" in
   start|status|teach) ;;
   *) echo '用法: ~/jet status（只读）或 ~/jet teach（只读预演）或 ~/jet start（现场静止、净空后切换驱动并启动双相机）'; exit 2 ;;
 esac
-[[ $# == 1 && $(id -un) == ubuntu ]] || exit 2
+[[ $(id -un) == ubuntu ]] || exit 2
+[[ $# == 1 || ( $# == 2 && $1 == teach && $2 == --manual ) ]] || exit 2
 base="$HOME/zsy_projects"
 source /opt/ros/humble/setup.bash
 source "$HOME/ros2_ws/install/local_setup.bash"
@@ -17,5 +18,5 @@ source "$base/runtime/vendor_feedback_candidate_task02_readonly/install/local_se
 export PYTHONPATH="$PWD/workspace_analysis/src:$PWD/workspace_analysis/experiments:$PWD:$PWD/vla_protocol/src:$PWD/vla_server/src:$PWD/cable_robot_vla:$PWD/cable_robot_control:$base/runtime/python:$PYTHONPATH"
 export ROS_DOMAIN_ID=0 ROS_LOCALHOST_ONLY=0 MACHINE_TYPE=JetRover_Mecanum
 sudo -v
-if [[ "$1" == teach ]]; then exec /usr/bin/python3 -m deployment.local.jet_teach; fi
+if [[ "$1" == teach ]]; then exec /usr/bin/python3 -m deployment.local.jet_teach "${@:2}"; fi
 exec /usr/bin/python3 -m deployment.local.jet_boot "$1"

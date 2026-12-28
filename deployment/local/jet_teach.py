@@ -38,6 +38,12 @@ def preview(tr,p,q,duration):
                 margins=margins(tr,q),collision='NOT_VALIDATED',published=False)
 
 def main():
+    import sys
+    if sys.argv[1:]==['--manual']:
+        from deployment.local.jet_manual import run
+        return run()
+    if len(sys.argv)>1:
+        raise SystemExit("usage: jet teach [--manual]")
     import rclpy
     from deployment.local.phase1_supervised import TOPIC
     tr=rig()
