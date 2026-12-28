@@ -12,6 +12,26 @@ from deployment.local.phase1_supervised import digest, require
 
 
 def record(root):
+    from deployment.local.phase15_feedback import Stream
+    import rclpy
+    with (root / "probe").open("x", buffering=1) as output:
+        rclpy.init()
+        node = rclpy.create_node("i7_observer")
+        try:
+            stream = Stream(node)
+            for i in range(10000):
+                row = stream.next(timeout=.45 if i else 5)
+                print(json.dumps([time.monotonic_ns(), *row]), file=output)
+        except rclpy.executors.ExternalShutdownException:
+            if rclpy.ok():
+                raise
+        finally:
+            node.destroy_node()
+            rclpy.try_shutdown()
+
+
+def snapshots(root):
+    """Keep high-bandwidth image callbacks off the verified feedback executor."""
     import rclpy
     from sensor_msgs.msg import Image
     from rclpy.qos import qos_profile_sensor_data as qos
@@ -20,34 +40,34 @@ def record(root):
     import cv2
     latest = {}
     trigger = root/"snapshot"
-    from deployment.local.phase15_feedback import Stream
-    with (root / "probe").open("x", buffering=1) as output:
-        rclpy.init()
-        node = rclpy.create_node("i7_observer")
-        try:
-            for name, topic in TOPICS.items():
-                def capture(msg, key=name):
-                    latest[key] = time.monotonic_ns(), stamp(msg), msg
-                node.create_subscription(Image, topic, capture, qos)
-            stream = Stream(node)
-            for i in range(10000):
-                row = stream.next(timeout=.45 if i else 5)
-                print(json.dumps([time.monotonic_ns(), *row]), file=output)
-                if trigger.exists() and latest.keys()==TOPICS.keys():
-                    name = trigger.read_text().strip()
-                    folder = root/name
-                    times = {}
-                    for key, (t, s, msg) in latest.items():
-                        require(cv2.imwrite(str(folder/(key+".png")), rgb(msg)[:,:,::-1]), "state image")
-                        times[key] = dict(received_ns=t, camera_ns=s, delta_ms=(t-row[2])/1e6)
-                    (folder/"snapshot.json").write_text(json.dumps(dict(images=times, feedback=row)))
-                    trigger.unlink()
-        except rclpy.executors.ExternalShutdownException:
-            if rclpy.ok():
-                raise
-        finally:
-            node.destroy_node()
-            rclpy.try_shutdown()
+    rclpy.init()
+    node=rclpy.create_node("i7_state")
+    try:
+        for name, topic in TOPICS.items():
+            def capture(msg, key=name):
+                latest[key] = time.monotonic_ns(), stamp(msg), msg
+            node.create_subscription(Image, topic, capture, qos)
+        deadline=time.monotonic()+2400
+        while rclpy.ok() and time.monotonic()<deadline:
+            rclpy.spin_once(node,timeout_sec=.05)
+            if trigger.exists() and latest.keys()==TOPICS.keys():
+                with (root/"probe").open("rb") as f:
+                    f.seek(max(0,f.seek(0,2)-2048))
+                    lines=f.readlines()
+                if not lines or not lines[-1].endswith(b"\n"):
+                    continue
+                row=json.loads(lines[-1])[1:]
+                name = trigger.read_text().strip()
+                folder = root/name
+                times = {}
+                for key, (t, s, msg) in latest.items():
+                    require(cv2.imwrite(str(folder/(key+".png")), rgb(msg)[:,:,::-1]), "state image")
+                    times[key] = dict(received_ns=t, camera_ns=s, delta_ms=(t-row[2])/1e6)
+                (folder/"snapshot.json").write_text(json.dumps(dict(images=times, feedback=row)))
+                trigger.unlink()
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
 
 
 def records(path, offset):
@@ -115,9 +135,12 @@ if __name__ == "__main__":
     parser.add_argument("root", type=Path)
     parser.add_argument("--analyze", metavar="LABEL")
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--snapshots", action="store_true")
     args = parser.parse_args()
     if args.analyze:
         from deployment.local.analyze_phase12_drift import rig
         print(analyze_stroke(rig(), args.root, args.analyze, args.out or args.root/"metrics")["quality"])
+    elif args.snapshots:
+        snapshots(args.root)
     else:
         record(args.root)
