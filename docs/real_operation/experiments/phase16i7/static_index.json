@@ -1,0 +1,139 @@
+{
+  "source": "post_J1_30",
+  "group": "one_static_configuration",
+  "timing": "host_receive_diagnostic",
+  "calibration": "uncalibrated",
+  "source_sha": "d2998f13123924949e0080bd03722d61c574867e005642f1faf52f5bbe9a2aa8",
+  "samples": [
+    {
+      "index": 0,
+      "pulse": [
+        532,
+        764,
+        15,
+        221,
+        498,
+        489
+      ],
+      "span_ms": 20.861567,
+      "tag_valid": false
+    },
+    {
+      "index": 1,
+      "pulse": [
+        534,
+        764,
+        15,
+        221,
+        498,
+        489
+      ],
+      "span_ms": 21.400144,
+      "tag_valid": false
+    },
+    {
+      "index": 2,
+      "pulse": [
+        533,
+        764,
+        15,
+        221,
+        498,
+        489
+      ],
+      "span_ms": 35.471552,
+      "tag_valid": false
+    },
+    {
+      "index": 3,
+      "pulse": [
+        533,
+        764,
+        15,
+        221,
+        498,
+        489
+      ],
+      "span_ms": 32.278065,
+      "tag_valid": false
+    },
+    {
+      "index": 4,
+      "pulse": [
+        534,
+        764,
+        15,
+        221,
+        498,
+        489
+      ],
+      "span_ms": 33.731435,
+      "tag_valid": false
+    },
+    {
+      "index": 5,
+      "pulse": [
+        533,
+        764,
+        15,
+        221,
+        498,
+        489
+      ],
+      "span_ms": 28.821035,
+      "tag_valid": false
+    },
+    {
+      "index": 6,
+      "pulse": [
+        533,
+        764,
+        15,
+        221,
+        498,
+        489
+      ],
+      "span_ms": 29.365276,
+      "tag_valid": false
+    },
+    {
+      "index": 7,
+      "pulse": [
+        533,
+        764,
+        15,
+        221,
+        498,
+        489
+      ],
+      "span_ms": 20.913881,
+      "tag_valid": false
+    },
+    {
+      "index": 8,
+      "pulse": [
+        533,
+        764,
+        15,
+        221,
+        498,
+        489
+      ],
+      "span_ms": 19.008139,
+      "tag_valid": false
+    },
+    {
+      "index": 9,
+      "pulse": [
+        530,
+        764,
+        15,
+        221,
+        498,
+        489
+      ],
+      "span_ms": 26.832637,
+      "tag_valid": false
+    }
+  ]
+}

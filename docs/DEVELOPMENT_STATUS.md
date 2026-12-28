@@ -2,6 +2,8 @@
 
 ## Current Snapshot
 
+2026-12-28 · J1 +30 Pulse 现场观察明显转动、无异常。506→目标 536→判稳 533，未回位。[I7 准入与统计](real_operation/PHASE16I7_CARTESIAN_REPEATABILITY.md) 静态双图 10 组（单构型），Tag 合格 0/123，当前四向均未通过运动学或历史路径约束，动态 NOT_RUN。隔离定向测试 166 passed，2 条历史转义警告。工位对照暂缓。
+
 2026-12-28 · 1208 [手动示教](MANUAL_TEACH.md) SOFTWARE_PASS，车端 21 项通过。一次 J1 SET 发令、回显、转发与反馈通过，504→判稳 507→后读 506，目标 511。精确到位未通过，未实测制动。无自动回位。
 
 2026-12-28 · I6 原始复算 PASS_WITH_LIMITATIONS，13 段、11 完整、2 中断。车端隔离回归 142 项通过。[实测报告](real_operation/PHASE16I6_CARTESIAN_ACCURACY.md) · [逐段复核](real_operation/experiments/phase16i6_20261225/audit.json)。前两段旧源码仅有哈希，私有证据已独立保全。未发令。
