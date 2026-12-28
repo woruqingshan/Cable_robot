@@ -1,0 +1,184 @@
+{
+  "B3-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "4df110230518092c4dd3d58007c70c09b31c6135ad7825e9844b99522ff1b2e8",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "Return1-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "d10a2b4de86b0d46bc490ba61b32a37965ec5c25b7b158b369bb75cbf6877616",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "Down-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "4df110230518092c4dd3d58007c70c09b31c6135ad7825e9844b99522ff1b2e8",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "Up-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "4df110230518092c4dd3d58007c70c09b31c6135ad7825e9844b99522ff1b2e8",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "RThirty-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "4df110230518092c4dd3d58007c70c09b31c6135ad7825e9844b99522ff1b2e8",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "Back-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "4df110230518092c4dd3d58007c70c09b31c6135ad7825e9844b99522ff1b2e8",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "Thirty-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "4df110230518092c4dd3d58007c70c09b31c6135ad7825e9844b99522ff1b2e8",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "Return2-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "4df110230518092c4dd3d58007c70c09b31c6135ad7825e9844b99522ff1b2e8",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "First-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "d10a2b4de86b0d46bc490ba61b32a37965ec5c25b7b158b369bb75cbf6877616",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "Return3-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "4df110230518092c4dd3d58007c70c09b31c6135ad7825e9844b99522ff1b2e8",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "Five-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "4df110230518092c4dd3d58007c70c09b31c6135ad7825e9844b99522ff1b2e8",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "B2-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "4df110230518092c4dd3d58007c70c09b31c6135ad7825e9844b99522ff1b2e8",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  },
+  "Twenty-pre": {
+    "git": "4643375719aa13c0c1858bcc4cbd8bd0661d709d",
+    "urdf": "47f65164e846490d5ca99ee4e3c6d88ff0902f9b976f73ac6978b99c10248851",
+    "config": "d0b7ad3eed5688702988dd0ccacbaea692f67e68cdd37273ab1e277300a26c19",
+    "limits": "831883e9d872068e328659546d5cdedb989200841204a9e089c47ad527d2dc9c",
+    "source": {
+      "phase1_batch.py": "515f99ea0e2d28e49d4db85f4473aa4d6e9d731cde16e79533827a4424525919",
+      "phase16g4_supervision.py": "513b1d781ba34075f5336a49d6bd3bcd67cd4c47683429133fbdce4b53af41d1",
+      "phase14_taskspace.py": "59f90ba97050451bf3f57624950ba028d3e2b4ae5e06505999950831c84d0736",
+      "phase16i6.py": "4df110230518092c4dd3d58007c70c09b31c6135ad7825e9844b99522ff1b2e8",
+      "phase16i_camera.py": "abe1836d7061523a0c8e6c00e42cd4bad07193f381fe9f042b3ef83dedf1f11a",
+      "reference_ik.py": "7c547f2bcbef78d8300ee6334f3e0d9f3eee34c321992fedf1b8450dd6f78b29"
+    }
+  }
+}

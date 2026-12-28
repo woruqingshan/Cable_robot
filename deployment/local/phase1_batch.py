@@ -26,6 +26,9 @@ from workspace_analysis.retargeting.source_action import interpret_chunk
 
 
 def preview(tr,start,req,actions):
+    if req.get("kind")=="tag_cartesian":
+        from deployment.local.phase16i6 import preview as cart_preview
+        return cart_preview(tr,start,req)
     if req.get("kind")=="transfer":
         from deployment.local.phase16i_transfer import preview as staging
         return staging(tr,start,req)
@@ -107,7 +110,8 @@ def main():
                   git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                   source={p.name:sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("phase1*.py")},
                   actions=digest(actions),urdf=URDF,config=CONFIG,limits=sha256((args.data/"limits.json").read_bytes()).hexdigest())
-    tagged = req.get("kind")=="tag_joint"
+    cartesian = req.get("kind")=="tag_cartesian"
+    tagged = cartesian or req.get("kind")=="tag_joint"
     transfer = req.get("kind")=="transfer"
     single = tagged or transfer or req.get("kind")=="jointspace"
     taskspace = single or req.get("kind")=="taskspace"
@@ -116,6 +120,8 @@ def main():
     chain = suite and req.get("continuous") is True
     if single:
         from deployment.local.phase16g3_joint import specs as single_specs, relative
+        if cartesian:
+            from deployment.local.phase16i6 import specs as single_specs, endpoint as relative
         if transfer:
             from deployment.local.phase16i_transfer import specs as single_specs, waypoint as relative
         require(chain and enhanced and "reference" not in req, "joint mode requires enhanced chain")
@@ -420,7 +426,9 @@ def main():
                         return assess14(p,origin,row,goal,tr,actual,spec["mode"]=="position_only")
                     return classify(target,p,actual,pose_error(goal,tr.fk(p)))
                 if single:
-                    if transfer:
+                    if cartesian:
+                        require(changed and all(1<=j<=4 for j,_ in changed), "arm translation only")
+                    elif transfer:
                         require(row["pulse"]==path[0]["pulse"] and changed, "changed transfer")
                     else:
                         require(len(changed)==1 and changed[0][0]==row["joint_id"], "single joint only")
