@@ -114,7 +114,10 @@ def preflight():
     for pkg in ('servo_controller','d405_bringup','environment_camera_bringup'):
         get_package_prefix(pkg)
     require(pydantic.VERSION.startswith("2."), "需要 pydantic 2")
-    print("HEAD", sp.check_output(["git","rev-parse","--short","HEAD"],text=True).strip())
+    if Path('.git').exists():
+        print("HEAD", sp.check_output(["git","rev-parse","--short","HEAD"],text=True).strip())
+    else:
+        print("deployed jet_boot sha256",hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
 
 
 def driver(start):
@@ -224,7 +227,7 @@ def cameras(node, start):
         print("8767 已结束录制，仅预览")
 
 
-def main(start):
+def main(start,pose="NONE"):
     import rclpy
     with (DATA/".jet.lock").open("a") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -238,14 +241,29 @@ def main(start):
             cameras(node,start)
             owner()
             verify_graph(node,True)
-            print("READY · 观测就绪，未授权运动")
+            print("READY · 观测就绪",flush=True)
         finally:
             node.destroy_node()
             rclpy.shutdown()
+        # Explicit CLI startup only. Unit restarts and status never call this step.
+        if start and pose!="NONE":
+            from deployment.local.jet_manual import run
+            run(pose)
 
 
 if __name__=="__main__":
     try:
-        main(sys.argv[1:]==["start"])
+        args=sys.argv[1:]
+        pose="NONE"
+        if args and args[0]=="start":
+            from deployment.local.jet_manual import CONFIG, POSES
+            require(len(args)==1 or (len(args)==3 and args[1]=="--pose"),"start [--pose B|factory|none]")
+            pose=(args[2] if len(args)==3 else CONFIG["startup"]).upper()
+            require(pose in POSES or pose=="NONE","unknown pose")
+            require(pose=="NONE" or sys.stdin.isatty(),"pose startup requires an attended terminal")
+            print("Project startup pose",pose,flush=True)
+        else:
+            require(args==["status"],"expected status or start")
+        main(args[0]=="start",pose)
     except Exception as exc:
         sys.exit(f"NOT READY · {type(exc).__name__}: {exc}")

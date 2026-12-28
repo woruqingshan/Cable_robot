@@ -38,3 +38,17 @@ STOP 经 set_state 请求总线停止 J1–5。可由另一终端创建 ~/.local
 DUR AUTO 按最大轴行程 / 22 Pulse/s 计算，DUR 数字指定最短时间，向上取整到 0.125 s 的倍数以保留整数毫秒。ServoManager 限制 0.02–30 s，SDK 转换为毫秒。超过 30 秒拒绝，不拆分或自动重试。原工具的 5 秒上限和 22 Pulse/s 联合限制了超过 110 Pulse 的构型切换。旧厂商接口没有这层限制。保留普通 SET 的五轴语法。单独 SET 10 目标限制在历史有动作记录的 500–550，不与五轴混发，未实测新版夹爪及其停止。
 
 SENT 表示 ROS 发布返回，ECHO + FORWARDED 表示发布回显与 ServoManager 转发均匹配。底层没有独立舵机接收 ACK。ENDED 仅表示反馈窗口通过，报告最后读数与残差。大幅偏差、异常路径、无响应、失去反馈或冲突时请求停止并退出。保留控制权检查，开始会话时最多等 5 秒发现 ROS 路径，避免用尚未发现的订阅者判断冲突。
+
+## V8 项目启动与构型
+
+- 在现场确认静止、所有连杆、腕部相机、线缆及前方净空并可断电后，交互终端执行 `~/jet start`。**默认在最后移动至 B**。只需要观察或隧道时使用 `~/jet status`。
+- `~/jet start --pose none` 省略调姿。`~/jet start --pose factory` 选择原厂五轴参考，未实测反向路径。`~/jet start --pose B` 显式选 B。无交互终端时拒绝带动作启动。
+- 手动模式直接 `POSE GOTO B`，等价于 `SETALL 500 652 238 235 500`。内置 B 与 FACTORY 保留名称，优先于同名本地文件。V8_B_ACTUAL 是重启后独立十组真实反馈逐轴中位取整快照，并非目标。
+- 唯一项目目标来自 [jet_poses.json](../deployment/local/jet_poses.json)。ID10 仅保存参考 500。所有标准构型只发五轴，夹爪必须单独指定。
+- 启动锁内先复用或启动 1208、ServoManager、双相机，检查独占、反馈、图和图像，结束检查节点后调用一次手动会话。各轴已在目标 ±10 Pulse 内则跳过，避免追赶正常残差。这是防重复规则，不表示通过精度验收。仅允许原厂附近（J1 ±45，其余 ±12）或 B 附近（±12）的起点；其他位置请单独审核后用手动模式。无故障重试。STOP、Q 及终端中断在运动期间请求停止。
+
+### 冷启动与项目启动的区别
+
+实机 start_app_node.service 为 enabled、Restart=always。原厂 bringup.launch.py 引入 controller/launch/init_pose.launch.py，controller/config/init_pose.yaml 选 action/init。controller/init_pose.py 的 ActionGroupController 读取 arm_pc/ActionGroups/init.d6a，单行 1000 ms，ID 1–5、10 为 500/765/15/220/500/500。YAML 的 servo 分支没有选中。servo_controller.yaml 的 init 是转换零点。项目不再调用原厂动作组，1208 与 ServoManager 独立启动时没有该动作。项目临时单元 Restart=no，重连不调用调姿入口。
+
+此次保留原厂安装及系统服务。冷启动可能先执行原厂动作组，之后手动启动项目才到 B。没有将 B 绑定到通电或系统自动重启。Mac JetRover.command 的 status 已就绪分支只建隧道，恢复分支输入 START 才调用启动。车端 ~/jet 链接指向隔离部署，不覆盖原工作树。

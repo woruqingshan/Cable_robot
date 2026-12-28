@@ -1,0 +1,7 @@
+{
+  "startup": "B",
+  "poses": {
+    "FACTORY": {"arm": [500, 765, 15, 220, 500], "gripper_reference": 500},
+    "B": {"arm": [500, 652, 238, 235, 500], "gripper_reference": 500}
+  }
+}

@@ -23,6 +23,10 @@ HELP = ('MANUAL · P STATUS DUR AUTO|s STEP n SET id pulse ... SETALL p1 p2 p3 p
 FOLDER = Path.home()/'.local/share/jet/poses'
 
 
+CONFIG=json.loads(Path(__file__).with_name('jet_poses.json').read_text())
+POSES=CONFIG['poses']
+
+
 def goal(cmd, p, step, folder):
     parts = cmd.split()
     if parts[:2]==['SET','10']:
@@ -34,12 +38,14 @@ def goal(cmd, p, step, folder):
     elif parts[:2] in (['POSE','SAVE'], ['POSE','SHOW'], ['POSE','GOTO']):
         require(len(parts)==3 and re.fullmatch('[A-Z0-9_-]+',parts[2]), 'invalid pose name')
         path = folder/(parts[2]+'.json')
+        preset=POSES.get(parts[2])
         if parts[1]=='SAVE':
+            require(preset is None,'reserved project pose')
             with path.open('x') as f:
                 json.dump(p[:5].tolist(),f)
             print('Saved',parts[2])
             return
-        values = json.loads(path.read_text())
+        values = preset['arm'] if preset else json.loads(path.read_text())
         require(type(values) is list and len(values)==5 and all(type(i) is int for i in values),
                 'invalid pose')
         q = np.array(values,dtype=int)
@@ -181,12 +187,12 @@ def move(node,arm,stream,tr,p,q,row,servo,seen,folder):
         raise
 
 
-def session(node,tr,arm,seen,folder):
+def session(node,tr,arm,seen,folder,startup=None):
     dur,step=3.,10
     print(HELP)
     print('Clear the whole path. STOP is a software request. Keep power disconnect accessible.')
     while True:
-        cmd=' '.join(input('teach-manual> ').upper().split())
+        cmd='POSE GOTO '+startup if startup else ' '.join(input('teach-manual> ').upper().split())
         if not cmd or cmd=='HELP':
             print(HELP)
             continue
@@ -207,7 +213,7 @@ def session(node,tr,arm,seen,folder):
                 print('STEP',step)
                 continue
             if cmd=='POSE LIST':
-                print(sorted(x.stem for x in folder.glob('*.json')))
+                print(sorted(set(POSES) | {x.stem for x in folder.glob('*.json')}))
                 continue
             identity=owner()
             require(identity[3].startswith('idc-vendor-feedback-full-'),'1208 required')
@@ -230,20 +236,34 @@ def session(node,tr,arm,seen,folder):
                 q=goal(cmd,p,step,folder)
                 if q is None:
                     continue
+                if startup:
+                    if max(abs(q-p[:5]))<=10:
+                        print('Already near',startup,p,'· no command')
+                        return
+                    factory=np.array(POSES['FACTORY']['arm'])
+                    at_factory=np.all(abs(p[:5]-factory)<=[45,12,12,12,12])
+                    at_b=max(abs(p[:5]-POSES['B']['arm']))<=12
+                    require(at_factory or at_b,'unreviewed startup pose; inspect and use manual mode')
                 require(sys.stdin.isatty(),'live terminal required')
                 row=plan(tr,p,q,dur)
                 try:
                     move(node,arm,stream,tr,p,q,row,servo,seen,folder)
+                    if startup:
+                        return
                 except Exception as exc:
+                    if startup:
+                        raise
                     print('HALT',exc,'· session closed, inspect before resuming')
                     return
             finally:
                 stream.close()
         except (ValueError,RuntimeError,OverflowError,TimeoutError,OSError) as exc:
+            if startup:
+                raise
             print('REJECTED',exc)
 
 
-def run():
+def run(startup=None):
     import rclpy
     from rclpy.signals import SignalHandlerOptions
     from cable_robot_control.arm_interface import ArmInterface
@@ -281,8 +301,10 @@ def run():
             except ValueError:
                 if time.monotonic()>=deadline:
                     raise
-        session(node,tr,arm,seen,FOLDER)
+        session(node,tr,arm,seen,FOLDER,startup)
     except (KeyboardInterrupt,EOFError):
+        if startup:
+            raise SystemExit('startup interrupted')
         print('Session closed')
     finally:
         node.destroy_node()
