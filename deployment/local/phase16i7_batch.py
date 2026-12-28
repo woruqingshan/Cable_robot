@@ -168,6 +168,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("root",type=Path)
     parser.add_argument("--groups",default="ABCDE")
+    parser.add_argument("--only", nargs="+", help="restrict to listed unused matrix IDs")
     parser.add_argument("--resume",action="store_true")
     args=parser.parse_args()
     root=args.root.resolve()
@@ -176,6 +177,8 @@ def main():
     history=[json.loads(p.read_text()) for p in sorted(root.glob("*-status.json"))]
     require(bool(history)==args.resume,"fresh or explicit resume")
     items=[i for i in matrix() if i["group"] in args.groups and not (root/(i["label"]+".json")).exists()]
+    if args.only:
+        items = [i for i in items if i["label"] in args.only]
     scope=digest(dict(region=REGION,items=items,root=str(root)))
     print("SCOPE",scope,len(items),flush=True)
     require(items and input().strip()=="APPROVE "+scope,"batch not approved")

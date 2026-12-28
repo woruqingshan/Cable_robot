@@ -57,7 +57,7 @@ def snapshots(root):
                 if not lines or not lines[-1].endswith(b"\n"):
                     continue
                 row=json.loads(lines[-1])[1:]
-                name = trigger.read_text().strip()
+                name = trigger.read_text().strip().strip(chr(34))
                 folder = root/name
                 times = {}
                 for key, (t, s, msg) in latest.items():
