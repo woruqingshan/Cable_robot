@@ -170,7 +170,8 @@ class Batch:
                     status="pause"
                 if "end" in result:
                     result["end"]=list(map(int,result["end"]))
-                    result["lengths"]=result["lengths"].tolist()
+                    if "lengths" in result:
+                        result["lengths"]=result["lengths"].tolist()
             result["formal"]=bool(result["complete"] and result["quality"]!="insufficient" and
                                   (item["group"]=="E" or result.get("matched")))
             result["decision"]=status

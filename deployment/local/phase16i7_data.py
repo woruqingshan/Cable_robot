@@ -7,7 +7,7 @@ import time
 
 import numpy as np
 from deployment.local.phase16i7 import checked_request, quality
-from deployment.local.phase16i6_analysis import analyze, encode
+from deployment.local.phase16i6_analysis import analyze, encode, summarize
 from deployment.local.phase1_supervised import digest, require
 
 
@@ -113,6 +113,15 @@ def analyze_stroke(tr, root, label, out, offsets=None):
             if not str(exc).startswith(("short endpoint ", "unstable endpoint", "short feedback window")):
                 raise
             result["measurement_error"] = str(exc)
+            if "endpoint" in str(exc):
+                s=one("settled")["mono_ns"]
+                late=probe[(probe[:,3]>s+5e8)&(probe[:,3]<=s+1.8e9)]
+                if len(late)>=10 and np.all(np.diff(late[:,1])==1):
+                    plan_row=one("validated")["plan"]
+                    p,q,g=map(np.array,(plan_row["start"],plan_row["pulse"],plan_row["goal"]))
+                    end=np.rint(np.median(late[:,4:],axis=0)).astype(int)
+                    result.update(summarize(tr,p,q,g,end),start=p,goal=q,end=end,settled_s=(s-sent)/1e9,
+                                  start_fk=tr.fk(p),end_fk=tr.fk(end),reference=g,feedback_only=True)
         else:
             row.pop("times_ns")
             fk = tr.ik.tcp(np.array(row["ik_rad"]))
