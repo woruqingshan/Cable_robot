@@ -54,6 +54,25 @@ def save(path, data):
     tmp.replace(path)
 
 
+def previous_endpoint(root, history):
+    # Publication order matters. Alphabetic filenames put minus before plus.
+    published = [v for v in history if v["published"]]
+    if not published:
+        return None
+    prev = max(published, key=lambda v: (root/v["label"]/"events.jsonl").stat().st_mtime_ns)
+    require(prev["settled"], "previous stroke did not settle")
+    if "end" in prev:
+        return np.array(prev["end"])
+    # Missing vision must not replace the most recent stroke with an older one.
+    events = (root/prev["label"]/"events.jsonl").read_text().splitlines()
+    t = next(e["mono_ns"] for e in map(json.loads,events) if e["event"]=="settled")
+    with (root/"probe").open() as f:
+        rows = [json.loads(line) for line in f if line.endswith("\n")]
+    late = [r for r in rows if t+5e8 < r[3] <= t+1.8e9]
+    require(len(late)>=10 and np.all(np.diff([r[1] for r in late])==1),"missing endpoint feedback")
+    return np.rint(np.median([r[4:] for r in late],axis=0)).astype(int)
+
+
 class PauseGroup(ValueError):
     pass
 
@@ -70,10 +89,8 @@ class Batch:
         require(not (self.root/"STOP").exists(), "STOP")
         require(abs(p[5]-489)<=4, "gripper changed")
         require(np.linalg.norm(tr.fk(p)[:3,3]-np.array(row["goal"])[:3,3])<=.0200001, "scope")
-        if self.history:
-            prev = next((v for v in reversed(self.history) if "end" in v),None)
-            if prev:
-                require(max(abs(p-prev["end"]))<=3, "changed between strokes")
+        if self.previous is not None:
+            require(max(abs(p-self.previous))<=3, "changed between strokes")
         peers=[v for v in self.history if v["group"]==self.item["group"] and
                v["direction"]==self.item["direction"] and "start" in v]
         if peers and self.item["group"]!="E":
@@ -89,6 +106,7 @@ class Batch:
     def run(self,item):
         self.item=item
         root=self.root
+        self.previous=previous_endpoint(root,self.history)
         n=item["label"]
         folder=root/n
         req_path=root/(n+".json")

@@ -107,3 +107,19 @@ def test_finite_matrix_and_fixed_goals():
             assert sum(stroke["mm"])==item["distance"]*(-1 if i%2 else 1)
     assert matches(dict(mm=2,pulse=2,deg=1))
     assert not matches(dict(mm=2.01,pulse=2,deg=1))
+
+
+def test_previous_feedback_without_vision(tmp_path):
+    import json
+    import os
+    from deployment.local.phase16i7_batch import previous_endpoint
+    for i, name in enumerate(["C01p","C01m"]):
+        (tmp_path/name).mkdir()
+        log=tmp_path/name/"events.jsonl"
+        log.write_text(json.dumps(dict(event="settled",mono_ns=0))+"\n")
+        os.utime(log,(100+i,100+i))
+    (tmp_path/"probe").write_text("".join(json.dumps([0,i,0,i*100000000]+[501]*6)+"\n"
+                                         for i in range(6,19)))
+    rows=[dict(label=name,settled=True,published=1) for name in ["C01m","C01p"]]
+    rows[1]["end"]=[490]*6
+    assert previous_endpoint(tmp_path,rows).tolist()==[501]*6
