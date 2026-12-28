@@ -87,3 +87,23 @@ def test_dispatch_buffer(tmp_path, monkeypatch):
     log.write_text(json.dumps(dict(t=200000000, tag=[tag]))+"\n")
     with pytest.raises(ValueError, match="no fresh"):
         gate.dispatch_checkpoint()
+
+
+def test_finite_matrix_and_fixed_goals():
+    from deployment.local.phase16i7_batch import matrix, make_request, matches
+    from deployment.local.phase16i7 import checked_request
+    rows = matrix()
+    assert len(set(r["label"] for r in rows)) == len(rows) == 60
+    p = [504,653,231,227,498,489]
+    for i, item in enumerate(rows):
+        req = make_request(item,p)
+        checked_request(req)
+        stroke = req["strokes"][item["label"]]
+        assert stroke["seconds"] == (4 if item["group"]=="D" else 2)
+        if item["group"]=="E":
+            assert stroke["reference"]==p and stroke["mm"]==[0 if i%2 else 10,0,0]
+        else:
+            assert stroke["reference"] is None
+            assert sum(stroke["mm"])==item["distance"]*(-1 if i%2 else 1)
+    assert matches(dict(mm=2,pulse=2,deg=1))
+    assert not matches(dict(mm=2.01,pulse=2,deg=1))

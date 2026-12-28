@@ -229,7 +229,7 @@ def diagnose_after_stop(start, delta, before, trigger, sent, previous, read, log
         trigger=trigger.tolist(), subsequent=[v.tolist() for v in frames],
         response_ns=stamps, error=error)
 
-def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, check, log, *, validate_actual=None, assess=None, rate=None):
+def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, check, log, *, validate_actual=None, assess=None, rate=None, window_reference=False):
     target=adapter.encode([plan_data["target_rad"]],names=NAMES,units="absolute_rad",
         model_sha=plan_data["urdf"],local=bounds)[0]
     require(target.tolist()==plan_data["pulse"],"target mismatch")
@@ -286,6 +286,13 @@ def execute_segment(arm, adapter, plan_data, bounds, start, previous, read, chec
                 settled.append(p)
                 if assess is not None:
                     if len(settled)>=POLICY.settled_samples and stable(settled):
+                        if window_reference:
+                            reference = np.rint(np.median(settled[-POLICY.settled_samples:],axis=0)).astype(int)
+                            log("settling_reference",last=p.tolist(),reference=reference.tolist())
+                            validate_actual(reference)
+                            # The final raw sample must also pass the original check.
+                            require(assess(p)["state"]!="FAILED","tracking deviation or no response")
+                            p=reference
                         verdict=assess(p)
                         log("settled",actual=p.tolist(),**verdict)
                         require(verdict["state"]!="FAILED","tracking deviation or no response")

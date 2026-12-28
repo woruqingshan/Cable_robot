@@ -4,7 +4,7 @@ from deployment.local.phase14_taskspace import solve_step
 from deployment.local.phase1_supervised import require
 from deployment.local.phase1_trajectory import review_path
 
-MOVES = {(x,0,0) for x in (5,10,20,30,-10)} | {(0,0,10),(0,0,-10),(0,0,0)}
+MOVES = {(x,0,0) for x in (-20,-5,5,10,20,30,-10)} | {(0,0,10),(0,0,-10),(0,0,0)}
 
 
 def specs(req):

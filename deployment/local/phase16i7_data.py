@@ -13,15 +13,35 @@ from deployment.local.phase1_supervised import digest, require
 
 def record(root):
     import rclpy
+    from sensor_msgs.msg import Image
+    from rclpy.qos import qos_profile_sensor_data as qos
+    from deployment.local.phase16i7_static import TOPICS, rgb
+    from deployment.local.phase16_live import stamp
+    import cv2
+    latest = {}
+    trigger = root/"snapshot"
     from deployment.local.phase15_feedback import Stream
     with (root / "probe").open("x", buffering=1) as output:
         rclpy.init()
         node = rclpy.create_node("i7_observer")
         try:
+            for name, topic in TOPICS.items():
+                def capture(msg, key=name):
+                    latest[key] = time.monotonic_ns(), stamp(msg), msg
+                node.create_subscription(Image, topic, capture, qos)
             stream = Stream(node)
             for i in range(10000):
                 row = stream.next(timeout=.45 if i else 5)
                 print(json.dumps([time.monotonic_ns(), *row]), file=output)
+                if trigger.exists() and latest.keys()==TOPICS.keys():
+                    name = trigger.read_text().strip()
+                    folder = root/name
+                    times = {}
+                    for key, (t, s, msg) in latest.items():
+                        require(cv2.imwrite(str(folder/(key+".png")), rgb(msg)[:,:,::-1]), "state image")
+                        times[key] = dict(received_ns=t, camera_ns=s, delta_ms=(t-row[2])/1e6)
+                    (folder/"snapshot.json").write_text(json.dumps(dict(images=times, feedback=row)))
+                    trigger.unlink()
         except rclpy.executors.ExternalShutdownException:
             if rclpy.ok():
                 raise
@@ -30,7 +50,15 @@ def record(root):
             rclpy.try_shutdown()
 
 
-def analyze_stroke(tr, root, label, out):
+def records(path, offset):
+    with path.open("rb") as src:
+        src.seek(offset)
+        if offset:
+            src.readline()
+        return [json.loads(line) for line in src if line.endswith(b"\n")]
+
+
+def analyze_stroke(tr, root, label, out, offsets=None):
     folder = root / label
     events = [json.loads(line) for line in (folder/"events.jsonl").read_text().splitlines()]
     def one(name):
@@ -41,7 +69,7 @@ def analyze_stroke(tr, root, label, out):
     checked_request(request)
     require(request["suite"] == [label] and one("approved")["plan_sha"] == digest(plan),
             "plan mismatch")
-    result = dict(label=label, plan_digest=digest(plan), request=request, reference_pulses=None,
+    result = dict(label=label, plan_digest=digest(plan), request=request, reference_pulses=request["strokes"][label]["reference"],
                   published=sum(e["event"]=="published" for e in events),
                   settled=any(e["event"]=="settled" for e in events),
                   complete=any(e["event"]=="complete" for e in events),
@@ -51,10 +79,9 @@ def analyze_stroke(tr, root, label, out):
         require(result["published"] == 1 and one("echo")["positions"] == one("forwarded")["positions"],
                 "command mismatch")
         try:
-            with (root/"tag.jsonl").open() as src:
-                tags = list(map(json.loads, src))
-            with (root/"probe").open() as src:
-                probe = np.array(list(map(json.loads, src)))
+            offsets = offsets or {}
+            tags = records(root/"tag.jsonl",offsets.get("tag.jsonl",0))
+            probe = np.array(records(root/"probe",offsets.get("probe",0)))
             sent = one("published")["sent_ns"]
             end = one("settled")["mono_ns"]
             if not len(probe) or not np.any((probe[:, 3] >= sent-2e9) & (probe[:, 3] <= end+3e9)):

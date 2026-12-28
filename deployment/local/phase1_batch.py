@@ -27,7 +27,7 @@ from workspace_analysis.retargeting.source_action import interpret_chunk
 
 def stationary_evidence(req,data):
     """Legacy protocols keep the historical windows. I7 uses live Stream checks."""
-    if req.get('kind')=='i7_relative':
+    if req.get('kind') in ('i7_relative','i7_fixed'):
         from deployment.local.phase16i7 import checked_request
         checked_request(req)
         return None
@@ -35,7 +35,7 @@ def stationary_evidence(req,data):
 
 
 def preview(tr,start,req,actions):
-    if req.get('kind')=='i7_relative':
+    if req.get('kind') in ('i7_relative','i7_fixed'):
         from deployment.local.phase16i7 import checked_request
         req=checked_request(req)
     if req.get("kind")=="tag_cartesian":
@@ -89,7 +89,7 @@ def preview(tr,start,req,actions):
     return paths,candidates
 
 
-def main():
+def main(batch=None):
     import rclpy
     from rclpy.signals import SignalHandlerOptions
     from ros_robot_controller_msgs.srv import GetBusServoState
@@ -101,7 +101,7 @@ def main():
     group=parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--request",type=Path)
     group.add_argument("--review",type=Path)
-    args=parser.parse_args()
+    args=parser.parse_args() if batch is None else batch.args
     args.out.mkdir(exist_ok=False)
     def log(event,**kw):
         row=dict(event=event,wall_ns=time.time_ns(),mono_ns=time.monotonic_ns(),**kw)
@@ -109,9 +109,9 @@ def main():
             print(json.dumps(row,allow_nan=False),file=f,flush=True)
         if event in ("dispatch_intent","failure","stop_requested","settled","stationary","complete"):
             print(event,kw,flush=True)
-    model=load_model("workspace_analysis/config/workspace.yaml")
+    model=load_model("workspace_analysis/config/workspace.yaml") if batch is None else batch.tr.ik.model
     adapter=ArmMap(model,CONFIG_FILE,json.loads((args.data/"limits.json").read_text()))
-    ik=ReferencePoseIK(model)
+    ik=ReferencePoseIK(model) if batch is None else batch.tr.ik
     plan=json.loads(args.review.read_text()) if args.review else None
     req=plan["request"] if plan else json.loads(args.request.read_text())
     if "kind" in req:
@@ -122,7 +122,9 @@ def main():
                   git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                   source={p.name:sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("phase1*.py")},
                   actions=digest(actions),urdf=URDF,config=CONFIG,limits=sha256((args.data/"limits.json").read_bytes()).hexdigest())
-    i7 = req.get("kind")=="i7_relative"
+    i7 = req.get("kind") in ("i7_relative","i7_fixed")
+    if batch is not None:
+        require(i7 and req==batch.request and not args.review,"batch request changed")
     cartesian = i7 or req.get("kind")=="tag_cartesian"
     tagged = cartesian or req.get("kind")=="tag_joint"
     transfer = req.get("kind")=="transfer"
@@ -174,7 +176,7 @@ def main():
             from deployment.local.phase16i_gate import checkpoint as visual_checkpoint
             from functools import partial
             ready_optics = partial(ready_optics,read=visual_checkpoint)
-        if single or req["suite"] == ["G_pilot"]:
+        if batch is None and (single or req["suite"] == ["G_pilot"]):
             log("optical_preflight", **ready_optics())
     verify = verify_window
     if enhanced:
@@ -191,7 +193,7 @@ def main():
                 verify(health,identity["owner"],time.monotonic_ns())
             identity["health"] = digest(health)
         else:
-            identity["protocol"]="i7_relative"
+            identity["protocol"]=req["kind"]
         from servo_controller import servo_controller, controller_manager
         from cable_robot_control import arm_interface
         from workspace_analysis.retargeting import reference_ik
@@ -202,7 +204,8 @@ def main():
     log("identity",**identity)
     tr=Trajectory(adapter,ik,req["rate"])
     region=req["region"]
-    rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
+    if batch is None:
+        rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     node=rclpy.create_node("phase1_batch")
     client=node.create_client(GetBusServoState,SERVICE)
     observed,forwarded,expected=[],[],[]
@@ -281,12 +284,18 @@ def main():
         if not args.review:
             paths,cases=preview(tr,start,req,actions)
             plan=dict(identity=identity,initial=start.tolist(),paths=paths,request=req,prepared_ns=time.monotonic_ns())
-            (args.out/"plan.json").write_text(json.dumps(plan,indent=2,allow_nan=False))
-            (args.out/"candidates.json").write_text(json.dumps(cases,allow_nan=False))
+            pre = args.out if batch is None else args.data/(args.out.name+"-pre")
+            if batch is not None:
+                pre.mkdir()
+            (pre/"plan.json").write_text(json.dumps(plan,indent=2,allow_nan=False))
+            (pre/"candidates.json").write_text(json.dumps(cases,allow_nan=False))
             for key,path in paths.items():
                 print(key,[x["pulse"] for x in path],flush=True)
             print("DRY_RUN",digest(plan),start,flush=True)
-            return
+            if batch is None:
+                return
+            args.review=pre/"plan.json"
+            batch.review(plan, tr)
         require(plan["identity"]==identity,"review identity mismatch")
         if taskspace:
             rebuilt,_ = preview(tr,np.array(plan["initial"]),req,actions)
@@ -295,7 +304,8 @@ def main():
         if enhanced:
             # No stale queue across an interactive approval wait.
             stream.close()
-        require(input("Type APPROVE plus batch SHA or STOP: ").strip()=="APPROVE "+digest(plan),"revoked")
+        if batch is None:
+            require(input("Type APPROVE plus batch SHA or STOP: ").strip()=="APPROVE "+digest(plan),"revoked")
         require(0<=time.monotonic_ns()-plan["prepared_ns"]<900e9,"expired plan")
         if enhanced:
             stream = Stream(node)
@@ -445,6 +455,8 @@ def main():
                 if changed:
                     expected.append(("pulse",changed))
                     expected_times.append(row["duration_s"])
+                if batch is not None:
+                    batch.check_target(actual, row, tr)
                 log("validated",stage=stage,index=i,plan=row,feedback_end_ns=last)
                 def assess(p):
                     if taskspace:
@@ -472,7 +484,7 @@ def main():
                     log("optical_dispatch", stage=stage, **optical)
                 end,last=execute_segment(arm,adapter,row,np.array(region["arm_pulse"]),actual,last,
                     read,check,log,rate=tr.rate,
-                    validate_actual=validate,assess=assess)
+                    validate_actual=validate,assess=assess,window_reference=i7)
                 require(observed==expected==forwarded,"missing or conflicting command echo")
                 log("accepted_segment",stage=stage,index=i,actual=end.tolist(),measured_fk=tr.fk(end).tolist(),
                     measured_rad=tr.q(end).tolist(),**assess(end))
@@ -519,7 +531,8 @@ def main():
     finally:
         time.sleep(.2)
         node.destroy_node()
-        rclpy.shutdown()
+        if batch is None:
+            rclpy.shutdown()
 
 
 if __name__=="__main__":

@@ -16,11 +16,15 @@ def request(label,direction,region):
 def checked_request(req):
     from deployment.local.phase16i6 import specs
     from deployment.local.phase1_supervised import require
-    require(req.get('kind')=='i7_relative','I7 request')
+    require(req.get('kind') in ('i7_relative','i7_fixed'),'I7 request')
     canonical=dict(req,kind='tag_cartesian')
     stroke=next(iter(specs(canonical).values()))
-    require(stroke['reference'] is None and stroke['mm'] in STROKES.values()
-            and stroke['seconds']==2,'I7 requires a relative 10 mm stroke over 2 s')
+    fixed = req['kind']=='i7_fixed'
+    mm = stroke['mm']
+    allowed = ([0,0,0], [10,0,0]) if fixed else (
+        *STROKES.values(), *([x,0,0] for x in (-20,-5,5,20)))
+    require((stroke['reference'] is not None)==fixed and mm in allowed
+            and stroke['seconds']==(4 if abs(mm[0])==20 else 2), 'invalid I7 stroke')
     return canonical
 
 

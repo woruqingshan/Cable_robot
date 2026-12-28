@@ -102,3 +102,11 @@ H1 固定偏差和 H2 比例偏差缺少支持，+X 5/10/20/30 mm 的有符号�
 ### 采集和重算
 
 在已配置的车端环境中使用新的私有 RUN 目录，设置 TAG_RUN=RUN 的实际路径。分别启动 python3 -m deployment.local.phase16i_camera 和 python3 -m deployment.local.phase16i7_data RUN。后者复用 Stream，等价于本次独立 probe 的格式。使用上节单段入口。预审后在执行前创建 RUN/record 标志，失败时也保留至相机时间覆盖判稳后 2 s。结束采集后运行 python3 -m deployment.local.phase16i7_data RUN --analyze LABEL，其中 LABEL 对应 LABEL-pre 和 LABEL 两目录。输出 metrics 下的摘要和压缩数值轨迹。完整流程与测量质量分别记录，未完成段不进入成功组统计。
+
+## V9 监督批次
+
+V8.1 前进最后四个 J4 为 236、236、236、234，后续以 237 为主。短窗能判断已接近静止，不能证明最终收敛。I7 用这四个已有样本的逐轴中位取整作为判稳参考，原末帧和中位均须通过评估，保留原始记录和 3 Pulse 判稳后保护。238 相对 236 未越限，但随后单点 242 仍会越限，不能把历史失败改为通过。
+
+车端私有目录 RUN 中提供 limits.json，设置 TAG_RUN 指向该目录。分别运行 python3 -m deployment.local.phase16i_camera 和 python3 -m deployment.local.phase16i7_data RUN。创建 record 标志并保持到末段分析窗口结束，异常也不提前删除。现场监督并确认完整范围后运行 python3 -m deployment.local.phase16i7_batch RUN --groups ABCDE，输入 APPROVE 加空格和本次 SCOPE 摘要。通过 RUN/STOP 或前台 Ctrl-C 中断，软件停止不能替代现场断电。保护后先检查真实状态，禁止自动重试。确认可继续后显式 --resume，仅选择剩余未尝试的编号。中断未完整处理的记录从原 events.jsonl 复查。
+
+A 为 X 10 mm 十对，B 为 Z 10 mm 五对，C、D 为 X 5、20 mm 各五对，E 为五对固定空间 P1、P0。20 mm 采用 4 s，其余 2 s。E 将首次实测参考构型的 FK 冻结为 P0，P1 偏移 +X 10 mm，重新求 IK。各方向首个实测起点作参考，六路最大差 2 Pulse、FK 2 mm、姿态 1° 以内匹配。连续两次同方向不匹配且位置差继续增长则暂停该组。测量不足暂停组，控制异常终止执行。独立观察进程记录双图和反馈，复用之前的分析命令。
