@@ -68,3 +68,22 @@ def test_residual_and_vision_are_separate():
     r=dict(frames=[[30,29,24]]*2,complete=True,gap_count=0,dynamic_count=[29,30],gap_ms=130)
     assert quality(r)=='endpoints_only' and r['complete']
     assert quality(dict(r,gap_count=1))=='insufficient'
+
+
+def test_dispatch_buffer(tmp_path, monkeypatch):
+    import json
+    from deployment.local import phase16i_gate as gate
+    monkeypatch.setenv("TAG_RUN", str(tmp_path))
+    monkeypatch.setattr(gate.time, "monotonic_ns", lambda: 500000000)
+    tag = dict(id=0, front=True, ambiguous=False, rms_px=.2, edges_px=[25]*4)
+    (tmp_path/"live.json").write_text(json.dumps(dict(t=490000000, tag=[])))
+    log = tmp_path/"tag.jsonl"
+    good = json.dumps(dict(t=400000000, tag=[tag]))+"\n"
+    log.write_text(good)
+    assert gate.dispatch_checkpoint()["newer_misses"] == 1
+    log.write_text(good + json.dumps(dict(t=450000000, tag=[dict(tag,id=1)]))+"\n")
+    with pytest.raises(ValueError, match="poor Tag"):
+        gate.dispatch_checkpoint()
+    log.write_text(json.dumps(dict(t=200000000, tag=[tag]))+"\n")
+    with pytest.raises(ValueError, match="no fresh"):
+        gate.dispatch_checkpoint()

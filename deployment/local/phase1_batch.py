@@ -457,7 +457,11 @@ def main():
                         require(row["pulse"]==path[0]["pulse"] and changed, "changed transfer")
                     else:
                         require(len(changed)==1 and changed[0][0]==row["joint_id"], "single joint only")
-                    optical = visual_checkpoint()
+                    if i7:
+                        from deployment.local.phase16i_gate import dispatch_checkpoint
+                        optical = dispatch_checkpoint()
+                    else:
+                        optical = visual_checkpoint()
                     require(optical["layout"]==("tag24" if tagged else "staging" if transfer else "pilot"),"invalid visual layout")
                     log("optical_dispatch",stage=stage,**optical)
                 if chain and stage == "G_pilot":
