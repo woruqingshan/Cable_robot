@@ -9,3 +9,7 @@
 5. language_instruction、task_stage（接近、对准、夹持、解锁、退出等）、terminal、task_success 分开；失败为终止且 success=false，未知为 null。人工复核完成条件，异常独立分组。按工位/安装/目标布局和同源示范 group 一起散列，预期 80/10/10，小样本显式检查非空与覆盖。严格隔离测试组。
 6. training_row 是中间映射。LeRobot 导出需解析图像、统一 fps、映射连续整数 episode_index、相对秒时间戳及 task_index，逐帧写六维 action，由数据加载器生成窗口，校验 Parquet/视频/元数据。尚未写入正式 LeRobot 数据集。九条 D1 仅状态转换、零有效监督；合成 12 帧产生三个十步窗口。现场先静止同步记录，再经授权录 5–10 条独立示范检查标签。
 
+
+### 2026-12-28 V8 现场补充
+
+两次启动前后分别留取 10 组有效双相机、六路反馈与名义 FK，合计 40 组，80 张独立来源 RGB，私有文件已按清单哈希核对。场景分为首次低位、首次手动 B、重启后低位和显式启动 B 四个采集批次，主要覆盖低位与 B 两类姿态，不应拆成 40 个独立构型。同步依据为主机接收，最大跨度不超过 50 ms，设备曝光对齐未经验证。来源为 [V8 静态索引](../real_operation/experiments/phase16i7/v8/observations.json)，before、restart_start 无本轮动作目标，b_actual、reached 对应 Manual Teach B 五轴目标。未获 I7 位移样本。两次额外采集尝试因未收到完整反馈组终止，未计入。
