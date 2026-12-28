@@ -178,10 +178,11 @@ class ArmInterface:
         self.bus_state_pub.publish(enable_msg)
         return pulses
 
-    def stop_arm(self) -> None:
+    def stop_arm(self, *, gripper_only=False) -> None:
         msg = SetBusServoState()
         msg.duration = 0.02
-        for servo_id in self.limits.arm_servo_ids:
+        ids = [self.limits.gripper_servo_id] if gripper_only else self.limits.arm_servo_ids
+        for servo_id in ids:
             state = BusServoState()
             state.present_id = [1, int(servo_id)]
             state.stop = [1, 0]

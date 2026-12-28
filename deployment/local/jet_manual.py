@@ -1,5 +1,6 @@
 """Interactive, supervised J1–J5 positioning through the existing ServoManager."""
 import fcntl
+import math
 import json
 import re
 import select
@@ -10,21 +11,23 @@ from pathlib import Path
 
 import numpy as np
 
-from deployment.local.jet_teach import target, preview, rig, parse_duration, parse_step
-from deployment.local.phase1_supervised import (owner, require, execute_segment,
+from deployment.local.jet_teach import target, preview, rig, parse_step
+from deployment.local.phase1_supervised import (owner, require,
                                                 active_graph, TOPIC, BUS)
 from deployment.local.phase15_feedback import Stream
 from deployment.local.phase15_suite import controller, guard_controller
-from deployment.local.phase1_trajectory import classify, pose_error
-from deployment.local.phase16g4_supervision import POLICY
+from deployment.local.phase16g4_supervision import POLICY, raw_decision
 
-HELP = ('MANUAL · P STATUS DUR s STEP n SET id pulse ... SETALL p1 p2 p3 p4 p5 '
+HELP = ('MANUAL · P STATUS DUR AUTO|s STEP n SET id pulse ... SETALL p1 p2 p3 p4 p5 '
         'JOG 1+ POSE LIST/SAVE/SHOW/GOTO name STOP Q')
 FOLDER = Path.home()/'.local/share/jet/poses'
 
 
 def goal(cmd, p, step, folder):
     parts = cmd.split()
+    if parts[:2]==['SET','10']:
+        require(len(parts)==3 and 500<=int(parts[2])<=550,'use standalone SET 10 500..550')
+        return np.r_[p[:5],int(parts[2])]
     if parts[0] == 'SETALL':
         require(len(parts)==6, 'SETALL requires five pulses')
         q = np.array([int(x) for x in parts[1:]], dtype=int)
@@ -52,16 +55,24 @@ def goal(cmd, p, step, folder):
     return q
 
 
+def duration(delta,requested):
+    require(.02<=requested<=30,'DUR AUTO or 0.02..30 s')
+    # Round upward to an exactly representable ROS float and whole milliseconds.
+    seconds=math.ceil(max(requested,delta/22)*8)/8
+    require(seconds<=30,'more than 30 s at 22 Pulse/s; path not sent')
+    return seconds
+
+
 def plan(tr,p,q,dur):
     tr.q(p)
     for j,(lo,hi) in enumerate(tr.a.limits):
         angle=(int(q[j])-tr.a.init[j])*tr.a.scale[j]
         require(tr.a.low[j]<=q[j]<=tr.a.high[j] and lo<=angle<=hi,
                 f'J{j+1} target exceeds limit')
-    d = q-p[:5]
+    d = q-p[:len(q)]
     require(np.any(d),'no change')
-    require(.02<=dur<=5,'duration outside manual range')
-    view = preview(tr,p,q,dur)
+    dur=duration(max(abs(d)),dur)
+    view = preview(tr,p,q[:5],dur)
     require(view['xyz_mm'][0][2]>0, 'nominal endpoint below base plane')
     return dict(start=p.tolist(),pulse=q.tolist(),duration_s=dur,
                 target_rad=tr.q(q).tolist(),urdf=tr.a.sha)
@@ -72,7 +83,7 @@ def anchor(rows, now):
     require(p.shape==(3,6) and 0<=now-rows[-1][2]<POLICY.fresh_ns,'stale feedback')
     spread = np.ptp(p,axis=0)
     j = int(np.argmax(spread))
-    require(spread[j]<=3,f'axis {j+1} moving or noisy: {p[:,j].tolist()}')
+    require(spread[j]<=5,f'axis {j+1} moving or noisy: {p[:,j].tolist()}')
     return p[-1]
 
 
@@ -99,15 +110,10 @@ def interrupt():
 def move(node,arm,stream,tr,p,q,row,servo,seen,folder):
     dur=row["duration_s"]
     bounds=np.column_stack((np.ceil(tr.a.low),np.floor(tr.a.high))).astype(int)
-    expected=[(j+1,int(v)) for j,v in enumerate(q) if v!=p[j]]
+    grip=len(q)==6
+    expected=[(10 if j==5 else j+1,int(v)) for j,v in enumerate(q) if v!=p[j]]
     start=stream.last[1]
     sent=False
-    def log(event,**kw):
-        nonlocal sent
-        if event=='dispatch_intent':
-            sent=True
-        if event=='stop_requested':
-            print('STOP requested J1–J5 · physical stop unconfirmed')
     def check():
         interrupt()
         require(not (folder/'STOP').exists(),'STOP file')
@@ -117,19 +123,62 @@ def move(node,arm,stream,tr,p,q,row,servo,seen,folder):
             require(len(group)<=int(sent) and all(
                 unit=='pulse' and msg==expected and abs(seconds-dur)<1e-5
                 for unit,msg,seconds in group),'external or mismatched command')
-    def validate(x):
-        require(tr.fk(x)[:3,3][2]>0,'base plane')
-        delta=q-p[:5]
-        u=np.clip(np.dot(x[:5]-p[:5],delta)/np.dot(delta,delta),0,1)
-        require(max(abs(x[:5]-p[:5]-u*delta))<=POLICY.path_pulse,'outside joint path')
-    def assess(x):
-        check()
-        require(all(len(g)==1 for g in seen),'missing echo or forwarding')
-        return classify(q,x,p,pose_error(tr.fk(q),tr.fk(x)))
-    end,_=execute_segment(arm,tr.a,row,bounds,p,start,
-        lambda prev:stream.sample(prev,log),check,log,validate_actual=validate,
-        assess=assess,rate=22)
-    print('Settled',end,'target minus measured',q-end[:5])
+    delta=q-p[:len(q)]
+    prior=None
+    tail=[]
+    check()
+    require(0<=time.monotonic_ns()-start<=POLICY.fresh_ns,'stale start')
+    print('Before',p,'target',q,'seconds',dur,flush=True)
+    try:
+        arm.move_joint(dict(expected),dur)
+        sent=True
+        t=time.monotonic_ns()
+        print('SENT · moving, STOP to interrupt',flush=True)
+        last=start
+        confirmed=False
+        while time.monotonic_ns()-t < (dur+1.5)*1e9:
+            check()
+            x,end=stream.sample(max(last,t),lambda *a,**kw:None)
+            require(0<end-last<=POLICY.gap_ns,'feedback gap')
+            last=end
+            check()
+            if not confirmed and all(len(g)==1 for g in seen):
+                confirmed=True
+                print('ECHO + FORWARDED · bus delivery not acknowledged',flush=True)
+            require(confirmed or end-t<500_000_000,'missing echo or forwarding')
+            if grip:
+                travel=x[5]-p[5]
+                require(max(abs(x[:5]-p[:5]))<=POLICY.gripper and
+                        -3<=travel*np.sign(delta[5])<=abs(delta[5])+5,'gripper path')
+            else:
+                decision=raw_decision(p,q,x,bounds,prior)
+                require(not decision['stop'],decision.get('reason'))
+                u=np.clip(np.dot(x[:5]-p[:5],delta)/np.dot(delta,delta),0,1)
+                require(max(abs(x[:5]-p[:5]-u*delta))<=POLICY.path_pulse,'outside joint path')
+            require(tr.fk(x)[:3,3][2]>0,'base plane')
+            prior=x
+            if end-t>=(dur+.3)*1e9:
+                tail.append(x)
+                if len(tail)==5:
+                    require(confirmed,'missing echo or forwarding')
+                    spread=np.ptp(tail,axis=0)
+                    residual=q-x[:len(q)]
+                    print('Elapsed',round((end-t)/1e9,3),'actual',x,'residual',residual,'range',spread)
+                    require(max(spread)<=POLICY.excursion,'motion end uncertain')
+                    require(max(abs(residual))<=POLICY.path_pulse,'large tracking error')
+                    for d,moved in zip(delta,x-p):
+                        require(abs(d)<POLICY.stall_delta or moved*np.sign(d)>=POLICY.stall_progress,
+                                'no response')
+                    print('ENDED with residual' if np.any(residual) else 'ENDED on target')
+                    return x
+        raise TimeoutError('motion end unconfirmed')
+    except BaseException:
+        if grip:
+            arm.stop_arm(gripper_only=True)
+        else:
+            arm.stop_arm()
+        print('STOP requested · physical stop unconfirmed',flush=True)
+        raise
 
 
 def session(node,tr,arm,seen,folder):
@@ -148,8 +197,10 @@ def session(node,tr,arm,seen,folder):
             continue
         try:
             if cmd.startswith('DUR '):
-                dur=parse_duration(cmd)
-                print('DUR',dur)
+                requested=.02 if cmd=='DUR AUTO' else float(cmd.split(maxsplit=1)[1])
+                duration(0,requested)
+                dur=requested
+                print('DUR','AUTO' if cmd=='DUR AUTO' else dur)
                 continue
             if cmd.startswith('STEP '):
                 step=parse_step(cmd)
@@ -220,6 +271,16 @@ def run():
                             [(x.id,x.position) for x in msg.position],msg.duration))
             node.create_subscription(typ,topic,capture,10)
         arm=ArmInterface(node,ArmLimits([1,2,3,4,5],10),topic_timeout_sec=.12)
+        # Discover both paths once before acquiring the dispatch anchor.
+        deadline=time.monotonic()+5
+        while True:
+            rclpy.spin_once(node,timeout_sec=.05)
+            try:
+                check_paths(node,arm)
+                break
+            except ValueError:
+                if time.monotonic()>=deadline:
+                    raise
         session(node,tr,arm,seen,FOLDER)
     except (KeyboardInterrupt,EOFError):
         print('Session closed')

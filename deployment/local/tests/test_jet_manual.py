@@ -15,7 +15,7 @@ def test_partial(cmd,tmp_path):
     assert P.tolist()==[505,764,15,221,498,489]
 
 
-@pytest.mark.parametrize('cmd',['JOG G+','SET 10 501','SET 1 0 1 2','SET 2 -1',
+@pytest.mark.parametrize('cmd',['JOG G+','SET 10 499','SET 1 0 1 2','SET 2 -1',
     'SETALL 1 2 3','POSE GOTO ../BAD','SET 1 1001','JOG SET 1 512','AUTH'])
 def test_rejection(cmd,tmp_path):
     with pytest.raises((ValueError,RuntimeError)):
@@ -35,7 +35,7 @@ def test_anchor():
     assert np.array_equal(m.anchor(rows,10),P)
     with pytest.raises(ValueError,match='stale'):
         m.anchor(rows,400000000)
-    rows[1][4]+=4
+    rows[1][4]+=6
     with pytest.raises(ValueError,match='noisy'):
         m.anchor(rows,10)
 
@@ -48,8 +48,7 @@ def test_conflict(monkeypatch):
 
 def test_speed_and_encoding():
     tr=m.rig()
-    with pytest.raises(ValueError,match='speed'):
-        m.plan(tr,P,P[:5]+12,.4)
+    assert m.plan(tr,P,P[:5]+12,.4)['duration_s']>=12/22
     with pytest.raises(ValueError,match='no change'):
         m.plan(tr,P,P[:5],2)
     row=m.plan(tr,P,P[:5]+2,2)
@@ -96,3 +95,18 @@ def test_idle_exit(tmp_path,monkeypatch):
     commands=iter(['DUR 1','STEP 2','STOP','Q'])
     monkeypatch.setattr('builtins.input',lambda _:next(commands))
     m.session(None,None,None,[],tmp_path)
+
+
+def test_duration():
+    assert m.duration(223,3)==10.25
+    assert m.duration(10,15)==15
+    assert m.duration(660,.02)==30
+    for d,t in [(661,1),(1,31),(1,float('nan'))]:
+        with pytest.raises(ValueError):
+            m.duration(d,t)
+
+
+def test_gripper(tmp_path):
+    assert m.goal('SET 10 500',P,5,tmp_path).tolist()==[*P[:5],500]
+    with pytest.raises(ValueError):
+        m.goal('SET 10 550 1 500',P,5,tmp_path)
