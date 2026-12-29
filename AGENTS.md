@@ -39,8 +39,10 @@
 ## Project startup and live VLA
 
 - 常规项目启动使用 ~/jet start，默认目标为 B。仅在用户明确要求不调姿时使用 --pose none。启动可能产生真实运动，按现场确认范围执行。READY 时不重复初始化，除非用户明确要求调姿。不要把带运动的启动写入开机服务。
-- 普通端云任务直接采集现场双图与实测反馈。初始目标可只在环境相机中出现。推理、动作审核和发令分开。实验用扰动、回放、过期观测输出不进入控制。现场确认并复核新鲜状态后，首轮仅执行经审核的第一步，复采后再决策。
+- 普通端云任务直接采集现场双图与实测反馈。初始目标可只在环境相机中出现。推理、动作审核和发令分开。实验用扰动、回放、过期观测输出不进入控制。现场确认并复核新鲜状态后，使用确认的执行时域。每个子步从新鲜实测起点独立求解和检查，前缀结束后复采。几何危险停发并锁定，硬件故障或人工停止不得自动恢复。
 
 ## Test limits and operator decisions
 
 Before live testing, disclose active experimental bounds, units, source, stop conditions and effects on results. Never describe inherited values as operator-approved without evidence. Ask the operator before adding or changing experimental restrictions, scaling or workspace. Do not silently inherit limits from unrelated experiments. Distinguish device/URDF constraints from experimental policy. Do not request repeated approval for unchanged, agreed batches.
+
+- VLA 以 YAML 和显式 CLI 为准。禁止自行增加实验限制。区分完整动作块、部分前缀、拒绝和只读推理。

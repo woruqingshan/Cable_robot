@@ -37,7 +37,9 @@ def validate(c):
     check(all(c["observation"][k] is True for k in ("environment_camera","wrist_camera","real_joint_feedback"))
           and all(v is True for v in c["logging"].values()),"dual views, real feedback and full audit required")
     check(s["adapter"] in list("ABCDE") and a["adapter"] in list("ABCDE") and
-          a["prediction_horizon"]==10 and a["execution_horizon"]==1,"adapter or horizon")
+          a["prediction_horizon"]==10 and type(a["execution_horizon"]) is int and 1<=a["execution_horizon"]<=a["prediction_horizon"],"adapter or horizon")
+    check(c["experiment"]["candidate_policy"] in ("reobserve","stop") and
+          c["experiment"]["geometry_policy"] in ("observe_only","stop"),"termination policy")
     check(s["reference_mode"] in ("session_initial","fixed_reference","task_reference"),"reference mode")
     check(a["gripper_mode"] in ("hold","binary") and type(g["calibrated"]) is bool,"gripper")
     if g["calibrated"]:

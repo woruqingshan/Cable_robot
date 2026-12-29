@@ -6,16 +6,18 @@ state:
   workspace_half_extent_m: [0.1, 0.1, 0.1]
   fixed_reference: {"reference_pose": [[-0.033394957561984885, -0.012846256350320556, 0.9993596702425084, 0.14212384740534295], [-0.008797819422234548, 0.9998824282220412, 0.012558985078747623, 0.0014702301691915305], [-0.9994035096910793, -0.008372779142931075, -0.03350405030107124, 0.32521199912577387], [0.0, 0.0, 0.0, 1.0]], "reference_frame": "base_link", "reference_source": "8f1d785aea3a426590d7ebb84852fb78", "reference_timestamp": 1798530729.576508, "workspace_scale": [2.456798386335373, 2.9672390413284297, 6.080294157013296]}
   task_reference: null
-action: {adapter: E, prediction_horizon: 10, execution_horizon: 1, gripper_mode: hold}
+action: {adapter: E, prediction_horizon: 10, execution_horizon: 3, gripper_mode: hold}
 experiment:
   cycles: 30
   preview_cycles: 1
   pause_timeout_s: 120
+  candidate_policy: reobserve
+  geometry_policy: observe_only
   prompt: Move the gripper towards the yellow Ethernet cable connector.
 logging: {save_images: true, save_state: true, save_actions: true, save_trajectory: true}
 network: {transport: ssh, endpoint: 'http://127.0.0.1:19854', timeout_s: 130, receive_timeout_s: 20, dashboard_port: 8768}
 hardware: {driver: '1208', limits: device_and_urdf}
-motion: {max_mm: 10, max_deg: 5, minimum_s: 2, max_start_delta_pulse: 3, max_age_s: 15}
+motion: {max_mm: 100, max_deg: 5, minimum_s: 2, max_start_delta_pulse: 3, max_age_s: 15}
 workspace:
   mode: exploration
   center_mode: run_initial_fk

@@ -100,7 +100,8 @@ def serve(root,checkpoint):
                    enabled=flag,adapter=c["state"]["adapter"],action_adapter=c["action"]["adapter"],seed=seed,
                    noise_sha=sha256(z).hexdigest(),openpi=REV,stats=STATS,version=version,fk=h["fk"],
                    state=x.tolist(),reference=h["reference"],a=act.tolist(),ms=1000*tm["policy"],
-                   timing=tm,execution_allowed=False,normalized=trace["input"]["normalized"],bins=trace["input"]["bins"])
+                   timing=tm,execution_allowed=False,normalized=trace["input"]["normalized"],bins=trace["input"]["bins"],
+                   tokens=trace["input"]["tokens"],mask=trace["input"]["mask"])
             with (root/"inference.jsonl").open("ab") as f:
                 f.write(cfg.canonical(dict(r,config=c,**trace))+b"\n")
             print(key,meta["id"],flag,seed,r["ms"],flush=True)
