@@ -1,0 +1,28 @@
+model: {name: pi05_libero, state_enabled: true, seed: 7}
+observation: {environment_camera: true, wrist_camera: true, real_joint_feedback: true, capture_timeout_s: 20, collector_s: 600}
+state:
+  adapter: E
+  reference_mode: session_initial
+  workspace_half_extent_m: [0.1, 0.1, 0.1]
+  fixed_reference: null
+  task_reference: null
+action: {adapter: E, prediction_horizon: 10, execution_horizon: 1, gripper_mode: hold}
+experiment:
+  cycles: 12
+  preview_cycles: 1
+  pause_timeout_s: 120
+  prompt: Move the gripper towards the yellow Ethernet cable connector.
+logging: {save_images: true, save_state: true, save_actions: true, save_trajectory: true}
+network: {transport: ssh, endpoint: 'http://127.0.0.1:19854', timeout_s: 130, receive_timeout_s: 20, dashboard_port: 8768}
+hardware: {driver: '1208', limits: device_and_urdf}
+motion: {max_mm: 10, max_deg: 5, minimum_s: 2, max_start_delta_pulse: 3, max_age_s: 15}
+workspace: {xyz_mm: [[110,172],[-14,16],[296,364]]}
+calibration:
+  source_from_base_rotation: [[1,0,0],[0,1,0],[0,0,1]]
+  base_from_environment_optical: null
+  link4_from_wrist_file: docs/real_operation/calibration/HANDEYE_INITIAL_RESULT_20261202.md
+  tcp_offset_m: null
+  connector_offset_m: null
+  port_center_m: null
+  panel_normal: null
+gripper: {calibrated: false, closed_pulse: null, open_pulse: null, closed_gap_mm: null, open_gap_mm: null}

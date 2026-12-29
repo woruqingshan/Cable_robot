@@ -11,13 +11,13 @@ from .run import setup, describe, REV, STATS, git
 PROMPT="Move the gripper towards the yellow Ethernet cable connector."
 
 
-def decode(body):
+def decode(body,prompt=PROMPT):
     from vla_protocol import codec
     from vla_protocol.research import ResearchObservation
     from vla_server.libero_camera import LiberoCameraAdapter, LiberoCameraConfig
     o=codec.loads(body,ResearchObservation)
     if (o.simulated or o.execution_enabled or o.execution_allowed or o.gripper.simulated
-        or o.instruction!=PROMPT or o.model_id!="pi05_libero" or not o.feedback_report["complete"]
+        or o.instruction!=prompt or o.model_id!="pi05_libero" or not o.feedback_report["complete"]
         or len({i.sha256 for i in o.images})!=2):
         raise ValueError("expected live dual-camera inspection")
     pulses=[c["raw_pulse"] for c in o.feedback_report["channels"]]

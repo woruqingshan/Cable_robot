@@ -1,0 +1,107 @@
+"""Shared experiment schema. Hardware limits are never supplied by the experiment."""
+from pathlib import Path
+import json
+import hashlib
+import numpy as np
+import yaml
+from scipy.spatial.transform import Rotation
+from .inputs import state, relative, mapping, workspace
+
+DEFAULT=Path(__file__).resolve().parents[2]/"config/vla_experiment.yaml"
+
+
+def load(path=DEFAULT):
+    return yaml.safe_load(Path(path).read_text())
+
+
+def canonical(obj):
+    return json.dumps(obj,sort_keys=True,allow_nan=False,separators=(",",":")).encode()
+
+
+def digest(obj):
+    return hashlib.sha256(canonical(obj)).hexdigest()
+
+
+def check(ok,msg):
+    if not ok:
+        raise ValueError(msg)
+
+
+def validate(c):
+    schema=load()
+    check(set(c)==set(schema) and all(set(c[k])==set(v) for k,v in schema.items()),"configuration fields")
+    m,s,a,g=c["model"],c["state"],c["action"],c["gripper"]
+    check(m["name"]=="pi05_libero" and type(m["state_enabled"]) is bool and
+          type(m["seed"]) is int and m["seed"]>=0,"model")
+    check(c["hardware"]==dict(driver="1208",limits="device_and_urdf"),"hardware")
+    check(all(c["observation"][k] is True for k in ("environment_camera","wrist_camera","real_joint_feedback"))
+          and all(v is True for v in c["logging"].values()),"dual views, real feedback and full audit required")
+    check(s["adapter"] in list("ABCDE") and a["adapter"] in list("ABCDE") and
+          a["prediction_horizon"]==10 and a["execution_horizon"]==1,"adapter or horizon")
+    check(s["reference_mode"] in ("session_initial","fixed_reference","task_reference"),"reference mode")
+    check(a["gripper_mode"] in ("hold","binary") and type(g["calibrated"]) is bool,"gripper")
+    if g["calibrated"]:
+        check(all(type(g[k]) is int and 0<=g[k]<=1000 for k in ("closed_pulse","open_pulse"))
+              and g["closed_pulse"]!=g["open_pulse"] and 0<=g["closed_gap_mm"]<g["open_gap_mm"],"gripper measurements")
+    check(g["calibrated"] or a["gripper_mode"]=="hold","binary requires measured endpoints")
+    box=np.asarray(c["workspace"]["xyz_mm"],float)
+    h=np.asarray(s["workspace_half_extent_m"],float)
+    R=np.asarray(c["calibration"]["source_from_base_rotation"],float)
+    check(box.shape==(3,2) and np.all(box[:,0]<box[:,1]) and h.shape==(3,) and np.all(h>0),"workspace")
+    check(R.shape==(3,3) and np.allclose(R.T@R,np.eye(3)) and np.isclose(np.linalg.det(R),1),"proper rotation")
+    check(c["network"]["transport"]=="ssh" and c["network"]["endpoint"]=="http://127.0.0.1:19854","loopback endpoint")
+    for k in ("cycles","preview_cycles"):
+        check(type(c["experiment"][k]) is int and c["experiment"][k]>0,k)
+    check(c["experiment"]["prompt"].strip(),"prompt")
+    for group in ("experiment","observation","motion","network"):
+        for k,v in c[group].items():
+            if k.endswith("_s") or group=="motion":
+                check(type(v) in (float,int) and v>=0 and (v>0 or k=="max_start_delta_pulse"),k)
+    canonical(c)
+    return c
+
+
+def fingers(g,p):
+    if not g["calibrated"]:
+        return [0.,0.]
+    u=np.clip((p-g["closed_pulse"])/(g["open_pulse"]-g["closed_pulse"]),0,1)
+    return [.04*u,-.04*u]
+
+
+def grip_target(c,value):
+    if c["action"]["gripper_mode"]=="hold" or value==0:
+        return None
+    g=c["gripper"]
+    check(g["calibrated"],"unverified gripper")
+    return g["closed_pulse" if value>0 else "open_pulse"]
+
+
+def convert(c,fk,ref,bounds,pulse):
+    j=np.asarray(ref["reference_pose"],float)
+    check(j.shape==(4,4) and ref["reference_frame"]=="base_link" and ref["reference_timestamp"] and
+          ref["reference_source"] and np.allclose(j[3],[0,0,0,1]) and
+          np.allclose(j[:3,:3].T@j[:3,:3],np.eye(3)) and np.isclose(np.linalg.det(j[:3,:3]),1),"reference pose")
+    mid=bounds.mean(0)
+    l=np.eye(4)
+    l[:3,3]=mid[:3]
+    l[:3,:3]=Rotation.from_rotvec(mid[3:6]).as_matrix()
+    R=np.array(c["calibration"]["source_from_base_rotation"])
+    base,tool=relative(j,l,R)
+    h=np.asarray(c["state"]["workspace_half_extent_m"])
+    scale=(bounds[1,:3]-bounds[0,:3])/(2*h)
+    def frame(k):
+        b=np.eye(4)
+        if k in ("B","D"):
+            b=base
+        elif k in ("C","E"):
+            b[:3,:3]=R
+            b[:3,3]=j[:3,3]-R@j[:3,3]
+        return b,tool if k=="D" else np.eye(4)
+    k=c["state"]["adapter"]
+    pose=mapping(fk,*frame(k))
+    if k in ("C","E"):
+        pose=workspace(pose,j[:3,3]+np.array([-h,h]),bounds[:,:3])
+    ak=c["action"]["adapter"]
+    b,t=frame(ak)
+    return state(pose,fingers(c["gripper"],pulse)),dict(base=b.tolist(),tool=t.tolist(),
+        scale=(scale if ak=="E" else np.ones(3)).tolist(),workspace_scale=scale.tolist())

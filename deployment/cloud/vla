@@ -1,0 +1,26 @@
+#!/bin/bash
+set -e
+umask 077
+cd "$(dirname "$(readlink -f "$0")")/../.."
+root="$HOME/autodl-tmp/idc-vla/runs/platform"
+mkdir -p "$root"
+exec 9>"$root/lock"
+flock -n 9 || exit 1
+pid=$(cat "$root/pid" 2>/dev/null || true)
+alive(){ [[ "$pid" =~ ^[0-9]+$ ]] && grep -aqF 'deployment.local.e6.service' "/proc/$pid/cmdline" 2>/dev/null; }
+case "${1:-status}" in
+config) cat deployment/config/vla_experiment.yaml ;;
+status) alive || { echo OFFLINE; exit 1; }; echo "PID $pid"; curl -fsS --max-time 3 http://127.0.0.1:19854/ || tail -4 "$root/log"; echo ;;
+stop) if alive; then kill -TERM "$pid"; fi ;;
+serve)
+  if alive; then echo "Already running $pid"; exit; fi
+  source deployment/cloud/scripts/pi05_env.sh check
+  run="$root/$(date +%Y%m%d-%H%M%S)"
+  mkdir "$run"
+  nohup "$V" -u -m deployment.local.e6.service "$run" "$F/models/pi05_libero" 9>&- </dev/null >"$run/log" 2>&1 &
+  echo $! >"$root/pid"
+  ln -sfn "$run/log" "$root/log"
+  echo "Loading model, both State transforms. See ~/vla status or $run/log"
+  ;;
+*) echo 'serve | status | stop | config'; exit 2 ;;
+esac
