@@ -2,6 +2,8 @@
 
 ## Current Snapshot
 
+2026-12-29 · [V12 用户手册](VLA_EXPERIMENT_GUIDE.md) · [条件、时延及结果](model_adaptation/results/e6/live_v12/README.md)。12 次 GPU 请求含 6 次预览，真机 5 轮，第 6 步越界未发。手眼复用，环境外参及夹爪端点待测。
+
 2026-12-29 · V12 完成 5 轮真机闭环，第六步 XYZ 越界前停批。增加参考冻结、轮间暂停复采和报告逐组反馈。
 
 2026-12-29 · V12 预览 True→False→True 全部真实返回，新增 Mac 隧道入口、跨实验双图看板和棋盘候选解。用户选 hold，棋盘几何待补。

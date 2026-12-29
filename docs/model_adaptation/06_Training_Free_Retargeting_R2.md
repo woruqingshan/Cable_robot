@@ -71,3 +71,5 @@ python workspace_analysis/experiments/r2_offline_actions.py \
 ## R3 建议与尚未解决问题
 
 先在可用 ROS2/PyKDL 环境加载真实厂商 URDF，固定 `T_ee_tcp`、q0 与可追溯模型哈希，分别报告十步两种模式的位置/姿态残差、失败索引、关节裕度及离散碰撞状态。接着研究在任务关键轴优先级、低自由度姿态松弛、工作空间与碰撞约束之间的可行性权衡；将路径连续安全与真实机器人坐标对应单独验证。源 Panda 当前末端位姿与源/目标帧标定、LIBERO 训练动作时间间隔、RJ45 TCP、JetRover 物理关节标定均仍未知。本轮不进入 R3/R4，也不释放 `/v1/infer` 执行门控。
+
+V12 的逆变换、首步执行和符号夹爪模式见[更新说明](V12_FRAMES.md)。
