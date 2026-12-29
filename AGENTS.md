@@ -35,3 +35,8 @@
 - For any new blocking rule document the problem, observed failure, threshold source, why existing controls are insufficient and cost to normal runs.
 - Do not default to long stationary captures, repeated settling gates, repeated authorization, indefinite waits, automatic motion retries or returns, unrelated diagnostics or complex state machines.
 - A disappointing result alone does not justify extra research phases. For requested hardware experiments, offline calculations support live execution. Report any unexecuted motion and its concrete blocker.
+
+## Project startup and live VLA
+
+- 常规项目启动使用 ~/jet start，默认目标为 B。仅在用户明确要求不调姿时使用 --pose none。启动可能产生真实运动，按现场确认范围执行。READY 时不重复初始化，除非用户明确要求调姿。不要把带运动的启动写入开机服务。
+- 普通端云任务直接采集现场双图与实测反馈。初始目标可只在环境相机中出现。推理、动作审核和发令分开。实验用扰动、回放、过期观测输出不进入控制。现场确认并复核新鲜状态后，首轮仅执行经审核的第一步，复采后再决策。

@@ -2,6 +2,8 @@
 
 ## Current Snapshot
 
+2026-12-29 · 常规项目启动默认 B；[端云流程与标定进度](model_adaptation/23_Phase18E6_State_Conditioning.md#v10-实机进度与下一阶段) 记录先环境后腕部的观察方式。暂缓 State 后训练。
+
 2026-12-29 · V10 [动作审核](model_adaptation/results/e6/live_v10/README.md) 三种子 G3 与 False 首步均向后，未执行。E 缩放增加几何前缀，任务增益未知。
 
 2026-12-29 · V10 [真实 GPU 推理](model_adaptation/results/e6/live_v10/README.md) 36 次已取回校验。False 配对差为 0，True 解码 L2 均值 0.1599，未证实任务改善。
