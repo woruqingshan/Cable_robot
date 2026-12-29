@@ -9,6 +9,13 @@ flock -n 9 || exit 1
 pid=$(cat "$root/pid" 2>/dev/null || true)
 alive(){ [[ "$pid" =~ ^[0-9]+$ ]] && grep -aqF 'deployment.local.e6.service' "/proc/$pid/cmdline" 2>/dev/null; }
 case "${1:-status}" in
+evaluate)
+  shift
+  args=("$@")
+  exec 9>&-
+  source deployment/cloud/scripts/pi05_env.sh check
+  exec "$V" -u -m deployment.local.e6.evaluate --checkpoint "$F/models/pi05_libero" "${args[@]}"
+  ;;
 config) cat deployment/config/vla_experiment.yaml ;;
 status) alive || { echo OFFLINE; exit 1; }; echo "PID $pid"; curl -fsS --max-time 3 http://127.0.0.1:19854/ || tail -4 "$root/log"; echo ;;
 stop) if alive; then kill -TERM "$pid"; fi ;;
@@ -22,5 +29,5 @@ serve)
   ln -sfn "$run/log" "$root/log"
   echo "Loading model, both State transforms. See ~/vla status or $run/log"
   ;;
-*) echo 'serve | status | stop | config'; exit 2 ;;
+*) echo 'serve | status | stop | config | evaluate'; exit 2 ;;
 esac

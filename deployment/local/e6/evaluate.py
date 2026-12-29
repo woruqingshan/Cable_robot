@@ -42,7 +42,7 @@ def experiments(suite,ids,states,prompt):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("run",type=Path)
-    parser.add_argument("checkpoint",type=Path)
+    parser.add_argument("--checkpoint",type=Path,required=True)
     parser.add_argument("output",type=Path)
     parser.add_argument("--suite",choices=["language","state","vision","all"],default="all")
     a=parser.parse_args()
