@@ -2,6 +2,8 @@
 
 ## Current Snapshot
 
+2026-12-29 · V10 已按现场确认执行一次 B，末组 503/653/231/232/498/489。普通 jet start 默认 B，保留显式 --pose none。新采观测进入正式配对实验。
+
 2026-12-29 · V10 真实双图已采集，E6 新增单次 ResearchObservation 和配对推理入口。未发令。
 
 2026-12-28 · V9 工位建议与[标定路线](real_operation/PHASE17_WORKSPACE_DESIGN.md#v9-现场试摆与技术路线)已更新。先按 J1 前 225 mm、J2 上 220 mm 试摆。当前末端轴线与视野不适合接触，未执行标定和插拔。

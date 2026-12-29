@@ -132,8 +132,10 @@ def main(on_record=None,gate=None):
   return status,images
  if a.preview_port:preview=start_preview(preview_snapshot,a.preview_port)
  import subprocess
- source_identity={'git_revision':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
-                  'working_tree_dirty':bool(subprocess.check_output(['git','status','--porcelain'],text=True).strip()),
+ # Runtime exports have no .git. Preserve file hashes and mark repository metadata unknown.
+ checkout=Path('.git').exists()
+ source_identity={'git_revision':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip() if checkout else None,
+                  'working_tree_dirty':bool(subprocess.check_output(['git','status','--porcelain'],text=True).strip()) if checkout else None,
                   'source_sha256':{}}
  for name in ['deployment/local/stage1_inspection.py','cable_robot_vla/cable_robot_vla/real_camera.py',
               'cable_robot_vla/cable_robot_vla/research_camera.py','cable_robot_vla/cable_robot_vla/dual_camera_preview.py',

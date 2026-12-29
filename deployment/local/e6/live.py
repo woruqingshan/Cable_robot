@@ -109,7 +109,9 @@ def run(root,ckpt,enabled):
                     a=np.asarray(policy.infer(obs,noise=z.copy())["actions"])
                     ms=(time.perf_counter()-start)*1000
                     for name,key in [("state","model_input"),("tokenized_prompt","tokens"),("tokenized_prompt_mask","mask")]:
-                        np.testing.assert_array_equal(trace[name],desc[key])
+                        expected=np.asarray(desc[key],dtype=trace[name].dtype) if name=="state" else desc[key]
+                        np.testing.assert_array_equal(trace[name],expected)
+                    desc["model_input"]=trace["state"].tolist()
                     if a.shape!=(10,7) or trace["raw"].shape!=(10,32):
                         raise ValueError("action shape")
                     row=dict(identity,**desc,key=k,seed=seed,noise_sha=sha256(z).hexdigest(),
