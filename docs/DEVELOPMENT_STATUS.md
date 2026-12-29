@@ -2,6 +2,8 @@
 
 ## Current Snapshot
 
+2026-12-29 · V10 [真实 GPU 推理](model_adaptation/results/e6/live_v10/README.md) 36 次已取回校验。False 配对差为 0，True 解码 L2 均值 0.1599，未证实任务改善。
+
 2026-12-29 · V10 已按现场确认执行一次 B，末组 503/653/231/232/498/489。普通 jet start 默认 B，保留显式 --pose none。新采观测进入正式配对实验。
 
 2026-12-29 · V10 真实双图已采集，E6 新增单次 ResearchObservation 和配对推理入口。未发令。
