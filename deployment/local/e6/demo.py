@@ -9,7 +9,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from deployment.local import jet_manual as jm
-from .loop import REGION, adapt, candidate, infer, require, review_path, save
+from .loop import region_for, adapt, candidate, infer, require, review_path, save
 
 
 def run(root, *, total=5):
@@ -49,6 +49,9 @@ def run(root, *, total=5):
         return folder,p,age_origin
 
     def batch(node,tr,arm,seen):
+        region = region_for(tr)
+        print("Effective device/config Pulse limits and XYZ mm:", region, flush=True)
+        save(root/"limits.json", region)
         folder,p0,stamp=collect(0,tr)
         for i in range(view["total"]):
             check()
@@ -79,7 +82,7 @@ def run(root, *, total=5):
                 jm.check_paths(node,arm)
                 require(not any(seen),"external command")
                 require(max(abs(p-p0))<=3,"observation changed")
-                review_path(tr,p,q,REGION)
+                review_path(tr,p,q,region)
                 a,b=tr.fk(p),tr.fk(q)
                 require(np.linalg.norm(a[:3,3]-b[:3,3])<=.010 and
                         np.degrees(Rotation.from_matrix(b[:3,:3]@a[:3,:3].T).magnitude())<=5,
@@ -97,7 +100,7 @@ def run(root, *, total=5):
                             plan["sent_ns"]=t
                             update("moving",sent=i+1)
                         else:
-                            review_path(tr,x,x[:5],REGION)
+                            review_path(tr,x,x[:5],region)
                     x=jm.move(node,arm,stream,tr,p,q,plan,servo,seen,root,audit=audit)
                 plan.update(actual=x,execution_s=(time.monotonic_ns()-plan["sent_ns"])/1e9)
                 save(folder/"result.json",plan)
@@ -131,7 +134,25 @@ def run(root, *, total=5):
                 child.terminate()
 
 
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="V11 supervised live robot loop. Sends real motion.")
+    parser.add_argument("root", nargs="?", type=Path, help="new run directory (default: private home folder)")
+    modes = parser.add_mutually_exclusive_group(required=True)
+    modes.add_argument("--cycles", type=int, help="positive number of supervised decisions")
+    modes.add_argument("--supervised-five", dest="cycles", action="store_const", const=5)
+    modes.add_argument("--supervised-twelve", dest="cycles", action="store_const", const=12)
+    args = parser.parse_args()
+    if args.cycles < 1:
+        parser.error("cycles must be positive")
+    root = args.root or Path.home()/f"v11-run-{time.time_ns()}"
+    print(f"LIVE MOTION | {args.cycles} decisions | {root}", flush=True)
+    print("Requires active 1208, dual cameras and resident via localhost:19854. Keep path clear.")
+    print("E, seed 7, hold gripper, first step only. XYZ mm [110,172] [-14,16] [296,364].")
+    print("10 mm / 5 deg max, >=2 s, 22 Pulse/s, start drift <=3 Pulse, age <15 s.")
+    print("Device/URDF and driver checks apply. STOP via terminal. No automatic return.", flush=True)
+    run(root, total=args.cycles)
+
+
 if __name__=="__main__":
-    if sys.argv[2:] not in (["--supervised-five"],["--supervised-twelve"]):
-        raise SystemExit("Requires live site approval and a supervised batch size")
-    run(Path(sys.argv[1]),total=12 if sys.argv[2]=="--supervised-twelve" else 5)
+    main()
