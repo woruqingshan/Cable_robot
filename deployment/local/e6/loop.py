@@ -19,9 +19,11 @@ from .run import REV, STATS
 
 
 def region_for(tr,c=None):
-    """Use actual device/config limits, keeping the existing XYZ envelope."""
+    """Use actual device/config limits, with the resolved session workspace."""
     limits = np.column_stack((np.ceil(tr.a.low), np.floor(tr.a.high))).astype(int)
-    return dict(arm_pulse=limits.tolist(), xyz_mm=(c or cfg.load())["workspace"]["xyz_mm"])
+    w=(c or cfg.load())["workspace"]
+    require(w["xyz_mm"] is not None,"resolve workspace first")
+    return dict(arm_pulse=limits.tolist(), xyz_mm=w["xyz_mm"])
 
 
 def save(path,data):

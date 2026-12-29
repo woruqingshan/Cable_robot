@@ -44,10 +44,15 @@ def validate(c):
         check(all(type(g[k]) is int and 0<=g[k]<=1000 for k in ("closed_pulse","open_pulse"))
               and g["closed_pulse"]!=g["open_pulse"] and 0<=g["closed_gap_mm"]<g["open_gap_mm"],"gripper measurements")
     check(g["calibrated"] or a["gripper_mode"]=="hold","binary requires measured endpoints")
-    box=np.asarray(c["workspace"]["xyz_mm"],float)
+    w=c["workspace"]
+    check(w["mode"] in ("precision","exploration","rj45_task") and w["center_mode"]=="run_initial_fk","workspace mode")
+    check(c["observation"]["collector_lifetime"]=="session","collector lifetime")
+    if w["xyz_mm"] is not None:
+        box=np.asarray(w["xyz_mm"],float)
+        check(box.shape==(3,2) and np.all(box[:,0]<box[:,1]),"resolved box")
     h=np.asarray(s["workspace_half_extent_m"],float)
     R=np.asarray(c["calibration"]["source_from_base_rotation"],float)
-    check(box.shape==(3,2) and np.all(box[:,0]<box[:,1]) and h.shape==(3,) and np.all(h>0),"workspace")
+    check(h.shape==(3,) and np.all(h>0),"workspace")
     check(R.shape==(3,3) and np.allclose(R.T@R,np.eye(3)) and np.isclose(np.linalg.det(R),1),"proper rotation")
     check(c["network"]["transport"]=="ssh" and c["network"]["endpoint"]=="http://127.0.0.1:19854","loopback endpoint")
     for k in ("cycles","preview_cycles"):
@@ -105,3 +110,27 @@ def convert(c,fk,ref,bounds,pulse):
     b,t=frame(ak)
     return state(pose,fingers(c["gripper"],pulse)),dict(base=b.tolist(),tool=t.tolist(),
         scale=(scale if ak=="E" else np.ones(3)).tolist(),workspace_scale=scale.tolist())
+
+def resolve(c,center,live):
+    w=c["workspace"]
+    mode=w["mode"]
+    center=np.asarray(center,float)
+    if mode=="exploration":
+        half=np.asarray(w["half_extent_mm"],float)
+        check(half.shape==(3,) and np.all((half>0)&(half<=300)),"exploration half extent")
+        requested=np.column_stack([center-half,center+half])
+        check(not live or w["site_mm"] is not None,"set site_mm after reviewing full-arm clearance")
+        box=requested.copy()
+        if w["site_mm"] is not None:
+            site=np.asarray(w["site_mm"],float)
+            check(site.shape==(3,2),"site bounds")
+            box[:,0]=np.maximum(box[:,0],site[:,0])
+            box[:,1]=np.minimum(box[:,1],site[:,1])
+        if live:
+            check(type(w["chassis_margin_mm"]) in (int,float) and w["chassis_margin_mm"]>=0,"chassis clearance")
+    else:
+        requested=box=np.asarray(w[mode],float)
+    check(box.shape==(3,2) and np.isfinite(box).all() and np.all(box[:,0]<box[:,1]),"invalid or unset workspace")
+    if live:
+        check(np.all((center>=box[:,0])&(center<=box[:,1])),"initial FK outside site")
+    w.update(center_mm=center.tolist(),requested_mm=requested.tolist(),xyz_mm=box.tolist())

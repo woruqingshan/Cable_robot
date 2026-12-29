@@ -1,5 +1,7 @@
 """One supervised batch; no playback, retries or automatic return."""
 import json
+import yaml
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -21,6 +23,8 @@ def run(root,c,live):
         require(reference is not None,"reference required")
     require(not live or sys.stdin.isatty(), "supervision terminal required")
     trajectory=[]
+    chassis=None
+    started=time.monotonic()
     view=dict(done=0,sent=0,total=total,live=live,config=c,trajectory=trajectory)
 
     def update(phase,**data):
@@ -52,16 +56,28 @@ def run(root,c,live):
         t=obs["timing_evidence"]
         age_origin=min(t["environment_receive_monotonic_s"],t["wrist_receive_monotonic_s"],
                        obs["feedback_report"]["channels"][0]["read_started_at_ns"]/1e9)
+        save(folder/"node.json",dict(run=root.name,id=obs["request_id"],cycle=str(i),unix=time.time(),
+            monotonic=time.monotonic(),elapsed=time.monotonic()-started,age_s=time.monotonic()-age_origin,
+            rss_kb=[int(next(x for x in Path(f"/proc/{pid}/status").read_text().splitlines() if x.startswith("VmRSS:")).split()[1])
+                    for pid in (os.getpid(),child.pid)]))
         update("observed",capture_s=time.monotonic()-start,joints=tr.q(p),pulse=p,xyz=fk[:3,3]*1000,observation=obs["request_id"])
         return folder,p,age_origin
 
     def batch(node,tr,arm,seen):
         nonlocal reference
+        nonlocal chassis
+        if live and c["workspace"]["mode"]=="exploration":
+            from .clearance import Chassis
+            chassis=Chassis(tr)
+        folder,p0,stamp=collect(0,tr)
+        cfg.resolve(c,tr.fk(p0)[:3,3]*1000,live)
+        (root/"effective_config.yaml").write_text(yaml.safe_dump(c,allow_unicode=True))
+        meta=json.loads((root/"metadata.json").read_text())
+        save(root/"metadata.json",dict(meta,config_sha256=cfg.digest(c),expert=False))
         region = region_for(tr,c)
         print("Effective device/config Pulse limits and XYZ mm:", region, flush=True)
         save(root/"limits.json", region)
         view["limits"]=region
-        folder,p0,stamp=collect(0,tr)
         fresh=0
         i=0
         while i<view["total"]:
@@ -79,6 +95,7 @@ def run(root,c,live):
             if reference is None:
                 reference=dict(reference_pose=tr.fk(p0).tolist(),reference_frame="base_link",
                                reference_source=view["observation"],reference_timestamp=time.time())
+            save(folder/"attempt.json",dict(run=root.name,cycle=i+1,observation=view["observation"],unix=time.time(),monotonic=time.monotonic()))
             r=infer(folder,c,reference)
             check()
             save(root/"reference.json",dict(reference,workspace_scale=r["workspace_scale"]))
@@ -130,6 +147,10 @@ def run(root,c,live):
                 require(not any(seen),"external command")
                 require(max(abs(p-p0))<=motion["max_start_delta_pulse"],"observation changed")
                 review_path(tr,p,q,region)
+                if chassis:
+                    clearance=chassis.review(p,q,c["workspace"]["chassis_margin_mm"])
+                    save(folder/"clearance.json",clearance)
+                    require(clearance["clear"],f"chassis envelope {clearance}")
                 a,b=tr.fk(p),tr.fk(q)
                 require(np.linalg.norm(a[:3,3]-b[:3,3])<=motion["max_mm"]/1000 and
                         np.degrees(Rotation.from_matrix(b[:3,:3]@a[:3,:3].T).magnitude())<=motion["max_deg"],
@@ -149,6 +170,8 @@ def run(root,c,live):
                             update("moving",sent=i+1)
                         else:
                             review_path(tr,x,x[:5],region)
+                            if chassis:
+                                require(chassis.review(x,x,c["workspace"]["chassis_margin_mm"])["clear"],"feedback near chassis")
                             trajectory.append((tr.fk(x)[:3,3]*1000).tolist())
                             if len(trajectory)%3==0:
                                 update("moving",pulse=x,xyz=trajectory[-1],joints=tr.q(x))
@@ -184,7 +207,9 @@ def run(root,c,live):
                     stream.close()
             previous=folder
             folder,p0,stamp=collect(i+1,tr)
-            plan.update(next_id=view["observation"])
+            plan.update(next_id=view["observation"],cycle=i+1,run=root.name)
+            times["loop"]=json.loads((folder/"node.json").read_text())["monotonic"]-json.loads((previous/"node.json").read_text())["monotonic"]
+            save(previous/"timing.json",times)
             save(previous/"result.json",plan)
             i+=1
             update("cycle complete",done=i,last=plan)
@@ -205,6 +230,7 @@ def run(root,c,live):
             update("halted",reason=str(exc))
             raise
         finally:
+            save(root/"elapsed.json",dict(seconds=time.monotonic()-started))
             (root/"finish").touch()
             try:
                 child.wait(timeout=5)

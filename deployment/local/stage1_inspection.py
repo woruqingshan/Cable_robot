@@ -52,7 +52,7 @@ def main(on_record=None,gate=None):
  p.add_argument('--max-receive-pair-skew-s',type=float,default=None,
                 help='optional host receive-time guard; shadow R2 defaults to 0.02 s')
  a=p.parse_args()
- if not (0<a.seconds<=600 or a.seconds==0 and a.preview_port and not a.server_url) or not 0<a.request_timeout_s<=300 or a.expected_shape is not None and any(n<=0 for n in a.expected_shape):p.error('invalid duration, timeout or expected shape')
+ if not (0<a.seconds<=600 or a.seconds==0 and (a.preview_port or (gate and on_record)) and not a.server_url) or not 0<a.request_timeout_s<=300 or a.expected_shape is not None and any(n<=0 for n in a.expected_shape):p.error('invalid duration, timeout or expected shape')
  if a.shadow_r2 and (not a.server_url or a.expected_policy_type!='pi05_libero' or a.expected_native_space!='pi05_libero_osc_pose_native_v1' or a.expected_shape!=[10,7]):
   p.error('--shadow-r2 requires a pi05_libero /v1/inspect server and explicit [10,7] identity checks')
  if a.shadow_r2 and a.max_receive_pair_skew_s is None:a.max_receive_pair_skew_s=.02
@@ -76,8 +76,8 @@ def main(on_record=None,gate=None):
   shadow_model=load_model(a.model_config);shadow_fk=ForwardKinematics(shadow_model)
   shadow_ik=ReferencePoseIK(shadow_model,fk=shadow_fk,T_ee_tcp=np.eye(4))
  r=RealRecorder(a.output,{'mode':'research_inspection_only','execution':False});manifest=json.loads((r.path/'manifest.json').read_text());manifest['profile']='real_research_inspection_v1';(r.path/'manifest.json').write_text(json.dumps(manifest,indent=2))
- cam=CameraRecordAdapter(r,sample_hz=a.sensor_record_hz,camera_id='wrist_rgb' if a.environment_camera_topic else None,device_identity=identities.get('wrist_rgb'),record_samples=a.seconds!=0 or a.record_preview_sensors);state=RobotStateProvider();state.configure_raw_conversion('/home/ubuntu/ros2_ws/src/driver/servo_controller/config/servo_controller.yaml')
- environment_cam=CameraRecordAdapter(r,sample_hz=a.sensor_record_hz,camera_id='environment_rgb',device_identity=identities.get('environment_rgb'),record_samples=a.seconds!=0 or a.record_preview_sensors) if a.environment_camera_topic else None
+ cam=CameraRecordAdapter(r,sample_hz=a.sensor_record_hz,camera_id='wrist_rgb' if a.environment_camera_topic else None,device_identity=identities.get('wrist_rgb'),record_samples=a.seconds!=0 or a.record_preview_sensors or gate is not None);state=RobotStateProvider();state.configure_raw_conversion('/home/ubuntu/ros2_ws/src/driver/servo_controller/config/servo_controller.yaml')
+ environment_cam=CameraRecordAdapter(r,sample_hz=a.sensor_record_hz,camera_id='environment_rgb',device_identity=identities.get('environment_rgb'),record_samples=a.seconds!=0 or a.record_preview_sensors or gate is not None) if a.environment_camera_topic else None
  wrist_buffer=FrameBuffer(30);environment_buffer=FrameBuffer(8);pairing_samples=[]
  latest={};raw_feedback_times=[];session=uuid.uuid4().hex;seq=0;errors=[];results=[];observations=[];feedback_times=[];shadow_results=[]
  client=PolicyClient(a.server_url,research_inspection=True,limits=RuntimeLimits(request_timeout_s=a.request_timeout_s,max_horizon=64)) if a.server_url else None
@@ -178,7 +178,7 @@ def main(on_record=None,gate=None):
     decision=gate()
     if decision=="stop":break
     if decision=="wait":continue
-   if not (client and client.busy) and schedule.current(now,allow_new=now-start<a.seconds):
+   if not (client and client.busy) and schedule.current(now,allow_new=(a.seconds==0 and gate is not None) or now-start<a.seconds):
     slot=schedule.pending
     if slot.checks and now>slot.deadline:
      reason=slot.last_reason
