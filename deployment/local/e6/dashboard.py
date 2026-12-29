@@ -21,21 +21,30 @@ catch{alert('控制未送达，必要时现场断电')}}
 for(let k of ['environment','wrist']){let im=el(k), load=()=>im.src='/'+k+'.jpg?'+Date.now();
 im.onload=()=>setTimeout(load,180);im.onerror=()=>{im.alt='画面中断';setTimeout(load,1000)};load()}
 async function refresh(){
-try{let d=await (await fetch('/state')).json(),r=d.prediction;
+try{let d=await (await fetch('/state')).json(),r=d.prediction,c=d.config;
 el('badge').textContent=d.phase+' · '+d.done+'/'+(d.total||5)+' · '+d.control;
-el('info').textContent=[d.reason||'', '反馈 Pulse '+d.pulse+'   FK mm '+fmt(d.xyz),
+el('info').textContent=[d.reason||'',c?(d.live?'真实执行':'只读预览')+' · '+c.model.name+'  seed '+c.model.seed+'  State '+c.model.state_enabled+'  '+c.state.adapter+' → '+c.action.adapter+'   '+c.experiment.prompt:'',
+'关节 rad '+fmt(d.joints)+'   最近运动 s '+(d.last?.execution_s?.toFixed(3)||'—'),
+'归一化 '+fmt(r?.normalized)+'   bins '+(r?.bins||'—'),
+'限制 '+JSON.stringify(d.limits||{})+' '+JSON.stringify(c?.motion||{})+' 夹爪 '+c?.action.gripper_mode,
+'反馈 Pulse '+d.pulse+'   FK mm '+fmt(d.xyz),
 '本次预测 ID '+(r?.id||'—')+'   GPU '+r?.ms.toFixed(1)+' ms   往返 '+r?.rtt.toFixed(2)+' s',
-'State E  '+fmt(r?.state),'首步目标 '+(d.target||'—')+'   最近完成反馈 '+(d.last?.actual||'—')].join('\\n');
+'模型 State  '+fmt(r?.state),'首步目标 '+(d.target||'—')+'   最近完成反馈 '+(d.last?.actual||'—')].join('\\n');
 if(r){let points=[r.fk.slice(0,3).map(v=>v[3]*1000),...d.steps.map(s=>s.xyz)];
 el('plot').innerHTML=['XY','XZ'].map((l,i)=>{
 let xy=points.map(p=>[170+340*i+1.4*(p[0]-points[0][0]),75-1.4*(p[i+1]-points[0][i+1])]);
-return '<text x="'+(10+340*i)+'" y="18" fill="white">'+l+' mm</text><polyline points="'+xy.join(' ')+'" stroke="cyan" fill="none"/><polyline points="'+xy.slice(0,2).join(' ')+'" stroke="orange" stroke-width="4"/>'+xy.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" fill="white"/>').join('')}).join('');
-el('steps').textContent='预测首步橙色 · 原始动作 7 维 → ΔXYZ mm / 旋转向量 deg · 夹爪保持\\n'+d.steps.map((s,i)=>(i+1)+'   '+fmt(r.a[i])+'  →  '+fmt(s.mm)+' / '+fmt(s.deg)).join('\\n')}
+let actual=(d.trajectory||[]).map(p=>[170+340*i+1.4*(p[0]-points[0][0]),75-1.4*(p[i+1]-points[0][i+1])]);
+return '<polyline points="'+actual.join(' ')+'" stroke="#87ef80" fill="none"/><text x="'+(10+340*i)+'" y="18" fill="white">'+l+' mm</text><polyline points="'+xy.join(' ')+'" stroke="cyan" fill="none"/><polyline points="'+xy.slice(0,2).join(' ')+'" stroke="orange" stroke-width="4"/>'+xy.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" fill="white"/>').join('')}).join('');
+el('steps').textContent='反馈绿色 · 预测首步橙色 · 原始动作 7 维 → ΔXYZ mm / 旋转向量 deg\\n'+d.steps.map((s,i)=>(i+1)+'   '+fmt(r.a[i])+'  →  '+fmt(s.mm)+' / '+fmt(s.deg)).join('\\n')}
 }catch{el('badge').textContent='监控连接中断'}setTimeout(refresh,300)}refresh()
 </script>"""
 
 
-def main(root):
+def main(home,port=8768):
+    def active():
+        if (home/"latest").exists():
+            return home/(home/"latest").read_text().strip()
+        return home/"inactive"
     import json
     class Page(BaseHTTPRequestHandler):
         def log_message(self,*args):
@@ -49,6 +58,7 @@ def main(root):
             self.wfile.write(data)
 
         def do_GET(self):
+            root=active()
             path=self.path.split("?")[0]
             if path=="/":
                 return self.send(PAGE.encode(),"text/html; charset=utf-8")
@@ -66,6 +76,7 @@ def main(root):
             self.send_error(404)
 
         def do_POST(self):
+            root=active()
             if (self.headers.get("X-V11")!="1" or self.headers.get("Host") not in
                     ("127.0.0.1:18768","127.0.0.1:8768") or not root.is_dir()):
                 return self.send_error(403)
@@ -77,7 +88,7 @@ def main(root):
                 return self.send_error(404)
             self.send(b"ok","text/plain")
 
-    ThreadingHTTPServer(("127.0.0.1",8768),Page).serve_forever()
+    ThreadingHTTPServer(("127.0.0.1",port),Page).serve_forever()
 
 
 if __name__=="__main__":
