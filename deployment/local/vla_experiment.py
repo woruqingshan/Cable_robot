@@ -28,7 +28,9 @@ def report(root):
     status=root/"status.json"
     s=json.loads(status.read_text()) if status.exists() else dict(phase="startup failed")
     summary={k:s.get(k) for k in ("phase","done","total","sent","gripper_sent","reason","live")}
+    summary["gripper_sent"]=summary.get("gripper_sent") or 0
     summary.update(run=root.name,decisions=len(list(root.glob("obs*/reply.json"))))
+    summary.update(finished=time.time(),last_pulse=s.get("pulse"),last_xyz_mm=s.get("xyz"))
     (root/"summary.json").write_text(json.dumps(summary,indent=2))
     rows=[]
     for folder in sorted(root.glob("obs*")):
@@ -40,6 +42,8 @@ def report(root):
         if (folder/"request.json").exists():
             obs=json.loads((folder/"request.json").read_bytes())
             row.update(id=obs["request_id"],pulse=obs["conversion_evidence"]["raw_pulses"])
+        if (folder/"motion.jsonl").exists():
+            row["feedback"]=[json.loads(line) for line in (folder/"motion.jsonl").read_text().splitlines()]
         rows.append(row)
     def pretty(x):
         return "<pre>"+html.escape(json.dumps(x,indent=2,ensure_ascii=False))+"</pre>"
@@ -52,7 +56,7 @@ def main():
     os.umask(0o077)
     HOME.mkdir(parents=True,exist_ok=True)
     p=argparse.ArgumentParser()
-    p.add_argument("mode",choices="status config preview run pause resume stop report replay export dashboard list".split())
+    p.add_argument("mode",choices="status config preview run pause resume stop report replay export dashboard list pin init".split())
     p.add_argument("--run-id")
     p.add_argument("--config",type=Path,default=USER if USER.exists() else cfg.DEFAULT)
     p.add_argument("--cycles",type=int)
@@ -64,6 +68,21 @@ def main():
     p.add_argument("--prompt")
     args=p.parse_args()
     mode=args.mode
+    if mode in ("pin","init"):
+        USER.parent.mkdir(parents=True,exist_ok=True)
+        if mode=="init":
+            with USER.open("x") as f:
+                f.write(cfg.DEFAULT.read_text())
+        else:
+            c=cfg.load(args.config)
+            ref=json.loads((selected(args.run_id)/"reference.json").read_text())
+            c["state"].update(reference_mode="fixed_reference",fixed_reference=ref)
+            cfg.validate(c)
+            tmp=USER.with_suffix(".tmp")
+            tmp.write_text(yaml.safe_dump(c,allow_unicode=True))
+            tmp.replace(USER)
+        print(USER)
+        return
     if mode=="list":
         for path in sorted(HOME.glob("run-*/summary.json")):
             print(json.loads(path.read_text()))
@@ -117,7 +136,8 @@ def main():
                 print(url,e)
         if (HOME/"latest").exists():
             root=selected(None)
-            print(root,json.loads((root/"status.json").read_text())["phase"])
+            if (root/"status.json").exists():
+                print(root,json.loads((root/"status.json").read_text())["phase"])
         return
     effective=yaml.safe_dump(c,allow_unicode=True)
     print(mode,args.config,effective,flush=True)
@@ -142,6 +162,8 @@ def main():
     try:
         from .e6 import demo
         demo.run(root,c,mode=="run")
+    except (RuntimeError,ValueError,OSError) as exc:
+        raise SystemExit(f"Stopped: {exc}") from exc
     finally:
         report(root)
 

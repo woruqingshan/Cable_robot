@@ -1,4 +1,4 @@
-"""One supervised batch; no playback, resume after failure, or gripper command."""
+"""One supervised batch; no playback, retries or automatic return."""
 import json
 from pathlib import Path
 import subprocess
@@ -62,7 +62,9 @@ def run(root,c,live):
         save(root/"limits.json", region)
         view["limits"]=region
         folder,p0,stamp=collect(0,tr)
-        for i in range(view["total"]):
+        fresh=0
+        i=0
+        while i<view["total"]:
             check()
             if (root/"PAUSE").exists():
                 update("paused")
@@ -71,12 +73,14 @@ def run(root,c,live):
                     check()
                     require(time.monotonic()<deadline,"pause timeout")
                     time.sleep(.1)
-                folder,p0,stamp=collect(f"{i:02}fresh",tr)
-            update("inferring")
+                fresh+=1
+                folder,p0,stamp=collect(f"{i:02}fresh{fresh}",tr)
+            update("inferring",target=None,prediction=None)
             if reference is None:
                 reference=dict(reference_pose=tr.fk(p0).tolist(),reference_frame="base_link",
                                reference_source=view["observation"],reference_timestamp=time.time())
             r=infer(folder,c,reference)
+            check()
             save(root/"reference.json",dict(reference,workspace_scale=r["workspace_scale"]))
             t=time.monotonic()
             steps=adapt(r)
@@ -85,7 +89,7 @@ def run(root,c,live):
                 steps[0]["grip"]=grip
             times=dict(r["timing"],adapt=time.monotonic()-t,capture=view["capture_s"])
             print("GPU ms / RTT s / first step",r["ms"],r["rtt"],steps[0],flush=True)
-            update("review",prediction=r,steps=steps,target=None)
+            update("review",reason=None,prediction=r,steps=steps,target=None)
             save(folder/"steps.json",steps)
             t=time.monotonic()
             try:
@@ -96,8 +100,9 @@ def run(root,c,live):
                 if live:
                     raise
                 update("preview rejected",done=i+1)
-                if i+1<total:
-                    folder,p0,stamp=collect(i+1,tr)
+                i+=1
+                if i<total:
+                    folder,p0,stamp=collect(i,tr)
                 continue
             finally:
                 times["ik"]=time.monotonic()-t
@@ -107,11 +112,14 @@ def run(root,c,live):
             print("IK",q,flush=True)
             if not live:
                 update("preview",done=i+1)
-                if i+1<total:
-                    folder,p0,stamp=collect(i+1,tr)
+                i+=1
+                if i<total:
+                    folder,p0,stamp=collect(i,tr)
                 continue
             require(np.linalg.norm(steps[0]["mm"])<=motion["max_mm"] and np.linalg.norm(steps[0]["deg"])<=motion["max_deg"],
                     "first step outside agreed magnitude")
+            if (root/"PAUSE").exists():
+                continue
             require(jm.owner()[3].startswith("idc-vendor-feedback-full-"),"1208 required")
             servo=jm.controller()
             stream=jm.Stream(node)
@@ -130,7 +138,8 @@ def run(root,c,live):
                 plan.update(id=r["id"],age=time.monotonic()-stamp)
                 save(folder/"plan.json",plan)
                 check()
-                require(not (root/"PAUSE").exists(),"paused before dispatch")
+                if (root/"PAUSE").exists():
+                    continue
                 require(plan["age"]<motion["max_age_s"],"stale observation")
                 with (folder/"motion.jsonl").open("x") as f:
                     def audit(event,t,x):
@@ -141,6 +150,8 @@ def run(root,c,live):
                         else:
                             review_path(tr,x,x[:5],region)
                             trajectory.append((tr.fk(x)[:3,3]*1000).tolist())
+                            if len(trajectory)%3==0:
+                                update("moving",pulse=x,xyz=trajectory[-1],joints=tr.q(x))
                     x=jm.move(node,arm,stream,tr,p,q,plan,servo,seen,root,audit=audit)
                 plan.update(actual=x,execution_s=(time.monotonic_ns()-plan["sent_ns"])/1e9)
                 times["motion"]=plan["execution_s"]
@@ -175,7 +186,8 @@ def run(root,c,live):
             folder,p0,stamp=collect(i+1,tr)
             plan.update(next_id=view["observation"])
             save(previous/"result.json",plan)
-            update("cycle complete",done=i+1,last=plan)
+            i+=1
+            update("cycle complete",done=i,last=plan)
         update("finished")
 
     update("starting")

@@ -30,7 +30,7 @@ el('info').textContent=[d.reason||'',c?(d.live?'真实执行':'只读预览')+' 
 '反馈 Pulse '+d.pulse+'   FK mm '+fmt(d.xyz),
 '本次预测 ID '+(r?.id||'—')+'   GPU '+r?.ms.toFixed(1)+' ms   往返 '+r?.rtt.toFixed(2)+' s',
 '模型 State  '+fmt(r?.state),'首步目标 '+(d.target||'—')+'   最近完成反馈 '+(d.last?.actual||'—')].join('\\n');
-if(r){let points=[r.fk.slice(0,3).map(v=>v[3]*1000),...d.steps.map(s=>s.xyz)];
+if(!r){el('plot').innerHTML='';el('steps').textContent=''}if(r){let points=[r.fk.slice(0,3).map(v=>v[3]*1000),...d.steps.map(s=>s.xyz)];
 el('plot').innerHTML=['XY','XZ'].map((l,i)=>{
 let xy=points.map(p=>[170+340*i+1.4*(p[0]-points[0][0]),75-1.4*(p[i+1]-points[0][i+1])]);
 let actual=(d.trajectory||[]).map(p=>[170+340*i+1.4*(p[0]-points[0][0]),75-1.4*(p[i+1]-points[0][i+1])]);
@@ -78,7 +78,7 @@ def main(home,port=8768):
         def do_POST(self):
             root=active()
             if (self.headers.get("X-V11")!="1" or self.headers.get("Host") not in
-                    ("127.0.0.1:18768","127.0.0.1:8768") or not root.is_dir()):
+                    ("127.0.0.1:18768",f"127.0.0.1:{port}") or not root.is_dir()):
                 return self.send_error(403)
             if self.path=="/RESUME":
                 (root/"PAUSE").unlink(missing_ok=True)
