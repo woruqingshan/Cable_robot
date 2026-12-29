@@ -12,10 +12,10 @@ from deployment.local import jet_manual as jm
 from .loop import REGION, adapt, candidate, infer, require, review_path, save
 
 
-def run(root):
+def run(root, *, monitor=False):
     require(sys.stdin.isatty(), "supervision terminal required")
     root.mkdir(mode=0o700)
-    view=dict(done=0,sent=0)
+    view=dict(done=0,sent=0,total=12 if monitor else 5,monitor=monitor)
 
     def update(phase,**data):
         view.update(data,phase=phase)
@@ -50,7 +50,7 @@ def run(root):
 
     def batch(node,tr,arm,seen):
         folder,p0,stamp=collect(0,tr)
-        for i in range(5):
+        for i in range(view["total"]):
             check()
             if (root/"PAUSE").exists():
                 update("paused")
@@ -65,8 +65,21 @@ def run(root):
             steps=adapt(r)
             update("review",prediction=r,steps=steps,target=None)
             save(folder/"steps.json",steps)
-            ik=candidate(tr,r)
-            save(folder/"ik.json",ik)
+            if monitor:
+                try:
+                    ik=candidate(tr,r,record=folder/"ik.json")
+                    reason="within joint and XYZ region only"
+                except ValueError as exc:
+                    reason=str(exc)
+                path=folder/"ik.json"
+                target=json.loads(path.read_text())["pulse"] if path.exists() else None
+                save(folder/"review.json",dict(reason=reason,target=target,sent=False))
+                update("inference only",done=i+1,target=target,reason=reason)
+                print(r["id"],steps[0]["mm"],target,reason,flush=True)
+                if i+1<view["total"]:
+                    folder,p0,stamp=collect(i+1,tr)
+                continue
+            ik=candidate(tr,r,record=folder/"ik.json")
             q=np.array(ik["pulse"])
             update("IK",target=q)
             require(np.linalg.norm(steps[0]["mm"])<=10 and np.linalg.norm(steps[0]["deg"])<=5,
@@ -118,7 +131,10 @@ def run(root):
         child=subprocess.Popen([sys.executable,"-m","deployment.local.e6.capture_loop",str(root)],
                                stdin=subprocess.DEVNULL,stdout=log,stderr=log)
         try:
-            jm.run(supervised=batch)
+            if monitor:
+                batch(None,jm.rig(),None,None)
+            else:
+                jm.run(supervised=batch)
             if view["phase"]!="finished":
                 update("interrupted")
         except BaseException as exc:
@@ -133,6 +149,6 @@ def run(root):
 
 
 if __name__=="__main__":
-    if sys.argv[2:]!=["--supervised-five"]:
+    if sys.argv[2:] not in (["--supervised-five"],["--observe-twelve"]):
         raise SystemExit("Requires live site approval and --supervised-five")
-    run(Path(sys.argv[1]))
+    run(Path(sys.argv[1]),monitor=sys.argv[2]=="--observe-twelve")

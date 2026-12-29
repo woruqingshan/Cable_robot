@@ -22,7 +22,7 @@ for(let k of ['environment','wrist']){let im=el(k), load=()=>im.src='/'+k+'.jpg?
 im.onload=()=>setTimeout(load,180);im.onerror=()=>{im.alt='画面中断';setTimeout(load,1000)};load()}
 async function refresh(){
 try{let d=await (await fetch('/state')).json(),r=d.prediction;
-el('badge').textContent=d.phase+' · '+d.done+'/5 · '+d.control;
+el('badge').textContent=d.phase+' · '+d.done+'/'+(d.total||5)+' · '+d.control;
 el('info').textContent=[d.reason||'', '反馈 Pulse '+d.pulse+'   FK mm '+fmt(d.xyz),
 '本次预测 ID '+(r?.id||'—')+'   GPU '+r?.ms.toFixed(1)+' ms   往返 '+r?.rtt.toFixed(2)+' s',
 'State E  '+fmt(r?.state),'首步目标 '+(d.target||'—')+'   最近完成反馈 '+(d.last?.actual||'—')].join('\\n');

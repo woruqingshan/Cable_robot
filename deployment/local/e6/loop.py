@@ -58,13 +58,15 @@ def adapt(r):
     return result
 
 
-def candidate(tr,r):
+def candidate(tr,r, *, record=None):
     step=adapt(r)[0]
     p=np.array(r["pulse"])
     goal=tr.fk(p).copy()
     goal[:3,3]+=np.array(step["mm"])/1000
     goal[:3,:3]=Rotation.from_rotvec(np.radians(step["deg"])).as_matrix()@goal[:3,:3]
     row=tr.solve(p,goal)
+    if record is not None:
+        save(record,row)
     review_path(tr,p,np.array(row["pulse"]),REGION)
     return row
 
