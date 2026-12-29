@@ -10,10 +10,16 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 from deployment.local.phase1_supervised import require
 from deployment.local.phase1_trajectory import review_path
-from deployment.local.phase16i7_batch import REGION
+
 from workspace_analysis.retargeting.source_action import interpret_step
 from .inputs import inverse_step, noise
 from .run import REV, STATS
+
+
+def region_for(tr):
+    """Use actual device/config limits, keeping the existing XYZ envelope."""
+    limits = np.column_stack((np.ceil(tr.a.low), np.floor(tr.a.high))).astype(int)
+    return dict(arm_pulse=limits.tolist(), xyz_mm=[[110,172],[-14,16],[296,364]])
 
 
 def save(path,data):
@@ -67,7 +73,7 @@ def candidate(tr,r, *, record=None):
     row=tr.solve(p,goal)
     if record is not None:
         save(record,row)
-    review_path(tr,p,np.array(row["pulse"]),REGION)
+    review_path(tr,p,np.array(row["pulse"]),region_for(tr))
     return row
 
 
