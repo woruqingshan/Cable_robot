@@ -113,7 +113,7 @@ def interrupt():
         print('BUSY · discarded, use STOP or Q')
 
 
-def move(node,arm,stream,tr,p,q,row,servo,seen,folder):
+def move(node,arm,stream,tr,p,q,row,servo,seen,folder,*,audit=None):
     dur=row["duration_s"]
     bounds=np.column_stack((np.ceil(tr.a.low),np.floor(tr.a.high))).astype(int)
     grip=len(q)==6
@@ -139,6 +139,8 @@ def move(node,arm,stream,tr,p,q,row,servo,seen,folder):
         arm.move_joint(dict(expected),dur)
         sent=True
         t=time.monotonic_ns()
+        if audit:
+            audit("sent",t,p)
         print('SENT · moving, STOP to interrupt',flush=True)
         last=start
         confirmed=False
@@ -147,6 +149,8 @@ def move(node,arm,stream,tr,p,q,row,servo,seen,folder):
             x,end=stream.sample(max(last,t),lambda *a,**kw:None)
             require(0<end-last<=POLICY.gap_ns,'feedback gap')
             last=end
+            if audit:
+                audit("feedback",end,x)
             check()
             if not confirmed and all(len(g)==1 for g in seen):
                 confirmed=True
@@ -263,7 +267,7 @@ def session(node,tr,arm,seen,folder,startup=None):
             print('REJECTED',exc)
 
 
-def run(startup=None):
+def run(startup=None, *, supervised=None):
     import rclpy
     from rclpy.signals import SignalHandlerOptions
     from cable_robot_control.arm_interface import ArmInterface
@@ -301,7 +305,11 @@ def run(startup=None):
             except ValueError:
                 if time.monotonic()>=deadline:
                     raise
-        session(node,tr,arm,seen,FOLDER,startup)
+        if supervised is None:
+            session(node,tr,arm,seen,FOLDER,startup)
+        else:
+            require(startup is None, "cannot combine startup and supervised motion")
+            supervised(node,tr,arm,seen)
     except (KeyboardInterrupt,EOFError):
         if startup:
             raise SystemExit('startup interrupted')

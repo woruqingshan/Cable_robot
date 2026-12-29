@@ -23,7 +23,9 @@ def save(path,data):
 
 
 def infer(folder):
-    body=(folder/"request.json").read_bytes()
+    from deployment.local.phase18_live import compact
+    body=compact((folder/"request.json").read_bytes())
+    (folder/"wire.json").write_bytes(body)
     obs=json.loads(body)
     fk=(folder/"fk.json").read_text()
     digest=sha256(body+fk.encode()).hexdigest()
