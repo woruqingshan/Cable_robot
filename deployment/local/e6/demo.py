@@ -12,10 +12,10 @@ from deployment.local import jet_manual as jm
 from .loop import REGION, adapt, candidate, infer, require, review_path, save
 
 
-def run(root, *, monitor=False):
+def run(root, *, total=5):
     require(sys.stdin.isatty(), "supervision terminal required")
     root.mkdir(mode=0o700)
-    view=dict(done=0,sent=0,total=12 if monitor else 5,monitor=monitor)
+    view=dict(done=0,sent=0,total=total)
 
     def update(phase,**data):
         view.update(data,phase=phase)
@@ -65,20 +65,6 @@ def run(root, *, monitor=False):
             steps=adapt(r)
             update("review",prediction=r,steps=steps,target=None)
             save(folder/"steps.json",steps)
-            if monitor:
-                try:
-                    ik=candidate(tr,r,record=folder/"ik.json")
-                    reason="within joint and XYZ region only"
-                except ValueError as exc:
-                    reason=str(exc)
-                path=folder/"ik.json"
-                target=json.loads(path.read_text())["pulse"] if path.exists() else None
-                save(folder/"review.json",dict(reason=reason,target=target,sent=False))
-                update("inference only",done=i+1,target=target,reason=reason)
-                print(r["id"],steps[0]["mm"],target,reason,flush=True)
-                if i+1<view["total"]:
-                    folder,p0,stamp=collect(i+1,tr)
-                continue
             ik=candidate(tr,r,record=folder/"ik.json")
             q=np.array(ik["pulse"])
             update("IK",target=q)
@@ -131,10 +117,7 @@ def run(root, *, monitor=False):
         child=subprocess.Popen([sys.executable,"-m","deployment.local.e6.capture_loop",str(root)],
                                stdin=subprocess.DEVNULL,stdout=log,stderr=log)
         try:
-            if monitor:
-                batch(None,jm.rig(),None,None)
-            else:
-                jm.run(supervised=batch)
+            jm.run(supervised=batch)
             if view["phase"]!="finished":
                 update("interrupted")
         except BaseException as exc:
@@ -149,6 +132,6 @@ def run(root, *, monitor=False):
 
 
 if __name__=="__main__":
-    if sys.argv[2:] not in (["--supervised-five"],["--observe-twelve"]):
-        raise SystemExit("Requires live site approval and --supervised-five")
-    run(Path(sys.argv[1]),monitor=sys.argv[2]=="--observe-twelve")
+    if sys.argv[2:] not in (["--supervised-five"],["--supervised-twelve"]):
+        raise SystemExit("Requires live site approval and a supervised batch size")
+    run(Path(sys.argv[1]),total=12 if sys.argv[2]=="--supervised-twelve" else 5)
