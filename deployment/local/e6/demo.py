@@ -22,15 +22,19 @@ def run(root,c,live):
     if c["state"]["reference_mode"]!="session_initial":
         require(reference is not None,"reference required")
     require(not live or sys.stdin.isatty(), "supervision terminal required")
+    horizon=c["action"]["execution_horizon"]
     trajectory=[]
     chassis=None
     started=time.monotonic()
     view=dict(done=0,sent=0,total=total,live=live,config=c,trajectory=trajectory)
 
+    view.update(horizon=horizon,full_chunk=0,partial_chunk=0,rejected_chunk=0,inference_only=0,
+                hardware_fault=0,operator_stop=0,geometry_stop=None,substep=0)
     def update(phase,**data):
         view.update(data,phase=phase)
         save(root/"status.json",view)
-        print(phase,view["done"],flush=True)
+        if phase!="moving":
+            print(phase,view["done"],flush=True)
 
     def check():
         if live or sys.stdin.isatty():
@@ -66,7 +70,7 @@ def run(root,c,live):
     def batch(node,tr,arm,seen):
         nonlocal reference
         nonlocal chassis
-        if live and c["workspace"]["mode"]=="exploration":
+        if c["workspace"]["mode"]=="exploration" and c["workspace"]["chassis_margin_mm"] is not None:
             from .clearance import Chassis
             chassis=Chassis(tr)
         folder,p0,stamp=collect(0,tr)
@@ -91,7 +95,7 @@ def run(root,c,live):
                     time.sleep(.1)
                 fresh+=1
                 folder,p0,stamp=collect(f"{i:02}fresh{fresh}",tr)
-            update("inferring",target=None,prediction=None)
+            update("inferring",cycle=i+1,substep=0,target=None,prediction=None,executed=[],reason=view["geometry_stop"])
             if reference is None:
                 reference=dict(reference_pose=tr.fk(p0).tolist(),reference_frame="base_link",
                                reference_source=view["observation"],reference_timestamp=time.time())
@@ -101,118 +105,160 @@ def run(root,c,live):
             save(root/"reference.json",dict(reference,workspace_scale=r["workspace_scale"]))
             t=time.monotonic()
             steps=adapt(r)
-            grip=cfg.grip_target(c,r["a"][0][6])
-            if grip is not None:
-                steps[0]["grip"]=grip
             times=dict(r["timing"],adapt=time.monotonic()-t,capture=view["capture_s"])
-            print("GPU ms / RTT s / first step",r["ms"],r["rtt"],steps[0],flush=True)
-            update("review",reason=None,prediction=r,steps=steps,target=None)
             save(folder/"steps.json",steps)
-            t=time.monotonic()
-            try:
-                ik=candidate(tr,r,record=folder/"ik.json",c=c,step=steps[0])
-            except ValueError as exc:
-                path=folder/"ik.json"
-                update("rejected",reason=str(exc),target=json.loads(path.read_text())["pulse"] if path.exists() else None)
-                if live:
-                    raise
-                update("preview rejected",done=i+1)
-                i+=1
-                if i<total:
-                    folder,p0,stamp=collect(i,tr)
-                continue
-            finally:
-                times["ik"]=time.monotonic()-t
-                save(folder/"timing.json",times)
-            q=np.array(ik["pulse"])
-            update("IK",target=q)
-            print("IK",q,flush=True)
-            if not live:
-                update("preview",done=i+1)
-                i+=1
-                if i<total:
-                    folder,p0,stamp=collect(i,tr)
-                continue
-            require(np.linalg.norm(steps[0]["mm"])<=motion["max_mm"] and np.linalg.norm(steps[0]["deg"])<=motion["max_deg"],
-                    "first step outside agreed magnitude")
-            if (root/"PAUSE").exists():
-                continue
-            require(jm.owner()[3].startswith("idc-vendor-feedback-full-"),"1208 required")
-            servo=jm.controller()
-            stream=jm.Stream(node)
-            try:
-                rows=[stream.next(timeout=5),stream.next(),stream.next()]
-                p=jm.anchor(rows,time.monotonic_ns())
-                jm.check_paths(node,arm)
-                require(not any(seen),"external command")
-                require(max(abs(p-p0))<=motion["max_start_delta_pulse"],"observation changed")
-                review_path(tr,p,q,region)
-                if chassis:
-                    clearance=chassis.review(p,q,c["workspace"]["chassis_margin_mm"])
-                    save(folder/"clearance.json",clearance)
-                    require(clearance["clear"],f"chassis envelope {clearance}")
-                a,b=tr.fk(p),tr.fk(q)
-                require(np.linalg.norm(a[:3,3]-b[:3,3])<=motion["max_mm"]/1000 and
-                        np.degrees(Rotation.from_matrix(b[:3,:3]@a[:3,:3].T).magnitude())<=motion["max_deg"],
-                        "quantized step outside agreed magnitude")
-                plan=jm.plan(tr,p,q,motion["minimum_s"])
-                plan.update(id=r["id"],age=time.monotonic()-stamp)
-                save(folder/"plan.json",plan)
+            update("review",prediction=r,steps=steps)
+            executed=[]
+            prior=p0
+            why=view["geometry_stop"]
+            margin=c["workspace"]["chassis_margin_mm"]
+            print("GPU ms",round(r["ms"],1),"RTT",round(r["rtt"],3),flush=True)
+            for j,step in enumerate(steps[:horizon]):
+                if why:
+                    break
                 check()
-                if (root/"PAUSE").exists():
-                    continue
-                require(plan["age"]<motion["max_age_s"],"stale observation")
-                with (folder/"motion.jsonl").open("x") as f:
-                    def audit(event,t,x):
-                        print(json.dumps([event,t,x.tolist()]),file=f,flush=True)
-                        if event=="sent":
-                            plan["sent_ns"]=t
-                            update("moving",sent=i+1)
-                        else:
-                            review_path(tr,x,x[:5],region)
-                            if chassis:
-                                require(chassis.review(x,x,c["workspace"]["chassis_margin_mm"])["clear"],"feedback near chassis")
-                            trajectory.append((tr.fk(x)[:3,3]*1000).tolist())
-                            if len(trajectory)%3==0:
-                                update("moving",pulse=x,xyz=trajectory[-1],joints=tr.q(x))
-                    x=jm.move(node,arm,stream,tr,p,q,plan,servo,seen,root,audit=audit)
-                plan.update(actual=x,execution_s=(time.monotonic_ns()-plan["sent_ns"])/1e9)
-                times["motion"]=plan["execution_s"]
-                save(folder/"timing.json",times)
-                save(folder/"result.json",plan)
-                for group in seen:
-                    group.clear()
-            finally:
-                stream.close()
-            if grip is not None and grip!=x[5]:
-                check()
-                require(not (root/"PAUSE").exists(),"paused before gripper")
-                stream=jm.Stream(node)
+                sub=folder/f"step{j+1:02}"
+                sub.mkdir()
+                update("step",substep=j+1,target=None)
+                stream=None
                 try:
-                    rows=[stream.next(timeout=5),stream.next(),stream.next()]
-                    now=jm.anchor(rows,time.monotonic_ns())
-                    require(max(abs(now-x))<=motion["max_start_delta_pulse"] and not any(seen),"gripper start changed")
-                    target=jm.goal("SET 10 "+str(grip),now,0,root)
-                    cmd=jm.plan(tr,now,target,motion["minimum_s"])
-                    with (folder/"gripper.jsonl").open("x") as log:
-                        def note(event,t,v):
-                            print(json.dumps([event,t,v.tolist()]),file=log,flush=True)
+                    if live:
+                        if (root/"PAUSE").exists():
+                            why="paused"
+                            break
+                        require(jm.owner()[3].startswith("idc-vendor-feedback-full-"),"1208 required")
+                        servo=jm.controller()
+                        stream=jm.Stream(node)
+                        rows=[stream.next(timeout=5),stream.next(),stream.next()]
+                        p=jm.anchor(rows,time.monotonic_ns())
+                        jm.check_paths(node,arm)
+                        require(not any(seen),"external command")
+                        require(max(abs(p-prior))<=motion["max_start_delta_pulse"],"unexpected change from previous feedback")
+                    else:
+                        p=prior
+                    save(sub/"input.json",dict(index=j,id=r["id"],pulse=p,fk=tr.fk(p),raw=r["a"][j],step=step))
+                    if live and chassis:
+                        current=chassis.review(p,p,margin)
+                        save(sub/"start_clearance.json",current)
+                        if not current["clear"]:
+                            why=f"current chassis {current}"
+                            view["geometry_stop"]=why
+                            break
+                    t=time.monotonic()
+                    try:
+                        require(np.linalg.norm(step["mm"])<=motion["max_mm"],"requested translation")
+                        require(np.linalg.norm(step["deg"])<=motion["max_deg"],"requested rotation")
+                        ik=candidate(tr,p,step,sub/"ik.json",region)
+                        q=np.array(ik["pulse"])
+                        a,b=tr.fk(p),tr.fk(q)
+                        require(np.linalg.norm(a[:3,3]-b[:3,3])<=motion["max_mm"]/1000,"quantized translation")
+                        require(np.degrees(Rotation.from_matrix(b[:3,:3]@a[:3,:3].T).magnitude())<=motion["max_deg"],"quantized rotation")
+                        plan=jm.plan(tr,p,q,motion["minimum_s"])
+                    except ValueError as exc:
+                        why=str(exc)
+                        if "base plane" in why or "outside reviewed workspace" in why:
+                            view["geometry_stop"]=why
+                        break
+                    finally:
+                        times["ik"]=times.get("ik",0)+time.monotonic()-t
+                    view["target"]=q.tolist()
+                    if chassis:
+                        clearance=chassis.review(p,q,margin)
+                        save(sub/"clearance.json",clearance)
+                        if not clearance["clear"]:
+                            why=f"chassis envelope {clearance}"
+                            view["geometry_stop"]=why
+                            break
+                    plan.update(index=j,id=r["id"],age=time.monotonic()-stamp)
+                    save(sub/"plan.json",plan)
+                    if not live:
+                        prior=np.r_[q,p[5]]
+                        print("preview",j+1,q,step["mm"],step["deg"],flush=True)
+                        continue
+                    check()
+                    if (root/"PAUSE").exists():
+                        why="paused"
+                        break
+                    if plan["age"]>=motion["max_age_s"]:
+                        why="expired chunk"
+                        break
+                    with (sub/"motion.jsonl").open("x") as f:
+                        def audit(event,t,x):
+                            print(json.dumps([event,t,x.tolist()]),file=f,flush=True)
                             if event=="sent":
-                                view["gripper_sent"]=view.get("gripper_sent",0)+1
-                            review_path(tr,v,v[:5],region)
-                        plan["gripper_actual"]=jm.move(node,arm,stream,tr,now,target,cmd,servo,seen,root,audit=note)
+                                plan["sent_ns"]=t
+                                update("moving",sent=view["sent"]+1)
+                            else:
+                                review_path(tr,x,x[:5],region)
+                                if chassis:
+                                    actual=chassis.review(x,x,margin)
+                                    print(json.dumps([t,actual]),file=g,flush=True)
+                                    require(actual["clear"],"feedback near chassis")
+                                trajectory.append((tr.fk(x)[:3,3]*1000).tolist())
+                                if len(trajectory)%3==0:
+                                    update("moving",pulse=x,xyz=trajectory[-1],joints=tr.q(x))
+                        with (sub/"distance.jsonl").open("x") as g:
+                            x=jm.move(node,arm,stream,tr,p,q,plan,servo,seen,root,audit=audit)
+                    plan.update(actual=x,actual_fk=tr.fk(x),execution_s=(time.monotonic_ns()-plan["sent_ns"])/1e9)
+                    times["motion"]=times.get("motion",0)+plan["execution_s"]
+                    save(sub/"result.json",plan)
                     for group in seen:
                         group.clear()
                 finally:
-                    stream.close()
-            previous=folder
-            folder,p0,stamp=collect(i+1,tr)
-            plan.update(next_id=view["observation"],cycle=i+1,run=root.name)
-            times["loop"]=json.loads((folder/"node.json").read_text())["monotonic"]-json.loads((previous/"node.json").read_text())["monotonic"]
-            save(previous/"timing.json",times)
-            save(previous/"result.json",plan)
+                    if stream is not None:
+                        stream.close()
+                if live:
+                    grip=cfg.grip_target(c,r["a"][j][6])
+                    if grip is not None and grip!=x[5]:
+                        check()
+                        require(not (root/"PAUSE").exists(),"paused before gripper")
+                        stream=jm.Stream(node)
+                        try:
+                            rows=[stream.next(timeout=5),stream.next(),stream.next()]
+                            now=jm.anchor(rows,time.monotonic_ns())
+                            require(max(abs(now-x))<=motion["max_start_delta_pulse"] and not any(seen),"gripper start changed")
+                            target=jm.goal("SET 10 "+str(grip),now,0,root)
+                            cmd=jm.plan(tr,now,target,motion["minimum_s"])
+                            with (sub/"gripper.jsonl").open("x") as log:
+                                def note(event,t,v):
+                                    print(json.dumps([event,t,v.tolist()]),file=log,flush=True)
+                                    if event=="sent":
+                                        view["gripper_sent"]=view.get("gripper_sent",0)+1
+                                    review_path(tr,v,v[:5],region)
+                                plan["gripper_actual"]=jm.move(node,arm,stream,tr,now,target,cmd,servo,seen,root,audit=note)
+                            for group in seen:
+                                group.clear()
+                        finally:
+                            stream.close()
+                    prior=plan.get("gripper_actual",x)
+                    executed.append(plan)
+                    update("step complete",executed=executed,last=plan)
+            n=len(executed)
+            kind=("full_chunk" if n==horizon else "partial_chunk" if n else "rejected_chunk") if live else "preview"
+            record=dict(cycle=i+1,run=root.name,id=r["id"],kind=kind,completed=n,reason=why,
+                        rejection_step=view["substep"] if why else None,inference_only=not n)
+            save(folder/"result.json",record)
+            if why:
+                print("Rejected",record,flush=True)
+                update("blocked",reason=why)
+            if live or i+1<total:
+                old=folder
+                folder,p0,stamp=collect(i+1,tr)
+                record["next_id"]=view["observation"]
+                times["loop"]=json.loads((folder/"node.json").read_text())["monotonic"]-json.loads((old/"node.json").read_text())["monotonic"]
+                save(old/"result.json",record)
+            else:
+                old=folder
+            save(old/"timing.json",times)
+            if live:
+                view[kind]+=1
+                view["inference_only"]+=int(not n)
             i+=1
-            update("cycle complete",done=i,last=plan)
+            update("cycle complete",done=i)
+            policy="geometry_policy" if view["geometry_stop"] else "candidate_policy"
+            if why and why!="paused" and c["experiment"][policy]=="stop":
+                update("stopped",reason=why)
+                return
         update("finished")
 
     update("starting")
@@ -224,10 +270,13 @@ def run(root,c,live):
                 jm.run(supervised=batch)
             else:
                 batch(None,jm.rig(),None,None)
-            if view["phase"]!="finished":
-                update("interrupted")
+            if view["phase"] not in ("finished","stopped"):
+                update("operator_stop",operator_stop=1)
         except BaseException as exc:
-            update("halted",reason=str(exc))
+            msg=str(exc)
+            kind="operator_stop" if "STOP" in msg or isinstance(exc,(KeyboardInterrupt,EOFError)) else (
+                "service_fault" if view["phase"] in ("inferring","starting","observed") or "capture unavailable" in msg else "hardware_fault")
+            update(kind,reason=msg,**{kind:1})
             raise
         finally:
             save(root/"elapsed.json",dict(seconds=time.monotonic()-started))

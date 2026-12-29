@@ -27,7 +27,7 @@ def selected(name):
 def report(root):
     status=root/"status.json"
     s=json.loads(status.read_text()) if status.exists() else dict(phase="startup failed")
-    summary={k:s.get(k) for k in ("phase","done","total","sent","gripper_sent","reason","live")}
+    summary={k:s.get(k) for k in ("phase","done","total","sent","gripper_sent","reason","live","horizon","full_chunk","partial_chunk","rejected_chunk","inference_only","hardware_fault","operator_stop","geometry_stop")}
     summary["gripper_sent"]=summary.get("gripper_sent") or 0
     summary.update(run=root.name,decisions=len(list(root.glob("obs*/reply.json"))))
     summary.update(finished=time.time(),last_pulse=s.get("pulse"),last_xyz_mm=s.get("xyz"))
@@ -44,6 +44,7 @@ def report(root):
             row.update(id=obs["request_id"],pulse=obs["conversion_evidence"]["raw_pulses"])
         if (folder/"motion.jsonl").exists():
             row["feedback"]=[json.loads(line) for line in (folder/"motion.jsonl").read_text().splitlines()]
+        row["substeps"]=[{path.stem:json.loads(path.read_bytes()) for path in sub.glob("*.json")} for sub in sorted(folder.glob("step*"))]
         rows.append(row)
     def pretty(x):
         return "<pre>"+html.escape(json.dumps(x,indent=2,ensure_ascii=False))+"</pre>"
@@ -60,6 +61,7 @@ def main():
     p.add_argument("--run-id")
     p.add_argument("--config",type=Path,default=USER if USER.exists() else cfg.DEFAULT)
     p.add_argument("--cycles",type=int)
+    p.add_argument("--execution-horizon",type=int)
     p.add_argument("--state",choices=["true","false"])
     p.add_argument("--adapter",choices=list("ABCDE"))
     p.add_argument("--state-adapter",choices=list("ABCDE"))
@@ -120,6 +122,8 @@ def main():
     for k,v in (("state",args.state_adapter),("action",args.action_adapter)):
         if v or args.adapter:
             c[k]["adapter"]=v or args.adapter
+    if args.execution_horizon is not None:
+        c["action"]["execution_horizon"]=args.execution_horizon
     if args.cycles is not None:
         c["experiment"]["preview_cycles" if mode=="preview" else "cycles"]=args.cycles
     cfg.validate(c)

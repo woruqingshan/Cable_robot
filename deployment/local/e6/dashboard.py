@@ -22,20 +22,21 @@ for(let k of ['environment','wrist']){let im=el(k), load=()=>im.src='/'+k+'.jpg?
 im.onload=()=>setTimeout(load,180);im.onerror=()=>{im.alt='画面中断';setTimeout(load,1000)};load()}
 async function refresh(){
 try{let d=await (await fetch('/state')).json(),r=d.prediction,c=d.config;
-el('badge').textContent=d.phase+' · '+d.done+'/'+(d.total||5)+' · '+d.control;
-el('info').textContent=[d.reason||'',c?(d.live?'真实执行':'只读预览')+' · '+c.model.name+'  seed '+c.model.seed+'  State '+c.model.state_enabled+'  '+c.state.adapter+' → '+c.action.adapter+'   '+c.experiment.prompt:'',
+el('badge').textContent=d.phase+' · 轮 '+(d.cycle||0)+'/'+d.total+' · 子步 '+d.substep+'/'+d.horizon+' · 发令 '+d.sent+'/'+d.total*d.horizon+' · '+d.control;
+let box=d.limits?.xyz_mm, margin=box&&d.xyz?box.map(([lo,hi],k)=>Math.min(d.xyz[k]-lo,hi-d.xyz[k])):[];
+el('info').textContent=[d.reason||'', '工作区最近边界 XYZ mm '+fmt(margin)+'  本轮实测终点 '+(d.executed||[]).map(e=>fmt(e.actual_fk.slice(0,3).map(v=>1000*v[3]))).join(' | '),c?(d.live?'真实执行':'只读预览')+' · '+c.model.name+'  seed '+c.model.seed+'  State '+c.model.state_enabled+'  '+c.state.adapter+' → '+c.action.adapter+'   '+c.experiment.prompt:'',
 '关节 rad '+fmt(d.joints)+'   最近运动 s '+(d.last?.execution_s?.toFixed(3)||'—'),
 '归一化 '+fmt(r?.normalized)+'   bins '+(r?.bins||'—'),
 '限制 '+JSON.stringify(d.limits||{})+' '+JSON.stringify(c?.motion||{})+' 夹爪 '+c?.action.gripper_mode,
 '反馈 Pulse '+d.pulse+'   FK mm '+fmt(d.xyz),
 '本次预测 ID '+(r?.id||'—')+'   GPU '+r?.ms.toFixed(1)+' ms   往返 '+r?.rtt.toFixed(2)+' s',
-'模型 State  '+fmt(r?.state),'首步目标 '+(d.target||'—')+'   最近完成反馈 '+(d.last?.actual||'—')].join('\\n');
+'模型 State  '+fmt(r?.state),'当前目标 '+(d.target||'—')+'   最近完成反馈 '+(d.last?.actual||'—')].join('\\n');
 if(!r){el('plot').innerHTML='';el('steps').textContent=''}if(r){let points=[r.fk.slice(0,3).map(v=>v[3]*1000),...d.steps.map(s=>s.xyz)];
 el('plot').innerHTML=['XY','XZ'].map((l,i)=>{
 let xy=points.map(p=>[170+340*i+1.4*(p[0]-points[0][0]),75-1.4*(p[i+1]-points[0][i+1])]);
 let actual=(d.trajectory||[]).map(p=>[170+340*i+1.4*(p[0]-points[0][0]),75-1.4*(p[i+1]-points[0][i+1])]);
-return '<polyline points="'+actual.join(' ')+'" stroke="#87ef80" fill="none"/><text x="'+(10+340*i)+'" y="18" fill="white">'+l+' mm</text><polyline points="'+xy.join(' ')+'" stroke="cyan" fill="none"/><polyline points="'+xy.slice(0,2).join(' ')+'" stroke="orange" stroke-width="4"/>'+xy.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" fill="white"/>').join('')}).join('');
-el('steps').textContent='反馈绿色 · 预测首步橙色 · 原始动作 7 维 → ΔXYZ mm / 旋转向量 deg\\n'+d.steps.map((s,i)=>(i+1)+'   '+fmt(r.a[i])+'  →  '+fmt(s.mm)+' / '+fmt(s.deg)).join('\\n')}
+return '<polyline points="'+actual.join(' ')+'" stroke="#87ef80" fill="none"/><text x="'+(10+340*i)+'" y="18" fill="white">'+l+' mm</text><polyline points="'+xy.join(' ')+'" stroke="cyan" fill="none"/><polyline points="'+xy.slice(0,1+d.horizon).join(' ')+'" stroke="orange" stroke-width="4"/>'+xy.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" fill="white"/>').join('')}).join('');
+el('steps').textContent='反馈绿色 · 请求前缀橙色 · 原始动作 7 维 → ΔXYZ mm / 旋转向量 deg\\n'+d.steps.map((s,i)=>(i+1)+'   '+fmt(r.a[i])+'  →  '+fmt(s.mm)+' / '+fmt(s.deg)).join('\\n')}
 }catch{el('badge').textContent='监控连接中断'}setTimeout(refresh,300)}refresh()
 </script>"""
 

@@ -85,14 +85,12 @@ def adapt(r):
     return result
 
 
-def candidate(tr,r, *, record=None,c=None,step=None):
-    step=step or adapt(r)[0]
-    p=np.array(r["pulse"])
+def candidate(tr,p,step,record,region):
+    """Left-compose one mapped spatial increment at the current measured anchor."""
     goal=tr.fk(p).copy()
     goal[:3,3]+=np.array(step["mm"])/1000
     goal[:3,:3]=Rotation.from_rotvec(np.radians(step["deg"])).as_matrix()@goal[:3,:3]
     row=tr.solve(p,goal)
-    if record is not None:
-        save(record,row)
-    review_path(tr,p,np.array(row["pulse"]),region_for(tr,c))
+    save(record,row)
+    review_path(tr,p,np.array(row["pulse"]),region)
     return row
