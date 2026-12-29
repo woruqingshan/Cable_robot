@@ -44,8 +44,16 @@ def main():
     parser.add_argument("run",type=Path)
     parser.add_argument("--checkpoint",type=Path,required=True)
     parser.add_argument("output",type=Path)
-    parser.add_argument("--suite",choices=["language","state","vision","all"],default="all")
+    parser.add_argument("--suite",choices=["language","state","vision","all","semantics"],default="all")
+    parser.add_argument("--seed-count",type=int,choices=range(1,len(SEEDS)+1),default=None)
     a=parser.parse_args()
+    if a.suite=="semantics":
+        import sys
+        sys.path.append(str(Path(__file__).resolve().parents[3]/"workspace_analysis"/"src"))
+        from .semantics import evaluate
+        return evaluate(a,LANGUAGE,SEEDS[:a.seed_count])
+    if a.seed_count is not None:
+        parser.error("--seed-count is for semantics only")
     c=load(a.run/"effective_config.yaml")
     ref=json.loads((a.run/"reference.json").read_bytes())
     paths=sorted(a.run.glob("obs*/wire.json"))

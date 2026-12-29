@@ -3,7 +3,24 @@ from pathlib import Path
 from xml.etree import ElementTree as ET
 import numpy as np
 from scipy.spatial.transform import Rotation
-from deployment.local.phase1_supervised import require
+from .settings import check as require
+
+
+# Additional unit axes in the vertical plane of the chassis. Each projection
+# gap is a lower bound on Euclidean separation, including for oblique links.
+_angles = np.pi * np.array([1, 2, 3, 5, 6, 7]) / 8
+_axes = np.stack([np.cos(_angles), np.zeros_like(_angles), np.sin(_angles)])
+
+
+def refine(gap, vertices, fixed, margin):
+    """Tighten only ambiguous triangle bounds. Never discard a triangle."""
+    near = np.flatnonzero(gap <= margin)
+    if near.size:
+        m = vertices @ _axes
+        f = fixed[near] @ _axes
+        extra = np.maximum(f.min(1) - m.max(0), m.min(0) - f.max(1))
+        gap[near] = np.maximum(gap[near], extra.max(1) - 1e-8)
+    return int(near.size)
 
 
 class Chassis:
@@ -30,12 +47,15 @@ class Chassis:
             return np.vstack(rows)
 
         fixed=[]
-        for name in ("back_shell_black_link","back_shell_green_link","lidar_link"):
+        self.parts=("back_shell_black_link","back_shell_green_link","lidar_link")
+        for name in self.parts:
             joint=next(j for j in xml.findall("joint") if j.find("child").get("link")==name)
             require(joint.find("parent").get("link")=="base_link","changed chassis")
             R,p=transform(joint.find("origin"))
             fixed.append(vertices(name)@R.T+p)
         triangles=np.vstack(fixed).reshape(-1,3,3)
+        self.fixed=triangles
+        self.ends=np.cumsum([len(v)//3 for v in fixed])
         self.low=triangles.min(1)
         self.high=triangles.max(1)
         self.moving={}
@@ -55,6 +75,9 @@ class Chassis:
         n=int(max(abs(target[:5]-start[:5])))
         q=kdl.JntArray(5)
         minimum={}
+        coarse={}
+        limiting=None
+        refinements=0
         for sample in np.rint(np.linspace(start[:5],target[:5],n+1)).astype(int):
             for i,v in enumerate(self.tr.q(sample)):
                 q[i]=v
@@ -76,7 +99,18 @@ class Chassis:
                     bound=float(gap.min())
                     if key is None and bound<=margin:
                         continue
+                    coarse[name]=min(coarse.get(name,float("inf")),bound)
+                    if bound<=margin:
+                        refinements+=refine(gap,v,self.fixed,margin)
+                    index=int(gap.argmin())
+                    bound=float(gap[index])
+                    require(np.isfinite(bound),"invalid separation")
+                    if limiting is None or bound<limiting["bound_mm"]:
+                        part=self.parts[np.searchsorted(self.ends,index,side="right")]
+                        limiting=dict(link=name,part=part,pulse=sample.tolist(),bound_mm=bound)
                     minimum[name]=min(minimum.get(name,float("inf")),bound)
                     if key is None:
                         break
-        return dict(minimum_mm=minimum,clear=bool(min(minimum.values())>margin),margin_mm=margin)
+        require(set(minimum)==set(self.moving),"missing chassis review link")
+        return dict(minimum_mm=minimum,clear=bool(min(minimum.values())>margin),margin_mm=margin,
+                    aabb_mm=coarse,limiting_bound=limiting,refined_pairs=refinements)

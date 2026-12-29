@@ -2,13 +2,15 @@
 
 适用于本项目已部署的车端、Mac 和 AutoDL。真实执行只在车端终端显式启动。云端、监控和历史回放都不能开始运动。软件停止没有制动距离保证。保持现场可直接断电，全程观察整臂、腕部相机和线缆。
 
-## V13 工作空间与启动前准备
+## V14.2 工作空间与启动前准备
+
+[语义测试与工作空间操作说明](VLA_SEMANTICS.md)。V14.1 起支持 H=1–10，默认 3。每步从实测反馈重新求解。每组共用 15 秒观测期限，完成决策次数不代表运动次数。
 
 V13 改了配置结构。旧版个人文件请先备份，使用 init 新建再逐项迁移。启动前在车端用 `~/jet vla config` 核对。项目默认 exploration，正式启动须先将现场确认的绝对边界（三行，每行最小、最大，基座 mm）填入 workspace.site_mm，并填写 workspace.chassis_margin_mm。项目模板两项留空，不能将以前的现场确认沿用到新环境。车端个人配置仍保存上批数值，重新检查周围空间、全臂和线缆再决定是否使用。V13 的末态已接近后壳保护范围，勿从该状态直接重复启动。
 
 - exploration 以本次第一个 FK 为中心，仅计算一次，三轴 half_extent_mm 分别不超过 300。运行区域取初始框与现场框交集。effective_config.yaml 保存中心、请求区域和生效区域。state.workspace_half_extent_m 保持 [0.1,0.1,0.1]。两者单位和用途不同。
 - precision 用 workspace.precision 历史框。rj45_task 要明确填入 workspace.rj45_task。二者均为独立模式，不能用切换模式解除探索停机。三者均不恢复 I7 的关节窗口。探索模式附加主臂链与已建模车壳、雷达包围盒筛查。它不覆盖所有附件或环境。
-- 本次执行入口是 `~/jet vla run --cycles 30`，每轮只执行第一步。未批准时只能使用 preview。会话结束或父进程消失时采集退出，取消原 600 s 总时限。暂停、网络和驱动超时仍然生效。
+- 复现单步须显式设置 `--execution-horizon 1`。未批准时只能使用 preview。会话结束或父进程消失时采集退出，取消原 600 s 总时限。暂停、网络和驱动超时仍然生效。
 - [V13 结果、实际边界与 GPU 对照](model_adaptation/results/e6/live_v13/README.md)
 
 ## 快速开始
@@ -47,10 +49,10 @@ READY 时跳过 start。默认 start 会移动到 B，`~/jet start --pose none` 
 核对下面的限制、首步方向、现场余量以及当前配置。**下面命令会产生真实运动。** 已就绪且已预热时，只需执行这一条。
 
 ```bash
-~/jet vla run --cycles 12
+~/jet vla run --cycles 12 --execution-horizon 1
 ```
 
-V13 项目配置默认 30 轮，个人配置优先。每轮使用最新两张图与真实六路反馈，服务器返回 10×7，车端只转换、审核和执行第一步。动作结束后重新观测。非目标方向不会单独触发停止。边界、驱动异常或人工停止会提前结束。没有自动回位和重试。
+以上为复现 H1 的例子，个人配置优先于项目 YAML，显式参数优先于个人配置。每轮使用最新两张图与真实六路反馈，服务器返回 10×7，车端只转换、审核和执行第一步。动作结束后重新观测。非目标方向不会单独触发停止。边界、驱动异常或人工停止会提前结束。没有自动回位和重试。
 
 ## 配置与覆盖
 
@@ -69,7 +71,7 @@ nano ~/.config/jet/vla.yaml
 
 - model 只支持 pi05_libero。True 和 False 共享权重，按请求选择已加载的分词变换，核对实际 Token、开关、噪声、模型版本、摘要与输入 ID。False 仍传输真实状态，提示词不包含离散 State。
 - state 和 action 独立选 A–E，含义见[坐标与夹爪](model_adaptation/V12_FRAMES.md)。E 为本次基线。更改 workspace_half_extent_m 会改变 E 动作尺度。不要通过改符号追逐画面中的目标。
-- observation、logging 和 hardware 中的真实双图、真实反馈、完整记录和 1208 是当前模式契约。设置为关闭会明确拒绝。prediction_horizon 固定 10，execution_horizon 固定 1。网络端点和 SSH 方式按现有链路固定，服务端接收超时读取云端 YAML。看板改端口还需同步修改端口转发。
+- observation、logging 和 hardware 中的真实双图、真实反馈、完整记录和 1208 是当前模式契约。设置为关闭会明确拒绝。prediction_horizon 固定 10，execution_horizon 可选 1 到 10。网络端点和 SSH 方式按现有链路固定，服务端接收超时读取云端 YAML。看板改端口还需同步修改端口转发。
 - V13 默认 fixed_reference 指向 V12 保存的参考；session_initial 使用每次运行第一份观测。执行 `~/jet vla pin --run-id 运行ID` 把该次 reference.json 写入个人配置并切至 fixed_reference，跨服务重启复用。pin 会更新个人 YAML，保留其他配置值，修改前可备份。切回 session_initial 只需修改 state.reference_mode。task_reference 需把同结构的 reference_pose（4×4，米）、reference_frame（base_link）、reference_source 和 reference_timestamp（Unix 秒）填入 state.task_reference。未测量请留空。任务参考是基座下的参考末端位姿。
 - 现场未实测时保持 gripper.calibrated 为 false，action.gripper_mode 为 hold。不得用原厂演示端点代替实测。
 

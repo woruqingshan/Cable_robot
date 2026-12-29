@@ -113,6 +113,21 @@ def convert(c,fk,ref,bounds,pulse):
     return state(pose,fingers(c["gripper"],pulse)),dict(base=b.tolist(),tool=t.tolist(),
         scale=(scale if ak=="E" else np.ones(3)).tolist(),workspace_scale=scale.tolist())
 
+def site_override(c, mode, full, bounds):
+    w=c["workspace"]
+    if full or bounds is not None:
+        check(w["mode"]=="exploration","site override requires exploration")
+    if full:
+        check(mode=="preview" and bounds is None,"full cube is preview-only")
+        print("Read-only cube preview. Ignoring site_mm for this preview:",w["site_mm"])
+        w["site_mm"]=None
+    elif bounds is not None:
+        check(mode in ("config","preview","run"),"unexpected site override")
+        site=np.asarray(bounds,float).reshape(3,2)
+        check(np.isfinite(site).all() and np.all(site[:,0]<site[:,1]),"site min/max in base_link mm")
+        w["site_mm"]=site.tolist()
+
+
 def resolve(c,center,live):
     w=c["workspace"]
     mode=w["mode"]
@@ -125,7 +140,7 @@ def resolve(c,center,live):
         box=requested.copy()
         if w["site_mm"] is not None:
             site=np.asarray(w["site_mm"],float)
-            check(site.shape==(3,2),"site bounds")
+            check(site.shape==(3,2) and np.isfinite(site).all(),"site bounds")
             box[:,0]=np.maximum(box[:,0],site[:,0])
             box[:,1]=np.minimum(box[:,1],site[:,1])
         if live:
@@ -136,3 +151,6 @@ def resolve(c,center,live):
     if live:
         check(np.all((center>=box[:,0])&(center<=box[:,1])),"initial FK outside site")
     w.update(center_mm=center.tolist(),requested_mm=requested.tolist(),xyz_mm=box.tolist())
+    return dict(requested_mm=requested.tolist(),site_mm=w.get("site_mm") if mode=="exploration" else None,
+                effective_mm=box.tolist(),trimmed_mm=np.abs(box-requested).tolist(),
+                travel_from_start_mm=np.column_stack((center-box[:,0],box[:,1]-center)).tolist())

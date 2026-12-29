@@ -4,6 +4,7 @@ import fcntl
 import html
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -62,6 +63,11 @@ def main():
     p.add_argument("--config",type=Path,default=USER if USER.exists() else cfg.DEFAULT)
     p.add_argument("--cycles",type=int)
     p.add_argument("--execution-horizon",type=int)
+    p.add_argument("--save-scene",type=Path,help="new private directory for a single preview")
+    space=p.add_mutually_exclusive_group()
+    space.add_argument("--full-cube",action="store_true",help="preview only, omit site clipping")
+    space.add_argument("--site-mm",nargs=6,type=float,metavar=("XMIN","XMAX","YMIN","YMAX","ZMIN","ZMAX"),
+                       help="absolute measured site, base_link mm, this invocation only")
     p.add_argument("--state",choices=["true","false"])
     p.add_argument("--adapter",choices=list("ABCDE"))
     p.add_argument("--state-adapter",choices=list("ABCDE"))
@@ -70,6 +76,12 @@ def main():
     p.add_argument("--prompt")
     args=p.parse_args()
     mode=args.mode
+    if args.save_scene and (mode!="preview" or args.save_scene.exists()):
+        p.error("--save-scene requires preview and a new directory")
+    if args.full_cube and mode!="preview":
+        p.error("--full-cube is preview-only")
+    if args.site_mm is not None and mode not in ("config","preview","run"):
+        p.error("--site-mm requires config, preview or run")
     if mode in ("pin","init"):
         USER.parent.mkdir(parents=True,exist_ok=True)
         if mode=="init":
@@ -113,6 +125,7 @@ def main():
                 print(r["id"],r["pulse"],r["state"],r["a"],(path.parent/"steps.json").read_text())
         return
     c=cfg.load(args.config)
+    cfg.site_override(c,mode,args.full_cube,args.site_mm)
     if args.state:
         c["model"]["state_enabled"]=args.state=="true"
     if args.seed is not None:
@@ -127,6 +140,8 @@ def main():
     if args.cycles is not None:
         c["experiment"]["preview_cycles" if mode=="preview" else "cycles"]=args.cycles
     cfg.validate(c)
+    if args.save_scene and c["experiment"]["preview_cycles"]!=1:
+        p.error("use --cycles 1 to capture a single scene")
     if mode=="dashboard":
         from .e6.dashboard import main as serve
         return serve(HOME,c["network"]["dashboard_port"])
@@ -170,6 +185,16 @@ def main():
         raise SystemExit(f"Stopped: {exc}") from exc
     finally:
         report(root)
+    if args.save_scene:
+        cfg.check(json.loads((root/"summary.json").read_text())["phase"]=="finished","preview incomplete")
+        names=("effective_config.yaml","metadata.json","reference.json","obs00/wire.json",
+               "obs00/fk.json","obs00/reply.json")
+        cfg.check(all((root/n).is_file() for n in names),"missing scene input")
+        args.save_scene.mkdir(parents=True)
+        (args.save_scene/"obs00").mkdir()
+        for name in names:
+            shutil.copyfile(root/name,args.save_scene/name)
+        print("Private scene",args.save_scene,flush=True)
 
 
 if __name__=="__main__":

@@ -74,7 +74,9 @@ def run(root,c,live):
             from .clearance import Chassis
             chassis=Chassis(tr)
         folder,p0,stamp=collect(0,tr)
-        cfg.resolve(c,tr.fk(p0)[:3,3]*1000,live)
+        space=cfg.resolve(c,tr.fk(p0)[:3,3]*1000,live)
+        save(root/"workspace.json",space)
+        print("Workspace X/Y/Z [lower,upper] mm:",space,flush=True)
         (root/"effective_config.yaml").write_text(yaml.safe_dump(c,allow_unicode=True))
         meta=json.loads((root/"metadata.json").read_text())
         save(root/"metadata.json",dict(meta,config_sha256=cfg.digest(c),expert=False))
@@ -170,6 +172,7 @@ def run(root,c,live):
                             view["geometry_stop"]=why
                             break
                     plan.update(index=j,id=r["id"],age=time.monotonic()-stamp)
+                    plan["remaining_age_s"]=motion["max_age_s"]-plan["age"]
                     save(sub/"plan.json",plan)
                     if not live:
                         prior=np.r_[q,p[5]]
@@ -259,7 +262,11 @@ def run(root,c,live):
             if why and why!="paused" and c["experiment"][policy]=="stop":
                 update("stopped",reason=why)
                 return
-        update("finished")
+        update("finished",reason=view["geometry_stop"] or view.get("reason"))
+        if live:
+            print("Completed physical chunks",view["full_chunk"],"/",total,
+                  "partial",view["partial_chunk"],"inference only",view["inference_only"],
+                  "motion locked",bool(view["geometry_stop"]),flush=True)
 
     update("starting")
     with (root/"capture.log").open("w") as log:
