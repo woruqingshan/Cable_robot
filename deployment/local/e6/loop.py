@@ -4,7 +4,9 @@ from hashlib import sha256
 from pathlib import Path
 import sys
 import time
-from urllib.request import Request, urlopen
+from http.client import HTTPConnection
+import zlib
+from . import settings as cfg
 
 import numpy as np
 from scipy.spatial.transform import Rotation
@@ -16,10 +18,10 @@ from .inputs import inverse_step, noise
 from .run import REV, STATS
 
 
-def region_for(tr):
+def region_for(tr,c=None):
     """Use actual device/config limits, keeping the existing XYZ envelope."""
     limits = np.column_stack((np.ceil(tr.a.low), np.floor(tr.a.high))).astype(int)
-    return dict(arm_pulse=limits.tolist(), xyz_mm=[[110,172],[-14,16],[296,364]])
+    return dict(arm_pulse=limits.tolist(), xyz_mm=(c or cfg.load())["workspace"]["xyz_mm"])
 
 
 def save(path,data):
@@ -28,24 +30,41 @@ def save(path,data):
     tmp.replace(path)
 
 
-def infer(folder):
+def infer(folder,c,reference):
     from deployment.local.phase18_live import compact
+    start=time.monotonic()
     body=compact((folder/"request.json").read_bytes())
-    (folder/"wire.json").write_bytes(body)
+    pre=time.monotonic()
     obs=json.loads(body)
-    fk=(folder/"fk.json").read_text()
-    digest=sha256(body+fk.encode()).hexdigest()
-    req=Request("http://127.0.0.1:19854/v1/inspect",data=body,headers={
-        "Content-Type":"application/json","X-Digest":digest,"X-FK":fk})
+    fk=json.loads((folder/"fk.json").read_bytes())
+    run=folder.parent.name
+    packet=zlib.compress(cfg.canonical(dict(run=run,config=c,reference=reference,fk=fk))+b"\n"+body,1)
+    digest=sha256(packet).hexdigest()
+    conn=HTTPConnection(c["network"]["endpoint"].split("//")[1],timeout=c["network"]["timeout_s"])
     before=time.monotonic()
-    with urlopen(req,timeout=130) as resp:
-        r=json.load(resp)
-    r["rtt"]=time.monotonic()-before
+    try:
+        conn.request("POST","/v12",packet,{"X-Digest":digest})
+        sent=time.monotonic()
+        reply=conn.getresponse()
+        first=time.monotonic()
+        r=json.load(reply)
+        require(reply.status==200,r.get("error","cloud error"))
+    finally:
+        conn.close()
+    end=time.monotonic()
+    r["rtt"]=end-before
+    r["timing"].update(preprocess=pre-start,serialize=before-pre,send=sent-before,
+        response_read=end-first,transport_residual=end-before-r["timing"]["server"],bytes=len(packet))
+    seed=c["model"]["seed"]
     require(r["digest"]==digest and r["id"]==obs["request_id"] and r["pulse"]==obs["conversion_evidence"]["raw_pulses"]
-            and r["fk"]==json.loads(fk) and r["images"]=={a["camera_id"]:[a["width"],a["height"],a["sha256"]] for a in obs["images"]}
-            and r["model"]=="pi05_libero" and r["enabled"] and r["adapter"]=="E" and r["seed"]==7
-            and r["noise_sha"]==sha256(noise(7)).hexdigest() and r["openpi"]==REV and r["stats"]==STATS
+            and r["fk"]==fk and r["images"]=={a["camera_id"]:[a["width"],a["height"],a["sha256"]] for a in obs["images"]}
+            and r["model"]==c["model"]["name"] and r["enabled"] is c["model"]["state_enabled"]
+            and r["adapter"]==c["state"]["adapter"] and r["action_adapter"]==c["action"]["adapter"]
+            and r["seed"]==seed and r["prompt"]==c["experiment"]["prompt"] and r["run"]==run
+            and r["id_digest"]==cfg.digest([c,reference]) and r["reference"]==reference
+            and r["noise_sha"]==sha256(noise(seed)).hexdigest() and r["openpi"]==REV and r["stats"]==STATS
             and np.shape(r["a"])==(10,7) and np.isfinite(r["a"]).all(),"inference identity")
+    (folder/"wire.json").write_bytes(body)
     save(folder/"reply.json",r)
     return r
 
@@ -56,16 +75,16 @@ def adapt(r):
     for i,a in enumerate(r["a"]):
         delta=interpret_step(a,i)
         dp,R=inverse_step(pose,np.array(delta.translation_source_base_m),
-            Rotation.from_rotvec(delta.axis_angle_source_base_rad).as_matrix(),np.eye(4),np.eye(4),r["scale"])
+            Rotation.from_rotvec(delta.axis_angle_source_base_rad).as_matrix(),np.array(r.get("base",np.eye(4))),np.array(r.get("tool",np.eye(4))),r["scale"])
         pose[:3,3]+=dp
         pose[:3,:3]=R@pose[:3,:3]
         result.append(dict(mm=(1000*dp).tolist(),deg=np.degrees(Rotation.from_matrix(R).as_rotvec()).tolist(),
-                           xyz=(1000*pose[:3,3]).tolist(),grip="hold"))
+                           xyz=(1000*pose[:3,3]).tolist(),grip="hold",intent=delta.gripper.intent))
     return result
 
 
-def candidate(tr,r, *, record=None):
-    step=adapt(r)[0]
+def candidate(tr,r, *, record=None,c=None,step=None):
+    step=step or adapt(r)[0]
     p=np.array(r["pulse"])
     goal=tr.fk(p).copy()
     goal[:3,3]+=np.array(step["mm"])/1000
@@ -73,20 +92,5 @@ def candidate(tr,r, *, record=None):
     row=tr.solve(p,goal)
     if record is not None:
         save(record,row)
-    review_path(tr,p,np.array(row["pulse"]),region_for(tr))
+    review_path(tr,p,np.array(row["pulse"]),region_for(tr,c))
     return row
-
-
-def preview(root):
-    from .observe import main
-    from deployment.local.analyze_phase12_drift import rig
-    main(root)
-    r=infer(root)
-    print("CANDIDATE",r["id"],r["pulse"],r["state"],r["a"][0],adapt(r)[0],r["ms"],r["rtt"])
-    row=candidate(rig(),r)
-    save(root/"plan.json",row)
-    print("IK",row["pulse"],row["rounded_error"])
-
-
-if __name__=="__main__":
-    preview(Path(sys.argv[1]))

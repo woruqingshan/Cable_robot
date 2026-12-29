@@ -1,0 +1,150 @@
+"""Operator-owned VLA sessions. History commands never import an actuator."""
+import argparse
+import fcntl
+import html
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from urllib.request import urlopen
+from uuid import uuid4
+import yaml
+from .e6 import settings as cfg
+
+HOME=Path.home()/".local/share/jet/vla"
+USER=Path.home()/".config/jet/vla.yaml"
+
+
+def selected(name):
+    name=name or (HOME/"latest").read_text().strip()
+    if not name.startswith("run-") or Path(name).name!=name:
+        raise ValueError("invalid run id")
+    return HOME/name
+
+
+def report(root):
+    status=root/"status.json"
+    s=json.loads(status.read_text()) if status.exists() else dict(phase="startup failed")
+    summary={k:s.get(k) for k in ("phase","done","total","sent","gripper_sent","reason","live")}
+    summary.update(run=root.name,decisions=len(list(root.glob("obs*/reply.json"))))
+    (root/"summary.json").write_text(json.dumps(summary,indent=2))
+    rows=[]
+    for folder in sorted(root.glob("obs*")):
+        row={}
+        for key in ("reply","ik","steps","timing","result"):
+            path=folder/(key+".json")
+            if path.exists():
+                row[key]=json.loads(path.read_bytes())
+        if (folder/"request.json").exists():
+            obs=json.loads((folder/"request.json").read_bytes())
+            row.update(id=obs["request_id"],pulse=obs["conversion_evidence"]["raw_pulses"])
+        rows.append(row)
+    def pretty(x):
+        return "<pre>"+html.escape(json.dumps(x,indent=2,ensure_ascii=False))+"</pre>"
+    (root/"report.html").write_text("<meta charset=utf-8><title>VLA</title><h1>"+root.name+"</h1>"+pretty(summary)+
+        "".join("<details><summary>"+str(i)+" · "+html.escape(row.get("id",""))+"</summary>"+pretty(row)+"</details>" for i,row in enumerate(rows)))
+    print(summary,root/"report.html",flush=True)
+
+
+def main():
+    os.umask(0o077)
+    HOME.mkdir(parents=True,exist_ok=True)
+    p=argparse.ArgumentParser()
+    p.add_argument("mode",choices="status config preview run pause resume stop report replay export dashboard list".split())
+    p.add_argument("--run-id")
+    p.add_argument("--config",type=Path,default=USER if USER.exists() else cfg.DEFAULT)
+    p.add_argument("--cycles",type=int)
+    p.add_argument("--state",choices=["true","false"])
+    p.add_argument("--adapter",choices=list("ABCDE"))
+    p.add_argument("--state-adapter",choices=list("ABCDE"))
+    p.add_argument("--action-adapter",choices=list("ABCDE"))
+    p.add_argument("--seed",type=int)
+    p.add_argument("--prompt")
+    args=p.parse_args()
+    mode=args.mode
+    if mode=="list":
+        for path in sorted(HOME.glob("run-*/summary.json")):
+            print(json.loads(path.read_text()))
+        return
+    if mode in ("pause","resume","stop","report","replay","export"):
+        root=selected(args.run_id)
+        if mode in ("pause","resume","stop"):
+            if (root/"summary.json").exists():
+                raise SystemExit("finished")
+            if mode=="resume":
+                (root/"PAUSE").unlink(missing_ok=True)
+            else:
+                (root/mode.upper()).touch()
+            print(root.name,mode)
+        elif mode=="export":
+            import tarfile
+            dest=root.with_suffix(".tar.gz")
+            with tarfile.open(dest,"w:gz") as f:
+                f.add(root,arcname=root.name)
+            print(dest)
+        elif mode=="report":
+            print((root/"summary.json").read_text(),root/"report.html")
+        else:
+            for path in sorted(root.glob("obs*/reply.json")):
+                r=json.loads(path.read_text())
+                print(r["id"],r["pulse"],r["state"],r["a"],(path.parent/"steps.json").read_text())
+        return
+    c=cfg.load(args.config)
+    if args.state:
+        c["model"]["state_enabled"]=args.state=="true"
+    if args.seed is not None:
+        c["model"]["seed"]=args.seed
+    if args.prompt is not None:
+        c["experiment"]["prompt"]=args.prompt
+    for k,v in (("state",args.state_adapter),("action",args.action_adapter)):
+        if v or args.adapter:
+            c[k]["adapter"]=v or args.adapter
+    if args.cycles is not None:
+        c["experiment"]["preview_cycles" if mode=="preview" else "cycles"]=args.cycles
+    cfg.validate(c)
+    if mode=="dashboard":
+        from .e6.dashboard import main as serve
+        return serve(HOME,c["network"]["dashboard_port"])
+    if mode=="status":
+        for url in ("http://127.0.0.1:8765/status.json",c["network"]["endpoint"]+"/"):
+            try:
+                with urlopen(url,timeout=4) as resp:
+                    data=json.load(resp)
+                print(url,data if "protocol" in data else list(data))
+            except OSError as e:
+                print(url,e)
+        if (HOME/"latest").exists():
+            root=selected(None)
+            print(root,json.loads((root/"status.json").read_text())["phase"])
+        return
+    effective=yaml.safe_dump(c,allow_unicode=True)
+    print(mode,args.config,effective,flush=True)
+    if mode=="config":
+        return
+    if args.run_id:
+        p.error("no replay for live or preview")
+    if mode=="run" and c["action"]["gripper_mode"]=="binary":
+        for k in ("open_pulse","closed_pulse"):
+            cfg.check(500<=c["gripper"][k]<=550,"Manual ID10 target outside 500..550")
+    lock=(HOME/"lock").open("a")
+    fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    root=HOME/(time.strftime("run-%Y%m%d-%H%M%S-")+uuid4().hex[:10])
+    root.mkdir()
+    (root/"effective_config.yaml").write_text(effective)
+    meta=dict(run=root.name,mode=mode,started=time.time(),config_sha256=cfg.digest(c),
+              git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip())
+    (root/"metadata.json").write_text(json.dumps(meta))
+    (HOME/"latest.tmp").write_text(root.name)
+    (HOME/"latest.tmp").replace(HOME/"latest")
+    print(root,flush=True)
+    try:
+        from .e6 import demo
+        demo.run(root,c,mode=="run")
+    finally:
+        report(root)
+
+
+if __name__=="__main__":
+    main()

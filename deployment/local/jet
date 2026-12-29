@@ -2,12 +2,14 @@
 # The local operator invokes start only while the robot is idle and clear.
 set -e
 cd "$(dirname "$(readlink -f "$0")")/../.."
+if [[ "$1" != vla && -x "$HOME/jet.before-v12" ]]; then exec "$HOME/jet.before-v12" "$@"; fi
 case "$1" in
+  vla) ;;
   start|status|teach) ;;
   *) echo '用法: ~/jet status（只读）或 ~/jet teach（只读预演）或 ~/jet start [--pose B|factory|none]（默认调姿至 B，现场净空）'; exit 2 ;;
 esac
 [[ $(id -un) == ubuntu ]] || exit 2
-[[ $# == 1 || ( $# == 3 && $1 == start && $2 == --pose ) || ( $# == 2 && $1 == teach && $2 == --manual ) ]] || exit 2
+[[ $1 == vla || $# == 1 || ( $# == 3 && $1 == start && $2 == --pose ) || ( $# == 2 && $1 == teach && $2 == --manual ) ]] || exit 2
 base="$HOME/zsy_projects"
 source /opt/ros/humble/setup.bash
 source "$HOME/ros2_ws/install/local_setup.bash"
@@ -17,6 +19,9 @@ source "$base/runtime/ros2_overlay/install/local_setup.bash"
 source "$base/runtime/vendor_feedback_candidate_task02_readonly/install/local_setup.bash"
 export PYTHONPATH="$PWD/workspace_analysis/src:$PWD/workspace_analysis/experiments:$PWD:$PWD/vla_protocol/src:$PWD/vla_server/src:$PWD/cable_robot_vla:$PWD/cable_robot_control:$base/runtime/python:$PYTHONPATH"
 export ROS_DOMAIN_ID=0 ROS_LOCALHOST_ONLY=0 MACHINE_TYPE=JetRover_Mecanum
+if [[ "$1" == vla ]]; then
+  exec /usr/bin/python3 -u -m deployment.local.vla_experiment "${@:2}"
+fi
 sudo -v
 if [[ "$1" == teach ]]; then exec /usr/bin/python3 -m deployment.local.jet_teach "${@:2}"; fi
 exec /usr/bin/python3 -m deployment.local.jet_boot "$@"

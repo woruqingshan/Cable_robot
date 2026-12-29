@@ -9,13 +9,19 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 from deployment.local import jet_manual as jm
+from . import settings as cfg
 from .loop import region_for, adapt, candidate, infer, require, review_path, save
 
 
-def run(root, *, total=5):
-    require(sys.stdin.isatty(), "supervision terminal required")
-    root.mkdir(mode=0o700)
-    view=dict(done=0,sent=0,total=total)
+def run(root,c,live):
+    total=c["experiment"]["cycles" if live else "preview_cycles"]
+    motion=c["motion"]
+    reference=c["state"].get(c["state"]["reference_mode"])
+    if c["state"]["reference_mode"]!="session_initial":
+        require(reference is not None,"reference required")
+    require(not live or sys.stdin.isatty(), "supervision terminal required")
+    trajectory=[]
+    view=dict(done=0,sent=0,total=total,live=live,config=c,trajectory=trajectory)
 
     def update(phase,**data):
         view.update(data,phase=phase)
@@ -23,7 +29,8 @@ def run(root, *, total=5):
         print(phase,view["done"],flush=True)
 
     def check():
-        jm.interrupt()
+        if live or sys.stdin.isatty():
+            jm.interrupt()
         require(not (root/"STOP").exists(),"operator STOP")
 
     def collect(i,tr):
@@ -35,7 +42,7 @@ def run(root, *, total=5):
         trigger.with_suffix(".tmp").replace(trigger)
         while not (folder/"request.json").exists():
             check()
-            require(child.poll() is None and time.monotonic()-start<20,"capture unavailable")
+            require(child.poll() is None and time.monotonic()-start<c["observation"]["capture_timeout_s"],"capture unavailable")
             time.sleep(.02)
         obs=json.loads((folder/"request.json").read_bytes())
         p=np.array(obs["conversion_evidence"]["raw_pulses"])
@@ -45,33 +52,65 @@ def run(root, *, total=5):
         t=obs["timing_evidence"]
         age_origin=min(t["environment_receive_monotonic_s"],t["wrist_receive_monotonic_s"],
                        obs["feedback_report"]["channels"][0]["read_started_at_ns"]/1e9)
-        update("observed",pulse=p,xyz=fk[:3,3]*1000,observation=obs["request_id"])
+        update("observed",capture_s=time.monotonic()-start,joints=tr.q(p),pulse=p,xyz=fk[:3,3]*1000,observation=obs["request_id"])
         return folder,p,age_origin
 
     def batch(node,tr,arm,seen):
-        region = region_for(tr)
+        nonlocal reference
+        region = region_for(tr,c)
         print("Effective device/config Pulse limits and XYZ mm:", region, flush=True)
         save(root/"limits.json", region)
+        view["limits"]=region
         folder,p0,stamp=collect(0,tr)
         for i in range(view["total"]):
             check()
             if (root/"PAUSE").exists():
                 update("paused")
-                deadline=time.monotonic()+120
+                deadline=time.monotonic()+c["experiment"]["pause_timeout_s"]
                 while (root/"PAUSE").exists():
                     check()
                     require(time.monotonic()<deadline,"pause timeout")
                     time.sleep(.1)
                 folder,p0,stamp=collect(f"{i:02}fresh",tr)
             update("inferring")
-            r=infer(folder)
+            if reference is None:
+                reference=dict(reference_pose=tr.fk(p0).tolist(),reference_frame="base_link",
+                               reference_source=view["observation"],reference_timestamp=time.time())
+            r=infer(folder,c,reference)
+            save(root/"reference.json",dict(reference,workspace_scale=r["workspace_scale"]))
+            t=time.monotonic()
             steps=adapt(r)
+            grip=cfg.grip_target(c,r["a"][0][6])
+            if grip is not None:
+                steps[0]["grip"]=grip
+            times=dict(r["timing"],adapt=time.monotonic()-t,capture=view["capture_s"])
+            print("GPU ms / RTT s / first step",r["ms"],r["rtt"],steps[0],flush=True)
             update("review",prediction=r,steps=steps,target=None)
             save(folder/"steps.json",steps)
-            ik=candidate(tr,r,record=folder/"ik.json")
+            t=time.monotonic()
+            try:
+                ik=candidate(tr,r,record=folder/"ik.json",c=c,step=steps[0])
+            except ValueError as exc:
+                path=folder/"ik.json"
+                update("rejected",reason=str(exc),target=json.loads(path.read_text())["pulse"] if path.exists() else None)
+                if live:
+                    raise
+                update("preview rejected",done=i+1)
+                if i+1<total:
+                    folder,p0,stamp=collect(i+1,tr)
+                continue
+            finally:
+                times["ik"]=time.monotonic()-t
+                save(folder/"timing.json",times)
             q=np.array(ik["pulse"])
             update("IK",target=q)
-            require(np.linalg.norm(steps[0]["mm"])<=10 and np.linalg.norm(steps[0]["deg"])<=5,
+            print("IK",q,flush=True)
+            if not live:
+                update("preview",done=i+1)
+                if i+1<total:
+                    folder,p0,stamp=collect(i+1,tr)
+                continue
+            require(np.linalg.norm(steps[0]["mm"])<=motion["max_mm"] and np.linalg.norm(steps[0]["deg"])<=motion["max_deg"],
                     "first step outside agreed magnitude")
             require(jm.owner()[3].startswith("idc-vendor-feedback-full-"),"1208 required")
             servo=jm.controller()
@@ -81,18 +120,18 @@ def run(root, *, total=5):
                 p=jm.anchor(rows,time.monotonic_ns())
                 jm.check_paths(node,arm)
                 require(not any(seen),"external command")
-                require(max(abs(p-p0))<=3,"observation changed")
+                require(max(abs(p-p0))<=motion["max_start_delta_pulse"],"observation changed")
                 review_path(tr,p,q,region)
                 a,b=tr.fk(p),tr.fk(q)
-                require(np.linalg.norm(a[:3,3]-b[:3,3])<=.010 and
-                        np.degrees(Rotation.from_matrix(b[:3,:3]@a[:3,:3].T).magnitude())<=5,
+                require(np.linalg.norm(a[:3,3]-b[:3,3])<=motion["max_mm"]/1000 and
+                        np.degrees(Rotation.from_matrix(b[:3,:3]@a[:3,:3].T).magnitude())<=motion["max_deg"],
                         "quantized step outside agreed magnitude")
-                plan=jm.plan(tr,p,q,2.)
+                plan=jm.plan(tr,p,q,motion["minimum_s"])
                 plan.update(id=r["id"],age=time.monotonic()-stamp)
                 save(folder/"plan.json",plan)
                 check()
                 require(not (root/"PAUSE").exists(),"paused before dispatch")
-                require(plan["age"]<15,"stale observation")
+                require(plan["age"]<motion["max_age_s"],"stale observation")
                 with (folder/"motion.jsonl").open("x") as f:
                     def audit(event,t,x):
                         print(json.dumps([event,t,x.tolist()]),file=f,flush=True)
@@ -101,13 +140,37 @@ def run(root, *, total=5):
                             update("moving",sent=i+1)
                         else:
                             review_path(tr,x,x[:5],region)
+                            trajectory.append((tr.fk(x)[:3,3]*1000).tolist())
                     x=jm.move(node,arm,stream,tr,p,q,plan,servo,seen,root,audit=audit)
                 plan.update(actual=x,execution_s=(time.monotonic_ns()-plan["sent_ns"])/1e9)
+                times["motion"]=plan["execution_s"]
+                save(folder/"timing.json",times)
                 save(folder/"result.json",plan)
                 for group in seen:
                     group.clear()
             finally:
                 stream.close()
+            if grip is not None and grip!=x[5]:
+                check()
+                require(not (root/"PAUSE").exists(),"paused before gripper")
+                stream=jm.Stream(node)
+                try:
+                    rows=[stream.next(timeout=5),stream.next(),stream.next()]
+                    now=jm.anchor(rows,time.monotonic_ns())
+                    require(max(abs(now-x))<=motion["max_start_delta_pulse"] and not any(seen),"gripper start changed")
+                    target=jm.goal("SET 10 "+str(grip),now,0,root)
+                    cmd=jm.plan(tr,now,target,motion["minimum_s"])
+                    with (folder/"gripper.jsonl").open("x") as log:
+                        def note(event,t,v):
+                            print(json.dumps([event,t,v.tolist()]),file=log,flush=True)
+                            if event=="sent":
+                                view["gripper_sent"]=view.get("gripper_sent",0)+1
+                            review_path(tr,v,v[:5],region)
+                        plan["gripper_actual"]=jm.move(node,arm,stream,tr,now,target,cmd,servo,seen,root,audit=note)
+                    for group in seen:
+                        group.clear()
+                finally:
+                    stream.close()
             previous=folder
             folder,p0,stamp=collect(i+1,tr)
             plan.update(next_id=view["observation"])
@@ -120,7 +183,10 @@ def run(root, *, total=5):
         child=subprocess.Popen([sys.executable,"-m","deployment.local.e6.capture_loop",str(root)],
                                stdin=subprocess.DEVNULL,stdout=log,stderr=log)
         try:
-            jm.run(supervised=batch)
+            if live:
+                jm.run(supervised=batch)
+            else:
+                batch(None,jm.rig(),None,None)
             if view["phase"]!="finished":
                 update("interrupted")
         except BaseException as exc:
@@ -132,27 +198,3 @@ def run(root, *, total=5):
                 child.wait(timeout=5)
             except subprocess.TimeoutExpired:
                 child.terminate()
-
-
-def main():
-    import argparse
-    parser = argparse.ArgumentParser(description="V11 supervised live robot loop. Sends real motion.")
-    parser.add_argument("root", nargs="?", type=Path, help="new run directory (default: private home folder)")
-    modes = parser.add_mutually_exclusive_group(required=True)
-    modes.add_argument("--cycles", type=int, help="positive number of supervised decisions")
-    modes.add_argument("--supervised-five", dest="cycles", action="store_const", const=5)
-    modes.add_argument("--supervised-twelve", dest="cycles", action="store_const", const=12)
-    args = parser.parse_args()
-    if args.cycles < 1:
-        parser.error("cycles must be positive")
-    root = args.root or Path.home()/f"v11-run-{time.time_ns()}"
-    print(f"LIVE MOTION | {args.cycles} decisions | {root}", flush=True)
-    print("Requires active 1208, dual cameras and resident via localhost:19854. Keep path clear.")
-    print("E, seed 7, hold gripper, first step only. XYZ mm [110,172] [-14,16] [296,364].")
-    print("10 mm / 5 deg max, >=2 s, 22 Pulse/s, start drift <=3 Pulse, age <15 s.")
-    print("Device/URDF and driver checks apply. STOP via terminal. No automatic return.", flush=True)
-    run(root, total=args.cycles)
-
-
-if __name__=="__main__":
-    main()
