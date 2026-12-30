@@ -149,3 +149,11 @@ opts=(--strict-h3 --execution-horizon 3 --adapter E --state true --seed 7
 仅当当前状态已通过，原候选因 link2 对 back_shell_black_link 的名义路径审核失败，才在首条指令发出前对该子步尝试另一解。将求解器副本的 J2 出向边界收至本次 Pulse 增量的一半，向起点取整，沿用同一目标和所有量化、速度、路径、几何审核，要求位移与请求点积为正。失败则停。成功时 primary_*.json 保留原解，ik.json 和 clearance.json 为采用解。重算时查 replan 子目录。该方法可能增加跟踪残差，不保证后续还有解。
 
 验收检查独立 run 的 summary.json、各子步 result.json 与 motion.jsonl。要求 strict_h3_pass 为 true 且 total、decisions、done、full_chunk 均为 30，sent 和 completed_steps 均为 90，无部分、拒绝或只读轮。预览永不计通过。异常退出时另查 cycle、substep、reason、stale_start、service_fault、hardware_fault 与实际回读，异常中的未结算轮次不通过。bounded_j2_steps 单列。原始图像与轨迹私有保存。
+
+### 如何区分起点变化和底盘间隙拒绝
+
+先查 summary.json 的 reason、cycle、substep、full_chunk、partial_chunk、sent 和 completed_steps。done 包含已处理但未完整执行的轮次。对照 obsNN/stepNN 下的 motion.jsonl 和 result.json 确认发令和完成情况。
+
+- `planning anchor changed twice` 出自 strict_h3.prepare。3 Pulse 是规划期间相对上次反馈和本次规划起点的变化上限。即使变化未超限，返回计划时前五轴仍须与用于审核的起点逐项相同。首次不一致会用新反馈重算一次，再次不一致即停。对比 input.json 和 replan/input.json 可定位第一次变化。失败分支未保存第二次变化后的最终反馈，不能据此推断具体轴或机械漂移。
+- `chassis envelope` 或 `current chassis` 才提示检查候选路径或当前姿态的底盘间隙。分别查 clearance.json、start_clearance.json 和 replan 子目录。若有备选解，还需区分 primary_* 与最终解。Chassis.review 检查上臂等连杆与后壳及雷达的名义分离下界，不能用夹爪距底盘的目测高度替代。5 mm 是 V13 引入的工程余量，非传感器读数。严格 H3 仍要求下界大于 5 mm。
+- 此次排查只补充说明，保留发令前、运动反馈和回 B 的几何审核。核实模型误差时应对照同一关节姿态、同一对部件的最近表面，区分已到达位置与未执行候选。
