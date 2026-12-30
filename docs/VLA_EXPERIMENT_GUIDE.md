@@ -114,3 +114,9 @@ cd ~/autodl-tmp/idc-vla/runs/V13
 ```
 
 suite 可选 language、state、vision、all。该入口重新加载 checkpoint 一次，独立推理并保存不可执行的结果。它与车端 replay 区分开，不能将结果传给 run。Mac 项目环境可用 `python -m deployment.local.e6.inspect_run 运行目录 统计输出目录` 生成本地 timeline.html 和 metrics.json。网页含原始图像，须保存在私有目录。首轮正式 V13 的图像、结果和命令见报告。
+
+## V15 记录与独立转场
+
+[阶段总结](model_adaptation/results/e6/live_v15/README.md)列出真实执行口径。geometry_policy 为 observe_only 时锁定后的推理不计运动。核对每个 obsNN/stepNN/motion.jsonl 的 sent、result.json 及下一观测。stale_start 表示发令起点过期，须查明耗时，不能补发。
+
+现场单独批准 B 转场且核对全臂路径后，才可在监督终端调用 `~/jet vla recover-b --site-mm XMIN XMAX YMIN YMAX ZMIN ZMAX`，将占位符替换成本次确认的绝对毫米边界。这会真实移动机械臂，夹爪保持，单独建目录，使用 POSE GOTO B、路径复核和新鲜起点，不自动启动模型实验。STOP 或 `~/jet vla stop` 请求停止，现场须能立即断电。转场查 recovered.json 和 motion.jsonl。上次现场范围不会写回个人 YAML。
