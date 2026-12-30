@@ -120,3 +120,32 @@ suite 可选 language、state、vision、all。该入口重新加载 checkpoint 
 [阶段总结](model_adaptation/results/e6/live_v15/README.md)列出真实执行口径。geometry_policy 为 observe_only 时锁定后的推理不计运动。核对每个 obsNN/stepNN/motion.jsonl 的 sent、result.json 及下一观测。stale_start 表示发令起点过期，须查明耗时，不能补发。
 
 现场单独批准 B 转场且核对全臂路径后，才可在监督终端调用 `~/jet vla recover-b --site-mm XMIN XMAX YMIN YMAX ZMIN ZMAX`，将占位符替换成本次确认的绝对毫米边界。这会真实移动机械臂，夹爪保持，单独建目录，使用 POSE GOTO B、路径复核和新鲜起点，不自动启动模型实验。STOP 或 `~/jet vla stop` 请求停止，现场须能立即断电。转场查 recovered.json 和 motion.jsonl。上次现场范围不会写回个人 YAML。
+
+## V15.1 严格 H3 连续性验收
+
+限定一次有人监督、非接触的 B 起点实验。三端核对同一提交及实际加载路径，运行 `~/jet status`，就绪时复用 1208 和双相机。重启后重查运行实例、云端模型、隧道和现场。单独确认任何可能调姿的启动、驱动切换和 B 转场。现场能立即停止供电。先用 config 核对个人 YAML 和命令行覆盖。下面的范围来自 V15 原现场，场地、障碍物或批准范围变化时须重新核对。个人配置中的 chassis_margin_mm 应为 5，仓库默认 null 不可直接执行。不得从 V15 旧运行目录恢复运动。
+
+```bash
+opts=(--strict-h3 --execution-horizon 3 --adapter E --state true --seed 7
+      --site-mm -60 180 -80 80 180 450
+      --prompt 'Move the gripper towards the yellow Ethernet cable connector.')
+~/jet vla config "${opts[@]}" --cycles 30
+# 仅在现场已确认本批动作范围、当前 B 构型及停止方式后，在监督终端执行一次
+~/jet vla run "${opts[@]}" --cycles 30
+```
+
+保留 fixed_reference、E/E 原尺度、hold。每轮新双图和实测反馈，10×7 只取前三行，分别重解。停止用终端 STOP 或独立终端 `~/jet vla stop`。停止后核查实际静止，不自动回 B、不补跑。几何锁定后不得自行恢复。撤销本次模式只需在后续独立实验省略 --strict-h3，不写回个人 YAML，不改驱动、镜像或启动项。
+
+| 环节 | V15 参数与处理 |
+|---|---|
+| 观测和云端 | 采集超时 20 s，HTTP 超时 130 s，响应身份和有限值检查。每步发令前检查同组观测年龄 15 s，含前面子步耗时 |
+| 反馈 | 1208 唯一发布路径、序号、状态和原始数据检查。三组反馈各轴极差 ≤5 Pulse，与上个实测点差 ≤3 Pulse。发令起点 300 ms，反馈间隔 500 ms |
+| 动作 | 原请求和量化后限 100 mm、5°，IK 及舍入后残差 ≤5 mm、0.10 rad。设备和 URDF 限位、非零运动、至少 2 s、22 Pulse/s、最长 30 s |
+| 空间 | 初始 FK ±300 mm 与现场框取交集，完整名义插值路径及反馈检查，底盘净距下界须大于 5 mm。State 半宽 0.1 m 另计 |
+| 运动中 | 回显、转发、反向、超调、路径偏离、反馈时效、判稳、人工停止等继续由原控制器处理。判停后不得补发 |
+
+严格模式将 candidate_policy 和 geometry_policy 设为 stop。慢规划时主线程继续读取同一反馈流，独立线程只计算和写计划。约 100 ms 开始轮询，结果返回时若反馈已用掉至少一半起点时效，继续取新反馈。五轴起点变化时仅在原漂移限制内允许一次发令前重算，第二次仍变化则停。详见 plan.json 的 planning_ms、replans、review_folder、anchor_sequence 和 anchor_age_ms。原始时间戳不改。实际发令仍检查 300 ms。
+
+仅当当前状态已通过，原候选因 link2 对 back_shell_black_link 的名义路径审核失败，才在首条指令发出前对该子步尝试另一解。将求解器副本的 J2 出向边界收至本次 Pulse 增量的一半，向起点取整，沿用同一目标和所有量化、速度、路径、几何审核，要求位移与请求点积为正。失败则停。成功时 primary_*.json 保留原解，ik.json 和 clearance.json 为采用解。重算时查 replan 子目录。该方法可能增加跟踪残差，不保证后续还有解。
+
+验收检查独立 run 的 summary.json、各子步 result.json 与 motion.jsonl。要求 strict_h3_pass 为 true 且 total、decisions、done、full_chunk 均为 30，sent 和 completed_steps 均为 90，无部分、拒绝或只读轮。预览永不计通过。异常退出时另查 cycle、substep、reason、stale_start、service_fault、hardware_fault 与实际回读，异常中的未结算轮次不通过。bounded_j2_steps 单列。原始图像与轨迹私有保存。

@@ -12,7 +12,7 @@ import time
 from urllib.request import urlopen
 from uuid import uuid4
 import yaml
-from .e6 import settings as cfg
+from .e6 import settings as cfg, strict_h3
 
 HOME=Path.home()/".local/share/jet/vla"
 USER=Path.home()/".config/jet/vla.yaml"
@@ -28,9 +28,14 @@ def selected(name):
 def report(root):
     status=root/"status.json"
     s=json.loads(status.read_text()) if status.exists() else dict(phase="startup failed")
-    summary={k:s.get(k) for k in ("phase","done","total","sent","gripper_sent","reason","live","horizon","full_chunk","partial_chunk","rejected_chunk","inference_only","hardware_fault","operator_stop","geometry_stop")}
+    summary={k:s.get(k) for k in ("phase","done","total","sent","gripper_sent","reason","live","horizon","full_chunk","partial_chunk","rejected_chunk","inference_only","hardware_fault","operator_stop","geometry_stop",
+                "service_fault","stale_start","strict_h3","cycle","substep")}
     summary["gripper_sent"]=summary.get("gripper_sent") or 0
     summary.update(run=root.name,decisions=len(list(root.glob("obs*/reply.json"))))
+    results=list(root.glob("obs*/step[0-9][0-9]/result.json"))
+    summary["completed_steps"]=len(results)
+    summary["bounded_j2_steps"]=sum(json.loads(f.read_bytes()).get("ik_variant")=="bounded_j2" for f in results)
+    summary["strict_h3_pass"]=strict_h3.passed(summary)
     summary.update(finished=time.time(),last_pulse=s.get("pulse"),last_xyz_mm=s.get("xyz"))
     (root/"summary.json").write_text(json.dumps(summary,indent=2))
     rows=[]
@@ -61,6 +66,7 @@ def main():
     p.add_argument("mode",choices="status config preview run recover-b pause resume stop report replay export dashboard list pin init".split())
     p.add_argument("--run-id")
     p.add_argument("--config",type=Path,default=USER if USER.exists() else cfg.DEFAULT)
+    p.add_argument("--strict-h3",action="store_true",help="V15.1 supervised H3 with stop on incomplete prefix")
     p.add_argument("--cycles",type=int)
     p.add_argument("--execution-horizon",type=int)
     p.add_argument("--save-scene",type=Path,help="new private directory for a single preview")
@@ -76,6 +82,8 @@ def main():
     p.add_argument("--prompt")
     args=p.parse_args()
     mode=args.mode
+    if args.strict_h3 and mode not in ("config","preview","run"):
+        p.error("--strict-h3 requires config, preview or run")
     if args.save_scene and (mode!="preview" or args.save_scene.exists()):
         p.error("--save-scene requires preview and a new directory")
     if args.full_cube and mode!="preview":
@@ -139,6 +147,9 @@ def main():
         c["action"]["execution_horizon"]=args.execution_horizon
     if args.cycles is not None:
         c["experiment"]["preview_cycles" if mode=="preview" else "cycles"]=args.cycles
+    if args.strict_h3:
+        strict_h3.configure(c)
+        print("Strict H3 · V15.1 · one bounded J2 alternative before dispatch",flush=True)
     cfg.validate(c)
     if args.save_scene and c["experiment"]["preview_cycles"]!=1:
         p.error("use --cycles 1 to capture a single scene")
@@ -172,7 +183,7 @@ def main():
     root=HOME/(time.strftime("run-%Y%m%d-%H%M%S-")+uuid4().hex[:10])
     root.mkdir()
     (root/"effective_config.yaml").write_text(effective)
-    meta=dict(run=root.name,mode=mode,started=time.time(),config_sha256=cfg.digest(c),
+    meta=dict(strict_h3=args.strict_h3,run=root.name,mode=mode,started=time.time(),config_sha256=cfg.digest(c),
               git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip())
     (root/"metadata.json").write_text(json.dumps(meta))
     (HOME/"latest.tmp").write_text(root.name)
@@ -185,11 +196,15 @@ def main():
             (root/"status.json").write_text(json.dumps(dict(phase="recovered",live=True,sent=1)))
             return
         from .e6 import demo
-        demo.run(root,c,mode=="run")
+        demo.run(root,c,mode=="run",strict_h3=args.strict_h3)
     except (RuntimeError,ValueError,OSError) as exc:
         raise SystemExit(f"Stopped: {exc}") from exc
     finally:
         report(root)
+    if args.strict_h3:
+        summary=json.loads((root/"summary.json").read_text())
+        if summary["phase"]!="finished" or (mode=="run" and not summary["strict_h3_pass"]):
+            raise SystemExit(f"Strict H3 incomplete: {summary}")
     if args.save_scene:
         cfg.check(json.loads((root/"summary.json").read_text())["phase"]=="finished","preview incomplete")
         names=("effective_config.yaml","metadata.json","reference.json","obs00/wire.json",

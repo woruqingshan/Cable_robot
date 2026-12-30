@@ -2,6 +2,8 @@
 
 ## Current Snapshot
 
+2026-12-30 · [V15.1 严格 H3](model_adaptation/results/e6/live_v15/V15_1.md) · SOFTWARE_PASS，真机 NOT_RUN。新增可选的 --strict-h3、慢规划反馈刷新、同目标 J2 备选解及严格完成统计。下一步 B 起点单批 30 轮 90 步。
+
 2026-12-30 · [V15 阶段总结](model_adaptation/results/e6/live_v15/README.md) · 共 38 次正式推理，21 个模型子动作，6 个完整 H3。主批与 B1 均因后壳几何下界锁定。用户暂停后续测试。
 
 2026-12-30 · V15 首轮 017b4bc，3 次正式推理、2 个完整 H3、6 次发令。第三轮 IK 和底盘检查超出 300 ms 起点时效，未发令。去重几何顶点并按父盒下界筛选，保留原时效。单独记录显式 B 转场，未自动恢复。
