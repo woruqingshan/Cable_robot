@@ -10,13 +10,15 @@ from .clearance import Chassis
 from .loop import region_for, require, review_path, save
 
 
-def run(root,c):
+def run(root,c,*,chassis_profile="stock"):
     require(sys.stdin.isatty(),"supervision terminal required")
     w=c["workspace"]
     require(w["mode"]=="exploration" and w.get("site_mm") and w["chassis_margin_mm"] is not None,
             "reviewed recovery region required")
     def transfer(node,tr,arm,seen):
-        ch=Chassis(tr)
+        ch=Chassis(tr,profile=chassis_profile)
+        save(root/"chassis.json",ch.evidence)
+        print("Loaded chassis",ch.evidence,flush=True)
         margin=w["chassis_margin_mm"]
         require(jm.owner()[3].startswith("idc-vendor-feedback-full-"),"1208 required")
         servo=jm.controller()

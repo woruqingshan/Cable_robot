@@ -30,3 +30,13 @@
 车端个人 YAML 的 reobserve 和 observe_only 在严格模式被覆盖为 stop。observe_only 表示几何锁定后只推理，不能继续发令。暂停不是急停，暂停超时 120 s。终端 STOP 或独立终端 ~/jet vla stop 请求停止，网络等待可延迟处理，不能保证停距。需现场监督并可立即断电。
 
 严格验收只认同一批次 30 个完整 H3、90 次发令与 90 个确认完成动作，无部分、拒绝、只读或异常。历史静态双窗口和 I7 关节窗口不属于本流程。
+
+## V15.2 可选无屏机箱
+
+选择与实物一致的后部组件。默认 stock 采用完整带屏模型。仅在确认未安装斜立屏幕组件时，在每次 config、preview、run 或单独的 recover-b 命令中加入 `--chassis-profile no-screen`。该选项不持久化，重启后仍按每次命令选择。使用原有 exploration 模式及已配置的底盘余量。重新装屏后恢复 stock。无须修改厂商 URDF、ROS 驱动、服务或模型，也不更改 E/E 和 H3。
+
+黑色外观 STL 合并了多个零件。对已识别的三角面序列，面号从零开始，前 5533 个面属于机箱、平顶和底部支架，最后 1813 个面构成独立的斜屏组件。使用原始顶点顺序和内容摘要匹配，拒绝对未知版本套用索引。绿色底座与雷达均保留。原有起点、路径、反馈和转场审核共用所选模型。实际线缆和加装零件不在该模型的验证范围内。
+
+config 只展示请求。preview 加上与正式批次相同的配置参数可在不发令的情况下加载实际模型。核对 Loaded chassis、chassis.json 和 summary.json，确认 chassis_profile 为 no-screen，back_shell_black_link 有 5533 个三角面。metadata.json 记录请求的配置。命令缺少该参数时不会继承上一次的选择。若顶点摘要不匹配，核实 ROS 当前加载的描述包和硬件版本。启动与 STOP 操作参见原运行说明。
+
+2026-12-30 在 960890c 基础上进行 CPU 验证。使用本地视觉 STL、替代 FK 后端和模拟采集及驱动，验证带屏和无屏切换、保留机箱、拒绝未知网格、严格 H3 统计。单元测试可设置 JET_BLACK_SHELL_STL 指向 back_shell_black_link.stl 后运行 deployment.local.e6.test_chassis_profile。未启动真机或云端，未标定实车安装偏差。

@@ -30,6 +30,8 @@ def report(root):
     s=json.loads(status.read_text()) if status.exists() else dict(phase="startup failed")
     summary={k:s.get(k) for k in ("phase","done","total","sent","gripper_sent","reason","live","horizon","full_chunk","partial_chunk","rejected_chunk","inference_only","hardware_fault","operator_stop","geometry_stop",
                 "service_fault","stale_start","strict_h3","cycle","substep")}
+    if (root/"chassis.json").exists():
+        summary.update(json.loads((root/"chassis.json").read_bytes()))
     summary["gripper_sent"]=summary.get("gripper_sent") or 0
     summary.update(run=root.name,decisions=len(list(root.glob("obs*/reply.json"))))
     results=list(root.glob("obs*/step[0-9][0-9]/result.json"))
@@ -66,6 +68,8 @@ def main():
     p.add_argument("mode",choices="status config preview run recover-b pause resume stop report replay export dashboard list pin init".split())
     p.add_argument("--run-id")
     p.add_argument("--config",type=Path,default=USER if USER.exists() else cfg.DEFAULT)
+    p.add_argument("--chassis-profile",choices=("stock","no-screen"),
+                   help="local geometry only: stock or verified chassis without the rear display")
     p.add_argument("--strict-h3",action="store_true",help="V15.1 supervised H3 with stop on incomplete prefix")
     p.add_argument("--cycles",type=int)
     p.add_argument("--execution-horizon",type=int)
@@ -82,6 +86,9 @@ def main():
     p.add_argument("--prompt")
     args=p.parse_args()
     mode=args.mode
+    if args.chassis_profile and mode not in ("config","preview","run","recover-b"):
+        p.error("--chassis-profile requires config, preview, run or recover-b")
+    profile=args.chassis_profile or "stock"
     if args.strict_h3 and mode not in ("config","preview","run"):
         p.error("--strict-h3 requires config, preview or run")
     if args.save_scene and (mode!="preview" or args.save_scene.exists()):
@@ -151,6 +158,9 @@ def main():
         strict_h3.configure(c)
         print("Strict H3 · V15.1 · one bounded J2 alternative before dispatch",flush=True)
     cfg.validate(c)
+    if profile=="no-screen" and (c["workspace"]["mode"]!="exploration" or
+                                 c["workspace"]["chassis_margin_mm"] is None):
+        p.error("no-screen requires exploration with the existing chassis margin configured")
     if args.save_scene and c["experiment"]["preview_cycles"]!=1:
         p.error("use --cycles 1 to capture a single scene")
     if mode=="dashboard":
@@ -171,6 +181,7 @@ def main():
         return
     effective=yaml.safe_dump(c,allow_unicode=True)
     print(mode,args.config,effective,flush=True)
+    print("Requested local chassis profile",profile,flush=True)
     if mode=="config":
         return
     if args.run_id:
@@ -183,7 +194,7 @@ def main():
     root=HOME/(time.strftime("run-%Y%m%d-%H%M%S-")+uuid4().hex[:10])
     root.mkdir()
     (root/"effective_config.yaml").write_text(effective)
-    meta=dict(strict_h3=args.strict_h3,run=root.name,mode=mode,started=time.time(),config_sha256=cfg.digest(c),
+    meta=dict(chassis_profile=profile,strict_h3=args.strict_h3,run=root.name,mode=mode,started=time.time(),config_sha256=cfg.digest(c),
               git=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip())
     (root/"metadata.json").write_text(json.dumps(meta))
     (HOME/"latest.tmp").write_text(root.name)
@@ -192,11 +203,11 @@ def main():
     try:
         if mode=="recover-b":
             from .e6 import recover
-            recover.run(root,c)
+            recover.run(root,c,chassis_profile=profile)
             (root/"status.json").write_text(json.dumps(dict(phase="recovered",live=True,sent=1)))
             return
         from .e6 import demo
-        demo.run(root,c,mode=="run",strict_h3=args.strict_h3)
+        demo.run(root,c,mode=="run",strict_h3=args.strict_h3,chassis_profile=profile)
     except (RuntimeError,ValueError,OSError) as exc:
         raise SystemExit(f"Stopped: {exc}") from exc
     finally:

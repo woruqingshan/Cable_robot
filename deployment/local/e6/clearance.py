@@ -1,4 +1,5 @@
 """Nominal URDF screen. Cannot certify unknown camera, cables, furniture or braking."""
+from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree as ET
 import numpy as np
@@ -23,11 +24,28 @@ def refine(gap, vertices, fixed, margin, indices=None):
     return int(near.size)
 
 
+# Binary STL visual, in source order, before scaling or FK. The five connected
+# pieces of the inclined display assembly occupy faces [5533,7346). The other
+# twelve components include the enclosure, its top plate and the lower bracket.
+_BLACK_VERTICES_SHA256 = "f760c2e8384374efe269512c6ef4303972c0a388d192861e3d43353282443693"
+
+
+def black_shell(vertices, profile):
+    require(profile in ("stock", "no-screen"), "unknown chassis profile")
+    if profile == "stock":
+        return vertices
+    digest = sha256(np.asarray(vertices, dtype="<f4").tobytes()).hexdigest()
+    require(vertices.shape == (7346*3, 3) and digest == _BLACK_VERTICES_SHA256,
+            "no-screen requires the verified black shell STL, got "+digest)
+    return vertices[:5533*3]
+
+
 class Chassis:
-    def __init__(self,tr):
+    def __init__(self,tr,profile="stock"):
         from ament_index_python.packages import get_package_share_directory
         from workspace_analysis.collision.assets import read_stl
         self.tr=tr
+        self.profile=profile
         xml=ET.fromstring(tr.ik.fk.model.urdf_xml)
         base=Path(get_package_share_directory("jetrover_description"))
 
@@ -41,7 +59,10 @@ class Chassis:
                 m=visual.find("geometry/mesh")
                 if m is not None:
                     path=base/m.get("filename").split("jetrover_description/")[1]
-                    v=read_stl(path)[0]*np.fromstring(m.get("scale","1 1 1"),sep=" ")*1000
+                    raw=read_stl(path)[0]
+                    if name=="back_shell_black_link":
+                        raw=black_shell(raw,profile)
+                    v=raw*np.fromstring(m.get("scale","1 1 1"),sep=" ")*1000
                     R,p=transform(visual.find("origin"))
                     rows.append(v@R.T+p)
             return np.vstack(rows)
@@ -56,6 +77,9 @@ class Chassis:
         triangles=np.vstack(fixed).reshape(-1,3,3)
         self.fixed=triangles
         self.ends=np.cumsum([len(v)//3 for v in fixed])
+        self.evidence=dict(chassis_profile=profile,
+                           triangles={key:len(v)//3 for key,v in zip(self.parts,fixed)},
+                           black_top_mm=float(fixed[0][:,2].max()))
         self.low=np.asfortranarray(triangles.min(1))
         self.high=np.asfortranarray(triangles.max(1))
         self.moving={}
@@ -128,5 +152,5 @@ class Chassis:
                     if key is None:
                         break
         require(set(minimum)==set(self.moving),"missing chassis review link")
-        return dict(minimum_mm=minimum,clear=bool(min(minimum.values())>margin),margin_mm=margin,
+        return dict(chassis_profile=self.profile,minimum_mm=minimum,clear=bool(min(minimum.values())>margin),margin_mm=margin,
                     aabb_mm=coarse,limiting_bound=limiting,refined_pairs=refinements)

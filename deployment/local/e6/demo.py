@@ -15,7 +15,7 @@ from . import settings as cfg
 from .loop import region_for, adapt, candidate, infer, require, review_path, save
 
 
-def run(root,c,live,*,strict_h3=False):
+def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
     from . import strict_h3 as strict
     if strict_h3:
         strict.configure(c)
@@ -29,7 +29,7 @@ def run(root,c,live,*,strict_h3=False):
     trajectory=[]
     chassis=None
     started=time.monotonic()
-    view=dict(strict_h3=strict_h3,done=0,sent=0,total=total,live=live,config=c,trajectory=trajectory)
+    view=dict(strict_h3=strict_h3,chassis_profile=chassis_profile,done=0,sent=0,total=total,live=live,config=c,trajectory=trajectory)
 
     view.update(horizon=horizon,full_chunk=0,partial_chunk=0,rejected_chunk=0,inference_only=0,
                 hardware_fault=0,operator_stop=0,geometry_stop=None,substep=0)
@@ -75,7 +75,9 @@ def run(root,c,live,*,strict_h3=False):
         nonlocal chassis
         if c["workspace"]["mode"]=="exploration" and c["workspace"]["chassis_margin_mm"] is not None:
             from .clearance import Chassis
-            chassis=Chassis(tr)
+            chassis=Chassis(tr,profile=chassis_profile)
+            save(root/"chassis.json",chassis.evidence)
+            print("Loaded chassis",chassis.evidence,flush=True)
         folder,p0,stamp=collect(0,tr)
         space=cfg.resolve(c,tr.fk(p0)[:3,3]*1000,live)
         save(root/"workspace.json",space)
