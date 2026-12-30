@@ -45,7 +45,7 @@ def report(root):
             row.update(id=obs["request_id"],pulse=obs["conversion_evidence"]["raw_pulses"])
         if (folder/"motion.jsonl").exists():
             row["feedback"]=[json.loads(line) for line in (folder/"motion.jsonl").read_text().splitlines()]
-        row["substeps"]=[{path.stem:json.loads(path.read_bytes()) for path in sub.glob("*.json")} for sub in sorted(folder.glob("step*"))]
+        row["substeps"]=[{path.stem:json.loads(path.read_bytes()) for path in sub.glob("*.json")} for sub in sorted(folder.glob("step[0-9][0-9]"))]
         rows.append(row)
     def pretty(x):
         return "<pre>"+html.escape(json.dumps(x,indent=2,ensure_ascii=False))+"</pre>"
@@ -58,7 +58,7 @@ def main():
     os.umask(0o077)
     HOME.mkdir(parents=True,exist_ok=True)
     p=argparse.ArgumentParser()
-    p.add_argument("mode",choices="status config preview run pause resume stop report replay export dashboard list pin init".split())
+    p.add_argument("mode",choices="status config preview run recover-b pause resume stop report replay export dashboard list pin init".split())
     p.add_argument("--run-id")
     p.add_argument("--config",type=Path,default=USER if USER.exists() else cfg.DEFAULT)
     p.add_argument("--cycles",type=int)
@@ -80,8 +80,8 @@ def main():
         p.error("--save-scene requires preview and a new directory")
     if args.full_cube and mode!="preview":
         p.error("--full-cube is preview-only")
-    if args.site_mm is not None and mode not in ("config","preview","run"):
-        p.error("--site-mm requires config, preview or run")
+    if args.site_mm is not None and mode not in ("config","preview","run","recover-b"):
+        p.error("--site-mm requires config, preview, recover-b or run")
     if mode in ("pin","init"):
         USER.parent.mkdir(parents=True,exist_ok=True)
         if mode=="init":
@@ -179,6 +179,11 @@ def main():
     (HOME/"latest.tmp").replace(HOME/"latest")
     print(root,flush=True)
     try:
+        if mode=="recover-b":
+            from .e6 import recover
+            recover.run(root,c)
+            (root/"status.json").write_text(json.dumps(dict(phase="recovered",live=True,sent=1)))
+            return
         from .e6 import demo
         demo.run(root,c,mode=="run")
     except (RuntimeError,ValueError,OSError) as exc:

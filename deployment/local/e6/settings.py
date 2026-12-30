@@ -122,7 +122,7 @@ def site_override(c, mode, full, bounds):
         print("Read-only cube preview. Ignoring site_mm for this preview:",w["site_mm"])
         w["site_mm"]=None
     elif bounds is not None:
-        check(mode in ("config","preview","run"),"unexpected site override")
+        check(mode in ("config","preview","run","recover-b"),"unexpected site override")
         site=np.asarray(bounds,float).reshape(3,2)
         check(np.isfinite(site).all() and np.all(site[:,0]<site[:,1]),"site min/max in base_link mm")
         w["site_mm"]=site.tolist()

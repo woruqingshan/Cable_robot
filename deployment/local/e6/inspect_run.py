@@ -45,12 +45,27 @@ def inspect(root,out):
                  elapsed=node["elapsed"],sent=path.with_name("motion.jsonl").exists() and
                  '"sent"' in path.with_name("motion.jsonl").read_text(),next_id=(read("result") or {}).get("next_id"),
                  clearance=read("clearance"))
+        result=read("result") or {}
+        if "kind" in result:
+            substeps=[]
+            for sub in sorted(path.parent.glob("step[0-9][0-9]")):
+                def part(k):
+                    item=sub/(k+".json")
+                    return json.loads(item.read_bytes()) if item.exists() else {}
+                log=sub/"motion.jsonl"
+                substeps.append(dict(index=sub.name,target=part("ik").get("pulse"),
+                    actual=part("result").get("actual"),fk=part("result").get("actual_fk"),
+                    clearance=part("clearance"),sent=log.exists() and '"sent"' in log.read_text()))
+            row.update(sent=any(q["sent"] for q in substeps),substeps=substeps,
+                       kind=result["kind"],reason=result["reason"],target=None)
+            frame.update(prefix=steps[:len(substeps)],result=result)
         decisions.append(row)
     fk={json.loads(p.read_bytes())["id"]:np.array(json.loads(p.with_name("fk.json").read_bytes()))
         for p in root.glob("obs*/node.json")}
     for r in decisions:
         if r["next_id"]:
-            assert r["sent"]
+            if not r["sent"]:
+                continue
             a,b=fk[r["id"]],fk[r["next_id"]]
             d=(b[:3,3]-a[:3,3])*1000
             r.update(actual_mm=d.tolist(),actual_length_mm=float(np.linalg.norm(d)),
@@ -79,7 +94,7 @@ $('slide').max=fs.length-1;
 function show(n){i=Math.max(0,Math.min(fs.length-1,n));const f=fs[i];
 $('a').src=url(f,'environment');$('b').src=url(f,'wrist');$('slide').value=i;
 $('idx').textContent='观测 '+i+' / '+(fs.length-1);
-$('text').textContent=f.id+'    Pulse '+f.pulse+'    FK mm '+f.xyz.map(v=>v.toFixed(2))+'    候选 Δmm '+(f.step?.mm.map(v=>v.toFixed(2))||'—');
+$('text').textContent=f.id+'    Pulse '+f.pulse+'    FK mm '+f.xyz.map(v=>v.toFixed(2))+'    候选 Δmm '+(f.step?.mm.map(v=>v.toFixed(2))||'—')+'    '+(f.result?.kind||'')+'    已执行 '+(f.result?.completed??'—');
 $('chart').innerHTML=[0,1,2].map(k=>{let d=fs.map(f=>f.xyz[k]),m=Math.min(...d),M=Math.max(...d);
 let pt=d.map((v,j)=>[25+300*k+240*j/Math.max(1,d.length-1),125-92*(v-m)/(M-m||1)]);
 return '<text fill="white" x="'+(20+300*k)+'" y="18">'+'XYZ'[k]+' '+m.toFixed(1)+' … '+M.toFixed(1)+' mm</text><polyline points="'+pt.join(' ')+'" stroke="#40c1cd" fill="none"/>'+pt.map(([x,y],j)=>'<circle onclick="show('+j+')" fill="'+(i==j?'orange':'white')+'" r="'+(i==j?6:3)+'" cx="'+x+'" cy="'+y+'"/>').join('')}).join('')}

@@ -24,6 +24,10 @@ class SettingsTest(unittest.TestCase):
         self.assertEqual(cfg.grip_target(c,-1),500)
         self.assertEqual(cfg.grip_target(c,1),550)
         self.assertIsNone(cfg.grip_target(c,0))
-        c["action"]["execution_horizon"]=10
-        with self.assertRaises(ValueError):
+        for h in (1,3,10):
+            c["action"]["execution_horizon"]=h
             cfg.validate(c)
+        for h in (0,11,True,2.5):
+            c["action"]["execution_horizon"]=h
+            with self.assertRaises(ValueError):
+                cfg.validate(c)

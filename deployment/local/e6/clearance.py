@@ -12,12 +12,12 @@ _angles = np.pi * np.array([1, 2, 3, 5, 6, 7]) / 8
 _axes = np.stack([np.cos(_angles), np.zeros_like(_angles), np.sin(_angles)])
 
 
-def refine(gap, vertices, fixed, margin):
+def refine(gap, vertices, fixed, margin, indices=None):
     """Tighten only ambiguous triangle bounds. Never discard a triangle."""
     near = np.flatnonzero(gap <= margin)
     if near.size:
         m = vertices @ _axes
-        f = fixed[near] @ _axes
+        f = fixed[near if indices is None else indices[near]] @ _axes
         extra = np.maximum(f.min(1) - m.max(0), m.min(0) - f.max(1))
         gap[near] = np.maximum(gap[near], extra.max(1) - 1e-8)
     return int(near.size)
@@ -56,8 +56,8 @@ class Chassis:
         triangles=np.vstack(fixed).reshape(-1,3,3)
         self.fixed=triangles
         self.ends=np.cumsum([len(v)//3 for v in fixed])
-        self.low=triangles.min(1)
-        self.high=triangles.max(1)
+        self.low=np.asfortranarray(triangles.min(1))
+        self.high=np.asfortranarray(triangles.max(1))
         self.moving={}
         for name in ("link2","link3","link4","servo_link2","link5"):
             v=vertices(name)
@@ -67,7 +67,8 @@ class Chassis:
             bins=np.floor(triangles[:,:,2].mean(1)/15)
             self.moving[name]=[(v[ConvexHull(v).vertices],None)]
             for key in np.unique(bins):
-                self.moving[name].append((triangles[bins==key].reshape(-1,3),key))
+                points=np.unique(triangles[bins==key].reshape(-1,3),axis=0)
+                self.moving[name].append((points,key))
 
     def review(self,start,target,margin):
         import PyKDL as kdl
@@ -89,23 +90,38 @@ class Chassis:
                 require(fk._solver.JntToCart(q,f,i)>=0,"link FK")
                 R=np.array([[f.M[j,k] for k in range(3)] for j in range(3)])
                 offset=np.array([f.p[j] for j in range(3)])*1000
+                # A sub-box cannot be closer than the parent box. Keep all
+                # triangles tied for either the coarse or refined minimum.
+                low,high=self.low,self.high
+                indices=None
                 for vertices,key in self.moving[name]:
                     v=vertices@R.T+offset
                     lo,hi=v.min(0),v.max(0)
                     # Refine close links with smaller boxes enclosing complete triangles.
-                    gap=np.maximum(self.low[:,0]-hi[0],lo[0]-self.high[:,0])
+                    gap=np.maximum(low[:,0]-hi[0],lo[0]-high[:,0])
                     for j in (1,2):
-                        gap=np.maximum(gap,np.maximum(self.low[:,j]-hi[j],lo[j]-self.high[:,j]))
+                        gap=np.maximum(gap,np.maximum(low[:,j]-hi[j],lo[j]-high[:,j]))
                     bound=float(gap.min())
                     if key is None and bound<=margin:
+                        parent=gap
                         continue
+                    if key is not None and indices is None:
+                        # First slice supplies an upper bound for this minimum.
+                        # Subsequent slices can skip provably distant triangles.
+                        if name in minimum:
+                            indices=np.flatnonzero(parent<=max(margin,minimum[name])+1e-8)
+                            low,high=self.low[indices],self.high[indices]
+                            gap=gap[indices]
+                            bound=float(gap.min())
                     coarse[name]=min(coarse.get(name,float("inf")),bound)
                     if bound<=margin:
-                        refinements+=refine(gap,v,self.fixed,margin)
+                        refinements+=refine(gap,v,self.fixed,margin,indices)
                     index=int(gap.argmin())
                     bound=float(gap[index])
                     require(np.isfinite(bound),"invalid separation")
                     if limiting is None or bound<limiting["bound_mm"]:
+                        if indices is not None:
+                            index=indices[index]
                         part=self.parts[np.searchsorted(self.ends,index,side="right")]
                         limiting=dict(link=name,part=part,pulse=sample.tolist(),bound_mm=bound)
                     minimum[name]=min(minimum.get(name,float("inf")),bound)

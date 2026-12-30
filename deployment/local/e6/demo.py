@@ -185,6 +185,8 @@ def run(root,c,live):
                     if plan["age"]>=motion["max_age_s"]:
                         why="expired chunk"
                         break
+                    plan["anchor_age_ms"]=(time.monotonic_ns()-stream.last[1])/1e6
+                    save(sub/"plan.json",plan)
                     with (sub/"motion.jsonl").open("x") as f:
                         def audit(event,t,x):
                             print(json.dumps([event,t,x.tolist()]),file=f,flush=True)
@@ -283,6 +285,8 @@ def run(root,c,live):
             msg=str(exc)
             kind="operator_stop" if "STOP" in msg or isinstance(exc,(KeyboardInterrupt,EOFError)) else (
                 "service_fault" if view["phase"] in ("inferring","starting","observed") or "capture unavailable" in msg else "hardware_fault")
+            if msg=="stale start":
+                kind="stale_start"
             update(kind,reason=msg,**{kind:1})
             raise
         finally:
