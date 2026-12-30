@@ -40,3 +40,9 @@
 config 只展示请求。preview 加上与正式批次相同的配置参数可在不发令的情况下加载实际模型。核对 Loaded chassis、chassis.json 和 summary.json，确认 chassis_profile 为 no-screen，back_shell_black_link 有 5533 个三角面。metadata.json 记录请求的配置。命令缺少该参数时不会继承上一次的选择。若顶点摘要不匹配，核实 ROS 当前加载的描述包和硬件版本。启动与 STOP 操作参见原运行说明。
 
 2026-12-30 在 960890c 基础上进行 CPU 验证。使用本地视觉 STL、替代 FK 后端和模拟采集及驱动，验证带屏和无屏切换、保留机箱、拒绝未知网格、严格 H3 统计。单元测试可设置 JET_BLACK_SHELL_STL 指向 back_shell_black_link.stl 后运行 deployment.local.e6.test_chassis_profile。未启动真机或云端，未标定实车安装偏差。
+
+### 2026-12-30 无屏车实测
+
+本机后续 config、preview、recover-b、run 都显式加 `--chassis-profile no-screen`。车端 ebd70ee，常驻云端 387660a，协议 12，未重启。加载黑壳 5533 面，顶部 86.328 mm，绿色底座 7205 面，雷达 2300 面。V15 主批和 B1 原候选使用实测起点重新求解，原目标一致，路径下界均为 8.981 mm，未用备选，未向硬件发送历史动作。此复算不代表已验证真实间隙。
+
+B 转场单列。严格 H3、True、seed 7、固定参考、E/E 原尺度、hold、V15 现场框。正式推理 1 次，策略 161.6 ms，RTT 1.972 s。完成 1 个子步，0 个完整 H3。首步反馈 FK 位移约 [−5.60,−0.54,−2.05] mm。第 2 步初次规划和重算间 J1 从 503 变为 502 Pulse，两条路径下界均为 8.998 mm。重算后前五轴再次未逐项匹配，strict_h3.prepare 报 planning anchor changed twice，未发令，末次不一致的轴和数值未存。未自动补跑或回位。仅 1 组正式双图，无下一轮观测。后续先补齐规划起点变更记录，不能据此断定纯噪声或机械故障。
