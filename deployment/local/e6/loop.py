@@ -32,14 +32,14 @@ def save(path,data):
     tmp.replace(path)
 
 
-def infer(folder,c,reference):
+def infer(folder,c,reference,*,run_id=None):
     from deployment.local.phase18_live import compact
     start=time.monotonic()
     body=compact((folder/"request.json").read_bytes())
     pre=time.monotonic()
     obs=json.loads(body)
     fk=json.loads((folder/"fk.json").read_bytes())
-    run=folder.parent.name
+    run=run_id or folder.parent.name
     packet=zlib.compress(cfg.canonical(dict(run=run,config=c,reference=reference,fk=fk))+b"\n"+body,1)
     digest=sha256(packet).hexdigest()
     conn=HTTPConnection(c["network"]["endpoint"].split("//")[1],timeout=c["network"]["timeout_s"])

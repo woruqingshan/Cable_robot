@@ -73,15 +73,19 @@ class Tests(unittest.TestCase):
             self.plan(link="link3")
         self.assertFalse((self.root/"alternative_ik.json").exists())
 
-    def slow(self, changes, gap=100):
+    def slow(self, changes, gap=100, guard=lambda:None):
         rows = [[i,0,i*100,*self.p] for i in range(3)]
         builds = []
         def build(p, path):
             builds.append(p.tolist())
-            return p[:5], {}
+            return p[:5]+1, {}
         def read():
             p = self.p.copy()
-            p[0] += changes.pop(0)
+            change = changes.pop(0)
+            if isinstance(change, tuple):
+                p[change[0]] += change[1]
+            else:
+                p[0] += change
             return [rows[-1][0]+1,0,rows[-1][2]+gap,*p]
         class Job:
             def __init__(self, f, *args):
@@ -95,7 +99,8 @@ class Tests(unittest.TestCase):
         with (patch.object(strict.ThreadPoolExecutor,"submit",side_effect=Job),
               patch.object(strict,"wait"), patch.object(strict.time,"monotonic_ns",return_value=200)):
             p,q,plan = strict.prepare(build,self.root,rows,SimpleNamespace(next=read),
-                lambda rows,t:np.array(rows[-1][3:]),lambda:None,self.p,3,500,300)
+                lambda rows,t:np.array(rows[-1][3:]),guard,self.p,3,500,300)
+        np.testing.assert_array_equal(q,p[:5]+1)
         return builds,plan
 
     def test_refresh_same_start(self):
@@ -108,13 +113,51 @@ class Tests(unittest.TestCase):
         self.assertEqual(builds[1][0],503)
         self.assertEqual(plan["replans"],1)
 
-    def test_bounded_replanning(self):
-        with self.assertRaisesRegex(ValueError,"changed twice"):
-            self.slow([1,2])
+    def test_return_to_reviewed_start(self):
+        builds,plan = self.slow([1,0])
+        self.assertEqual(len(builds),2)
+        self.assertEqual(plan["review_folder"],self.root.name)
+        self.assertEqual(plan["anchor_sequence"],4)
+        self.assertEqual(plan["last_feedback"],self.p.tolist())
+
+    def test_new_axis_rechecked(self):
+        builds,plan = self.slow([1,(2,1)])
+        self.assertEqual(len(builds),3)
+        self.assertEqual(plan["review_folder"],"replan2")
+        self.assertEqual(plan["last_feedback"][2],int(self.p[2])+1)
+
+    def test_hold_uses_latest_feedback(self):
+        builds,plan = self.slow([(5,1)])
+        self.assertEqual(len(builds),1)
+        self.assertEqual(plan["start"][5],490)
+
+    def test_no_walking_past_initial_tolerance(self):
         with self.assertRaisesRegex(ValueError,"unexpected change"):
-            self.slow([4])
+            self.slow([1,2,3,4])
+        audit = [json.loads(line) for line in (self.root/"anchors.jsonl").read_text().splitlines()]
+        self.assertEqual(audit[-1]["event"],"failed")
+        self.assertEqual(audit[-1]["measured"][0],506)
+        self.assertEqual(audit[-1]["from_first"][0],4)
+
+    def test_feedback_gap(self):
         with self.assertRaisesRegex(ValueError,"feedback gap"):
             self.slow([0],501)
+
+    def test_expiry_prevents_cached_selection(self):
+        changes=[1,0]
+        def guard():
+            if not changes:
+                raise ValueError("expired chunk")
+        with self.assertRaisesRegex(ValueError,"expired chunk"):
+            self.slow(changes,guard=guard)
+
+    def test_stop_during_review(self):
+        changes=[1]
+        def guard():
+            if not changes:
+                raise ValueError("operator STOP")
+        with self.assertRaisesRegex(ValueError,"operator STOP"):
+            self.slow(changes,guard=guard)
 
     def test_summary(self):
         status = dict(strict_h3=True,live=True,phase="finished",total=30,done=30,horizon=3,
@@ -132,7 +175,9 @@ class Tests(unittest.TestCase):
             report(self.root)
         s = json.loads((self.root/"summary.json").read_text())
         self.assertTrue(s["strict_h3_pass"])
-        for change in (dict(total=1,done=1,decisions=1,full_chunk=1,sent=3,completed_steps=3),
+        self.assertTrue(s["strict_h3_30_pass"])
+        self.assertTrue(strict.passed(dict(s,total=1,done=1,decisions=1,full_chunk=1,sent=3,completed_steps=3)))
+        for change in (dict(total=0,done=0,decisions=0,full_chunk=0,sent=0,completed_steps=0),
                        dict(completed_steps=89),dict(live=False),dict(stale_start=1),
                        dict(phase="stopped"),dict(strict_h3=False),
                        dict(full_chunk=2,sent=7,completed_steps=7,partial_chunk=1,inference_only=27)):

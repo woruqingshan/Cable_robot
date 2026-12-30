@@ -29,15 +29,24 @@ def report(root):
     status=root/"status.json"
     s=json.loads(status.read_text()) if status.exists() else dict(phase="startup failed")
     summary={k:s.get(k) for k in ("phase","done","total","sent","gripper_sent","reason","live","horizon","full_chunk","partial_chunk","rejected_chunk","inference_only","hardware_fault","operator_stop","geometry_stop",
-                "service_fault","stale_start","strict_h3","cycle","substep")}
+                "service_fault","stale_start","expired_chunk","strict_h3","cycle","substep","warmup")}
     if (root/"chassis.json").exists():
         summary.update(json.loads((root/"chassis.json").read_bytes()))
     summary["gripper_sent"]=summary.get("gripper_sent") or 0
     summary.update(run=root.name,decisions=len(list(root.glob("obs*/reply.json"))))
     results=list(root.glob("obs*/step[0-9][0-9]/result.json"))
     summary["completed_steps"]=len(results)
-    summary["bounded_j2_steps"]=sum(json.loads(f.read_bytes()).get("ik_variant")=="bounded_j2" for f in results)
+    plans=[json.loads(f.read_bytes()) for f in results]
+    summary["warmup_decisions"]=int((root/"warmup"/"reply.json").is_file())
+    summary["bounded_j2_steps"]=sum(p.get("ik_variant")=="bounded_j2" for p in plans)
+    summary["replanned_steps"]=sum(p.get("replans",0)>0 for p in plans)
+    summary["expected_steps"]=(s.get("total") or 0)*(s.get("horizon") or 0)
+    for key in ("tracking_mm","tracking_deg","remaining_at_send_s","planning_ms"):
+        values=[p[key] for p in plans if key in p]
+        if values:
+            summary[key]=dict(count=len(values),mean=sum(values)/len(values),maximum=max(values),minimum=min(values))
     summary["strict_h3_pass"]=strict_h3.passed(summary)
+    summary["strict_h3_30_pass"]=summary["strict_h3_pass"] and s.get("total")==30
     summary.update(finished=time.time(),last_pulse=s.get("pulse"),last_xyz_mm=s.get("xyz"))
     (root/"summary.json").write_text(json.dumps(summary,indent=2))
     rows=[]
@@ -70,7 +79,7 @@ def main():
     p.add_argument("--config",type=Path,default=USER if USER.exists() else cfg.DEFAULT)
     p.add_argument("--chassis-profile",choices=("stock","no-screen"),
                    help="local geometry only: stock or verified chassis without the rear display")
-    p.add_argument("--strict-h3",action="store_true",help="V15.1 supervised H3 with stop on incomplete prefix")
+    p.add_argument("--strict-h3",action="store_true",help="V15.3 supervised H3, one separate read-only warmup before live cycles")
     p.add_argument("--cycles",type=int)
     p.add_argument("--execution-horizon",type=int)
     p.add_argument("--save-scene",type=Path,help="new private directory for a single preview")
@@ -156,7 +165,8 @@ def main():
         c["experiment"]["preview_cycles" if mode=="preview" else "cycles"]=args.cycles
     if args.strict_h3:
         strict_h3.configure(c)
-        print("Strict H3 · V15.1 · one bounded J2 alternative before dispatch",flush=True)
+        print("Strict H3 · V15.3 · live run includes 1 read-only warmup,",
+              c["experiment"]["cycles"],"formal cycles and",3*c["experiment"]["cycles"],"steps",flush=True)
     cfg.validate(c)
     if profile=="no-screen" and (c["workspace"]["mode"]!="exploration" or
                                  c["workspace"]["chassis_margin_mm"] is None):

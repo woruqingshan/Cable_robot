@@ -133,8 +133,11 @@ def move(node,arm,stream,tr,p,q,row,servo,seen,folder,*,audit=None):
     prior=None
     tail=[]
     check()
-    require(0<=time.monotonic_ns()-start<=POLICY.fresh_ns,'stale start')
     print('Before',p,'target',q,'seconds',dur,flush=True)
+    # Include final graph checks and terminal I/O in the dispatch budget.
+    require(0<=time.monotonic_ns()-start<=POLICY.fresh_ns,'stale start')
+    if "expires_monotonic_s" in row:
+        require(time.monotonic()<row["expires_monotonic_s"],"expired chunk")
     try:
         arm.move_joint(dict(expected),dur)
         sent=True

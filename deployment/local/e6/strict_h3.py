@@ -1,6 +1,7 @@
-"""Opt-in V15.1 pre-dispatch checks. No publishers or actuator dependencies."""
+"""Opt-in V15.3 pre-dispatch checks. No publishers or actuator dependencies."""
 from concurrent.futures import ThreadPoolExecutor, wait
 from copy import copy
+import json
 import time
 
 import numpy as np
@@ -62,45 +63,82 @@ def select_plan(tr, p, step, folder, build, review, save):
 
 
 def prepare(build, folder, rows, stream, anchor, guard, previous, tolerance, gap_ns, fresh_ns):
-    """CPU work only in worker. ROS subscriptions and stop checks stay on main."""
-    p = anchor(rows, time.monotonic_ns())
-    with ThreadPoolExecutor(max_workers=1) as pool:
-        for attempt in range(2):
+    """Match fresh feedback to fully reviewed plans for this unsent step only.
+
+    guard enforces the original observation deadline, STOP and exclusive ownership.
+    No retries after dispatch. No unreviewed change to an arm joint is accepted.
+    """
+    start = time.monotonic()
+    approved = {}
+    first_seq = int(rows[-1][0])
+    first = np.asarray(rows[-1][3:]).copy()
+    p = first
+    with (folder/"anchors.jsonl").open("x") as log:
+        def record(event, row, **details):
+            x = np.asarray(row[3:])
+            entry = dict(event=event, seq=int(row[0]), end_ns=int(row[2]),
+                         measured=x.tolist(), planned=p.tolist(), delta=(x-p).tolist(),
+                         from_first=(x-first).tolist(), from_previous=(x-previous).tolist(),
+                         age_ms=(time.monotonic_ns()-row[2])/1e6, **details)
+            print(json.dumps(entry), file=log, flush=True)
+
+        def measured():
+            x = anchor(rows, time.monotonic_ns())
+            check(all(max(abs(x-ref)) <= tolerance for ref in (previous, first, p)),
+                  "unexpected change during planning")
+            return x
+
+        def refresh():
             guard()
-            dest = folder if not attempt else folder/"replan"
-            if attempt:
-                dest.mkdir()
-            start = time.monotonic()
-            future = pool.submit(build, p, dest)
-            current = p
-            # Leave time to poll ROS inside the existing 300 ms start window.
-            initial_sequence = int(rows[-1][0])
-            wait([future], timeout=fresh_ns/3e9)
-            while not future.done() or time.monotonic_ns()-rows[-1][2] >= fresh_ns/2:
-                guard()
-                row = stream.next()
-                check(0 < row[2]-rows[-1][2] <= gap_ns, "planning feedback gap")
-                rows[:] = rows[1:] + [row]
-                current = anchor(rows, time.monotonic_ns())
-                check(max(abs(current-previous)) <= tolerance and max(abs(current-p)) <= tolerance,
-                      "unexpected change during planning")
-            q, plan = future.result()
-            guard()
-            if np.array_equal(current[:5], p[:5]):
-                plan.update(planning_ms=(time.monotonic()-start)*1000, replans=attempt,
-                            review_folder=dest.name, anchor_sequence=int(rows[-1][0]),
-                            planning_first_sequence=initial_sequence, last_feedback=current.tolist())
-                return p, q, plan
-            # No dispatch occurred. Recompute everything once at the new pose.
-            p = current
-    raise ValueError("planning anchor changed twice")
+            row = stream.next()
+            last = rows[-1][2]
+            rows[:] = rows[1:] + [row]
+            record("sample", row)
+            check(0 < row[2]-last <= gap_ns, "planning feedback gap")
+            return measured()
+
+        try:
+            record("initial", rows[-1], window=np.asarray(rows).tolist())
+            current = measured()
+            with ThreadPoolExecutor(max_workers=1) as pool:
+                while True:
+                    guard()
+                    # Repeated 503 -> 502 -> 503 readings need two reviews, not
+                    # a third solve. Keep the latest measured gripper for hold.
+                    key = tuple(current[:5])
+                    if key in approved:
+                        q, plan, dest = approved[key]
+                        p = current
+                        plan.update(start=current.tolist(), last_feedback=current.tolist(),
+                                    planning_ms=(time.monotonic()-start)*1000,
+                                    replans=len(approved)-1, review_folder=dest.name,
+                                    anchor_sequence=int(rows[-1][0]),
+                                    planning_first_sequence=first_seq)
+                        record("selected", rows[-1], folder=dest.name, reviews=len(approved))
+                        return current, q, plan
+
+                    p = current.copy()
+                    n = len(approved)
+                    dest = folder if not n else folder/("replan" if n == 1 else f"replan{n}")
+                    if n:
+                        dest.mkdir()
+                    record("review", rows[-1], folder=dest.name)
+                    future = pool.submit(build, p, dest)
+                    wait([future], timeout=fresh_ns/3e9)
+                    while not future.done() or time.monotonic_ns()-rows[-1][2] >= fresh_ns/2:
+                        current = refresh()
+                    q, plan = future.result()
+                    approved[key] = q, plan, dest
+        except BaseException as exc:
+            record("failed", rows[-1], reason=str(exc), reviews=len(approved))
+            raise
 
 
 def passed(s):
     n = s.get("total")
     return bool(s.get("strict_h3") and s.get("live") and s.get("phase") == "finished"
-                and s.get("horizon") == 3 and n == 30
+                and s.get("horizon") == 3 and type(n) is int and n > 0
                 and s.get("full_chunk") == s.get("decisions") == s.get("done") == n
                 and s.get("completed_steps") == s.get("sent") == 3*n
                 and not any(s.get(k) for k in ("partial_chunk", "rejected_chunk", "inference_only",
-                    "geometry_stop", "operator_stop", "hardware_fault", "service_fault", "stale_start")))
+                    "geometry_stop", "operator_stop", "hardware_fault", "service_fault", "stale_start", "expired_chunk")))

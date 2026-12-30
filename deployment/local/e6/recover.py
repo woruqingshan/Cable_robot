@@ -2,10 +2,8 @@
 import json
 import sys
 import time
-from concurrent.futures import ThreadPoolExecutor
-import numpy as np
 from deployment.local import jet_manual as jm
-from . import settings
+from . import settings, strict_h3
 from .clearance import Chassis
 from .loop import region_for, require, review_path, save
 
@@ -29,26 +27,26 @@ def run(root,c,*,chassis_profile="stock"):
             q=jm.goal("POSE GOTO B",p,0,jm.FOLDER)
             save(root/"workspace.json",settings.resolve(c,tr.fk(p)[:3,3]*1000,True))
             region=region_for(tr,c)
-            plan=jm.plan(tr,p,q,c["motion"]["minimum_s"])
-            review_path(tr,p,q,region)
-            # Maintain sequence and fault checks during a long mesh sweep.
-            with ThreadPoolExecutor(1) as pool:
-                future=pool.submit(ch.review,p,q,margin)
-                deadline=time.monotonic()+c["motion"]["max_age_s"]
-                while True:
-                    jm.interrupt()
-                    require(not (root/"STOP").exists(),"STOP file")
-                    require(time.monotonic()<deadline,"recovery anchor expired")
-                    rows=rows[1:]+[stream.next()]
-                    now=jm.anchor(rows,time.monotonic_ns())
-                    require(not any(seen) and max(abs(now-p))<=c["motion"]["max_start_delta_pulse"],
-                            "changed recovery start")
-                    if future.done():
-                        check=future.result()
-                        require(check["clear"],f"recovery clearance {check}")
-                        if np.array_equal(now[:5],p[:5]):
-                            break
-            save(root/"plan.json",dict(plan,clearance=check,dispatch_start=now))
+            deadline=time.monotonic()+c["motion"]["max_age_s"]
+
+            def guard():
+                jm.interrupt()
+                require(not (root/"STOP").exists(),"STOP file")
+                require(time.monotonic()<deadline,"recovery anchor expired")
+                require(not any(seen),"external command")
+
+            def build(point,dest):
+                plan=jm.plan(tr,point,q,c["motion"]["minimum_s"])
+                review_path(tr,point,q,region)
+                check=ch.review(point,q,margin)
+                save(dest/"clearance.json",check)
+                require(check["clear"],f"recovery clearance {check}")
+                return q,dict(plan,clearance=check)
+
+            now,q,plan=strict_h3.prepare(build,root,rows,stream,jm.anchor,guard,p,
+                c["motion"]["max_start_delta_pulse"],jm.POLICY.gap_ns,jm.POLICY.fresh_ns)
+            save(root/"plan.json",dict(plan,dispatch_start=now))
+            guard()
             with (root/"motion.jsonl").open("x") as log:
                 def audit(event,t,x):
                     print(json.dumps([event,t,x.tolist()]),file=log,flush=True)

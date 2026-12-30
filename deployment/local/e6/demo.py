@@ -1,4 +1,5 @@
 """One supervised batch; no playback, retries or automatic return."""
+from copy import deepcopy
 import json
 import yaml
 import os
@@ -45,7 +46,7 @@ def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
         require(not (root/"STOP").exists(),"operator STOP")
 
     def collect(i,tr):
-        folder=root/("obs"+str(i).zfill(2))
+        folder=root/("warmup" if i=="warmup" else "obs"+str(i).zfill(2))
         folder.mkdir()
         trigger=root/"capture"
         start=time.monotonic()
@@ -78,6 +79,22 @@ def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
             chassis=Chassis(tr,profile=chassis_profile)
             save(root/"chassis.json",chassis.evidence)
             print("Loaded chassis",chassis.evidence,flush=True)
+        if live and strict_h3:
+            # The resident service pins configuration and reference by run ID.
+            # Never consume a warmup prediction or reuse its measured start.
+            warm,wp,_=collect("warmup",tr)
+            wc=deepcopy(c)
+            cfg.resolve(wc,tr.fk(wp)[:3,3]*1000,True)
+            wr=reference if reference is not None else dict(reference_pose=tr.fk(wp).tolist(),
+                reference_frame="base_link",reference_source=view["observation"],reference_timestamp=time.time())
+            check()
+            update("warming")
+            response=infer(warm,wc,wr,run_id=root.name+"-warmup")
+            check()
+            view["warmup"]=dict(id=response["id"],gpu_ms=response["ms"],rtt_s=response["rtt"])
+            save(warm/"timing.json",view["warmup"])
+            print("Read-only warmup complete",view["warmup"],flush=True)
+            del response
         folder,p0,stamp=collect(0,tr)
         space=cfg.resolve(c,tr.fk(p0)[:3,3]*1000,live)
         save(root/"workspace.json",space)
@@ -107,6 +124,8 @@ def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
                 reference=dict(reference_pose=tr.fk(p0).tolist(),reference_frame="base_link",
                                reference_source=view["observation"],reference_timestamp=time.time())
             save(folder/"attempt.json",dict(run=root.name,cycle=i+1,observation=view["observation"],unix=time.time(),monotonic=time.monotonic()))
+            if "warmup" in view:
+                require(view["observation"]!=view["warmup"]["id"],"warmup observation reused")
             r=infer(folder,c,reference)
             check()
             save(root/"reference.json",dict(reference,workspace_scale=r["workspace_scale"]))
@@ -137,10 +156,12 @@ def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
                         servo=jm.controller()
                         stream=jm.Stream(node)
                         rows=[stream.next(timeout=5),stream.next(),stream.next()]
-                        p=jm.anchor(rows,time.monotonic_ns())
                         jm.check_paths(node,arm)
                         require(not any(seen),"external command")
-                        require(max(abs(p-prior))<=motion["max_start_delta_pulse"],"unexpected change from previous feedback")
+                        # Strict mode checks and logs the first window in prepare().
+                        if not strict_h3:
+                            p=jm.anchor(rows,time.monotonic_ns())
+                            require(max(abs(p-prior))<=motion["max_start_delta_pulse"],"unexpected change from previous feedback")
                     else:
                         p=prior
                     def prepare_point(point,dest):
@@ -176,6 +197,7 @@ def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
                     def guard():
                         check()
                         require(not any(seen),"external command")
+                        require(not (root/"PAUSE").exists(),"paused")
                         require(time.monotonic()-stamp<motion["max_age_s"],"expired chunk")
 
                     t=time.monotonic()
@@ -189,6 +211,8 @@ def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
                         why=str(exc)
                         if "STOP" in why:
                             raise
+                        if why=="expired chunk":
+                            view["expired_chunk"]=1
                         if any(key in why for key in ("base plane","outside reviewed workspace","current chassis","chassis envelope")):
                             view["geometry_stop"]=why
                         break
@@ -203,9 +227,11 @@ def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
                             view["geometry_stop"]=why
                             break
                     plan.update(index=j,id=r["id"],age=time.monotonic()-stamp)
+                    if strict_h3 and live:
+                        plan["expires_monotonic_s"]=stamp+motion["max_age_s"]
                     plan["remaining_age_s"]=motion["max_age_s"]-plan["age"]
-                    save(sub/"plan.json",plan)
                     if not live:
+                        save(sub/"plan.json",plan)
                         prior=np.r_[q,p[5]]
                         print("preview",j+1,q,step["mm"],step["deg"],flush=True)
                         continue
@@ -214,8 +240,11 @@ def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
                         why="paused"
                         break
                     if plan["age"]>=motion["max_age_s"]:
+                        view["expired_chunk"]=1
                         why="expired chunk"
                         break
+                    plan["age"]=time.monotonic()-stamp
+                    plan["remaining_age_s"]=motion["max_age_s"]-plan["age"]
                     plan["anchor_age_ms"]=(time.monotonic_ns()-stream.last[1])/1e6
                     save(sub/"plan.json",plan)
                     if strict_h3:
@@ -238,6 +267,11 @@ def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
                         with (sub/"distance.jsonl").open("x") as g:
                             x=jm.move(node,arm,stream,tr,p,q,plan,servo,seen,root,audit=audit)
                     plan.update(actual=x,actual_fk=tr.fk(x),execution_s=(time.monotonic_ns()-plan["sent_ns"])/1e9)
+                    expected_fk=tr.fk(q)
+                    plan["tracking_mm"]=float(1000*np.linalg.norm(plan["actual_fk"][:3,3]-expected_fk[:3,3]))
+                    plan["tracking_deg"]=float(np.degrees(Rotation.from_matrix(
+                        plan["actual_fk"][:3,:3]@expected_fk[:3,:3].T).magnitude()))
+                    plan["remaining_at_send_s"]=motion["max_age_s"]-(plan["sent_ns"]/1e9-stamp)
                     times["motion"]=times.get("motion",0)+plan["execution_s"]
                     save(sub/"result.json",plan)
                     for group in seen:
@@ -270,7 +304,7 @@ def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
                             stream.close()
                     prior=plan.get("gripper_actual",x)
                     executed.append(plan)
-                    update("step complete",executed=executed,last=plan)
+                    update("step complete",executed=executed,last=plan,pulse=x,xyz=plan["actual_fk"][:3,3]*1000)
             n=len(executed)
             kind=("full_chunk" if n==horizon else "partial_chunk" if n else "rejected_chunk") if live else "preview"
             record=dict(cycle=i+1,run=root.name,id=r["id"],kind=kind,completed=n,reason=why,
@@ -324,7 +358,7 @@ def run(root,c,live,*,strict_h3=False,chassis_profile="stock"):
         except BaseException as exc:
             msg=str(exc)
             kind="operator_stop" if "STOP" in msg or isinstance(exc,(KeyboardInterrupt,EOFError)) else (
-                "service_fault" if view["phase"] in ("inferring","starting","observed") or "capture unavailable" in msg else "hardware_fault")
+                "service_fault" if view["phase"] in ("warming","inferring","starting","observed") or "capture unavailable" in msg else "hardware_fault")
             if msg=="stale start":
                 kind="stale_start"
             elif msg=="expired chunk":
