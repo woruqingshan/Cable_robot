@@ -2,6 +2,8 @@
 
 ## Current Snapshot
 
+[V15.1 真机保护机制核对表](VLA_PROTECTION_AUDIT.md) · 按触发阶段区分起点、几何、控制权和运动反馈。仅文档，运行逻辑未变。
+
 2026-12-30 · [V15.1 停发判读](VLA_EXPERIMENT_GUIDE.md#如何区分起点变化和底盘间隙拒绝) · 区分起点重算、几何拒绝与完成计数。仅文档更新，控制逻辑未变。
 
 2026-12-30 · [V15.1 严格 H3](model_adaptation/results/e6/live_v15/V15_1.md) · SOFTWARE_PASS，真机 NOT_RUN。新增可选的 --strict-h3、慢规划反馈刷新、同目标 J2 备选解及严格完成统计。下一步 B 起点单批 30 轮 90 步。

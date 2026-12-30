@@ -1,0 +1,32 @@
+# V15.1 真机保护机制核对表
+
+适用范围为代码 387660a 的 1208、严格 H3、E/E、hold 路径。此文档未改变任何运行条件。数值来自当时的生效参数和源码，并非对下一次现场运动的授权。设备配置与 URDF 决定物理限位，其他数值属于工程策略。
+
+## 先定位停止阶段
+
+检查对应运行目录的 summary.json 和 obsNN/result.json。cycle、substep 从 1 开始，obs00 对应第 1 轮。以 stepNN/motion.jsonl 中的 sent 核对发令，以子步 result.json 核对完成，以 full_chunk 核对完整三步轮次。done 可能包含未完整执行的轮次。
+
+| 日志标记 | 判据及来源 | 影响 |
+|---|---|---|
+| capture unavailable、inference identity | [demo.py](../deployment/local/e6/demo.py) 等待采集 20 s。[loop.py](../deployment/local/e6/loop.py) HTTP 连接超时参数 130 s，校验请求、双图摘要、Pulse、FK、模型、开关、参考、指令、种子、噪声、版本及有限 10×7 数组 | 输入或返回不匹配时不采用动作 |
+| expired chunk | demo.guard 按本组观测的接收时间计算，须小于 15 s，包含推理与前序子步耗时 | 网络调用成功也可能过期 |
+| stale feedback、stale start、feedback gap | [phase15_feedback.py](../deployment/local/phase15_feedback.py) 校验原始帧、状态、序号和发布者。驱动状态和原始组时效 500 ms。 [jet_manual.py](../deployment/local/jet_manual.py) 三组起点各轴极差 ≤5 Pulse，取点时最新帧年龄 <300 ms，发令时 ≤300 ms，运动中间隔 ≤500 ms | 拒绝过期起点，运动中异常请求停臂 |
+| unexpected change during planning、planning anchor changed twice | [strict_h3.prepare](../deployment/local/e6/strict_h3.py) 规划期间新反馈与前一实测点、规划起点分别比较，六路最大差 ≤3 Pulse。提交计划时前五轴必须与审核点逐项一致。允许一次未发令重算 | 即使变化仅 1 Pulse 也可能触发重算。第二次仍不同则停。对照 input.json 与 replan/input.json，后者不能证明第二次变化的数值 |
+| IK rejected、quantized pose residual | 原请求和量化后位移 ≤100 mm、旋转 ≤5°。求解器须接受，量化后残差 ≤5 mm、≤0.10 rad。[phase1_trajectory.py](../deployment/local/phase1_trajectory.py) | 此处 5 mm 是误差上限，与底盘余量方向相反 |
+| outside reviewed workspace、base plane | 初始 FK 各轴 ±300 mm 与本批现场框求交。V15 现场框 X [−60,180]、Y [−80,80]、Z [180,450] mm。逐 Pulse 名义插值和反馈检查关节及 XYZ，另查基座平面 | 末端在框内不能证明整臂净空。State 半宽 0.1 m 不参与碰撞判定 |
+| current chassis、chassis envelope、feedback near chassis | [Chassis.review](../deployment/local/e6/clearance.py) 对 link2、link3、link4、servo_link2、link5 与黑绿后壳和雷达计算名义分离下界，严格大于 5 mm | 分别对应起点、候选路径和运动中反馈。发生在发令前还是发令后需查 sent |
+| BUSY、external command、missing echo or forwarding | 运行锁和手动锁、1208 所有权、控制进程、ROS 发布订阅拓扑、指令回显与转发。发令后 500 ms 内检查确认 | 回显及转发不能证明总线已执行，仍需位置反馈 |
+| reverse motion、unexpected excursion、outside joint path | [raw_decision](../deployment/local/phase16g4_supervision.py) 与 jet_manual.move 检查反向 >3 Pulse、超出起终点区间 >5 Pulse、夹爪漂移 >3 Pulse、关节向量相对规划线段投影最大偏差 >12 Pulse | 保持轴单次偏移 >3 Pulse 会监视，同向连续偏移、多轴关联异常或越界可停臂 |
+| motion end uncertain、large tracking error、no response | 时长至少 2 s，按最大关节变化和 22 Pulse/s 向上取整至 0.125 s，最长 30 s。指令时长后 0.3 s 起取 5 组，极差 ≤5 Pulse，终点残差 ≤12 Pulse。请求 ≥10 Pulse 的轴需沿目标方向至少移动 3 Pulse | 不要求精确等于目标。运动确认窗口止于指令时长加 1.5 s |
+
+## 几何保护及独立转场
+
+5 mm 是 V13 引入的工程余量，并非实测距离。看 start_clearance.json、clearance.json 和 distance.jsonl 的 limiting_bound，核对同一姿态下的 link、part、pulse、bound_mm。不能将尚未执行的候选与当前夹爪到车体的目测高度直接比较。视觉网格和离散路径不覆盖全部装配偏差、外部物体、线缆及刹停距离。
+
+严格模式仅在未发令原路径因 link2 与黑色后壳受限且 J2 变化时尝试同目标备选 IK，仍执行路径审核。原解与备选分开存档，重算时先看 plan.json 的 review_folder。[recover-b](../deployment/local/e6/recover.py) 单独检查返回路径和反馈，不自动回位。
+
+## 停止和验收
+
+车端个人 YAML 的 reobserve 和 observe_only 在严格模式被覆盖为 stop。observe_only 表示几何锁定后只推理，不能继续发令。暂停不是急停，暂停超时 120 s。终端 STOP 或独立终端 ~/jet vla stop 请求停止，网络等待可延迟处理，不能保证停距。需现场监督并可立即断电。
+
+严格验收只认同一批次 30 个完整 H3、90 次发令与 90 个确认完成动作，无部分、拒绝、只读或异常。历史静态双窗口和 I7 关节窗口不属于本流程。
